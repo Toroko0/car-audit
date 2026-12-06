@@ -1,0 +1,53 @@
+---
+id: operations-and-logistics/events-and-travel/weddings-and-private-events
+pillar: operations-and-logistics
+subdomain: events-and-travel
+tags: [weddings, private-events, vendors, timeline, catering]
+---
+# Domain Playbook: Weddings and Private Events
+
+*Covers: Weddings, milestone celebrations, private dinners, vendor coordination, rain plans, guest logistics, and day-of execution.*
+
+## Map
+- **Master Vendor & Load-In Matrix:** Verify every vendor (venue, caterer, florist, DJ/band, photo/video, rentals) has confirmed arrival window, parking/dock rules, power requirements, and final balance due dates.
+- **Day-Of Decision Authority:** Confirm a single non-host Coordinator/Producer holds final day-of authority and vendor contacts so the hosts/couple are never fielding vendor crisis calls.
+- **Guest Experience Flow:** Trace invitation/RSVP -> hotel block -> transport -> arrival/ceremony -> cocktail hour -> seating/dinner -> speeches -> late-night exit.
+- **Weather & Venue Pivot Plan:** Verify an explicit `T-48h` / `T-4h` rain, wind, or extreme-heat pivot trigger with tent/indoor capacity matching the exact seated guest count.
+- **Dietary, Accessibility & Kid/Elder Care:** Map RSVPs for allergies, wheelchair routes, restroom distance, acoustic volume limits, and quiet rooms.
+
+## Simulate
+- **Catering & Bar Throughput Math:** Compute `Bar Lines = Guests / 75` (2 bartenders per 120 guests minimum; otherwise cocktail-hour queues exceed 18 minutes) and `Restrooms = 1 stall per 35–40 guests` for peak intermission load. For plated dinner, verify kitchen plating rate (`~40–60 plates / 10 min`) so first table isn't finished before last table is served.
+- **Photo & Transit Buffer Test:** Walk the timeline between ceremony end, family portraits, travel to reception, and grand entrance: add `+30%` slip buffer (`45 min` photo block needs `60 min`; `20 min` city shuttle needs `35 min` with loading/unloading).
+- **Rain-Plan Capacity & Reset Audit:** If the rain backup moves guests into the dinner tent/hall, trace where guests stand *during* the 45-minute room flip from ceremony chairs to dinner tables without standing in the rain.
+- **Vendor Cutoff & Overtime Simulation:** Check venue sound curfew (`22:00` or `23:00`), rental pickup window (same night `00:30` vs. next morning), and vendor meal counts (never forget crew meals for photo, DJ, coordinator!).
+- **Single-Point Failure Check:** Simulate DJ laptop crash, missing rings/vows, or cake delivery 45 min late; verify offline playlist backup, designated ring holder, and flexible speech order.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Host as day-of coordinator | Couple/host answers vendor setup calls in morning | Hosts spend celebration troubleshooting missing ice and floral deliveries |
+| Optimistic travel & photo math | 15-min ceremony-to-dinner gap with group photos | Dinner sits cooling under heat lamps for 45 min; guests grow hangry |
+| Undersized bar/buffet staffing | 1 bartender or 1 buffet line for 160 guests | 35-minute drink/food queues stall speeches and clear the dance floor |
+| Unworkable rain "flip" | Backup uses same indoor room with nowhere to hold guests | 150 guests stand awkwardly in a hallway while staff move 20 tables |
+| Forgotten vendor meals & breaks | 10-hour contract with zero dinner scheduled for photo/DJ | Exhausted crew misses key moments or contractually walks for meal break |
+| Hidden venue teardown curfew | Venue requires 100% cleared by 23:30 sharp | Drunk guests and frantic family haul centerpieces to cars at midnight |
+| Unconfirmed power for band/truck | Food truck or live band trips venue's single 20A circuit | Music and kitchen lights cut out mid-reception |
+
+## Edge Cases
+- **Uninvited plus-ones / seat crashers:** Guest brings un-RSVPed partner or child; requires 2–4 flexible "buffer seats" and backup place settings at non-VIP tables.
+- **Noise ordinance / decibel meter cutoff:** Outdoor estate venue enforces strict 75 dB limit at property line at 21:30, shutting down live band early.
+- **High-conflict family seating:** Divorced relatives or estranged guests seated with colliding sightlines or consecutive speech mic access.
+- **Remote estate cell dead zone:** Rideshares (Uber/Lyft) refuse pickup at 23:30 in rural area, leaving 40 guests stranded without pre-booked shuttles.
+- **Severe allergy cross-contamination:** Buffet/passed hors d'oeuvres lack verbal + printed allergen tags for shellfish/peanut allergies.
+
+## Personas
+- **Elderly / Mobility-Limited Relative:** Needs shaded seating, short flat path from drop-off to ceremony/restroom, and table away from speaker subwoofers.
+- **Day-Of Coordinator (Hired at T-30d):** Reads timeline cold; tests whether vendor phone numbers, final payments, tipping envelopes, and load-in maps are self-contained.
+- **Lead Caterer / Banquet Captain:** Needs exact allergy table map, toast timing cues, and clear dish-clearing signals before speeches.
+- **Out-of-Town Guest:** Arrives with zero local context; tests hotel shuttle schedule, dress-code clarity (e.g., grass heels warning), and parking directions.
+- **Venue Manager:** Enforces noise curfews, open-flame rules, confetti bans, and strict load-out times; tests deposit-forfeiture risks.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Require a dedicated holding zone (covered patio, gallery, or lounge) whenever the rain plan relies on flipping the same room from ceremony to dining.
+- Put tipping envelopes, final vendor contact sheet, and marriage-license/ring responsibility on a non-host point person 48 hours prior.
