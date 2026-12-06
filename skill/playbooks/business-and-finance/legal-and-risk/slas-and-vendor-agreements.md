@@ -1,0 +1,48 @@
+---
+id: business-and-finance/legal-and-risk/slas-and-vendor-agreements
+pillar: business-and-finance
+subdomain: legal-and-risk
+tags: [sla, vendor-agreements, uptime, exit-rights, liability]
+---
+# Domain Playbook: SLAs & Vendor Agreements
+
+*Covers: Operational and contract-clarity audits of SaaS Service Level Agreements (both customer-facing and upstream vendor contracts) (not formal legal advice; escalate liability/indemnity/remedy terms to qualified counsel).*
+
+## Map
+1. **Availability & Measurement Definition**: Verify exact uptime formula `(Total_Minutes - Unplanned_Downtime) / Total_Minutes`, excluded maintenance windows, and whether measurement comes from public status checks or tenant-scoped telemetry.
+2. **Response vs. Resolution SLAs**: Separate acknowledgment time (`Sev-1: 15 min`) from hard resolution commitments, and verify support coverage hours (`24x7` vs. `9-5 M-F`).
+3. **Remedy & Credit Mechanics**: Map credit tiers (`99.9% -> 10%`), claim submission windows (`15-30 days`), credit caps, and chronic-failure termination rights.
+4. **Upstream Dependency & Exit Rights**: Check whether *your* promised customer SLA exceeds *your upstream vendor's* SLA (AWS/LLM/Auth) and verify data export + price-cap protections at renewal.
+
+## Simulate
+1. **SLA Uptime Math Reality Check**: Convert percentages into real monthly downtime budgets:
+   - `99.9%` = `43.8 min/mo`; `99.95%` = `21.9 min/mo`; `99.99%` = `4.38 min/mo`.
+   - Flag if a single-region startup with manual DB failover promises `99.99%` (`4.38 min/mo`) — a single bad deploy or 10-minute migration breaches the SLA!
+2. **Upstream SLA Inversion Stress**: Suppose your SaaS depends synchronously on an AI API promising `99.5%` (`3.65 hours` downtime/mo) with no fallback, while you sign an enterprise customer SLA for `99.95%` (`21.9 min/mo`) + cash refund + termination trigger — you have created an unhedged contract trap.
+3. **Renewal Price-Escalator & Exit Audit**: Trace a vendor agreement at Month 11: check auto-renew opt-out notice (`60-90 days`?), uncapped renewal uplift (`+25%` surprise hike?), and post-termination data-retrieval window (`30 days` in usable format).
+4. **Credit-Claim Friction Test**: Walk how a customer claims an SLA credit; requiring formal notarized logs within 5 days for a `$12` credit creates customer fury; alternatively, giving `100%` uncapped cash refunds for a 15-minute blip breaks cash flow.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Promising 99.99% on Single-Region Stack | Marketing/sales pastes "4 nines" into enterprise MSA | Routine 10-minute outage triggers chronic-breach termination |
+| Upstream-Downstream SLA Mismatch | Promising 99.9% when critical API offers 99.0% | Vendor outage leaves you exposed with zero upstream recovery |
+| Uncapped Auto-Renew Uplifts | Vendor contract allows arbitrary Year-2 price hikes | Once deeply integrated, customer faces 40% hostage renewal |
+| Confusion of Response vs. Fix Time | "2-hour SLA" interpreted by buyer as bug fixed in 2h | Escalations and breach claims during complex Sev-1 incidents |
+| Zero Exit / Portability Window | Vendor deletes or locks data immediately on day 1 post-term | Switching becomes operational catastrophe; lost audit records |
+| Unbounded Scheduled Maintenance | "Maintenance windows excluded" without notice/cap | Vendor runs 6-hour daytime outages claiming 100% SLA |
+
+## Edge Cases
+- **Degraded Latency vs. Total Outage**: API returning `HTTP 200` after 28 seconds or `15%` error rate breaks customer workflows even if synthetic `/health` ping stays green; define error-budget / p99 degradation rules clearly.
+- **Tenant-Isolated Incident Blindness**: One customer's shard dies for 3 hours while global status page stays green (`99.9%` aggregate); define per-tenant uptime measurement cleanly.
+- **Force Majeure & Cloud-Provider Blame**: Blanket disclaimers excluding "any third-party cloud outage" nullify the SLA value for enterprise buyers unless shared-responsibility boundaries are explicit.
+- **Chronic SLA Breach Trigger**: Three consecutive months under `99.5%` triggering penalty-free termination protects buyers from perpetually failing vendors earning cheap 10% credits.
+
+## Personas
+- **Enterprise Reliability Buyer**: Checks whether `99.9%` excludes 4-hour Sunday maintenance and checks chronic termination rights.
+- **Overpromising Sales Rep**: Agrees to `99.99%` uptime and 1-hour resolution SLA to win a `$40k` deal without engineering sign-off.
+- **Lock-In Vendor Renewal Rep**: Uses a 90-day auto-renewal window and 30% uplift clause once migration off the tool takes 6 months.
+- **Legal Counsel Reviewer**: Reviews indemnification, consequential damages exclusions, and exclusive-remedy wording.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
