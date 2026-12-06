@@ -1,0 +1,52 @@
+name: Learned Edge Case / Rule Promotion
+description: Propose a generalized edge case, false positive fix, or verification rule for an existing leaf playbook.
+title: "[Learned Rule]: "
+labels: ["learned-rule", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a reusable failure mode or check discovered during an audit.
+        **Privacy required:** Strip all project, organization, repo, person, secret, and internal endpoint names before submitting.
+  - type: input
+    id: target_leaf
+    attributes:
+      label: Target Leaf Playbook Path
+      description: Exact path to the leaf playbook (not an _index.md router).
+      placeholder: skill/playbooks/technology/software/backend/apis-and-contracts.md
+    validations:
+      required: true
+  - type: dropdown
+    id: signal_type
+    attributes:
+      label: Signal Type
+      description: What kind of audit gap did this reveal?
+      options:
+        - Missed Risk / Edge Case
+        - False Positive / Over-Flag
+        - Weak Verification Recipe
+        - Misrouted Pillar or Subdomain
+    validations:
+      required: true
+  - type: textarea
+    id: generalized_rule
+    attributes:
+      label: Generalized Rule (<= 2 lines)
+      description: State the trigger condition and concrete check in generic, reusable terms.
+      placeholder: "- **Trigger:** ... **Check:** ..."
+    validations:
+      required: true
+  - type: textarea
+    id: anonymized_evidence
+    attributes:
+      label: Anonymized Context (Optional)
+      description: Briefly describe why current heuristics missed this case without naming private systems.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy_confirmation
+    attributes:
+      label: Privacy & Secret Scrubbing Confirmation
+      options:
+        - label: I confirm all user/org/project/repo names, local file paths, API keys, endpoints, and proprietary logic have been removed.
+          required: true

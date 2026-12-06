@@ -1,0 +1,81 @@
+name: New Leaf Playbook Proposal
+description: Propose a new domain leaf playbook to fill a Topic Gap in the 7-Pillar Universal Atlas.
+title: "[New Leaf]: "
+labels: ["new-leaf", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to contribute a new leaf playbook (`<= 180` lines) with the standard 6-section deep-dive structure.
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Target Macro-Pillar
+      options:
+        - technology
+        - business-and-finance
+        - operations-and-logistics
+        - knowledge-and-communication
+        - creative-and-media
+        - health-and-lifestyle
+        - physical-world
+    validations:
+      required: true
+  - type: input
+    id: subdomain
+    attributes:
+      label: Target Subdomain
+      description: Existing subdomain folder (include sub-category for technology/software, e.g. software/backend).
+      placeholder: software/backend
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Proposed Leaf Slug
+      description: Lowercase kebab-case filename without .md extension.
+      placeholder: webhooks-and-event-delivery
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (5 lowercase comma-separated tags)
+      placeholder: webhooks, retries, hmac, idempotency, delivery
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 6-Section Leaf Playbook Content (<= 180 lines)
+      description: Include YAML frontmatter (`id`, `pillar`, `subdomain`, `tags`), `# Domain Playbook: <Title>`, `*Covers: ...*`, and `## Map`, `## Simulate`, `## Typical Failures` table, `## Edge Cases`, `## Personas`, `## Learned Edge Cases`.
+      value: |
+        ---
+        id: <pillar>/<subdomain>/<slug>
+        pillar: <pillar>
+        subdomain: <subdomain>
+        tags: [tag1, tag2, tag3, tag4, tag5]
+        ---
+        # Domain Playbook: <Title>
+        *Covers: ...*
+
+        ## Map
+        ## Simulate
+        ## Typical Failures
+        | Anti-Pattern | Symptom / Trigger | Failure Mode |
+        | :--- | :--- | :--- |
+        ## Edge Cases
+        ## Personas
+        ## Learned Edge Cases
+        *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Privacy & Atlas Checks
+      options:
+        - label: I confirmed no existing leaf in `skill/tree.json` already covers this topic.
+          required: true
+        - label: I scrubbed all secrets, PII, org/repo names, local paths, and non-allowlisted external URLs.
+          required: true
