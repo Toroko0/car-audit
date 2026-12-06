@@ -1,0 +1,50 @@
+---
+id: technology/ai-and-prompts/agent-skills-and-routers
+pillar: technology
+subdomain: ai-and-prompts
+tags: [agents, skills, routing, progressive-disclosure, context-budget]
+---
+# Domain Playbook: Agent Skills and Routers
+
+*Covers: Multi-hop skill routers, progressive disclosure trees, trigger descriptions, leaf budgets, and zero-orphan link integrity.*
+
+## Map
+- **Discovery & Entrypoint**: Inspect root `SKILL.md` frontmatter (`name`, `description`), trigger keywords, and top-level routing table before loading any leaf.
+- **Hierarchy & Hop Count**: Trace hops from root -> pillar `_index.md` -> subdomain `_index.md` -> leaf playbook; enforce max 3-4 hops or 1-hop `tree.json` lookup.
+- **Context Budget Accounting**: Measure line/token weight of always-loaded instructions vs on-demand leaf files, scripts, and references.
+- **Scope & Overlap Boundaries**: Map mutually exclusive routing criteria across sibling skills and fallback rules (`_first-principles-fallback.md`) when no leaf matches.
+- **Link & Registry Integrity**: Verify every directory has an `_index.md` registering 100% of child files/subdirs with zero dangling paths.
+
+## Simulate
+- **Context Footprint Math**: Sum always-loaded root + 1 router + 2 leaf files; verify total stays <= 500 lines (~4,000 tokens) and root `SKILL.md` <= 95 lines, `_index.md` <= 60 lines, leaf <= 180 lines.
+- **Trigger Precision Test**: Run 10 realistic prompts (5 in-scope, 3 adjacent-domain, 2 ambiguous/out-of-scope); require >= 90% top-1 route accuracy without loading > 2 leaves per query.
+- **Orphan & Dead-Link Scan**: Recursively diff filesystem children against `_index.md` markdown table entries; expect 0 unindexed files and 0 broken relative paths.
+- **Latency / Hop Budget**: Count sequential tool/network fetches from cold start to first actionable leaf rule; must complete in <= 3 round-trips (or 1 via manifest).
+- **Precedence Conflict Dry-Run**: Inject a rule in root `SKILL.md` that collides with a leaf rule and confirm explicit precedence order resolves it deterministically.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|---|---|---|
+| Monolithic skill dump | Root file exceeds 200 lines or embeds all domain rules | Context rot, forgotten guardrails, wasted tokens on every turn |
+| Vague trigger description | Description says "helps with tasks" without domain nouns | Missed auto-invocation or false triggers on unrelated prompts |
+| Orphaned leaf file | New `.md` added without updating parent `_index.md` | Agent never discovers the leaf during progressive traversal |
+| Overlapping sibling routes | Two rows match "API design" with no tie-breaker | Non-deterministic routing or loading 4+ leaves simultaneously |
+| Circular router links | Subdomain `_index.md` points back up without leaf target | Infinite traversal loop or premature fallback to generic advice |
+| Unbounded learned section | `## Learned Edge Cases` grows past 12 bullets | Leaf bloats past cap and buries core simulation heuristics |
+
+## Edge Cases
+- **Multi-domain compound prompt**: E.g., "audit a mobile app's SQLite sync and Stripe checkout" requires loading at most 2 leaves without cross-contaminating rules.
+- **Zero-install remote fetch**: Agent runs in a read-only chat without local filesystem; paths must resolve identically relative to repo `skill/` root.
+- **Fallback trigger**: Novel domain not in any router must cleanly route to first-principles fallback rather than forcing a bad leaf match.
+- **OS path separator skew**: Windows backslashes (`\`) in generated indexes break URL/POSIX resolution; enforce forward slashes (`/`) everywhere.
+- **Partial pillar installation**: User installed only 2 of 7 pillars; router must handle missing sibling directories gracefully without crashing.
+
+## Personas
+- **Literal Router**: Follows only exact keyword matches in routing tables; misses synonyms ("K8s" vs "Kubernetes") unless tags/covers list them.
+- **Lazy Loader**: Stops at the pillar `_index.md` and guesses leaf rules instead of fetching the leaf file.
+- **Greedy Context Packer**: Loads every leaf in a subdomain "just in case", blowing the token budget before reading the user artifact.
+- **First-Time Agent**: Operates with zero prior repo memory over raw HTTP; relies solely on `SKILL.md`, `tree.json`, and `_index.md` tables.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- *No promoted rules yet.*
