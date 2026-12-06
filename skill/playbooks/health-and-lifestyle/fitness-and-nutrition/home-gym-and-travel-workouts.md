@@ -1,0 +1,53 @@
+---
+id: health-and-lifestyle/fitness-and-nutrition/home-gym-and-travel-workouts
+pillar: health-and-lifestyle
+subdomain: fitness-and-nutrition
+tags: [home-gym, travel, bodyweight, dumbbells, minimalism]
+---
+# Domain Playbook: Home Gym & Travel Workouts
+
+*Covers: Small-space home setups, floor/noise limits, minimal-equipment progressive overload, hotel/carry-on travel workouts, and time-zone workout scaling.*
+
+## Map
+Audit home-gym and travel workout plans for spatial feasibility, progression mechanics under load caps, and frictionless travel execution:
+- **Space, Ceiling & Noise Constraints**: Map footprint (ceiling height for overhead press/pull-ups, door-frame strength, floor slab load, neighbor impact noise).
+- **Equipment Progression Ceiling**: Check how progressive overload continues once fixed dumbbells or bodyweight reps max out (tempo, unilateral swaps, pauses, bands, density).
+- **Travel Kit & Hotel Reality**: Audit packable weight/volume (bands, suspension trainer, jump rope), tiny hotel gym bottlenecks, and zero-equipment floor fallbacks.
+- **Safety & Anchoring Integrity**: Verify rack stability, pull-up bar door-trim load limits, and band anchor points (never anchor heavy bands to weak closet knobs or glass doors).
+- **Schedule & Jet-Lag Coupling**: Align travel sessions with flight fatigue, hydration, and local daylight exposure rather than rigid home peak-load expectations.
+
+## Simulate
+Run quantitative spatial, load-ceiling, and continuity checks:
+- **Spatial Clearance Check**: Verify overhead press height (`UserHeight + ArmReach + PlateRadius`) against ceiling/fan height and check barbell loading clearance (+45 cm per side outside rack).
+- **Load-Ceiling Runway Check**: Take max home dumbbell weight (e.g., 24 kg/hand); project bilateral vs. unilateral squats/RDLs/presses. Once bilateral reps exceed 20–25 at RPE 8, verify the plan transitions to Bulgarian split squats, single-leg RDLs, slow 3-1-1 eccentrics, or 1.5-rep variations.
+- **Noise & Impact Floor Check**: For upstairs apartments, eliminate dropped barbells, box jumps, and burpee slams unless high-density rubber mats + controlled eccentrics are specified.
+- **Carry-On Weight & Time Budget**: Verify travel kit fits `<1 kg / <2 L` in a carry-on and workouts run 20–30 minutes without waiting for the hotel's single 15 kg dumbbell set.
+- **Travel Re-Entry Continuity Test**: Simulate a 5-day trip with 2 hotel sessions—confirm the plan preserves strength/habit continuity without causing crippling travel DOMS on long-haul flights.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Fixed-Weight Stagnation | 2x10 kg dumbbells used for 16 weeks straight | Legs/back receive zero stimulus past Week 3; progress stalls |
+| Phantom Hotel Gym | Program assumes squat rack and 45 kg dumbbells | Hotel has 1 broken treadmill and dumbbells up to 12 kg; athlete skips |
+| Upstairs Impact Bomb | Heavy deadlifts and jump squats in 3rd-floor flat | Neighbor complaints or lease warnings force abrupt plan shutdown |
+| Unsafe Band Anchor | Heavy resistance band looped over loose door handle | Latch snaps mid-row; band recoils into face or damages woodwork |
+| Ceiling-Collision Press | Standing barbell OHP in 2.1 m basement | Plates smash joists/lights; athlete bends knees or skips overhead work |
+| All-or-Nothing Travel Gap | "I'll restart Monday when I get home" | 4 travel weeks/quarter turn into 16 lost weeks and repeated restarts |
+
+## Edge Cases
+- **Doorway Pull-Up Bar Compatibility**: Molded/hollow-core trim or narrow frames crack under cantilever pull-up bars; audit must include inverted rows or band pulldowns as safe alternatives.
+- **Red-Eye Flight / Sleep-Deprived Arrival**: Performing maximal spinal loading or high-impact intervals after `<4 hours` flight sleep spikes injury risk; switch Day 1 post-flight to low-impact zone-2 walk + mobility.
+- **High-Humidity / Unconditioned Garage**: Summer garage gyms `>32 C` require shortened rest density or fan/hydration protocols to avoid heat exhaustion.
+- **Carpet / Slippery Tile Surfaces**: Lunges and planks on slick hotel tile or plush rugs fail without barefoot traction or towel/mat anchoring.
+
+## Personas
+- **Upstairs Apartment Renter**: Quiet-hours lease and thin floors; breaks plyometrics and dropped weights immediately.
+- **Carry-On-Only Consultant**: Travels 2–3 weeks/month with zero checked bags; needs a 20-minute room-floor routine.
+- **2x15 kg Adjustable-DB Lifter**: Outgrows goblet squats in 3 weeks unless unilateral/tempo progressions are built in.
+- **Low-Ceiling Basement Lifter**: Cannot lock out standing overhead presses; requires Z-press or half-kneeling variations.
+- **Parent in Shared Living Room**: Must pack everything away in 3 minutes after morning training before family wakes.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Minimum Viable Travel Floor**: Replacing a missed 60-minute gym day with a 15-minute hotel-floor circuit (push-ups, split squats, doorway/band rows) preserves >90% strength retention and prevents restart friction.
+- **Unilateral Load Multiplier**: Shifting from bilateral goblet squats to deficit Bulgarian split squats effectively doubles per-leg stimulus with the exact same home dumbbell pair.
