@@ -1,0 +1,53 @@
+---
+id: operations-and-logistics/supply-and-delivery/change-management-and-rollouts
+pillar: operations-and-logistics
+subdomain: supply-and-delivery
+tags: [change-management, rollouts, adoption, training, governance]
+---
+# Domain Playbook: Change Management and Rollouts
+
+*Covers: New tool rollouts, policy/process changes, phased pilot waves, enablement training, resistance handling, and adoption tracking.*
+
+## Map
+- **Change Impact & Stakeholder Map:** Identify every affected group, what specifically stops/starts/changes in their daily routine, and what incentive friction they face.
+- **Phased Wave & Pilot Gate:** Verify a small representative pilot (`5–15%`, including skeptical power users—not just enthusiastic volunteers!) validates real workflows before org-wide rollout.
+- **Enablement & Job-Aid Readiness:** Confirm 2-minute task-based cheat sheets, office hours, and "how do I do X now?" lookup tables exist *before* announcement day.
+- **Dual-System Sunset & Shadow Prevention:** Map exact cutoff dates when old tools/spreadsheets go read-only so teams don't keep running parallel shadow workflows.
+- **Adoption Telemetry & Feedback Loop:** Track real behavioral completion metrics (active workflow runs, error rates, support tickets) rather than email open rates or training attendance.
+
+## Simulate
+- **Adoption Curve & Support-Surge Math:** Estimate `Week-1 Help Tickets = Affected_Users * 0.25–0.40`. Verify dedicated floor-walkers / Slack triage office hours can absorb that spike without blocking BAU support.
+- **Incentive & Friction Walkthrough:** Trace a busy frontline rep who used to finish a task in 45 seconds using the old spreadsheet: if the new compliant workflow takes 4 minutes with 9 required fields, predict where shadow spreadsheets or garbage placeholder entries (`"N/A"`, `"test"`) will appear.
+- **Skeptical Pilot Stress Test:** Run the pilot with at least 2 high-volume skeptics and 1 regional edge team; require `< 5%` blocker defects and `>= 80%` unassisted task completion before advancing to Wave 2.
+- **Training Decay Simulation:** Check what happens to employees hired 3 weeks *after* launch or returning from 2-week parental/medical leave: verify self-serve onboarding paths exist once launch hype ends.
+- **Executive & Middle-Manager Alignment Check:** Test if middle managers are still evaluated on legacy KPIs that conflict with the new workflow; if so, expect passive resistance until KPIs update.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Email-blast "launch and pray" | Friday 17:00 memo announces mandatory new tool on Monday | Confusion, 300 urgent tickets Monday morning, widespread non-compliance |
+| Echo-chamber pilot group | Only enthusiastic HQ early-adopters test the rollout | Real-world edge cases and frontline friction explode during company-wide wave |
+| Voluntary sunset of old tool | Old spreadsheet/form stays editable indefinitely | Half the org uses old process, half uses new; data splits across two systems |
+| Feature-tour training | 60-minute demo explains every menu button instead of daily tasks | Users forget 80% within 48 hours and still don't know how to handle exceptions |
+| Compliance without workflow speed | New process triples clicks for frontline workers | Staff invent shadow tools or enter dummy values to hit daily quotas |
+| Middle-manager KPI mismatch | Leadership pushes new quality check while managers reward speed only | Managers quietly tell teams to bypass the new step to hit weekly targets |
+| Day-2 abandonment | Launch team celebrates Go-Live and closes support channel | Friction compounds in Weeks 2–4; adoption stalls at 35% |
+
+## Edge Cases
+- **Shift-worker / non-desk reach gap:** Warehouse, retail, or field staff lack company email or time to watch 20-minute training videos during paid shifts.
+- **Accessibility & language mismatch:** Rollout materials published in English-only dense PDFs for multilingual regional teams or screen-reader users.
+- **Concurrent change fatigue:** Same department absorbs 3 tool/policy changes in one month, causing cognitive overload and errors across all three.
+- **Union / works-council consultation miss:** Process or monitoring change deployed in EU/regulated region without required prior worker-council notice.
+- **Champion burnout:** Local team "super-users" get flooded with peer troubleshooting on top of full quotas with zero workload relief.
+
+## Personas
+- **Skeptical Power User:** Knows every shortcut in the legacy tool; exposes unnecessary clicks, missing bulk actions, and slow UI workflows.
+- **Busy Middle Manager:** Pressured to hit weekly team numbers; reveals conflicting incentives and workload gaps during the transition dip.
+- **Shift / Field Worker:** Has 5 minutes between dispatches on a phone; tests mobile job aids, concise visual guides, and paid training time.
+- **Post-Launch New Hire (Week 6):** Missed all live townhalls and launch Slack threads; tests self-serve documentation and default onboarding templates.
+- **Rollout Champion / Floor-Walker:** Answers real-time questions in Week 1; tests escalation paths for unexpected workflow bugs.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always include skeptical high-volume frontline users in the Wave-1 pilot and lock a hard read-only sunset date for the legacy tool before launching Wave 2.
+- Measure rollout success by *end-to-end task completion time and garbage-input rate* during Weeks 1–4, not webinar attendance or login counts.

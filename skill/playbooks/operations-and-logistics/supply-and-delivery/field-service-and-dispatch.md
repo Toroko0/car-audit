@@ -1,0 +1,53 @@
+---
+id: operations-and-logistics/supply-and-delivery/field-service-and-dispatch
+pillar: operations-and-logistics
+subdomain: supply-and-delivery
+tags: [field-service, dispatch, routing, technician, sla]
+---
+# Domain Playbook: Field Service and Dispatch
+
+*Covers: Technician dispatch, territory routing, van-stock parts kits, arrival windows, first-time fix rate (FTFR), and field safety.*
+
+## Map
+- **Intake Triage & Pre-Visit Diagnostics:** Verify dispatch collects photos, serial/model numbers, error codes, and site-access notes (gate codes, parking, ladder height) *before* rolling a truck.
+- **Territory, Travel & Window Buffer:** Check route clustering, traffic multipliers, and realistic on-site duration vs. promised customer arrival windows.
+- **Truck-Stock & Parts Kit Alignment:** Confirm vehicle inventory matches scheduled job types so common consumables and high-failure spares don't require a second visit.
+- **Skill Certification & Safety Matching:** Verify dispatch routes specialized/hazardous jobs (high-voltage, roof, medical, confined space) only to certified techs with required PPE/two-person rules.
+- **Offline Mobile Sync & Closeout Proof:** Ensure field app works in basements/rural dead zones and enforces required closeout photos, customer sign-off, and parts-used logging.
+
+## Simulate
+- **Effective Wrench-Time Capacity Math:** Compute `Net Daily Job Hours = Shift (8h) - Morning Load (0.5h) - Drive_Time (2.0h) - Admin/Lunch (1.0h) = 4.5h`. Flag any dispatch schedule booking `7+` billable job hours per tech in an 8-hour day (guarantees late arrivals and skipped safety checks).
+- **First-Time Fix Rate (FTFR) Cascade Check:** Trace what happens when a job requires a $30 return-visit part: calculate `Cost of Second Truck Roll` (extra drive time + fuel + lost billable slot + rescheduled customer churn) vs. carrying a targeted van-stock kit.
+- **Emergency P1 Preemption Drill:** Inject an urgent P1 outage at 11:15 AM: trace which lower-priority afternoon jobs reshuffle, how automated customer delay SMS notifications fire, and how dispatch avoids leaving a tech overtime-stranded 90 miles from depot.
+- **Zero-Signal Basement / Rural Test:** Walk a technician closing a job inside a concrete mechanical room with no LTE: verify local caching of work order, asset history, and checklist photos without losing sign-off data.
+- **Access & No-Show Recovery:** Simulate customer not home or missing freight-elevator key on arrival: verify 15-minute wait rule, timestamped photo proof, automated reschedule link, and rapid backfill from nearby waitlist.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Blind truck roll | Tech dispatched with "unit broken" and no model/serial | Arrives without right part or ladder; guaranteed repeat truck roll |
+| Zero drive-time / parking buffer | 1-hour appointments booked back-to-back across metro | Job 1 runs 20 min late + 35 min traffic -> whole afternoon cascades 2 hrs behind |
+| Unverified site access constraints | Requires roof key, security badge, or 24-ft ladder | Tech drives 45 min, turned away at security desk, zero productive work |
+| Online-only mobile dispatch app | App hangs on save in basement or rural zone | Tech loses 45 min of notes/photos or skips logging parts used |
+| Unbounded P1 dispatch chaos | Dispatcher pulls closest tech off mid-repair job | Both original customer and P1 site suffer delays; tools left disassembled |
+| Van stock drift | Techs grab spare parts without scanning out | System shows part in van; tech arrives on site to empty bin |
+| No-show dead air | Tech sits outside locked gate for 45 minutes unguided | Daily route capacity drops 15% with zero backfill or fee documentation |
+
+## Edge Cases
+- **Language / accessibility barrier at door:** Deaf or non-native-speaking customer misses phone call; requires pre-flagged SMS/text arrival alert instead of voice-only call.
+- **Two-person safety lift / confined space:** Heavy compressor or roof install booked for a solo technician violates OSHA/safety rules on arrival.
+- **Hazmat / old-unit disposal rule:** Local regulation bans dumping replaced refrigerants, batteries, or e-waste in standard dumpsters without manifest.
+- **Shift-end overtime / DOT hours cap:** Late job pushes commercial driver past legal driving-hours limit 60 miles from home base.
+- **Customer scope creep on site:** Customer asks tech to "also check two other broken units"; lacks clear quote/change-order vs. schedule-protection rule.
+
+## Personas
+- **Overbooked Field Tech:** Starts at 07:30, battles city traffic and tight mechanical rooms; exposes unrealistic drive buffers and missing parts pre-checks.
+- **Stressed Dispatcher (14:00 Cascade):** Juggles 2 sick calls, 1 P1 emergency, and 3 delayed jobs; tests live rescheduling visibility and customer SMS triggers.
+- **Commercial Site Manager:** Requires COI insurance cert, dock reservation, and 48-hour security clearance before granting building access.
+- **Frustrated Homeowner / Resident:** Took half a day off work for a "08:00–12:00" window; tests proactive ETA texts and first-time fix readiness.
+- **Inventory / Fleet Auditor:** Reconciles van-stock shrinkage and truck-roll cost; tests barcode part check-out and cycle counts.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Require a pre-dispatch intake packet (`model/serial`, `symptom photo`, `site access/parking/clearance check`) before confirming an appointment window to protect First-Time Fix Rate.
+- Schedule at `<= 70%` gross shift hours for wrench time and trigger automated customer SMS updates whenever ETA slips `> 15 minutes`.
