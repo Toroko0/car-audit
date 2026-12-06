@@ -1,0 +1,47 @@
+---
+id: business-and-finance/finance-and-economics/cap-table-and-equity-grants
+pillar: business-and-finance
+subdomain: finance-and-economics
+tags: [cap-table, equity, dilution, safe, option-pool]
+---
+# Domain Playbook: Cap Table & Equity Grants
+
+*Covers: Cap table spreadsheets, SAFE/convertible note modeling, option pool sizing, and employee equity offer calculators.*
+
+## Map
+1. **Fully-Diluted Share Ledger**: Account for common shares, preferred shares, issued options, *unallocated* option pool, warrants, and all SAFEs/convertible notes.
+2. **Conversion Mechanics**: Classify every SAFE/note (pre-money vs. post-money cap, discount rate, MFN, interest) and liquidation preference (`1x` non-participating vs. participating).
+3. **Option Pool & Refresh Math**: Track current unallocated pool % and whether the incoming priced round requires an *investor-friendly pre-money pool shuffle* (`10-15%` post-close).
+4. **Vesting & Tax Windows**: Verify standard `4-year / 1-year cliff`, acceleration triggers, post-termination exercise window (`90 days` vs. extended), and `409A` / `83(b)` deadlines.
+
+## Simulate
+1. **Post-Money SAFE Stacking Waterfall**: Model raising `$1.5M` on a `$10M` post-money SAFE, then `$2.5M` on a `$15M` post-money SAFE, plus a `10%` Series A pre-money option pool top-up on a `$30M` pre-money priced round (`$8M` raise):
+   - Sum exact dilution: `15%` (SAFE 1) + `16.67%` (SAFE 2) + `21.05%` (Series A) + `~10%` (pool top-up) -> verify founders retain expected control and haven't diluted below `45-50%` pre-Series B unknowingly!
+2. **Exit Waterfall Sensitivity**: Simulate `$25M`, `$100M`, and `$500M` acquisition exits; verify preference stack (`1x` vs. `2x` participating, cumulative dividends) does not leave common/employee options underwater at `$25M-$40M`.
+3. **Employee Grant Transparency Audit**: Verify candidate equity communications show **% ownership on fully-diluted basis** AND current strike/409A vs. preferred price — never bare share counts without total shares denominator.
+4. **83(b) & Board Consent Timing**: Check whether restricted stock grants or early exercises include explicit `30-day` IRS `83(b)` filing window warnings and formal board approval dates before strike price jumps.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Pre- vs. Post-Money SAFE Confusion | Treating post-money SAFEs as pre-money | SAFE holders don't dilute each other; founders eat 100% dilution |
+| "Pre-Money" Option Pool Trap | Agreeing to 15% unallocated pool pre-money | Pool expansion comes 100% out of existing common/founders |
+| Bare Share Count Offers | "You get 50,000 options" without total shares | Erodes candidate trust; looks deceptive or ignorant |
+| Unapproved Verbal Equity Promises | Manager promises "0.5%" before board/409A | 409A jumps 4x before grant; employee gets punitive strike |
+| Dirty Dead-Equity Co-Founder | Departed early founder owns 30% fully vested | Makes company uninvestable without painful buyback |
+| Over-Stacked Liquidation Prefs | Adding 2x participating preferred in bridge | Common stock worth $0 even on a respectable $50M exit |
+
+## Edge Cases
+- **90-Day Exercise Golden Handcuffs**: Tenured employees leaving after 4 years cannot afford `$80k` cash exercise + AMT tax within 90 days, forfeiting earned equity unless extended exercise or ISO/NSO conversion options are planned.
+- **Phantom / International Contractor Equity**: Granting US ISOs to non-US contractors or employees triggers immediate tax withholding/compliance defects; requires localized NSO/RSU/EMI/phantom review by counsel.
+- **Unissued Advisor Paper**: Promising advisor equity (`0.25-1.0%`) without `2-year` monthly vesting and termination-for-inactivity leaves dead weight on cap table after 2 phone calls.
+- **Missing Pro-Rata Cap Modeling**: Granting uncapped super-pro-rata rights to small early checks crowds out Series A/B lead allocation targets.
+
+## Personas
+- **SAFE-Stacking Seed Founder**: Raised 4 rolling SAFEs at different caps without running a combined conversion waterfall.
+- **Skeptical Senior Engineer Candidate**: Immediately asks "What is the fully diluted share count, last 409A, and preference stack?"
+- **Series A Lead Term Sheet**: Demands 12% *unallocated* post-close option pool carved out entirely pre-money.
+- **Departing 4-Year Employee**: Discovers a 90-day post-termination exercise cliff with $100k tax bill.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*

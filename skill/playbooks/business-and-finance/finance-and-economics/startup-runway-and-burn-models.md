@@ -1,0 +1,49 @@
+---
+id: business-and-finance/finance-and-economics/startup-runway-and-burn-models
+pillar: business-and-finance
+subdomain: finance-and-economics
+tags: [runway, burn-rate, cashflow, scenario-planning, hiring-plan]
+---
+# Domain Playbook: Startup Runway & Burn Models
+
+*Covers: 18-36 month cash models, hiring-plan burn projections, scenario sheets, and cash-trough stress tests.*
+
+## Map
+1. **Cash-on-Hand & Restricted Cash**: Verify starting cash excludes restricted security deposits, escrow funds, or undrawn credit lines with covenants.
+2. **Gross vs. Net Burn**: List all fixed payroll/benefits/rent/SaaS baseline costs separately from variable COGS and projected collections.
+3. **Working-Capital Timing**: Map when cash *actually hits the bank* (Net-30/60/90 enterprise invoices, Stripe payouts, annual prepay) vs. GAAP accrual revenue.
+4. **Payroll Fully-Loaded Multiplier**: Verify base salaries include employer taxes, healthcare, `401k`/pension, and recruiting fees (`1.18x-1.28x` US base).
+5. **Trigger & Hiring Gates**: Pair planned headcount additions with achieved revenue/pipeline milestones, not calendar dates alone.
+
+## Simulate
+1. **Zero-Revenue / Downside Trough Stress**: Run three scenarios side-by-side (`Base`, `50% New Bookings Miss`, `Flat Revenue for 12 Mo`):
+   - Formula: `Zero_Cash_Date` under `50%` bookings miss MUST retain `>= 6 months` fundraising buffer before hitting `$0` (since Seed/Series A rounds take `4-6 months` to close).
+   - Flag if `Base` model shows `14 months` runway while `Flat Revenue` drops runway to `7 months` — means the company is already inside the fundraising danger zone today.
+2. **Hiring-Ramp Lag Simulation**: Hire `5` engineers + `3` AEs in Month 2; payroll hits `100%` immediately in Month 2 while AE quota productivity lags `4-6 months` (`ramp + sales cycle + Net-45 collection`). Check exact monthly cash trough!
+3. **Severance & Wind-Down Buffer**: Verify model reserves `1.5-2.5 months` of payroll as minimum cash floor ("red-line balance") for orderly shutdown/WARN obligations — never plan down to `$0.00`.
+4. **Annual Renewal & Tax Lumpiness**: Check annual cloud commits, insurance renewals, annual corporate tax/franchise fees, and Q1 bonus payouts so lumpy `$50k-$250k` cash outflows don't surprise the low-cash month.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Accrual Revenue = Cash | Enterprise bookings counted as immediate cash | Runs out of bank cash while P&L looks profitable |
+| Unloaded Base Salary Math | Payroll = `salary / 12` ignoring taxes/benefits | Understates monthly burn by 18-28% across every hire |
+| Calendar-Locked Hiring Plan | Hiring 10 reps on Month 4 regardless of PMF | Fixed burn doubles while bookings miss by 60%; fatal crunch |
+| Ignoring Fundraising Lead Time | Starting fundraise with 4 months cash left | Forced into predatory bridge terms or fire-sale shutdown |
+| Zero Red-Line Cash Floor | Planning runway down to `$0` bank balance | Misses final payroll/severance liability; director liability |
+| Hidden Annual Lump Sums | Annual AWS/SOC2/insurance bills missed in monthly | Sudden $120k cash dip breaches bank minimum covenant |
+
+## Edge Cases
+- **Credit Facility / Venture Debt Covenants**: Debt lines often trigger default or cash sweep if cash falls below `3-6 months` of burn, slashing usable runway unexpectedly.
+- **Enterprise Net-90 Concentration**: A single `$400k` contract slipping payment from March 28 to April 15 causes a mid-month payroll bounce if buffer is thin.
+- **R&D Tax Credit Timing**: Counting pending government tax credits/grants as guaranteed Q2 cash frequently fails when audits delay payout by 6-9 months.
+- **FX Mismatch**: Revenue collected in EUR/GBP while payroll runs in USD exposes runway to `8-15%` currency swings without hedging.
+
+## Personas
+- **Fractional CFO**: Separates cash collections from bookings and enforces the 6-month fundraise-start line.
+- **Optimistic CEO**: Assumes every planned enterprise deal closes on time and pays upfront Day 1.
+- **Board Audit Chair**: Demands `50%-miss` downside case and asks what costs get cut within 30 days if missed.
+- **Accounts Payable Lead**: Flags annual SaaS commits, state taxes, and accrued PTO liabilities missing from the spreadsheet.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*

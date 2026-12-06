@@ -1,0 +1,47 @@
+---
+id: business-and-finance/finance-and-economics/fundraising-decks-and-data-rooms
+pillar: business-and-finance
+subdomain: finance-and-economics
+tags: [fundraising, pitch-deck, data-room, due-diligence, narrative]
+---
+# Domain Playbook: Fundraising Decks & Data Rooms
+
+*Covers: Seed/Series A/B pitch decks, investor memos, KPI appendices, and diligence data rooms.*
+
+## Map
+1. **Cross-Document Reconciliation**: Ensure ARR, customer count, burn, runway, and TAM match identically across the pitch deck, financial model, CRM export, and bank statements.
+2. **Evidence-Backed Claim Ledger**: Tag every bold deck claim (`3x YoY growth`, `130% NRR`, `$10B TAM`) to its exact underlying cohort/calculation tab.
+3. **Use of Funds -> Next Round Milestones**: Link raise amount directly to the `18-24 month` metrics required to clear the *next* financing bar (e.g., `$1M -> $4M ARR` with `NRR > 110%`).
+4. **Data Room Hygiene**: Inventory cap table, corporate charter/bylaws, IP assignment agreements (every founder/contractor), customer contracts, historical P&L, and security/compliance artifacts.
+
+## Simulate
+1. **Diligence Contradiction Check**: Pick `3` metrics from the deck (e.g., ARR, Gross Margin, Monthly Churn) and re-derive them independently from raw billing/bank exports:
+   - Flag any `> 3%` discrepancy (e.g., deck cites `$1.2M` "run-rate ARR" from one lucky month while audited trailing-12 revenue is `$580k`).
+2. **Top-Down vs. Bottom-Up TAM Reality**: Check `SOM = Target_Customers * Realistic_ACV * Realistic_Capture%`; reject lazy `"1% of a $50B market = $500M"` claims without pricing/ICP segmentation.
+3. **2-Minute Skim Test**: Read only slide titles + charts in 120 seconds; does the title sequence alone tell the causal story (Problem -> Why Now -> Wedge/Traction -> Economics -> Ask)?
+4. **IP & Cap Table Red-Flag Scan**: Verify signed PIIA/CIIA IP assignment agreements exist for 100% of founders, employees, and offshore contractors before sharing data room.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Deck vs. Model Mismatch | Deck says `$2.1M` ARR; spreadsheet shows `$1.6M` | Kills investor trust during diligence; term sheet pulled |
+| Vanity "Pipeline" as Traction | Mixing LOIs/waitlists with signed paid ARR | Experienced VCs discount entire deck credibility |
+| Missing IP Assignment Docs | Early contractor never signed CIIA agreement | Delays closing 6+ weeks or forces costly remediation |
+| Top-Down "1% of $100B" TAM | Macro analyst report pasted as market sizing | Signals founder hasn't segmented real ICP or ACV |
+| Raising Without Next-Round Math | Raising $3M burning $220k/mo (13 mo runway) | Runs dry before hitting Series A milestones; bridge trap |
+| Unscrubbed Confidential Data | Customer PII or unredacted secrets in shared deck | Violates customer NDAs; leaks competitive pricing/terms |
+
+## Edge Cases
+- **LOIs & Pilot Conversions**: Presenting non-binding pilot LOIs as contracted revenue backfires; disclose conversion rate and binding vs. non-binding split transparently.
+- **Customer Concentration Risk**: If top 1-2 customers represent `> 35%` of ARR, disclose proactively with expansion/diversification plan rather than letting diligence discover it.
+- **Bridge / Down-Round Narrative**: Raising an extension without honest explanation of missed milestones and concrete unit-economic fixes invites immediate pass.
+- **Founder Vesting Reset Gaps**: Founders holding 100% vested stock at Series A without re-vesting clauses often triggers mandatory term-sheet condition.
+
+## Personas
+- **Associates Doing Model Checks**: Cross-checks deck charts cell-by-cell against the Excel data room and Stripe exports.
+- **Skeptical Lead Partner**: Probes why the company didn't grow faster given past capital burned and checks next-round hurdle rate.
+- **Diligence Legal Counsel**: Hunts missing founder IP assignments, unapproved option grants, and side-letter liabilities.
+- **Pattern-Matching Seed Investor**: Rejects 15-slide buzzword decks lacking sharp wedge, buyer urgency, and bottom-up math.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*

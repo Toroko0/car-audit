@@ -1,0 +1,48 @@
+---
+id: business-and-finance/finance-and-economics/marketplace-liquidity-and-take-rates
+pillar: business-and-finance
+subdomain: finance-and-economics
+tags: [marketplace, liquidity, take-rate, gmv, disintermediation]
+---
+# Domain Playbook: Marketplace Liquidity & Take Rates
+
+*Covers: Two-sided marketplace models, take-rate structures, subsidy budgets, and supply-demand liquidity plans.*
+
+## Map
+1. **GMV vs. Net Revenue Boundary**: Clearly distinguish Gross Merchandise Value (total transaction flow) from Net Revenue (take rate + SaaS/ad fees).
+2. **Liquidity Unit & Geography**: Define the *atomic* market cell (e.g., city + category + hour, or skill + timezone) where match rate must hold — never national averages.
+3. **Supply vs. Demand Constraint**: Identify which side is scarce today and trace onboarding/utilization economics for that constrained side.
+4. **Disintermediation / Leakage Pressure**: Map incentives for buyer and supplier to take Repeat Transaction #2 off-platform to dodge the take rate.
+
+## Simulate
+1. **Atomic Cell Density Check**: Divide active supply by active demand *inside the smallest market cell* (e.g., 200 drivers spread over 40 suburbs = 5 per suburb = broken ETA):
+   - Measure `Fill_Rate / Search_to_Match_Rate` and `Time_to_First_Response`; if match rate `< 60%`, paid demand acquisition burns cash on bad first impressions.
+2. **Take-Rate vs. Leakage Elasticity**: Compare `Platform_Fee` against `Value_Delivered_Post_Match` (escrow, insurance, tax 1099s, instant payouts, dispute protection):
+   - Flag if take rate exceeds `15-20%` on high-ticket repeat B2B services (`> $2k` per job) with zero post-match workflow lock-in — suppliers and buyers will disintermediate on Transaction #2!
+3. **Subsidy & Promo Unit-Margin Check**: Compute `Contribution_Margin_Per_Order = (AOV * Take_Rate%) - Payment_Fees - Insurance_Fraud - Promo_Subsidy - Support_Ops`; verify subsidized orders graduate to positive contribution by Order #3-4.
+4. **Chargeback & Fraud Reserve**: Simulate `1-3%` payment fraud/disputes on high-ticket goods; verify platform doesn't eat 100% of GMV loss while only earning a `10%` take rate (`1` fraud loss wipes out `10` clean orders!).
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Calling GMV "Revenue" | Pitching $10M GMV as $10M revenue at 8% take | Overstates scale by 12.5x; valuation and margin collapse |
+| National Expansion Before Density | Launching 20 cities with thin supply everywhere | High bounce rate across every city; word-of-mouth dies |
+| High Take Rate + Zero Lock-In | 25% fee on repeat local contractors/tutors | Match happens once on platform, all repeats go via Venmo/cash |
+| Permanent Subsidy Addiction | Paying both sides cash bonuses to transact | GMV evaporates the week promo codes turn off |
+| Unpriced Chargeback Asymmetry | Platform absorbs 100% fraud loss on 8% margin | Single fraud ring destroys entire quarter's net revenue |
+| Multi-Homing Supply Neglect | Assuming top suppliers stay exclusive for free | Top 20% supply leaves for rival offering lower fee or SaaS tools |
+
+## Edge Cases
+- **Payment Timing & Escrow Regulatory Risk**: Holding buyer funds >48h before releasing to sellers can trigger money-transmitter licensing obligations without Stripe Connect/escrow partner rails.
+- **Asymmetric Cancellation & No-Show Penalties**: Unpenalized buyer or supplier cancellations destroy trust on the reliable side; model asymmetric cancellation compensation.
+- **Supply Quality Degradation at Scale**: Lowering vetting bars to juice supply count drives bad outcomes, refunds, and repeat-demand collapse.
+- **Cross-Border Tax & Marketplace Facilitator Laws**: Selling physical/digital goods across jurisdictions triggers VAT/sales-tax collection obligations directly on the marketplace entity.
+
+## Personas
+- **Leakage-Prone Repeat Buyer**: Pays Transaction #1 on platform to discover a reliable freelancer, then swaps direct email for #2-10.
+- **Fraudulent Chargeback Ring**: Targets high-AOV marketplace categories where platform only pockets 8% yet absorbs 100% dispute risk.
+- **Under-Utilized Supply Partner**: Leaves platform after 3 weeks of zero bookings because marketing launched wrong city cell.
+- **Unit-Economics Investor**: Strips GMV and promo contra-revenue to check true repeat contribution margin without subsidies.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
