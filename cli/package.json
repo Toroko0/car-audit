@@ -1,30 +1,28 @@
 {
   "name": "car-audit",
-  "version": "2.1.0",
-  "description": "Simulation-first, folder-as-agents C.A.R. (Change, Add, Remove) audit skill installer and linter",
-  "type": "module",
+  "version": "3.0.0",
+  "description": "Zero-dependency CLI for installing, linting, indexing, and searching the CAR Audit 7-Pillar Universal Life & Systems Atlas.",
   "bin": {
     "car-audit": "./bin/car-audit.js"
   },
-  "files": [
-    "bin/"
-  ],
+  "scripts": {
+    "lint": "node ./bin/car-audit.js lint",
+    "index": "node ./bin/car-audit.js index",
+    "index:check": "node ./bin/car-audit.js index --check",
+    "search": "node ./bin/car-audit.js search",
+    "tree": "node ./bin/car-audit.js tree",
+    "status": "node ./bin/car-audit.js status"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
-  "scripts": {
-    "lint": "node ./bin/car-audit.js lint",
-    "status": "node ./bin/car-audit.js status"
-  },
   "keywords": [
-    "ai-agents",
-    "agent-skills",
     "car-audit",
-    "architecture-review",
-    "stress-testing",
-    "claude-code",
-    "gemini",
-    "cursor"
+    "audit",
+    "critique",
+    "playbooks",
+    "ai-skills",
+    "llm"
   ],
   "license": "MIT"
 }
