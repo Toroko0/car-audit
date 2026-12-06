@@ -1,0 +1,47 @@
+---
+id: business-and-finance/strategy-and-product/competitive-moats-and-positioning
+pillar: business-and-finance
+subdomain: strategy-and-product
+tags: [positioning, moats, competition, switching-costs, differentiation]
+---
+# Domain Playbook: Competitive Moats & Positioning
+
+*Covers: Strategy memos, competitive battlecards, category positioning docs, and defensibility theses.*
+
+## Map
+1. **Competitive Alternatives**: List what the buyer actually uses today (status quo spreadsheets, internal scripts, Category Leader A, Point Tool B) — never "no competitors."
+2. **Differentiated Value & Proof**: Pair every positioning claim with verifiable proof (benchmark, architecture advantage, exclusive data, workflow step count) rather than adjectives ("AI-powered", "seamless").
+3. **Moat Mechanism**: Classify the claimed moat (switching costs, network effects, proprietary data flywheel, economies of scale, regulatory license, brand/distribution) and trace how it compounds over `12-36` months.
+4. **Target Segment Fit**: Define who the positioning explicitly *excludes* to sharpen resonance with the beachhead buyer.
+
+## Simulate
+1. **Incumbent Bundling Stress Test**: Assume the top incumbent ships `80%` of your feature parity within `9 months` and bundles it at `$0` incremental cost; calculate what percentage of your value proposition survives.
+2. **Hostile "Says Who?" Audit**: Check every claim on battlecards and strategy docs for source, sample size, date, and apples-to-apples comparison baseline.
+3. **Switching Cost Symmetry Check**: Measure `Time_to_Migrate_In` vs. `Time_to_Migrate_Out`:
+   - Warning flag: If onboarding takes `4 weeks` of custom config, buyers resist trying; if exporting takes `5 minutes` with zero workflow embed, retention moat is weak.
+4. **AI Wrapper Fragility Check**: If product relies on foundation model APIs, verify whether value comes from proprietary workflow state, evals, permissions, or domain data rather than prompt thin-wrappers easily replicated by model upgrades.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| "We Have No Competitors" | Pitch ignores spreadsheets/manual work | Misreads buyer inertia; loses deals to "no decision" |
+| Claimed Network Effect Without Density | B2B SaaS claims network moat with isolated silos | Single-player data never crosses tenants; zero compounding edge |
+| Adjective-Only Positioning | "Fastest, smartest, next-gen platform" | Indistinguishable to buyers; forces competition on price alone |
+| Cherry-Picked Battlecards | Compares v3 product to rival's 2021 docs | Sales reps lose credibility live when prospect corrects facts |
+| Category Creation Too Early | Inventing new jargon for Seed-stage tool | Burns budget educating market instead of capturing existing demand |
+| Static Competitor Assumption | Assumes rivals stay frozen for 24 months | Blindsided when incumbent copies UI or cuts price 40% |
+
+## Edge Cases
+- **Negative Network Effects**: Marketplaces or communities where uncurated growth degrades match quality (spam, noisy bids) flip scale from moat to churn driver.
+- **Open-Source Fork Risk**: Proprietary layer over permissive OSS without cloud/enterprise differentiation risks well-funded cloud hyperscaler offering managed fork.
+- **Multi-Homing Erosion**: In ride-share, delivery, or ad networks, low cost for supply/demand to run two apps simultaneously neutralizes theoretical network lock-in.
+- **Switching Cost Backfire**: Hostile data lock-in (blocking exports) triggers procurement pushback and legal/compliance objections before contract signature.
+
+## Personas
+- **Incumbent Bundling GM**: Gives away a "good enough" module inside existing annual enterprise agreement.
+- **Cynical Category Analyst**: Rejects unsupported superlatives and demands reproducible benchmarks or customer proof.
+- **Risk-Averse Buyer**: Evaluates whether a startup will still exist in 3 years vs. safe incumbent choice.
+- **Fast-Follow Clone Competitor**: Copies public UI and undercuts pricing by 50% using lower CAC regions.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
