@@ -1,0 +1,51 @@
+---
+id: knowledge-and-communication/learning-and-habits/exam-and-certification-prep
+pillar: knowledge-and-communication
+subdomain: learning-and-habits
+tags: [exam-prep, certifications, active-recall, spaced-repetition, study-plans]
+---
+# Domain Playbook: Exam and Certification Prep
+*Covers: Professional certifications, licensing boards, graduate entrance exams, mock-test schedules, and score-recovery plans.*
+
+## Map
+- **Official Blueprint & Weighting Alignment**: Map every study block to the exam's published domain weights (`e.g., Security 30%, Networking 24%`), question formats (MCQ, PBQ/labs, timed essays), and passing threshold.
+- **Available vs. Required Hours Ledger**: Reconcile real calendar hours (subtracting work, commute, sleep, rest days) against total syllabus + practice + review hours needed to bridge baseline score to target score.
+- **Early Baseline Diagnostic**: Locate a full timed diagnostic in `Week 1` (`<= Day 5`) so weak high-weight domains immediately receive disproportionate hours instead of studying easy familiar chapters first.
+- **Active Recall vs. Passive Consumption Ratio**: Separate passive input (videos, reading, highlighting) from active retrieval (timed questions, closed-book teach-back, hands-on labs).
+- **Slip-Recovery & Final Taper Logic**: Check how the plan absorbs a `2-5 day` disruption and whether the final `72 hours` shift from cramming new material to light review and sleep protection.
+
+## Simulate
+1. **Hours Feasibility Equation**:
+   - Compute `Available_h = (Weekday_Focus_h * Workdays + Weekend_Focus_h * Weekend_Days) * 0.85_sustainability_factor` across active prep weeks.
+   - Compute `Required_h = Content_Pass_h + (Num_Full_Mocks * (Exam_Len_h + 1.5 * Exam_Len_h_Error_Review)) + Weak_Domain_Drill_h`.
+   - Flag `Available_h < Required_h` as a structural blocker requiring timeline extension or scope triage (cutting lowest-weight domains).
+2. **Active Recall Ratio Check**: Require `>= 55%` of total prep hours in timed practice questions, error-log remediation, or hands-on labs (`>= 70%` in the final 3 weeks). Flag plans spending `> 60%` of total weeks on passive lectures/textbooks before attempting questions.
+3. **Mock-to-Real Fidelity Audit**: Verify practice tests match real exam time pressure (`sec/question`), question style (scenario vs. trivia), and test conditions (no phone, scratch paper rules, calculator limits). Require `>= 2` consecutive mocks at `target_score + 5%` buffer before exam day.
+4. **3-Day Illness / Work Crisis Simulation**: Delete Days 18-20 completely. Verify whether the plan has explicit `catch-up buffer days` (`>= 1 day/week` or `>= 15%` slack) and a clear triage rule ("skip low-yield chapter summaries, keep daily recall + scheduled mock") rather than naive linear shifting.
+5. **Spacing & Interleaving Check**: Verify topics studied in Week 1 re-enter active recall in Weeks 2, 4, and 6 via mixed-domain sets rather than blocked single-chapter memorization.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|---|---|---|
+| Passive Video Marathon | 80 hours of lectures watched at 1.5x before 1 question | Fluency illusion; learner freezes on novel exam phrasing |
+| Linear Hour Fantasy | Assumes 4h every night after 9h workday + 0 rest days | Plan collapses by Day 10; guilt triggers total abandonment |
+| Delayed First Mock | First practice exam scheduled 5 days before test date | Discovers huge pacing or domain gap with zero time to fix |
+| Untracked Error Log | Reviews wrong answers passively ("oh yeah, I knew that") | Repeats identical traps on exam day |
+| Low-Weight Perfectionism | Spends 2 weeks mastering a 5% niche topic | Fails exam due to 30% core domain weakness |
+| Unbuffered Final Week Cram | Schedules 3 new chapters + full mocks in final 48h | Arrives sleep-deprived; working memory drops 20-30% |
+
+## Edge Cases
+- **Exam Retake After Near-Miss**: Retaker repeats the exact same textbook/video vendor instead of diagnosing whether miss was knowledge gap, time management, or second-guessing changed answers.
+- **Lab / Performance-Based Question (PBQ) Exam**: Plan drills only multiple-choice banks while 30% of real exam score requires live CLI/config debugging under time limits.
+- **Outdated Study Guide Version**: Learner uses a 2021 prep book for a 2026 exam blueprint revision; `15-25%` of objectives changed or deprecated.
+- **Test-Day Fatigue / Endurance Collapse**: Learner only practices in 20-question bursts and breaks down mentally during a 3-to-4 hour seated exam block.
+- **Unrecoverable Exam Reschedule Cutoff**: Plan lacks a `T-7 days` Go/No-Go gate aligned with the testing vendor's free reschedule deadline (`24-72h` before exam).
+
+## Personas
+- **Full-Time Working Parent (90 Min/Day Ceiling)**: Needs ultra-high-yield domain triage, mobile-friendly recall blocks, and zero-guilt slip protocols.
+- **Perfectionist Passive Reader**: Over-highlights textbooks and delays timed mocks out of fear of seeing a low baseline score.
+- **Speed-Cramming Retaker**: Passed mock banks by memorizing exact third-party wording rather than underlying principles.
+- **Accommodations / Non-Native Language Candidate**: Needs explicit pacing buffers (`sec/question` tracking) on dense multi-paragraph scenario stems.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*

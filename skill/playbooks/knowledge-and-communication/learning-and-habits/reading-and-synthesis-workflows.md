@@ -1,0 +1,49 @@
+---
+id: knowledge-and-communication/learning-and-habits/reading-and-synthesis-workflows
+pillar: knowledge-and-communication
+subdomain: learning-and-habits
+tags: [reading, synthesis, progressive-summarization, comprehension, research-habits]
+---
+# Domain Playbook: Reading and Synthesis Workflows
+*Covers: Non-fiction book queues, technical paper reading systems, industry newsletter triage, and active synthesis pipelines.*
+
+## Map
+- **Reading Purpose & Triage Tiers**: Separate recreational reading, exploratory skimming (`15-min inspectional read`), and deep analytical study (`close reading + synthesis`).
+- **Sunk-Cost Quit Rule**: Define an explicit bail-out threshold (`e.g., 50 pages` or `20%` if value-per-hour drops below baseline) so dead books don't bottleneck the queue.
+- **Active Interrogation Prompts**: Include concrete questions during reading (core thesis, best evidence, missing counter-case, 1 testable application within 7 days).
+- **Batching & Synthesis Window**: Schedule processing/summary time *inside* the reading budget rather than deferring synthesis indefinitely until finishing the entire book.
+- **Queue Cap & Expiry**: Cap active concurrent books (`<= 2-3`) and newsletter subscriptions so reading stays intentional rather than reactive doom-scrolling.
+
+## Simulate
+1. **Throughput & Backlog Math**:
+   - Compute realistic reading speed (`20-35 pages/hr` dense non-fiction, `10-15 pages/hr` technical/academic) plus `25%` synthesis time.
+   - Check annual/quarterly reading goals against available weekly hours (`3h/wk * 50 wks = 150h -> ~15-20 substantive books/yr`). Flag unrealistic "52 technical books + full summaries" goals on `2h/week` (`104h total`).
+2. **Retention Decay Check (7-Day & 30-Day Recall)**: Test whether the workflow requires a closed-book 3-bullet summary within `24h` of finishing a chapter/book; without active recall, retention drops below `~20%` within 14 days.
+3. **Inspectional Pre-Filter Check**: Verify new books/papers pass a 10-minute TOC + Intro + Conclusion + Index skim before committing `10+ hours` of cover-to-cover reading.
+4. **Newsletter / Feed Saturation Audit**: Count daily incoming newsletters/feeds (`N * avg_min_each`). Flag queues exceeding `> 30 min/day` of uncurated feeds starving deep primary-source reading.
+5. **Application Conversion Check**: Verify each deep-read artifact yields at least `1` concrete output (experiment, memo, code refactor, spaced-repetition card, or updated mental model) within 14 days.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|---|---|---|
+| Cover-to-Cover Dogma | Grinds through mediocre 400-page padded business book | Burns 12 hours on 15 pages of actual insight |
+| Highlighter Placebo | Colors 40% of every page, never revisits notes | Zero long-term recall; confuses ink with understanding |
+| 8-Books-At-Once Stall | Reads 20 pages across 8 open books monthly | Finishes nothing; loses narrative/argument thread |
+| Audio-at-2.5x Blur | Listens to complex technical/philosophy books while multitasking | Sub-15% comprehension; cannot summarize chapter 10 min later |
+| Never-Read Queue Hoarding | Buys 30 books/year, reads 6; anti-library guilt | Guilt undermines reading enjoyment and focus |
+| Postponed Synthesis | Promises "I'll organize all highlights when I finish" | Highlights pile up untouched; details vanish before review |
+
+## Edge Cases
+- **Dense Mathematical / Code Textbooks**: Reading speed drops to `4-8 pages/hour` because derivations and code must be worked on paper; standard page-per-hour pacing breaks completely.
+- **Audio + Print Desync**: Listening on commute without capturing timestamp/chapter bookmarks loses key citations needed later for work synthesis.
+- **Echo-Chamber Reading Loop**: Algorithm/newsletter curation feeds 10 summaries of the same pop-science claim without ever checking primary studies.
+- **Translation / Outdated Edition Trap**: Reading an outdated edition of fast-moving technical/regulatory material wastes effort learning deprecated APIs or rules.
+
+## Personas
+- **Speed-Reading Optimizer**: Chases annual book-count vanity metrics (`100 books/yr`) while retaining almost nothing actionable.
+- **Sunk-Cost Completionist**: Refuses to abandon bad books out of misplaced pride, stalling their reading habit for months.
+- **Commute Audiobook Multitasker**: Absorbs general vibes on walks; needs quick voice-memo capture and selective print follow-up for dense chapters.
+- **Academic / Technical Practitioner**: Needs strict problem-driven reading ("which 2 chapters answer my exact bottleneck?") instead of linear textbook cover-to-cover slog.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
