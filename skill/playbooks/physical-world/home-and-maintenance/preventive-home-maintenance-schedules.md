@@ -1,0 +1,56 @@
+---
+id: physical-world/home-and-maintenance/preventive-home-maintenance-schedules
+pillar: physical-world
+subdomain: home-and-maintenance
+tags: [home-maintenance, preventive, hvac, plumbing, safety-checks]
+---
+
+# Domain Playbook: Preventive Home Maintenance Schedules
+
+*Covers: Seasonal and annual home systems cadence (HVAC, water heater, roof/gutters, sump/drainage, dryer vents, smoke/CO detectors), shutoff valve drills, and vendor/parts logs.*
+
+## Map
+- **Life-Safety & Fire Layer**: Smoke/CO detector tests and 10-year sensor expiry dates, fire extinguisher gauge/date, dryer exhaust duct lint cleanout, and GFCI/AFCI trip tests.
+- **Water Intrusion & Plumbing Layer**: Main water shutoff exercise, water-heater anode rod & sediment flush, washing machine braided hoses, sump pump/backup battery test, and roof/gutter/flashing check.
+- **HVAC & Air-Quality Layer**: MERV filter cadence (`30–90 days`), condensate drain line bleach/flush, exterior condenser coil wash, HRV/ERV core clean, and combustion heat-exchanger tune-up.
+- **Envelope & Exterior Layer**: Caulking/grout around wet zones, window weep holes, grading slope inspection, termite/pest perimeter check, and tree-limb roof clearance (`>= 2 m`).
+- **Documentation & Spare Parts Cache**: Labeled breaker/shutoff map, exact filter/belt/bulb sizes, appliance serials, and vetted emergency plumber/HVAC contacts.
+
+## Simulate
+1. **3-Minute Burst-Pipe Crisis Drill**:
+   - Simulate a ruptured washing-machine supply line or under-sink valve at `02:00` on Sunday. Can ANY household member locate and turn off the main water shutoff in `< 60 seconds` without tools?
+   - Old gate valves left untouched for 10 years seize open or snap stems when forced; verify every critical valve is exercised `semi-annually` (or upgraded to quarter-turn ball valve) and tagged with high-visibility label.
+2. **Condensate Overflow & Sump-Failure Storm Test**:
+   - Pour `2 L` of water slowly into the HVAC condensate pan and `20 L` into the sump pit. Verify float switch triggers pump cleanly, check valve stops backflow, and battery backup / water-powered backup kicks in when breaker is flipped off.
+3. **Dryer Vent & Water Heater Neglected-Lifespan Math**:
+   - Lint-clogged `>7 m` dryer ducts double drying times and cause thousands of residential fires yearly; inspect exterior flapper airflow and brush duct annually.
+   - Sacrificial magnesium anode rod in a tank water heater depletes in `3–5 years`; flushing sediment + swapping a `$35` anode rod doubles tank life from `7 yr` to `14+ yr`, preventing `$2,000` basement flood replacements.
+4. **Filter Size & Calendar Friction Audit**:
+   - Check whether the schedule lists vague reminders ("check HVAC") vs concrete specs ("replace `20×25×4 MERV 11` filter + vacuum return grille, spare in utility shelf"). Vague checklists fail on Week 6 when user forgets dimensions.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Untested main water/gas shutoff valves** | Valve corroded or buried behind storage | Minor toilet/hose leak floods two floors for 40 min waiting on municipal shutoff truck |
+| **Rubber washing-machine hoses >5 years old** | Constant 60 PSI static line pressure | Hose bulges and bursts unattended, dumping `1,500+ L/hr` across laundry/basement |
+| **Zero HVAC condensate drain maintenance** | Algae biofilm plugs PVC trap in July | Ceiling drywall collapses beneath attic air handler from silent pan overflow |
+| **Replacing smoke detector batteries only** | Unit manufactured >10 years ago | Ionization/electrochemical CO sensors silently lose sensitivity while green LED stays lit |
+| **Ignoring water-heater anode & expansion tank** | Thermal cycling in closed-loop plumbing | T&P relief valve weeps constantly and tank bottom rusts through abruptly |
+| **Over-restrictive MERV 16 filter on old blower** | High static pressure drop | Starves airflow, freezes AC evaporator coil into solid ice block, and burns blower motor |
+| **No physical breaker & valve directory** | Generic unlabeled panel ("Bed/Bath?") | Wrong circuit killed during emergency or contractor wastes hours tracing lines |
+
+## Edge Cases
+- **Vacant Home / Extended Travel (>7 days)**: Turning off main water supply + setting thermostat away (`13–15°C` winter, `28°C` summer) + installing Wi-Fi leak pucks under sinks/water heater cuts catastrophic flood risk by >90%.
+- **Hard Water (>150 ppm) & Tankless Descaling**: Tankless water heaters in hard-water regions scale up heat exchangers within 18 months without annual vinegar flush via isolation service valves.
+- **Flat / Low-Slope Roof Scuppers & Parapet Drains**: One handful of autumn oak leaves dams a roof drain, ponding tons of water until roof deflection leaks or collapses.
+- **Radon Mitigation Fan & Septic Pump Alarms**: Continuous sub-slab fan manometer (`0.5–2.0 in WC`) and septic high-water float alarms fail silently in crawlspaces unless included in quarterly visual walk.
+
+## Personas
+- **New Homeowner (First Year)**: Overwhelmed by unknown systems; needs a Day-1 baseline mapping checklist (shutoffs, panel map, filter sizes, detector dates) plus quarterly 45-min routines.
+- **Busy Dual-Income Household**: Needs consolidated 4-times/year seasonal blocks (`< 2 hr` per quarter), pre-stocked 2-year filter/battery bin, and automated calendar triggers.
+- **Remote Landlord / Property Manager**: Needs tenant-safe filter delivery, semi-annual lease walkthrough photo checklist (under-sinks, caulking, detector test), and vendor SLA contacts.
+- **Aging-in-Place / Mobility-Limited Resident**: Needs ground-level accessible shutoffs, zero-ladder gutter guards/service contract, and loud/visual leak & smoke alerts.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always stock 2–3 exact spare HVAC filters, sump fuses, and detector batteries directly inside the utility closet so a scheduled reminder never stalls on a hardware-store errand.

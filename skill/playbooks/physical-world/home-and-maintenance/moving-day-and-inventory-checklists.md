@@ -1,0 +1,55 @@
+---
+id: physical-world/home-and-maintenance/moving-day-and-inventory-checklists
+pillar: physical-world
+subdomain: home-and-maintenance
+tags: [moving, logistics, inventory, packing, relocation]
+---
+
+# Domain Playbook: Moving Day & Inventory Checklists
+
+*Covers: Volume and truck sizing, elevator/curb/parking reservations, fragile and hazmat exclusions, box labeling taxonomy, utility overlap, and Day-1 first-night survival boxes.*
+
+## Map
+- **Pre-Move Purge & Cube Estimate**: Room-by-room inventory, furniture disassembly list (hardware bagged + taped to frame!), and total volume (`m³` / `cu ft`) vs truck/pod sizing.
+- **Access & Building Permits**: Origin + destination service elevator holds, loading-zone/curb permits, stair/turn clearance check for largest items, and COI (Certificate of Insurance) for movers.
+- **Exclusion & Hand-Carry Vault**: Hazmat banned from moving trucks (propane, paints, Li-ion banks, bleach), irreplaceable documents/jewelry/Rx, and pets/plants transport.
+- **Labeling & Zone Mapping**: Color-coded destination room labels on **two adjacent box sides** (not top!), weight limits (`<= 18–20 kg` per box), and priority "Open First" marking.
+- **Utility & Handover Loop**: 2-day utility overlap (water/electric/internet), meter-reading photos, old-home walk-through + key drop, and Day-1 tool/cleaning/bedding kit.
+
+## Simulate
+1. **Truck Volume & Box Weight Math**:
+   - Typical studio/1BR = `~12–18 m³` (`15–16 ft` truck); 2BR = `~22–30 m³` (`20 ft` truck); 3–4BR house = `~40–55 m³` (`26 ft` truck). Under-sizing a truck forces an extra 4-hour shuttle trip or leaving furniture on the curb at 18:00.
+   - Box weight discipline: never pack books into large `4+ cu ft` wardrobe/linen boxes (`>40 kg` splits cardboard bottom and blows movers' backs); books go strictly into small `1.5 cu ft` (`<= 18 kg`) boxes!
+2. **Doorway, Elevator & Stair-Turn Geometry Check**:
+   - Measure the 3 largest rigid items (sofa length/diagonal, king mattress/box spring, tall fridge/dresser) against destination hallway width, stair headroom, and elevator cab diagonal (`door height × width + interior height`). King box springs often do NOT bend around 90° residential stairwell landings (`split-king twin XL foundations` required).
+3. **Move-Day Timeline & Elevator Window Stress Test**:
+   - Simulate 2 hours of unexpected traffic or slow packing: if origin elevator slot is `09:00–12:00` and destination elevator closes at `17:00`, a late load leaves the entire household sleeping on empty floors while a loaded truck sits overnight in an unsecured street lot (high theft risk!). Verify `>= 24-hr` packing completion BEFORE crew arrival and overlap lease keys by `>= 2–3 days` where possible.
+4. **First-Night & Unpacking Triage Walkthrough**:
+   - At `21:00` exhausted with 60 stacked boxes, can you shower, make the bed, brush teeth, charge phones, brew morning coffee, and assemble the bed frame without opening 15 random boxes? Verify a dedicated **"Open First / Car-Carry" kit** travels in your personal vehicle!
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Still packing loose drawers on moving morning** | "We'll finish the kitchen before 09:00" | Moving crew stands idle at `$200/hr` or refuses unboxed loose items; misses elevator window |
+| **Labeling boxes only on top flap** | Stacked 4-high in destination room | Must unstack entire columns to find coffee maker, towels, or bed bolts |
+| **Furniture screws tossed in mystery Ziploc** | Disassembling beds/tables hastily | Hardware lost in bottom of random box; family sleeps on floor mattresses for 3 days |
+| **Loading propane, paint, or passports on truck** | Packing garage/desk drawers blindly | DOT violation/fire hazard in hot trailer; passports unreachable for 10 days on cross-country van |
+| **Same-day utility shutoff / transfer overlap** | Cutting origin power at 08:00 AM | Cleaning crew works in dark with dead outlets; new place lacks water/Wi-Fi on arrival night |
+| **Skipping building COI & elevator booking** | Showing up at condo lobby unannounced | Building super blocks movers at lobby door; forced weekday reschedule + storage fees |
+| **Overweight large boxes (>25 kg) & weak tape** | Single strip of cheap clear tape on bottom | Box bottom blows out mid-stairwell, shattering dishes or injuring carriers |
+
+## Edge Cases
+- **Cross-Country Van Line Binding Estimate Traps**: Non-binding weight estimates double on delivery day if inventory omitted garage/patio/attic items; demand binding not-to-exceed quotes based on live video/in-person walkthrough and inspect mover's USDOT/licensing status (never pay huge broker deposits!).
+- **High-Humidity / Multi-Day Storage Condensation**: Packing damp laundry, fridge interiors (`defrost & dry 48 hr ahead!`), or indoor plants inside sealed moving pods breeds severe mildew within 72 hours.
+- **Refrigerator Compressor Oil Settling**: Laying a fridge flat during transport drains compressor oil into cooling coils; must stand upright `>= 4–12 hours` before plugging in at destination.
+- **Smart-Home / Lease Tech Handover**: Unpairing smart locks, thermostats, garage remotes, and fiber ONTs before leaving prevents locking out new owners or paying `$300` unreturned-modem penalties.
+
+## Personas
+- **DIY Rental-Truck Mover With Friends**: Needs all boxes taped/stacked by front door night before, furniture pads (`24–48` blankets!), 2-wheel hand truck + 4-wheel furniture dolly, and ratchet straps for tiers.
+- **Full-Service Urban Condo Mover**: Needs building COI (`10 days` lead), reserved freight elevator pads, strict COI address wording, and personal vehicle carry for valuables/laptops/meds.
+- **Long-Distance / Interstate Relocator**: Needs 7–14 day delivery-window survival kit (air mattress, folding chairs, basic pot/pan, work monitor), Apple AirTags/trackers inside high-value crates, and high-value transit valuation coverage (`not $0.60/lb default!`).
+- **Family Moving With Young Kids & Pets**: Needs pet kept at daycare/friend's house on load day (doors propped open!), kids' comfort bedding packed last / unloaded first, and instant outlet-cover safety sweep at new home.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always tape disassembled furniture bolts directly to the underside/frame inside a labeled zip bag, label boxes on two adjacent vertical sides, and carry the First-Night Kit + documents + meds in your own car rather than the moving truck.

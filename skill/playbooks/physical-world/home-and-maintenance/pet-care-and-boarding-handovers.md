@@ -1,0 +1,55 @@
+---
+id: physical-world/home-and-maintenance/pet-care-and-boarding-handovers
+pillar: physical-world
+subdomain: home-and-maintenance
+tags: [pet-care, boarding, handover, veterinary, safety]
+---
+
+# Domain Playbook: Pet Care & Boarding Handovers
+
+*Covers: Feeding and medication precision, double-barrier escape prevention, household toxin/hazard sweeps, veterinary emergency authorization, and separation-anxiety/routine continuity.*
+
+## Map
+- **Identity & Medical Packet**: Microchip ID + registry photo, up-to-date rabies/DHPP/Bordetella proof, primary vet + 24-hr ER clinic address, and signed `$ limit` emergency treatment authorization.
+- **Feeding & Dosing Protocol**: Exact scoop/gram measurements, water bowl placement, medication schedule (`dose, with/without food, pill-pocket trick`), and strict "do NOT feed" list.
+- **Containment & Escape Barriers**: Double-door airlock entry, fence latch/gap height check, harness/martingale collar fit (`2-finger` rule), AirTag/GPS tracker battery, and crate latches.
+- **Home Hazard Sweep**: Toxic plants (lilies!), human meds, chocolate/xylitol/grapes, trash-can locks, loose charging cords, and balcony railing gaps.
+- **Routine & Enrichment Schedule**: Walk windows, potty cues, wipe-down towel station, sleeping spot, comfort items, and emergency backup local keyholder.
+
+## Simulate
+1. **Front-Door Delivery & Fence-Escape Walkthrough**:
+   - Simulate a package delivery or sitter arriving with groceries in hand: does opening the front door give the dog/cat a direct sprint to an unfenced street? Verify an interior baby gate, hallway door, or "crate/room first before opening entry" rule.
+   - Walk yard perimeter at pet eye level: check gate spring self-closers, `>8 cm` gaps under chain-link for small dogs, and patio furniture placed against fences (jumping launchpad for athletic dogs).
+2. **Medication & Feeding Ambiguity Test (Zero-Context Sitter)**:
+   - Hand the care sheet to a stranger: "1 scoop morning & night" fails if two scoops sit in the bin or if "give pill" omits whether it goes with food. Require explicit weight/tablespoon measure + pre-filled AM/PM pill organizer + photo of medication bottle.
+3. **24-Hour ER Vet & Unreachable-Owner Simulation**:
+   - Owner is on a 12-hour flight with zero Wi-Fi when the dog swallows a sock or bloats. Does the sitter have (a) a pre-authorized vet card/credit limit (`e.g., up to $2,500 stabilize without waiting for voice call`), (b) physical transport carrier/car harness, and (c) backup local family contact?
+4. **Multi-Day Separation Stress & Destructive Reset Check**:
+   - High-drive pets under sudden routine shifts chew drywall, shred trash, or refuse food for 24–48 hr. Verify sitter knows normal baseline appetite, stool red flags (blood/repeated vomiting = ER), and hiding-spot checks for timid cats (`never assume cat escaped without checking inside sofa/closets`).
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Missing vet ER authorization & spending cap** | Owner unreachable on flight/cruise | Emergency clinic delays life-saving stabilization waiting for owner financial consent |
+| **Single-door entry without airlock gate** | Sitter opens front door with arms full | Startled dog/indoor cat bolts straight into traffic on Day 1 of sitting |
+| **Verbal-only medication instructions** | "Give half the blue pill if limping" | Double-dosing by co-sitters or missed insulin/seizure doses; verify written AM/PM checkoff log |
+| **Loose lilies / xylitol gum / open trash** | Boarding at sitter's unfamiliar home | Acute kidney failure (cats + lily pollen) or hypoglycemia/liver failure from sugar-free gum |
+| **Outdated vaccine records before kennel drop** | Bordetella expired or given <10 days prior | Boarding facility refuses check-in at the door 2 hours before owner's flight |
+| **Unfit collar on fearful dog during walks** | Loose flat buckle collar on flighty rescue | Dog backs out of collar when startled by truck/fireworks and runs loose |
+| **Assuming yard fence latch stays closed** | Lawn crew or wind leaves side gate unlatched | Sitter lets dog out solo in morning without visually verifying gate latch |
+
+## Edge Cases
+- **Diabetic / Insulin-Dependent Pets**: Requires exact food-before-shot sequencing; if pet refuses >50% meal, full insulin dose can cause fatal hypoglycemia—must specify half-dose/vet-call threshold explicitly.
+- **Brachycephalic Breeds in Summer (>25°C) or Air Cargo**: Pugs, French Bulldogs, and Persians suffer rapid heatstroke on midday walks; mandate early-morning/late-evening walks (`< 22°C`) and zero uncooled car waits.
+- **Multi-Pet Resource Guarding**: Boarding two dogs from different homes (or feeding near resident cat) triggers sudden bowl/toy fights; enforce strictly separated behind-door feeding zones.
+- **Cat Urinary Blockage (Male Cats)**: Straining in litter box with zero output is a `< 24 hr` fatal emergency, NOT "mild constipation"; include explicit litter-output check in daily log.
+
+## Personas
+- **In-Home Pet Sitter (Staying Overnight)**: Needs alarm codes, Wi-Fi, trash/recycling days, spare key lockbox, neighborhood hazard map (aggressive dogs/coyotes), and checkoff med chart.
+- **Friend / Drop-In Neighbor (2–3 Visits/Day)**: Needs ultra-clear 1-page fridge sheet, exact leash/harness hooks, litter/waste bag stash, and explicit "text me a photo each visit" confirmation.
+- **Commercial Boarding Facility Drop-Off**: Needs PDF + printed vaccine certificates (rabies, DHPP, Bordetella, canine flu) verified `>= 14 days` pre-drop, labeled sealed food bags, and no rawhide/choking toys.
+- **Senior / Special-Needs Pet Owner**: Needs ramp/sling instructions, quiet low-slip rug paths, strict pill-log timestamps, and direct vet-clinic account pre-deposit.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always leave a signed veterinary emergency authorization with an explicit stabilization dollar limit and pre-check vaccine lead times (>= 14 days pre-boarding) so flights and urgent care are never blocked.

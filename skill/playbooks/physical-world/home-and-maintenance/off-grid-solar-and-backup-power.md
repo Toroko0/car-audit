@@ -1,0 +1,57 @@
+---
+id: physical-world/home-and-maintenance/off-grid-solar-and-backup-power
+pillar: physical-world
+subdomain: home-and-maintenance
+tags: [solar, battery-backup, inverter, off-grid, electrical-load]
+---
+
+# Domain Playbook: Off-Grid Solar & Backup Power
+
+*Covers: Critical-load Wh budgets, inverter surge vs continuous watts, LiFePO4 battery sizing and cold-temp limits, PV winter solar harvest, transfer switches, and generator backup.*
+
+## Map
+- **Critical Load Panel / Circuits**: Fridge/freezer, well/sump pump, furnace blower (`not electric heat`), internet/router, medical devices, and select LED lights/outlets.
+- **PV Array & Charge Controller**: Panel `Voc`/`Isc` string voltage, MPPT cold-weather `Voc` headroom, roof/ground tilt angle, and shading isolation (`bypass diodes` / microinverters).
+- **Battery Bank & BMS**: Chemistry (`LiFePO4` preferred for cycle life/safety), usable depth-of-discharge (`80–90%`), continuous C-rate discharge, and low-temp charge cutoff (`< 0°C`).
+- **Inverter & Surge Capacity**: Pure sine wave continuous rating (`W`), 2–3× motor locked-rotor surge rating, idle self-consumption (`tare loss W`), and 120V/240V split-phase needs.
+- **Transfer Switch & Grounding**: Interlocked breaker or manual/automatic transfer switch (zero illegal backfeed!), DC fuses/breakers (`Class T` on LiFePO4), and bonding neutrality.
+
+## Simulate
+1. **24-Hour Critical-Load Wh Budget (Including Inverter Tare Loss)**:
+   - Sum `watts × hours/day` for every backed-up load: e.g., modern fridge (`150 W × 8 hr = 1200 Wh`), router/ONT (`25 W × 24 = 600 Wh`), furnace blower (`500 W × 6 = 3000 Wh`), CPAP (`60 W × 8 = 480 Wh`), LEDs/laptops (`300 Wh`) = `5,580 Wh/day`.
+   - Add inverter idle tare + conversion loss (`~12–15%` + `30–60 W × 24 hr = ~1,000 Wh/day`) -> real daily draw = `~7,200 Wh/day` (`7.2 kWh`), NOT `5.5 kWh`!
+2. **Inductive Motor Surge & 240V Split-Phase Check**:
+   - Well pumps (`1 HP`), sump pumps, and fridge compressors pull `3–5×` running watts for `0.5–2 s` on startup. A `2,000 W` inverter running a `600 W` space heater + fridge trips instantly when the sump pump (`1,800 W` surge) kicks on.
+   - Check voltage: well pumps and central AC require `240V` split-phase; a single `120V` portable power station cannot power a hardwired 240V well pump regardless of kWh capacity!
+3. **Winter Worst-Month Solar Harvest Math**:
+   - Never size PV off July peak sun hours (`6.5 PSH`). Size off December/cloudy autonomy: `1,200 W` of panels in a `2.0 PSH` winter week yields `1200 × 2.0 × 0.78 derating = ~1,870 Wh/day` — only 25% of a `7.2 kWh` daily budget! Verify either `2–3 days` battery autonomy (`~15–20 kWh` usable) OR dual-fuel inverter generator charge input (`30A` charger).
+4. **Cold-Temp `Voc` Spike & LiFePO4 Freeze Protection**:
+   - Solar panel open-circuit voltage (`Voc`) rises `~0.3%/°C` below `25°C`: at `-20°C` (`45°C` drop), a `135 V` string jumps `+13.5%` to `153 V`, smoking a `150 V` MPPT controller! Always compute `Voc_cold` at record low temperature.
+   - Charging `LiFePO4` cells below `0°C` causes permanent lithium plating; verify self-heating batteries or insulated heated enclosure.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Ignoring inverter idle/tare draw** | Large 5,000 W inverter running 24/7 for 40 W load | Inverter burns `1.2–1.8 kWh/day` idling, draining battery in 3 days with everything "off" |
+| **Male-to-male "suicide cord" dryer backfeed** | DIY cord plugged into wall outlet | Energizes utility lines (electrocuting linemen) or dead-shorts split-phase grid return |
+| **Sizing PV from STC watts & summer sun** | 400 W portable panel expected to run fridge all winter | Cloudy winter yield drops to 150 Wh/day; food spoils by Day 3 of storm |
+| **Charging bare LiFePO4 below 0°C** | Unheated garage/shed battery in January | Internal metallic plating destroys cells permanently or BMS locks out charging |
+| **Skipping Class-T / high-AIC DC fuse** | Standard automotive ANL fuse on 48V LiFePO4 | Short circuit delivers >5,000 A; cheap fuse arcs continuously and ignites wiring |
+| **Mixing 120V inverter with MWBC shared neutrals** | Multi-wire branch circuits in home panel | Shared neutral carries `2×` current (sum instead of difference), overheating neutral wire |
+| **No generator fuel stabilizer / test run** | Gas generator stored 18 months wet | Carburetor gums solid with ethanol varnish; refuses to start during actual blackout |
+
+## Edge Cases
+- **Portable Power Station "Solar Input Max Voc" Limit**: Plugging two `24V` panels (`Voc 45 V × 2 = 90 V`) in series into a station rated `60 V max` immediately blows the internal DC-DC board.
+- **Modified Sine Wave vs Medical / Variable-Speed Motors**: Cheap modified-sine inverters overheat ECM furnace blowers, CPAP humidifiers, and inductive tool chargers; mandate pure sine wave (`THD < 3%`).
+- **Carbon Monoxide & Generator Exhaust Drift**: Running an inverter generator inside an open garage or `< 6 m` from soffit vents/windows pushes lethal CO into living spaces; require `>= 6 m` clear downwind placement + battery CO alarms inside.
+- **24-Hour Dual-Fuel Propane Storage**: Propane never gums carburetors and stores indefinitely outdoors (never indoors!), delivering reliable multi-day charge backup when sun disappears for 5+ storm days.
+
+## Personas
+- **Suburban Blackout-Resilient Homeowner**: Wants interlocked `30A/50A` generator/battery inlet powering fridge, furnace fan, sump, Wi-Fi, and select outlets safely in `< 5 min`.
+- **Vanlife / Overland Traveler**: Needs alternator DC-DC charger (`30–60A`) + roof solar MPPT, vibration-proof Anderson/busbar lugs, and `12V` DC fridge to avoid inverter tare loss.
+- **Off-Grid Cabin Owner**: Needs `Voc_cold` MPPT safety margin, self-heating 48V LiFePO4 bank (`>= 3 days` autonomy), and auto-start dual-fuel generator backup.
+- **Apartment Renter (Zero Panel Wiring)**: Needs `1–2 kWh` quiet LiFePO4 indoor portable station charged via wall + balcony foldout panels, feeding fridge + router via heavy 12 AWG cords.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always calculate solar string `Voc` at the site's record-low winter temperature (roughly +15% to +20% above STC Voc) before selecting MPPT charge controllers or portable power stations.

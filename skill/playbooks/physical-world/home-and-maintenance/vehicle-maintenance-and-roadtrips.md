@@ -1,0 +1,55 @@
+---
+id: physical-world/home-and-maintenance/vehicle-maintenance-and-roadtrips
+pillar: physical-world
+subdomain: home-and-maintenance
+tags: [vehicle-maintenance, roadtrip, ev-charging, payload, roadside-safety]
+---
+
+# Domain Playbook: Vehicle Maintenance & Roadtrips
+
+*Covers: Pre-trip mechanical inspection (tires, brakes, fluids, 12V battery), payload/GVWR limits, realistic range/EV charging buffers, mountain/winter traction, and roadside recovery kits.*
+
+## Map
+- **Rolling & Braking Triangle**: Tire tread depth (`>= 3 mm` rain / `4–5 mm` snow), cold PSI + spare tire PSI, sidewall age (`<= 6 yr` DOT code), brake pad thickness, and lug-nut torque.
+- **Powertrain & Fluids**: Engine oil level/interval, coolant freeze point & hoses, transmission/diff fluid, wiper blades/washer fluid (`-30°C` winter mix), and 12V battery load health (`>3–5 yr` check).
+- **Load, Roof & Tow Limits**: Curb weight + passengers + cargo + tongue weight (`<= door-jamb payload sticker!`), roof-rack dynamic load limit (`often only 50–75 kg`), and sightline clearance.
+- **Range, Fuel & Charging Topology**: Real highway consumption (`115 km/h` + roof box + cold headwind), reserve buffer (`>= 20–25%`), and backup station spacing along remote corridors.
+- **Roadside Recovery & First-Aid**: Jumper pack (`Li-ion` charged), full-size/donut spare + working jack + breaker bar, reflective triangles/vests, tire inflator, tow strap, and seasonal survival layers.
+
+## Simulate
+1. **Door-Jamb Payload & Roof-Rack Math**:
+   - Check the yellow/white door-jamb tire-and-loading sticker (NOT brochure towing max!). A compact SUV rated for `410 kg` (`900 lb`) payload loaded with 4 adults (`310 kg`) + rooftop cargo box (`20 kg` box + `50 kg` gear) + trunk coolers (`60 kg`) = `440 kg` -> overloaded!
+   - Remember: roof rails list *dynamic* (driving) limits (`typically 68–75 kg`) far below static parked tent loads, and a rooftop box cuts highway MPG/EV range by `12–22%`!
+2. **Real-World Highway & Winter EV/Fuel Range Check**:
+   - Never plan legs using EPA/WLTP combined range (`100% -> 2%`). At `115–120 km/h` in `0°C` rain or mountain grades, EV highway range drops `25–35%` (and fast-charging above `80%` slows drastically). Plan fast-charge stops on the `10–75%` window (`~65%` usable chunk), leaving `>= 20%` (`~60–80 km`) arrival reserve in case the target charger is broken or iced.
+3. **Flat-Tire Roadside Execution Drill**:
+   - Check the trunk BEFORE departing: does the vehicle even *have* a spare tire (many modern/hybrid/EVs ship only with a tiny 12V foam kit that fails on sidewall slashes)? Is the spare inflated to `60 PSI` (donuts drop to 15 PSI in 2 years)? Can the factory scissor jack lift a loaded car on soft gravel shoulder (`pack a 20×20 cm plywood jack pad`)?
+4. **Steep Mountain Descent & Winter Pass Simulation**:
+   - Riding friction brakes down a `12 km`, `7%` grade overheats fluid into vapor lock (`zero pedal!`); verify driver knows low-gear/engine-braking or regen levels, carries legal tire chains (`practice fitting in dry driveway first!`), and checks pass closure cams before committing past last services.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Ignoring donut spare PSI & missing wheel lock** | Flat tire 80 km from town at dusk | Spare is flat at 12 PSI or locking lug key was left in home garage; forced expensive tow |
+| **Driving on 7-year-old "plenty of tread" tires** | Garaged car with old rubber | Hardened rubber loses wet grip and delaminates tread at highway speed in summer heat |
+| **Planning EV legs to 3% at lone rural charger** | Relying on single-stall 50 kW station | Charger offline or blocked; zero range left to reach next station 45 km away |
+| **Exceeding payload with hitch rack + 4 adults** | Heavy e-bikes or cargo tray on rear hitch | Rear springs bottom out, unloading front steer tires and blinding oncoming cars with headlights |
+| **Mixing summer washer fluid into winter trip** | Freezing rain at mountain pass | Washer nozzles freeze solid instantly; salt spray turns windshield opaque at 100 km/h |
+| **Dead 12V starter battery in hybrid/EV** | Assuming big traction pack starts car | 12V auxiliary battery dies at trailhead, locking doors and preventing main contactors from closing |
+| **Unsecured heavy coolers/luggage in SUV cabin** | Hatch stacked above seatback line | Hard braking or collision turns `25 kg` cooler into lethal projectile into rear passengers' heads |
+
+## Edge Cases
+- **All-Wheel Drive Mismatched Tire Circumference**: Replacing one blown AWD tire against three half-worn tires (`>2–3 mm` tread delta) shears center viscous differentials within hundreds of km unless shaved or replaced as a pair/set.
+- **Low-Clearance EV Underbody & Roof Height**: Low battery skid plates snag on rutted forest-service roads; rooftop bike racks (`2.7+ m` height) smash into parking-garage height bars and drive-through canopies (`put sticky note on steering wheel when bikes are loaded!`).
+- **Rental / Borrowed Vehicle Unknowns**: Verify spare presence, fuel/plug type, windshield wiper condition, and toll transponder status in the rental lot before driving onto the highway.
+- **Exhaust / Snowbank CO Hazard**: Running engine for heat while stuck in deep snow with tailpipe packed causes fatal cabin CO poisoning within 15 minutes; clear tailpipe perimeter + crack downwind window.
+
+## Personas
+- **Family Cross-Country Roadtripper**: Needs realistic `2.5–3 hr` bladder/stretch leg cadence, cargo kept below seatback height (or cargo net), and pre-downloaded offline maps.
+- **EV Long-Distance Driver**: Needs `A->B` charger redundancy check (`>= 4+ stalls` preferred over single-plug sites), tire-repair + portable L1/L2 adapter (`J1772`/`NEMA 14-50`), and winter preconditioning plan.
+- **Mountain / Ski Pass Commuter**: Needs `3PMSF` snow-rated tires, pre-fitted chains + waterproof gloves + kneeling mat + shovel, and `-30°C` washer fluid.
+- **Occasional / Low-Mileage Driver**: Must track tire DOT manufacture date (`6-year` replacement rule) and 12V battery float-charging (`>2 weeks` parked drains modern telematics).
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always verify the spare tire's pressure (often 60 PSI), lug-wrench fit, and locking-lug key location before every long trip—and place a visual steering-wheel reminder whenever cargo is loaded on the roof.

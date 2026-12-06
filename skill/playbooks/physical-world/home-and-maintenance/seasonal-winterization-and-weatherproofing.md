@@ -1,0 +1,56 @@
+---
+id: physical-world/home-and-maintenance/seasonal-winterization-and-weatherproofing
+pillar: physical-world
+subdomain: home-and-maintenance
+tags: [winterization, weatherproofing, freeze-protection, insulation, storm-prep]
+---
+
+# Domain Playbook: Seasonal Winterization & Weatherproofing
+
+*Covers: Pipe freeze prevention, exterior hose-bib and sprinkler blowouts, air sealing and attic insulation, ice-dam prevention, gutter/drain clearing, and heating backup readiness.*
+
+## Map
+- **Plumbing Freeze Envelope**: Exterior hose bibs, irrigation backflow/lines, unheated crawlspaces/garages, under-sink pipes on exterior walls, and main shutoff access.
+- **Thermal & Air-Barrier Shell**: Attic hatch weatherstripping, recessed can-light air sealing, rim-joist spray foam/caulk, door sweeps, and window glazing/storm inserts.
+- **Roof, Gutter & Ice-Dam Zone**: Gutter/downspout leaf clearing, attic bypass air sealing (`stack effect`), soffit-to-ridge ventilation baffles, and roof valley flashing.
+- **Heating & Chimney Stack**: Furnace/boiler combustion tune-up, chimney sweep (`creosote` check), heat-pump defrost drain clearance, and thermostat battery swap.
+- **Winter Storm & Outage Kit**: Snow-melt/sand (concrete-safe!), generator/fuel readiness, shovel/roof-rake access, and secondary freeze-drain protocol.
+
+## Simulate
+1. **-15°C Deep-Freeze + 48-Hour Power Outage Drill**:
+   - Trace indoor temperature decay if grid heat fails at `-15°C` (`5°F`): uninsulated garages and exterior-wall sink cabinets drop below `0°C` within `8–14 hours`.
+   - Verify whether owner knows exact drain-down steps (shut main valve -> open lowest basement tap -> flush toilets -> open highest taps + pour RV antifreeze into P-traps) OR has non-grid backup heat (`vented propane/wood + CO alarms` or `backup generator running furnace blower`).
+2. **Exterior Hose-Bib & Irrigation Blowout Audit**:
+   - Leaving a garden hose screwed onto even a "frost-free" sillcock traps water inside the stem across the exterior wall line; the first hard freeze splits the copper tube inside the wall, flooding the basement invisibly the moment spring arrives and the spigot is turned on!
+   - Verify: disconnect ALL hoses by first frost, shut interior isolation valves, open exterior spigots to drain, and blow out irrigation zones (`<= 50 PSI` compressed air) + drain PVB backflow valve.
+3. **Ice-Dam Stack-Effect Diagnostic**:
+   - Ice dams form NOT from cold weather alone, but from warm indoor air leaking into the attic (`around bathroom fans, attic hatches, plumbing chases`), melting roof snow that refreezes over cold unheated eaves. Check attic air sealing + `>= R-49` insulation + clear soffit baffles before adding band-aid roof heat cables.
+4. **Wind-Driven Rain & Gutter Capacity Check**:
+   - Pour test / visual check of all gutters after final leaf drop: clogged elbows send sheets of freezing water straight over fascia boards into window headers and down foundation walls.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Garden hose left attached to frost-free spigot** | First hard freeze in November | Trapped water splits pipe inside exterior wall; floods basement on first spring watering |
+| **Closed cabinet doors under exterior-wall sinks** | Sub-zero cold snap overnight | Warm room air cannot reach supply lines against uninsulated rim joist; pipes burst behind vanity |
+| **Sealing crawlspace vents without vapor/dehumidifier** | Stuffing fiberglass batts in damp crawlspace | Batts trap summer ground moisture, sagging with mold and rotting floor joists |
+| **De-icing new concrete with rock salt (NaCl)** | Spreading cheap halite on <2-yr slab | Freeze-thaw osmotic pressure spalls and pits concrete surface permanently |
+| **Unvented kerosene/propane heater indoors** | Emergency heating during grid outage | Rapid CO buildup, oxygen depletion, and massive moisture condensation on walls/windows |
+| **Leaving wood-stove chimney un-swept >2 cords** | Cool smoky burns with damp pine | Glazed creosote ignites violent flue fire inside chimney chase |
+| **Thermostat AA batteries ignored until winter** | Low battery in wall thermostat | Display blanks out at 03:00; furnace stops calling for heat while house freezes |
+
+## Edge Cases
+- **Vacation / Snowbird Home Monitoring**: Setting thermostat below `12°C` (`54°F`) risks localized freezing inside exterior-wall closets/cabinets even if hallway thermostat reads 13°C; maintain `>= 13–15°C`, shut main water off, and install cellular/Wi-Fi freeze + leak sensors.
+- **Heat-Pump Outdoor Unit Snow Drift & Defrost Ice**: Drifting snow burying outdoor condenser coils blocks airflow and freezes fan blades; elevate unit on `>= 30 cm` snow legs above regional snowpack depth.
+- **Sump Pump Discharge Hose Freezing Outdoors**: Corrugated black discharge hose lying flat on frozen lawn plugs with ice, burning out the basement sump motor during mid-winter snowmelt; slope rigid pipe continuously or install freeze-relief air-gap fitting at wall exit.
+- **Sill-Plate & Dryer-Vent Pest Entry**: Shrinking fall temps drive mice/squirrels through `>6 mm` gaps around AC line-sets and unscreened soffit vents; seal with stainless steel wool + polyurethane foam/hardware cloth.
+
+## Personas
+- **Northern Cold-Climate Homeowner**: Needs October hose/sprinkler blowout, November attic/rim-joist air seal check, snow-leg heat-pump clearance, and clear outage drain-down card.
+- **Mild-Climate Resident Facing Rare Freeze**: Homes lack deep pipe insulation (`crawlspace pipes exposed`, slab-edge manifolds); needs foam pipe sleeves, insulated hose-bib covers, and shutoff valve knowledge before rare `-5°C` arctic blast.
+- **Wood-Stove / Fireplace Household**: Needs annual CSIA chimney sweep, seasoned dry firewood (`< 20%` moisture), metal ash bucket stored `>= 3 m` from deck, and fresh CO alarms on every floor.
+- **Mountain Cabin / Seasonal Property Owner**: Needs full 20-minute winterization drain-down + RV antifreeze checklist laminated right beside main shutoff valve.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always disconnect every outdoor garden hose before the first freeze—even on frost-free sillcocks—because a trapped hose holds water inside the wall stem where it bursts silently until spring.
