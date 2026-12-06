@@ -1,0 +1,50 @@
+---
+id: technology/software/frontend/performance-and-rendering
+pillar: technology
+subdomain: software
+tags: [web-vitals, ssr, bundle-size, rendering, memory-leaks]
+---
+# Domain Playbook: Performance & Rendering
+
+*Covers: Core Web Vitals (LCP, INP, CLS), bundle budgets, code splitting, SSR/hydration, image/font delivery, virtualization, and memory leaks.*
+
+## Map
+- **Critical rendering path**: HTML/SSR stream -> CSSOM -> JS parse/hydrate -> LCP asset fetch -> interactive event loop.
+- **Core Web Vitals targets**: `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1` at p75 on mid-tier mobile over 4G.
+- **Asset & bundle budget**: Initial route JS (`<= 170 KB` gzipped), critical CSS, preloaded LCP image/font, and route-level lazy chunks.
+- **Runtime render loop**: Virtualized lists (`> 100` rows), memoized expensive selectors, debounced high-frequency inputs, and Web Workers for heavy compute.
+- **Resource teardown**: Observers (`ResizeObserver`, `IntersectionObserver`), timers, and DOM caches cleaned up on unmount.
+
+## Simulate
+- **Core Web Vitals threshold check (4G + 4x CPU throttle)**: Simulate mid-tier mobile in DevTools/Lighthouse; verify `LCP <= 2.5s`, `INP <= 200ms` (click filters/modals during hydration), and `CLS <= 0.1` (zero layout jump as images/ads/banners load).
+- **Bundle & waterfall inspection**: Check initial JS payload (`<= 170 KB` gz) and verify heavy dependencies (charts, rich-text editors, PDF viewers, `moment`/locales) are dynamically imported only on routes that use them.
+- **10,000-row list & typing latency trace**: Render `10,000` items or type rapidly into a table filter; verify DOM node count stays `< 1,500` via windowing/virtualization and main-thread long tasks stay `< 50ms`.
+- **CLS element check**: Inspect every `<img>`, `<video>`, web font, and async banner; verify explicit `width`/`height` or `aspect-ratio`, `font-display: swap` with size-adjusted fallback, and reserved skeleton heights.
+- **Memory-leak heap snapshot diff**: Open/close a complex drawer or chart 15 times and force GC; confirm retained heap size stabilizes rather than growing monotonically (`+5 MB/cycle`).
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Unbounded barrel imports (`import { X } from 'lib'`) | Tree-shaking disabled or CJS bundle pulled | Initial JS bundle bloats by 500 KB–2 MB, delaying TTI/INP |
+| Lazy-loading the LCP hero image (`loading="lazy"`) | Browser defers above-the-fold hero image | LCP degrades by 1–3s waiting for JS/layout pass |
+| Images/embeds missing dimensions | Async assets finish loading after text paints | Sudden layout shift (`CLS > 0.25`) makes users misclick buttons |
+| Rendering 2,000+ DOM nodes without virtualization | Large table or infinite feed grows | Scroll jank (`< 15 fps`), high memory, and `> 500ms` INP |
+| Synchronous layout thrashing in scroll/resize | Reading `offsetHeight` then mutating style in loop | Forced reflow every frame causes severe animation stutter |
+| Blocking third-party scripts in `<head>` | Tag manager / analytics / chat widget loads sync | Delays First Contentful Paint and main-thread responsiveness |
+| Missing `rel="noopener"` / uncleaned Observers | Long SPA session across 30 route transitions | Tab RAM climbs to GBs until mobile browser kills tab |
+
+## Edge Cases
+- **Hydration flash / double-fetch on SSR**: Server embeds serialized query cache, but client key mismatch causes immediate redundant refetch and UI flicker on load.
+- **Invisible text (FOIT) on custom web fonts**: Missing `font-display: swap` hides all headings for `3s` on slow 3G connections.
+- **Image format & DPR mismatch**: Serving a `4000px` PNG (`4 MB`) into a `200px` thumbnail slot; require `srcset`/`sizes`, AVIF/WebP, and CDN resizing.
+- **Canvas / WebGL context exhaustion**: Mounting >8 chart canvases on one dashboard hits browser WebGL context limit (`~16`), blanking earlier charts.
+- **Service Worker stale-shell trap**: Aggressive SW cache serves old `index.html` referencing deleted hashed JS chunks (`404 ChunkLoadError` on deploy).
+
+## Personas
+- **Moto G4 on Slow 4G**: Runs on 4x slower CPU and 1.6 Mbps network where a 1 MB JS bundle freezes clicks for 4 seconds.
+- **All-Day Tab Power User**: Keeps the SPA open for 8 hours across 100 route transitions, exposing even tiny observer/listener leaks.
+- **Click-During-Hydration Visitor**: Taps the primary CTA at `t = 1.1s` right as SSR HTML appears before JS listeners attach.
+- **10k-Row Data Analyst**: Opens an unpaginated table with 10,000 records and types in the live search box.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
