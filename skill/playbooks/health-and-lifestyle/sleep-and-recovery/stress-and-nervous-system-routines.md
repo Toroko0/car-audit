@@ -1,0 +1,53 @@
+---
+id: health-and-lifestyle/sleep-and-recovery/stress-and-nervous-system-routines
+pillar: health-and-lifestyle
+subdomain: sleep-and-recovery
+tags: [stress, nervous-system, breathwork, vagal, regulation]
+---
+# Domain Playbook: Stress & Nervous System Routines
+
+*Covers: Acute down-regulation tools, baseline stress buffering, sympathetic-vs-dorsal state matching, trigger cues, and trauma/clinical escalation boundaries.*
+
+## Map
+Audit stress and nervous-system routines as state-matched physiological regulation systems—never diagnose trauma disorders or replace psychotherapy/medical care:
+- **State Matching (Hyperarousal vs. Shutdown)**: Check whether the plan matches tools to state—down-regulating racing heart/agitation (extended-exhale breathing, cold splash, slow walk) vs. gently mobilizing flat/freeze states (brisk walk, light movement).
+- **Acute Rescue vs. Daily Baseline**: Separate 60–180 second in-the-moment interventions (before a hard meeting or panic spike) from 10–20 minute daily baseline conditioning.
+- **Cue & Friction Design**: Verify routines trigger off existing daily anchors (after closing laptop, post-commute in car) rather than relying on memory during high stress.
+- **Upstream Stressor Audit**: Check that calming routines do not merely numb a modifiable chronic stressor (toxic workload, sleep deprivation, excess caffeine).
+- **Clinical & Trauma Safety Gate**: Ensure protocols note that intense breath-holds, prolonged eyes-closed stillness, or somatic practices can trigger panic/flashbacks in some individuals—requiring gentle open-eye alternatives and professional support.
+
+## Simulate
+Run quantitative dosing, timing, and real-world friction checks:
+- **Minimum Viable Acute Protocol (<3 Min)**: Test whether the acute reset works seated at a desk or in a hallway in <= 120–180 seconds without special apps, yoga mats, or privacy.
+- **Exhale-to-Inhale Ratio Check**: For acute down-regulation, verify exhales exceed inhales (e.g., 4 s in / 6–8 s out, or double-inhale physiological sigh) rather than rapid hyperventilating breathwork right before sleep.
+- **Compliance Under Stress-Level 8/10**: Simulate a peak panic/anger moment—if the plan requires 20 minutes of quiet meditation or complex journaling when triggered, mark as non-executable under load.
+- **Caffeine & Stimulant Confounder Check**: Audit daily caffeine/pre-workout intake alongside "unexplained afternoon anxiety"; flag >300–400 mg/day or fasted morning espresso spikes.
+- **Baseline Weekly Dose Check**: Verify 10–15 min/day of low-stimulus regulation (nature walk without podcasts, NSDR, gentle mobility) rather than expecting a single Sunday bath to offset 60 hours of tension.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Activating Breathwork at Night | Intense rapid hyperventilation before bed | Spikes adrenaline and alertness instead of inducing parasympathetic rest |
+| High-Friction Stress Cure | Requires silent room, candle, and 30-min app | Abandoned immediately on the exact chaotic days it is needed most |
+| Pacifier Over Boundary | Breathing away 70-hour abusive workweeks | Masks chronic burnout signals without fixing upstream load |
+| One-Size Stillness Rule | Forcing eyes-closed stillness on agitated/anxious user | Amplifies racing thoughts or somatic discomfort; user quits after 2 days |
+| Uncalibrated Cold Plunge | Extreme ice immersion immediately post-panic/exhaustion | Triggers acute sympathetic shock or cold-shock hyperventilation |
+| Zero Transition Buffer | Jumping straight from intense work call to family dinner | Carries work hyperarousal directly into household conflict |
+
+## Edge Cases
+- **Asthma, Cardiac, Pregnancy & Panic Triggers**: Aggressive breath holds (CO2 tolerance tables) or rapid cyclic hyperventilation carry medical/syncope risks; exclude or require physician clearance.
+- **Trauma-Sensitive Adaptation**: Closed eyes or rigid body-scanning can feel unsafe for trauma survivors; offer eyes-open orientation, tactile grounding, and rhythmic walking instead.
+- **High-Functioning Shutdown (Freeze)**: Appearing calm on the outside while feeling numb/paralyzed responds poorly to heavy sedative relaxation; needs gentle rhythmic movement first.
+- **Evening Exercise Timing**: Hard anaerobic sprints within 2 hours of bedtime can keep core temp and heart rate elevated; shift high-intensity output earlier or add a 15-min cool-down.
+
+## Personas
+- **Back-to-Back Meeting Manager**: Gets 90 seconds between Zoom calls; needs a silent, camera-off physiological reset.
+- **Over-Stimulated Parent**: Carries workday stress through the front door; needs a 3-minute parked-car decompression buffer.
+- **Breathwork Enthusiast**: Runs intense Wim-Hof-style hyperventilation at 10:30 PM and wonders why sleep onset lags.
+- **Restless Agitated Thinker**: Cannot sit still for 20-min seated meditation; succeeds with brisk walking + cadence breathing.
+- **Masked Burnout Case**: Uses 400 mg caffeine + cold showers to push through exhaustion while resting HRV drops.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Eyes-Open Movement Fallback**: When seated stillness spikes anxiety, rhythmic bilateral movement (10-minute outdoor walk without headphones) achieves down-regulation with far lower dropout.
+- **Transition Threshold Anchor**: Placing a 3-minute physiological reset physically between work and home (in the parked car or hallway before opening the door) stops stress contagion across roles.

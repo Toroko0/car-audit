@@ -1,0 +1,53 @@
+---
+id: health-and-lifestyle/sleep-and-recovery/burnout-recovery-and-deloads
+pillar: health-and-lifestyle
+subdomain: sleep-and-recovery
+tags: [burnout, deload, recovery, workload, boundaries]
+---
+# Domain Playbook: Burnout Recovery & Deloads
+
+*Covers: Burnout recovery phases, structural workload subtraction, cognitive/emotional rest, phased return-to-load, and clinical/mental-health escalation gates.*
+
+## Map
+Audit burnout recovery and life/work deload plans as capacity-restoration systems—never diagnose clinical depression or replace mental-health professionals:
+- **True Subtraction vs. "Self-Care" Addition**: Verify the plan removes obligations first rather than adding a 10-item morning wellness checklist onto an overloaded schedule.
+- **Rest Typology Balance**: Map deficits across physical, cognitive (no screens/decisions), sensory, emotional (no caregiving/masking), and social rest.
+- **Time Horizon & Phased Ramp**: Distinguish an acute 48-hour weekend reset from a multi-week or multi-month systemic burnout recovery with gated step-ups.
+- **Root-Cause Structural Fix**: Check whether the environment that caused burnout (unsustainable KPIs, 24/7 Slack, zero delegation, boundary leaks) is altered before returning to full load.
+- **Clinical & Crisis Escalation**: Require immediate licensed medical/mental-health referral for persistent hopelessness, panic, inability to perform basic self-care, or self-harm thoughts.
+
+## Simulate
+Run quantitative load-reduction, recovery-latency, and re-entry checks:
+- **Net Load Subtraction Math**: Sum weekly hours of obligations removed (work, side projects, intense workouts, social hosting) vs. recovery practices added. If net committed hours drop <25–30% during an active deload, flag pseudo-recovery.
+- **Passive Screen vs. Rest Check**: Audit "rest" blocks—if 3 hours of "recovery" is spent doomscrolling work email or intense feeds, reclassify as cognitive drain rather than restoration.
+- **Training/Physical Load Coupling**: Check intense HIIT/heavy lifting during severe life burnout; high-cortisol states require shifting to walking/Zone 2/mobility until resting HR and sleep stabilize.
+- **Phased Re-Entry Gate Test**: Simulate Week 4 return at 50% -> 75% -> 90% load; require objective green-light metrics (morning energy, sleep latency, irritability, focus) for >= 7 days before adding commitments back.
+- **Vacation-Snapback Check**: Test what happens the first Monday after a 7-day leave—if inbox backlog and unchanged expectations remain, burnout recurs within 10 days.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Productivity-Disguised Rest | 14-habit biohacking/journaling recovery routine | Adds performance pressure and guilt onto an exhausted nervous system |
+| Doomscroll Recovery | Collapsing on sofa with work chat + news for 4h | Body sits still while sympathetic nervous system stays stimulated |
+| HIIT Through Exhaustion | 5x/week max-effort workouts during work crisis | Stacks physiological stress atop psychological stress; deepens fatigue |
+| Unchanged Return Trap | Taking 1 week off, returning to exact 65-hr job | Inbox mountain + identical demands wipe out recovery in 72 hours |
+| Premature 100% Ramp | Feeling good on Day 5 and re-accepting all boards | Immediate relapse crash within 2 weeks of "feeling cured" |
+| Ignoring Medical Mimics | Treating severe fatigue with willpower/deloads alone | Misses anemia, thyroid dysfunction, sleep apnea, or clinical depression |
+
+## Edge Cases
+- **Financial/Caregiving Inability to Take Leave**: When full time off is impossible, plans must target "micro-subtraction" (good-enough dinners, saying no to non-core committees, lowering household perfection standards).
+- **Identity-Fused Overachiever**: Removing work abruptly can trigger anxiety or emptiness; pair work subtraction with low-stakes, non-scored offline activities (walks, cooking, tactile hobbies).
+- **Team / Dependency Coupling**: Taking leave without explicit handoff or out-of-office escalation contacts guarantees interruption calls and post-leave panic.
+- **Medical & Differential Rule-Out**: Persistent multi-month exhaustion unimproved by 2–3 weeks of genuine rest requires primary-care bloodwork and mental-health screening.
+
+## Personas
+- **Founder / Senior IC Post-Launch**: Crashes after a 6-month sprint; tries to "optimize" recovery with a strict spreadsheet.
+- **Sandwich-Generation Caregiver**: Cannot take a 2-week solo retreat; needs daily 30-min offload and duty swaps.
+- **Overtrained High-Performer**: Refuses to swap barbell PRs and marathons for walking during peak work stress.
+- **People-Pleasing Helper**: Says yes to every peer favor within 48 hours of feeling slightly better.
+- **Silent Medical-Fatigue Sufferer**: Assumes chronic exhaustion is "just hustle burnout" while ferritin/thyroid/sleep apnea goes unchecked.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Inbox-Zero Before Leave Trap**: Clearing a 2-week backlog in the 48 hours after returning negates the recovery; schedule a 2-hour triage buffer + auto-archive/delegate policy on re-entry Day 1.
+- **False-Dawn Relapse Window**: Burnout recovery typically feels 80% better around Week 2–3 before deep cognitive stamina returns; hold a 50–70% commitment cap for at least two extra weeks past initial relief.
