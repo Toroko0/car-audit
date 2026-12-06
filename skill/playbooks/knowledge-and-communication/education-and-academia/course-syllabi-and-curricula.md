@@ -5,7 +5,7 @@ subdomain: education-and-academia
 tags: [syllabus, curriculum, instructional-design, learning-outcomes, pacing]
 ---
 # Domain Playbook: Course Syllabi and Curricula
-*Covers: University courses, online cohort curricula, modular training tracks, prerequisite maps, and student workload plans.*
+*Covers: University courses, online cohort curricula, modular training tracks, prerequisite graphs, and student workload plans.*
 
 ## Map
 - **Backward Design Spine**: Trace every measurable Learning Outcome (`LO-1..N`, Bloom action verbs) directly to weekly modules, instructional activities, and graded assessments; flag orphaned topics or untested outcomes.
