@@ -1,0 +1,58 @@
+---
+id: physical-world/public-and-transit/venues-wayfinding-and-crowd-safety
+pillar: physical-world
+subdomain: public-and-transit
+tags: [crowd-safety, wayfinding, egress, venues, event-ops]
+---
+
+# Domain Playbook: Venues, Wayfinding & Crowd Safety
+
+*Covers: Ingress/egress throughput math, crowd density thresholds, pinch-point elimination, sightline wayfinding signage, emergency evacuation, and weather/power contingencies.*
+
+## Map
+- **Perimeter & Arrival Screening**: Transit/parking drop-off -> ticket scan -> bag/security check -> plaza decompression before main doors.
+- **Circulation Spines & Cross-Flows**: Main concourses, stair/escalator landings, restroom/concession queues, and stage/field viewing bowls.
+- **Egress & Life-Safety Network**: Marked exit doors, crash-bar hardware, exterior assembly zones (`>= 30 m` clear of structure), and emergency vehicle fire lane (`>= 6 m` wide).
+- **Wayfinding Hierarchy**: Decision-point signs (`overhead >= 2.4 m` above crowd heads), progressive disclosure ("Gates A–D ->"), high-contrast pictograms, and staff/marshal stations.
+- **Utility & Weather Resilience**: Backup emergency lighting (`90 min` battery), PA voice-evac intelligibility, lightning/high-wind shelter thresholds, and water/medical stations.
+
+## Simulate
+1. **Ingress vs Egress Flow Rate Math**:
+   - Typical pedestrian flow capacity: flat corridor `~65–80 persons/min/meter` of clear width; stairs `~45–55 persons/min/meter`; ticket/security lane `~12–20 persons/min/lane`.
+   - Simulate `2,000` attendees arriving in the final `20 min` (`100 pax/min`): requires at least `6–8` active scan lanes (`100 / 15`) plus `>= 15 m` fenced queue depth so crowds do not back onto active roadways.
+   - Simulate sudden end-of-show or emergency egress: everyone leaves at once (`3–5×` ingress rate). Verify total unobstructed exit width meets code (`typically >= 5 mm per occupant` on level doors, `>= 7.6 mm` on stairs) and NO turnstile/barrier narrows the exit path.
+2. **Crowd Density & Crush-Risk Thresholds**:
+   - Normal comfortable flow: `<= 2 persons/m²`.
+   - Slowed shuffling: `3–4 persons/m²`.
+   - Critical crush/crowd-collapse threshold: `>= 5–6 persons/m²`. Flag any converging funnel (e.g., two `6 m` concourses merging into one `3 m` exit tunnel or bar queue crossing exit ramp).
+3. **2.4-Meter Sightline & Zero-Context Signage Walkthrough**:
+   - Walk the venue at `1.6 m` eye level in a packed crowd: floor-level or waist-high A-frames disappear behind shoulders! Verify primary directional signs hang `>= 2.4 m` clear above floor, use `>= 10 cm` letter height per `30 m` viewing distance, and sit BEFORE every fork/staircase.
+4. **Sudden Storm / Power-Outage Evacuation Drill**:
+   - Trigger heavy rain + `65 km/h` gusts or grid outage at peak occupancy. Verify PA system sits on UPS/generator, outdoor tents/trusses have certified ballast/wind-evac triggers, and exit paths stay lit (`>= 10 lux`) without tripping on loose cable ramps.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Merch/bar queue perpendicular to concourse** | Concession booth faces main hallway | Waiting line cuts across 70% of walkway, spiking local crowd density past 4 pax/m² |
+| **Locked or blocked secondary fire exits** | Staff chaining doors to stop gate-crashers | Turns manageable alarm into fatal crush trap at the single open main entrance |
+| **Wayfinding placed at eye height (<1.8 m)** | Posters on walls or easel stands | Completely invisible once >50 people fill the hall; attendees stall at forks blocking flow |
+| **Ticket check right against entry doors** | Zero outdoor plaza buffer (`< 3 m`) | Queue spills into street traffic or traps early arrivals inside cold rain outside doors |
+| **Dead-end standing zone near stage/bar** | Single entry/exit choke around VIP rail | Panic surge pushes crowd against rigid barrier with no lateral pressure relief |
+| **Outward-bound crowd meets incoming wave** | Back-to-back sessions in same hall | Counter-flow stalls doorway completely; turnaround schedule slips 25+ min |
+| **Unmarked step or dark cable ramp in exit** | Dim atmospheric event lighting | Mass tripping hazard during simultaneous post-show exit rush |
+
+## Edge Cases
+- **Inward-Swinging Historic Venue Doors**: Violate panic-egress physics under crowd pressure (crowd pins door shut); require hold-open pins during occupied hours or panic-bar outward retrofit.
+- **Strobe Lighting & High SPL (>100 dBA) During Announcements**: Emergency evacuation orders cannot be heard over DJ bass unless audio interlock automatically mutes show PA when fire/voice-evac triggers.
+- **Restroom Ratio Skew by Event Demographic**: Standard 50/50 fixtures fail at female-skewed or beer-heavy events, creating 20-minute queues that spill into main concourses; add portable/convertible stalls at `>= 1 per 75` peak attendees.
+- **Heat & Hydration Bottlenecks**: Outdoor summer events with `1` water refill station per `2,000` people trigger heat exhaustion spikes; target `1` tap per `250–350` attendees.
+
+## Personas
+- **First-Time Attendee**: Has zero mental map; relies entirely on overhead pre-fork signs, clear gate numbering, and visible uniformed staff.
+- **Wheelchair / Low-Vision Guest**: Needs step-free companion seating with unobstructed sightline when crowd stands, tactile/high-contrast step nosings, and non-stair emergency refuge/evac plan.
+- **Safety Marshal / Event Ops Lead**: Needs unobstructed radio/line-of-sight corridors (`back-of-house ring`), instant access to utility shutoffs, and clear `6 m` ambulance lane.
+- **Concession / Crew Runner**: Needs BOH service corridor separated from GA crush so ice/keg carts never push through dense standing crowds.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always separate ingress security screening from the outer sidewalk/curb by at least 15 m of fenced queue buffer, and never place concession/merch queues perpendicular to a primary egress concourse.

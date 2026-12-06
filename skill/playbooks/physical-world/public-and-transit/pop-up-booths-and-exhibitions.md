@@ -1,0 +1,55 @@
+---
+id: physical-world/public-and-transit/pop-up-booths-and-exhibitions
+pillar: physical-world
+subdomain: public-and-transit
+tags: [pop-up-booth, trade-show, exhibition, logistics, load-in]
+---
+
+# Domain Playbook: Pop-Up Booths & Exhibitions
+
+*Covers: 10×10 / 10×20 booth footprints, load-in/load-out dock scheduling, show-power and internet drops, freight/drayage sizing, canopy wind ballasting, and staff fatigue.*
+
+## Map
+- **Booth Footprint & Sightline Zones**: Open vs walled perimeter (inline vs corner vs island), `3 m` visual hook header, demo/interaction zone, and concealed storage pocket.
+- **Load-In / Load-Out Pipeline**: Freight carrier -> marshaling yard / loading dock -> service elevator/dolly route -> booth assembly -> crate storage -> teardown reverse flow.
+- **Power, Lighting & Connectivity**: Venue power drop location (`back center` vs `corner`), cord tape-down / carpet channel, dedicated cellular backup vs venue Wi-Fi, and LED battery backups.
+- **Transaction & Lead Capture Flow**: Demo station -> QR/badge scan -> POS/checkout -> giveaway/bag handoff without blocking the main convention aisle.
+- **Outdoor / Semi-Outdoor Envelope**: Tent leg weights, sidewall wind-vent flaps, rain guttering between canopies, and ground-cord GFCI elevation.
+
+## Simulate
+1. **3-Second Aisle Hook & Open-Front Entry Test**:
+   - Convention attendees walk at `1.2 m/s` and decide in `2–3 seconds`. If a `1.8 m` skirted table sits flush across the front line of a `3 × 3 m` (`10×10 ft`) booth with staff sitting behind it, passersby treat it as a barrier and walk past. Pull counter back/sideways to leave `>= 60–70%` open walk-in front.
+2. **Load-In Elevator, Doorway & Crate-Weight Check**:
+   - Measure largest rigid crate/road-case against venue freight elevator door (`often 105–120 cm` wide × `210 cm` tall) and standard double-door corridor turns. Verify total booth kit weight (`<= 23 kg` per checked Pelican case if flying, or single pallet `< 450 kg` for manual pallet jack).
+3. **Wind Ballast & Electrical Load Math (Outdoor & Indoor)**:
+   - Outdoor `3 × 3 m` (`10×10`) canopy acts as a `9 m²` kite in `40–55 km/h` gusts: cheap `5 kg` sandbags lift straight off pavement! Verify `>= 18–25 kg` (`40–55 lb`) cast-iron/concrete weight PER LEG (`72–100 kg` total) strapped cleanly to the top frame/leg, NOT dangling loosely on stakes.
+   - Indoor show power: standard `5A` (`600 W`) or `15A` (`1800 W`) drop costs high drayage rates. Sum monitors (`150 W`) + LED spotlights (`100 W`) + espresso/demo machine (`1500 W`!) — a demo appliance trips a 5A drop instantly.
+4. **8-Hour Standing & Under-Counter Reset Walkthrough**:
+   - Trace empty shipping cases, extra brochures, coats, and water bottles. Without concealed under-table drapes or a `60 × 90 cm` back storage closet, cardboard boxes pile visibly behind the booth on Day 1.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Table across front line + seated staff** | Classic defensive barrier setup | Cuts booth engagement by >50%; attendees won't step up to wake seated staff on laptops |
+| **Text-heavy banner below waist height (<90 cm)** | Putting paragraphs on table skirts | Hidden by passing crowds and unread at walking speed; zero visual hook from 10 m away |
+| **Undersized tent weights (<10 kg/leg) outdoors** | Afternoon wind gust at farmers/street market | Canopy flips across adjacent booths, injuring pedestrians and smashing display stock |
+| **Relying on free hall Wi-Fi for live POS/demos** | 3,000 attendees saturate 2.4/5 GHz band | Live software demo freezes and credit-card readers spin forever during peak afternoon rush |
+| **Union/venue freight rules ignored** | Rolling hand-cart through carpeted front lobby | Security halts load-in; forced last-minute drayage fees and missed opening hour |
+| **No anti-fatigue floor mat in 10×10 concrete hall** | Standing 9 hr/day on bare concrete | Staff feet/knees lock up by Day 2 afternoon, killing booth energy and hospitality |
+| **Dead-battery badge scanner / POS at 15:00** | Ordered booth without power drop | No AC trickle charge; team loses afternoon leads and cannot take card payments |
+
+## Edge Cases
+- **Inline Booth Height & Line-of-Sight Rules**: Most trade shows cap inline `10×10` booth walls/signs at `2.4 m` (`8 ft`) and prohibit solid side walls extending past `1.2 m` (`4 ft`) from the back drape (`line-of-sight rule`); violating this forces teardown by show floor marshal.
+- **Fire-Retardant Fabric Certificate (NFPA 701 / CPAI-84)**: Non-certified drapes, wood props, or foam backdrops fail pre-show fire marshal inspection and get stripped on the spot.
+- **Teardown Rush & Missing Case Labels**: At 17:00 closing bell, venue aisles flood with crates; unlabeled loose cables and unnumbered totes get lost in marshaling yards.
+- **Outdoor Asphalt Heat & Rain Runoff**: Blacktop reaches `55°C+` (melting chocolate/candles/adhesives); low canopy valleys pool rainwater until aluminum struts snap (`>40 kg` water pocket).
+
+## Personas
+- **Solo Startup Founder at 3-Day Conference**: Needs 1-person `<= 25 min` tool-free pop-up frame fitting in 1 checked hard case (`<= 23 kg`), dual-battery POS/hotspot, and high-visibility 3-word header.
+- **Artisan / Retail Vendor at Outdoor Market**: Needs `20 kg/leg` cast weights, wind-vented canopy, shaded heat-sensitive stock bin, and `2-min` cash/tap checkout flow.
+- **Hardware / Robotics Exhibitor**: Needs verified `20A` dedicated drop, locked hard-case charging overnight, physical safety barrier (`1 m`) around moving parts, and spare parts kit.
+- **Experiential Brand Team (10×20 Island)**: Needs 2-sided traffic throughput, concealed `1.2 × 1.5 m` coat/box closet, and timed break rotation for 4 staffers.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always verify venue line-of-sight height limits (typically 2.4 m back / 1.2 m side projection for inline booths) and carry NFPA 701 fire-retardant certificates for every fabric banner to avoid forced teardown.

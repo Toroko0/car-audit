@@ -1,0 +1,56 @@
+---
+id: physical-world/public-and-transit/classrooms-and-training-rooms
+pillar: physical-world
+subdomain: public-and-transit
+tags: [classroom, training-room, sightlines, acoustics, av-setup]
+---
+
+# Domain Playbook: Classrooms & Training Rooms
+
+*Covers: Sightline viewing cones, speech intelligibility (RT60/STI), flexible table reset geometry, instructor AV/power drops, storage, and emergency egress.*
+
+## Map
+- **Teaching Wall & Stage Zone**: Primary projection/whiteboard surface (`bottom >= 100–115 cm` above floor so front heads don't block), instructor podium/roaming path, and AV rack.
+- **Learner Seating Field**: Row spacing, table depth (`>= 50–60 cm` for laptop + notebook), staggered sightlines, and wheelchair-accessible front/mid/rear spots.
+- **Perimeter & Breakout Circulation**: Side/center aisles (`>= 90–110 cm`), coat/backpack drop zone, and wall whiteboard/pin-up space for team breakouts.
+- **Power, Network & AV Distribution**: Floor/table power outlets (`1+ per seat` for tech workshops), backup HDMI/USB-C adapters, and mic/speaker dispersion.
+- **Acoustic & Daylight Control**: Blackout/glare shades on projection walls, dimmable front-zone lights (independent of seating lights), and quiet HVAC (`<= 35 dBA`).
+
+## Simulate
+1. **4/6/8 Screen Readability & Viewing Cone Math**:
+   - Furthest viewer distance `<= 6 × screen_height` for analytical slides/code (`<= 8 ×` for video only). Example: a `1.5 m` tall projection image is unreadable beyond `9 m` for spreadsheet/code training!
+   - Bottom edge check: keep bottom of screen/whiteboard `>= 105–120 cm` off flat floors so seated heads in Row 1 (`~125 cm` eye/crown height) do not clip the bottom `20%` of slides for Row 4.
+   - Horizontal viewing angle: keep every seat within `±45°` of screen center to avoid keystone distortion and severe color washout.
+2. **Lecture-to-Workshop 5-Minute Reconfiguration Drill**:
+   - Simulate switching `30` seats from theater/classroom rows to `5` group pods of `6`. Fixed heavy tables or floor power cords tether tables permanently; verify lockable-caster flip-top tables (`60 × 150 cm`) and ceiling/perimeter cord-free runtimes (`or perimeter charging bar`).
+3. **Speech Intelligibility & Acoustic Noise Floor**:
+   - Target `RT60 <= 0.5–0.6 s` and background HVAC/projector noise `<= 35–40 dBA`. In a `10 × 8 m` drywall room with hard tile floor, unamplified instructors drop `12–15 dB` by the back row while HVAC masks consonants (`k, t, s, p`), exhausting both speaker and ESL/hard-of-hearing learners.
+4. **Tech-Bootcamp Power & Wi-Fi Surge Test**:
+   - `30` laptops + phones pulling `65 W` each = `~1,950 W` (`16.3 A` at `120V`) + projector/AV (`400 W`). One 15A/20A room circuit trips instantly if all floor boxes share one breaker! Verify `>= 2` separate 20A circuits across seating zones and high-density Wi-Fi (`>= 2` APs or wired podium drop).
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Single light switch dims or blinds whole room** | Front lights tied to seating zone | Turning off lights to see projector puts learners in dark sleep mode; leaving on washes out screen |
+| **Screen bottom <80 cm off flat floor** | Low wall TV or pull-down screen | Back rows miss code/slide footers behind Row 1 heads and laptops |
+| **Single 15A circuit for 25-seat laptop lab** | Extension strips daisy-chained down rows | Breaker trips mid-lab, plus diagonal power cords create severe trip hazards |
+| **Wide shallow room (>12 m wide, 5 m deep)** | Conference room repurposed as classroom | Side seats sit outside 55° viewing angle and stare sideways for 6 hours |
+| **Loud 48 dBA projector/HVAC directly over podium** | Budget ceiling fan-coil near teaching zone | Instructor strains voice into laryngitis by Day 2; rear rows miss 30% of words |
+| **Zero backpack / coat landing area** | Bags dropped beside narrow chairs | Aisles clog completely during group breakouts and fire drills |
+| **Missing physical whiteboard alongside projector** | Screen covers entire front wall | Instructor cannot sketch spontaneously without blanking slides |
+
+## Edge Cases
+- **Left-Handed & Large-Stature Learners**: Fixed tablet-arm right-hand chairs exclude left-handed note-takers and larger adults (`>110 kg`); specify freestanding rectangular tables + armless ergonomic chairs.
+- **Hybrid / Remote Cohort Integration**: Room camera/mic must capture both instructor whiteboard AND participant questions; ceiling beamforming array or pass-around catchbox prevents "inaudible room question" syndrome.
+- **Double-Door Egress Direction**: Rooms with `>= 50` occupant load require outward-swinging panic-hardware doors and `>= 2` separated exits (`>= 1/2` room diagonal apart).
+- **Sunlight Beam Across Whiteboard**: Unshaded clerestory or side windows cast bright glare strips directly onto glossy whiteboards; specify matte porcelain boards + top-down blinds.
+
+## Personas
+- **Technical Workshop Instructor**: Needs reliable wired HDMI/USB-C + dual display confidence monitor, `>= 2` independent whiteboard panels beside the screen, and roaming wireless mic.
+- **All-Day Bootcamp Learner (8 hr)**: Needs under-table legroom, reachable AC/USB power without crawling, `50+ cm` desk depth for laptop + notebook, and glare-free sightline.
+- **Hard-of-Hearing / Assistive-Listening Learner**: Needs direct sightline to instructor's face (lip-reading illumination even when screen is active), `RT60 <= 0.5 s`, and hearing-loop/caption screen feed.
+- **Event / Facilities Coordinator**: Needs flip-top nested tables on casters, wall stack-chair dolly clearance (`>= 95 cm` doorway), and labeled AV one-button reset.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always wire the front row of ceiling lights on an independent switch or dimmer from the student seating area so the projection screen stays crisp while learners still have 300+ lux desk illumination for notes.

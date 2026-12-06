@@ -1,0 +1,56 @@
+---
+id: physical-world/public-and-transit/accessible-and-universal-design
+pillar: physical-world
+subdomain: public-and-transit
+tags: [accessibility, universal-design, ada, ramps, wayfinding]
+---
+
+# Domain Playbook: Accessible & Universal Design
+
+*Covers: Continuous step-free routes, wheelchair turning radii, ramp slopes and landings, reach ranges, tactile/audio/visual wayfinding, sensory rooms, and accessible emergency egress.*
+
+## Map
+- **Continuous Accessible Route**: Accessible parking/curb cut -> exterior path -> main (not freight!) entrance -> reception/service counter -> core spaces -> accessible restrooms -> emergency refuge/egress.
+- **Horizontal & Vertical Clearances**: Corridor width (`>= 91.5 cm` min, `150 cm` passing), doorway clear opening (`>= 81.5 cm` / `32 in` with door at 90°), knee/toe clearances, and elevator cab size.
+- **Slope, Threshold & Surface Spec**: Ramps (`<= 1:12` / `8.33%`), cross-slope (`<= 1:48` / `2%`), beveled door thresholds (`<= 6–13 mm`), and firm slip-resistant surfaces (no deep gravel/shag).
+- **Hardware & Reach Envelope**: Forward/side reach (`38–122 cm` / `15–48 in`), single-hand lever/push-bar force (`<= 22 N` / `5 lbf`, zero tight pinch/twist), and auto-door actuators.
+- **Multisensory Wayfinding & Quiet Refuge**: High-contrast visual signs (`>= 70%` LRV contrast), Grade 2 Braille + raised tactile characters (`120–150 cm` mounting), hearing loops, and low-sensory quiet room.
+
+## Simulate
+1. **Wheelchair / Power-Chair End-to-End Path Trace**:
+   - Trace an `80 × 130 cm` (`~30 × 48 in`) occupied wheelchair footprint from curb drop-off to every public function (stage, dining table, restroom stall, checkout counter, exit).
+   - Check every 90° turn and restroom/alcove: verify `>= 150 cm` (`60 in`) diameter clear turning circle (or `150 × 150 cm` T-turn) AND verify restroom door swings outward or clears the `76 × 122 cm` transfer floor space completely.
+2. **Ramp Slope, Run & Landing Math**:
+   - At maximum `1:12` (`8.33%`) slope, a `30 cm` (`12 in`) vertical step requires `3.6 m` (`12 ft`) of ramp run! A `1:4` "short wedge ramp" over a 15 cm curb throws manual wheelchair users backward or bottoms out power-chair anti-tip wheels.
+   - Check landings: every ramp needs a flat (`<= 1:48`) `152 × 152 cm` (`60 × 60 in`) top/bottom landing and intermediate landing every `<= 76 cm` (`30 in`) of rise, plus continuous `5 cm` edge curbs and dual-side handrails (`86–96 cm` high).
+3. **Door Swing Pull-Side Clearance & Opening Force Test**:
+   - Pull-side of a hinged door requires `>= 45 cm` (`18 in`) latch-side wall clearance (`60 cm` for closer-equipped doors) so a wheelchair user can pull the door open without blocking the swing arc with their footrest. Verify interior door opening force `<= 22 N` (`5 lbf`)—heavy fire/exterior doors need power-assisted push-plates (`mounted 86–100 cm` high, outside door swing!).
+4. **Emergency Evacuation & Power-Outage Audit**:
+   - Elevators lock out during fire alarms! For multi-story buildings, verify `>= 2` fire-rated Areas of Refuge inside stairwells (`>= 76 × 122 cm` per space, not blocking stair flow) with two-way visual + audio intercoms on battery backup AND trained evacuation-chair staff protocol.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Accessible route routed past trash/loading dock** | Rear service ramp added after plan | Segregated, locked, poorly lit path fails dignity and often gets blocked by dumpsters/deliveries |
+| **Restroom grab bars or sink blocks turn radius** | Compact stall drawn without fixture arcs | Door hits footrest or sink apron blocks `150 cm` turn; toilet paper dispenser mounted out of reach |
+| **Pebble/mulch path or steep >1:10 ramp** | Landscaping/aesthetic shortcuts | Manual wheelchair casters sink or chair tips backward; walkers snag on loose stone |
+| **Push-button opener placed inside door swing** | Actuator mounted beside hinge/arc | Pressing button causes heavy automatic door to slam directly into the user's wheelchair |
+| **Service/POS counter uniformly 110 cm tall** | Standing bar counter without 91 cm lower bay | Seated users and children cannot see screen, sign receipts, or hand over items comfortably |
+| **Glass doors without visual contrast bands** | Clear frameless glass at lobby/hall | Low-vision guests walk straight into invisible glass panels; require dual contrast bands (`90–100 cm` & `135–150 cm`) |
+| **Heavy manual round doorknobs** | Legacy residential/commercial hardware | Excludes arthritis, limb-difference, and hands-full users; swap to `<= 22 N` levers |
+
+## Edge Cases
+- **Adult Changing Table / Companion-Care Restroom**: Standard accessible stalls lack adult-sized changing benches (`>= 180 × 75 cm`) and hoist clearance for users with high support needs; critical in transit hubs, stadiums, and hospitals.
+- **Sensory Processing & Migraine Triggers**: Flickering PWM LEDs, high-contrast striped carpet patterns, and `>75 dBA` echoing lobbies disorient autistic/migraine/vestibular guests; include calm neutral finishes and marked quiet alcove.
+- **Braille Mounted on Moving Door Leaf**: Mounting tactile room numbers directly on a door risks collision if someone opens it while a blind guest reads it; mount on the **latch-side wall** (`120–150 cm` baseline).
+- **Snow, Ice & Leaf Pileups on Curb Cuts**: Even compliant `1:12` curb ramps become impassable walls if plows dump snow ridges at crosswalk mouths.
+
+## Personas
+- **Power-Chair User (Heavy Chair ~160 kg)**: Needs `>= 91.5 cm` doorways, true `<= 1:12` gentle ramps, firm pavement, and `>= 150 cm` unblocked turning zones.
+- **Blind / Low-Vision Navigator**: Needs consistent cane-detectable edges (`<= 68 cm` overhang hazards), high-LRV contrast nosings on stairs, latch-side Braille, and non-visual elevator floor cues.
+- **Arthritic / Older Adult With Walker**: Needs zero-pinch levers, seating rests every `30–45 m` along long concourses, dual stair handrails, and non-glare lighting.
+- **Neurodivergent / Sensory-Sensitive Visitor**: Needs predictable pre-visit spatial map, quiet decompression space away from PA speakers/hand dryers, and clear plain-language signage.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always verify automatic door push-buttons sit outside the door's outward swing arc and latch-side wall clearance is >= 45–60 cm; otherwise a wheelchair user must back into traffic or get struck opening the door.
