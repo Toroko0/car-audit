@@ -1,0 +1,12 @@
+# Backend Playbook Router
+
+Routes audits of APIs, distributed messaging, authentication, automation bots, realtime sockets, and developer CLIs.
+
+| Topic | Scope | Playbook |
+| :--- | :--- | :--- |
+| APIs & Contracts | REST/GraphQL/gRPC schemas, versioning, idempotency, webhooks | `playbooks/technology/software/backend/apis-and-contracts.md` |
+| Microservices & Queues | Async brokers, sagas, retries, DLQs, backpressure | `playbooks/technology/software/backend/microservices-and-queues.md` |
+| Auth & Sessions | OAuth2/OIDC, JWTs, RBAC/ABAC, session revocation | `playbooks/technology/software/backend/auth-and-sessions.md` |
+| Bots & Automation | Webhooks, cron/workflows, rate limits, anti-loop guards | `playbooks/technology/software/backend/bots-and-automation.md` |
+| Realtime & WebSockets | Socket lifecycles, heartbeats, fanout, reconnect storms | `playbooks/technology/software/backend/realtime-and-websockets.md` |
+| CLI & Developer Tools | Arg parsing, exit codes, TTY vs pipe, cross-OS packaging | `playbooks/technology/software/backend/cli-and-developer-tools.md` |

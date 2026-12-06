@@ -1,0 +1,50 @@
+---
+id: technology/software/backend/auth-and-sessions
+pillar: technology
+subdomain: software
+tags: [oauth2, jwt, rbac, sessions, authorization]
+---
+# Domain Playbook: Auth & Sessions
+
+*Covers: Authentication flows (OAuth2, OIDC, SAML, passkeys, API keys), session management, JWT lifecycle, RBAC/ABAC, and multi-tenant isolation.*
+
+## Map
+- **Identity vs authorization**: Authentication (`401` who you are) separated from authorization (`403` what resource/action you may touch).
+- **Token & session lifecycle**: Issue -> store/transmit -> validate -> refresh/rotate -> revoke/expire (`exp`, `nbf`, `iat`, `jti`).
+- **Tenant & ownership boundary**: Every query and mutation binds `principal.tenant_id` and object-level ACLs (IDOR prevention).
+- **Cookie/header transport**: `HttpOnly`, `Secure`, `SameSite=Lax|Strict`, CSRF token validation, and CORS `Allow-Origin` policy.
+- **Audit trail**: Immutable log of logins, MFA changes, role grants, token revocations, and failed privilege checks.
+
+## Simulate
+- **IDOR & cross-tenant trace**: Take a valid token for `Tenant A / User 1` and invoke `GET/PATCH/DELETE` using an object ID from `Tenant B` and a privileged admin endpoint; verify `403`/`404` before any side effect.
+- **JWT validation checklist**: Verify signature algorithm is explicitly pinned (`RS256`/`EdDSA`, rejecting `alg: none` and HMAC key-confusion), `iss`, `aud`, and `exp` are enforced with `<= 30s` clock skew.
+- **Refresh-token reuse simulation**: Replay a previously rotated refresh token; verify the server detects reuse, revokes the entire token family immediately, and forces re-auth.
+- **Revocation propagation timing**: Disable a compromised user or demote an admin; verify max privilege persistence window (access token TTL `<= 5-15 min`, or immediate introspection/denylist check for high-risk actions).
+- **Session fixation & CSRF check**: Confirm session ID rotates on login/privilege elevation, and state-changing cookie-authenticated endpoints fail without matching CSRF token or `Origin` check.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Missing object-level auth (BOLA/IDOR) | Caller swaps `/invoices/101` to `/invoices/102` | Cross-tenant data leak or unauthorized mutation |
+| Long-lived unrevocable JWTs | `exp` set to 30 days with no denylist | Fired employee or stolen token retains access for weeks |
+| `Access-Control-Allow-Origin: *` + credentials | Browser cross-origin fetch with cookies | Credentialed cross-site data exfiltration (if reflected origin) |
+| Secrets or PII inside JWT claims | Base64-decoded payload inspected by client | Exposes internal roles, emails, or flags; bloated headers |
+| OAuth2 state/PKCE omitted | Login callback accepts forged `code` | Account takeover via login CSRF or auth-code interception |
+| Role check only in UI | Frontend hides admin button; API lacks guard | Any `curl` caller executes privileged admin mutations |
+| Weak password/OTP rate limits | Unlimited attempts on `/login` or `/verify-otp` | Credential stuffing and 6-digit OTP brute-forcing (`< 10 min`) |
+
+## Edge Cases
+- **Multi-role & org-switch race**: User switches from Org A (admin) to Org B (viewer) in tab 1 while tab 2 submits an Org A mutation; bind `org_id` in the request URL/token, not mutable server-side cookie state alone.
+- **JWT key rotation (JWKS)**: During signing key rollover, validators must cache JWKS with `kid` lookup and refetch once on unknown `kid` (rate-limited) instead of rejecting valid new tokens.
+- **Account merge & email verification**: Never auto-link OAuth logins by unverified `email` claim; require `email_verified: true` and explicit linking.
+- **Step-up auth for sensitive changes**: Password reset, MFA disable, API key creation, and payout changes require fresh auth (`auth_time <= 300s`).
+- **Clock skew across nodes**: NTP drift `> 60s` rejects freshly minted `iat`/`nbf` tokens; allow bounded `30s` leeway on `nbf`/`exp`.
+
+## Personas
+- **Horizontal Attacker**: Iterates sequential UUIDs/integers across every endpoint looking for missing `WHERE tenant_id = ?`.
+- **Token Replay Thief**: Captures an expired access token and a one-time refresh token from browser logs and replays them concurrently.
+- **OAuth Redirect Manipulator**: Alters `redirect_uri` to `app.example.com.attacker.test` or strips `state`/`code_verifier`.
+- **Stale-Privilege Ex-Admin**: Still holds a valid session cookie 30 seconds after being removed from the organization.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
