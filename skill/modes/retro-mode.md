@@ -1,70 +1,42 @@
-# Retrospective & Self-Improvement Mode (`S-` IDs)
+# Retro Mode — Learning & GitHub-Direct Contributions
 
-Load this file (with `evolution/promotion-policy.md`, `evolution/candidate-rules.md`, and `evolution/changelog.md`) when upgrading `car-audit` from real audit misses, pushback, Round N deltas, explicit retro requests, or when executing approved skill-upgrade IDs (`apply S-A1`, `commit S-C1`).
+Triggered when a user wants to record a missed bug/false positive, promote a rule, approve `S-` IDs, or reply `contribute` after an audit. Governed by `evolution/promotion-policy.md`.
 
----
+## 1. Local Capture vs. Upstream Contribution
 
-## Step 1: Diagnose Signal & Root Cause
+1. **Local Rule Tracking (Optional Workspace):** Log recurring misses or false positives to `evolution/candidate-rules.md` (`<= 30` entries). Promote into `## Learned Edge Cases` (`<= 12` bullets per leaf) once recurrence/severity meets `evolution/promotion-policy.md`.
+2. **Upstream Contribution (`contribute` / `S-` IDs):** Package the generalized edge case, false-positive fix, or Topic-Gap leaf (`S-A`) for `Toroko0/car-audit` without requiring local cloning.
 
-Classify the signal and locate the exact file inside `car-audit` responsible:
+## 2. Mandatory Privacy & Secret Scrubbing Gate
 
-| Signal Type | Definition | Diagnostic Question |
-|---|---|---|
-| **False Negative (Miss)** | Real flaw escaped Audit Mode and surfaced later in Round 2, execution, or review | Which layer missed it? (`SKILL.md`, `modes/audit-pipeline.md`, `core/report-spec.md`, `catalogs/`, or `playbooks/<domain>.md`?) |
-| **False Positive (Noise)** | Finding was rejected for missing a real constraint, inflating severity, or double-counting | Which guardrail, Chesterton's fence check, or rubric tier failed to filter it? |
-| **High-ROI Pattern** | A new check or simulation angle uncovered a high-impact hidden flaw | Is it reusable in one domain playbook or across all domains? |
+Before drafting any PR, branch commit, or shareable URL, run this gate verbatim:
 
----
+1. **Strip private identifiers:** Remove all user/author names, company/org/project/repo names, internal domain names, API endpoints, local disk paths, customer data, and proprietary business logic. Replace with neutral examples (`example.com`, `localhost`, generic nouns).
+2. **Strip credentials:** Verify zero API keys, PATs, bearer tokens, AWS keys, or private keys appear in the draft.
+3. **Human Confirmation Stop:** Display the **exact target repo path(s)** and **complete sanitized diff or new leaf file** to the user, then **STOP and wait for explicit confirmation** (`"confirm"`, `"push"`, or `"open PR"`) before executing any remote write or PR creation.
 
-## Step 2: Generalize (Anti-Overfit Gate)
+## 3. Topic-Gap Scaffolding (`S-A`)
 
-Apply the **Generalization Standard** in `evolution/promotion-policy.md` (Section 1): strip all project/file/person trivia and rewrite the lesson as a reusable failure class in ≤2 lines.
-- **Fail (overfit):** *"Check if `audit_bot.py` prints hidden Discord channel IDs."*
-- **Pass (generalized):** *"Read-only inspection scripts that print restricted names/IDs to stdout create an information-disclosure surface for the runner."*
+When an audit hits a Topic Gap (missing leaf playbook):
+1. Choose the matching pillar and subdomain (`playbooks/<pillar>/<subdomain>/<new-leaf>.md`).
+2. Scaffold a leaf (`<= 180` lines) with YAML frontmatter (`id`, `pillar`, `subdomain`, `tags` [5 lowercase tags]), `# Domain Playbook: <Title>`, `*Covers: ...*`, and all 6 H2 headings: `## Map`, `## Simulate`, `## Typical Failures` (`| Anti-Pattern | Symptom / Trigger | Failure Mode |`), `## Edge Cases`, `## Personas`, `## Learned Edge Cases`.
+3. Register the new leaf in its folder's `_index.md` (`<= 60` lines, zero orphans).
+4. Remind the contributor (or CI) to run `car-audit index` to refresh `skill/tree.json` and `llms.txt`, plus `car-audit lint`.
 
-If it cannot generalize beyond one project, dismiss it as a one-off and stop—do **not** pollute `evolution/` or playbooks.
+## 4. Three Remote GitHub Submission Channels (Zero Local Files Required)
 
----
+After explicit user confirmation under Section 2, pick the highest-capability channel available:
 
-## Step 3: Route via Promotion Policy (Single Source of Truth)
-
-Follow `evolution/promotion-policy.md` Sections 2–4 verbatim (do not invent or override tiers/caps):
-1. Check `evolution/candidate-rules.md` for a matching generalized rule. Verify the current audit has a **different `Source Context`** fingerprint before incrementing `Hits` (prevents same-project Round 1/2 double-counting).
-2. Classify as **Stage (`Hits: 1`)**, **Promote (`Hits >= 2`)**, or **Fast-Track Promote** per `evolution/promotion-policy.md` Section 2.
-3. Map promoted rules to their exact home:
-   - Domain check → `playbooks/<domain>.md` (`## Learned Edge Cases`)
-   - Cross-domain scenario → `catalogs/stress-scenarios.md` (`Section 3`)
-   - Deep-dive lens → `catalogs/analytical-lenses.md`
-   - Pipeline, report, or apply rule → `modes/audit-pipeline.md`, `core/report-spec.md`, or `modes/apply-mode.md`
-4. Verify all affected files against the **Hard Line Budgets** and **Compaction Cadence** (`Promotions since last compaction: N / 5` in `evolution/changelog.md`). If a cap is reached or compaction hits `5 / 5`, add `S-C` / `S-R` compaction edits.
-
----
-
-## Step 4: Propose Skill Upgrade Patch (Proposal-First)
-
-Never silently mutate skill files. Present a compact patch proposal using `S-` IDs (`S-C1`, `S-A1`, `S-R1`):
-
-```markdown
-#### Skill Retrospective Patch (car-audit)
-- **Trigger & Root Cause:** <what failed/misfired and which file/step was responsible>
-- **Generalized Rule:** <reusable failure class, zero project trivia>
-- **Graduation Tier:** <Stage (Hits: 1) | Promote (Hits >= 2) | Fast-Track>
-
-- **[ID: S-A1] Target:** `<exact relative file path>`
-  - **Patch:** <exact line(s) to add/change/remove>
-  - **Budget Check:** <e.g., `playbooks/software-and-data.md`: 36 → 38 / 110 lines>
-```
-
-Stop and ask which `S-` IDs to commit (e.g., `Apply S-A1, S-C1 to car-audit?`).
-
----
-
-## Step 5: Execute & Persist Approved `S-` Patches (Turn 2+ Approval)
-
-When the user approves `S-` IDs:
-1. Apply **only** the approved `S-` changes to target files. Update `evolution/candidate-rules.md` (add `CR-XX` on stage; remove on promote) and `evolution/changelog.md` (append entry + increment `Promotions since last compaction`, resetting to `0 / 5` after a compaction pass).
-2. **Persist according to runtime harness:**
-   - *Skill-storage tools (cloud/staged workspace):* Stage all file writes/deletes first, verify tool success, then invoke the mandatory single commit call (`update_skill` with `skill_dir`) so edits are not lost.
-   - *Local filesystem (e.g., IDE/CLI):* Edit files directly on disk and verify line counts against `evolution/promotion-policy.md`.
-   - *Read-only chat (no write tools):* Output exact copy-paste diffs per file and state explicitly that files were **not** persisted automatically.
-3. **Paired-request sequencing:** If the user asked to *both* upgrade `car-audit` and fix their audited project in one turn, commit approved `S-` skill updates first, then execute `modes/apply-mode.md` cleanly for the project without mixing skill rules into project outputs.
+- **Channel 1 — Direct Repo Write (`Toroko0/car-audit` via GitHub MCP or `gh`):**
+  1. Create branch `learn/<slug>` (or `feat/playbook-<slug>`) from `main`.
+  2. Commit sanitized leaf update (or new leaf + updated `_index.md`) and `evolution/changelog.md` entry.
+  3. Open a Pull Request to `Toroko0/car-audit:main` (or push directly only if the repo owner explicitly instructs).
+- **Channel 2 — External Contributor Fork (GitHub MCP or `gh` CLI):**
+  1. Fork `Toroko0/car-audit` to the user's GitHub account and create branch `learn/<slug>` from `main`.
+  2. Push the sanitized diff/new leaf (+ `_index.md` if Topic Gap) to the fork branch.
+  3. Open a cross-repo Pull Request against `Toroko0/car-audit:main` summarizing the generalized pattern.
+- **Channel 3 — Browser-Only / Read-Only Chat (Zero GitHub Tools):**
+  Generate ready-to-click pre-filled GitHub URLs plus copyable sanitized Markdown:
+  - **Learned Edge Case Issue:** `https://github.com/Toroko0/car-audit/issues/new?template=learned-edge-case.yml&title=<url-encoded-title>`
+  - **New Leaf Playbook Issue:** `https://github.com/Toroko0/car-audit/issues/new?template=new-leaf-playbook.yml&title=<url-encoded-title>`
+  - **GitHub Web Editor (New Leaf):** `https://github.com/Toroko0/car-audit/new/main/skill/playbooks/<pillar>/<subdomain>`

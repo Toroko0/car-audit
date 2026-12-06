@@ -1,46 +1,44 @@
-# Evolution & Promotion Policy (Single Source of Truth)
+# Skill Evolution & Promotion Policy
 
-Governs how `car-audit` improves across real audits without accumulating bloat, contradictions, or project-specific overfitting. Referenced by `modes/retro-mode.md`.
+Governs how `modes/retro-mode.md` captures, promotes, prunes, and contributes rules across `skill/` without context bloat.
 
----
+## 1. Hard Size & Structure Caps (Enforced by `car-audit lint`)
 
-## 1. Generalization Standard (Mandatory)
+| File / Pattern | Max Size / Limit | Structural Invariant |
+| :--- | :--- | :--- |
+| `SKILL.md` | `<= 95` lines | Valid YAML frontmatter (`name`, `description`); 7-pillar router + fallback |
+| `modes/audit-pipeline.md` | `<= 170` lines | 6-step pipeline + multi-hop/`tree.json` routing |
+| `core/report-spec.md` | `<= 160` lines | Report skeleton, rubrics, Step 6 stop-and-wait, self-check |
+| `modes/apply-mode.md` | `<= 90` lines | Targeted ID patching only; no unapproved edits |
+| `modes/retro-mode.md` | `<= 120` lines | Privacy gate, Topic-Gap scaffolding, 3 remote GitHub channels |
+| `catalogs/stress-scenarios.md` | `<= 160` lines | Cross-domain stress scenarios |
+| `playbooks/**/_index.md` | `<= 60` lines | Zero orphans; NO `## Learned Edge Cases`; valid `playbooks/...` links |
+| Leaf `playbooks/**/*.md` | `<= 180` lines | YAML frontmatter (`id`, `pillar`, `subdomain`, `tags`), 6 H2 sections, `## Learned Edge Cases <= 12` bullets |
+| `playbooks/_first-principles-fallback.md` | `<= 180` lines | `## Learned Edge Cases <= 12` bullets |
+| `evolution/candidate-rules.md` | `<= 30` entries | Pending candidates awaiting promotion or retirement |
 
-Every rule staged or promoted must pass all three checks:
-1. **Zero project trivia:** No repo names, specific variable/file names, personal names, or one-off domain incidents.
-2. **Actionable trigger:** States *what to inspect* and *what breaks* in ≤2 lines.
-3. **Clear home:** Maps unambiguously to one target file (`playbooks/<domain>.md`, `catalogs/*.md`, `modes/*.md`, or `core/report-spec.md`).
+## 2. Nested Playbook Path Format
 
----
+- Standard nested leaf: `playbooks/<pillar>/<subdomain>/<leaf>.md` (e.g., `playbooks/business-and-finance/strategy-and-product/pricing-and-packaging.md`).
+- Software sub-category leaf: `playbooks/technology/software/<subcat>/<leaf>.md` (e.g., `playbooks/technology/software/backend/apis-and-contracts.md`).
+- Router files: `playbooks/<pillar>/_index.md`, `playbooks/<pillar>/<subdomain>/_index.md` (plus `playbooks/technology/software/<subcat>/_index.md`).
 
-## 2. Two-Tier Graduation Rules
+## 3. Promotion & Pruning Rules
 
-| Tier | Trigger | Destination | Action |
-|---|---|---|---|
-| **One-off (Dismiss)** | Unique to one project; cannot generalize | None | Dismiss without logging; if it genuinely recurs in a later audit, it will enter `candidate-rules.md` then. |
-| **Tier 1 — Stage** | First sighting (`Hits: 1`) of a normal-severity miss, false positive, or useful check | `evolution/candidate-rules.md` | Assign next `CR-XX` ID and record a generic `Source Context` fingerprint. Leave active playbooks untouched until recurring. |
-| **Tier 2 — Promote (Pattern)** | Second sighting (`Hits >= 2`) from a **different `Source Context`** | Target playbook (`## Learned Edge Cases`), `catalogs/*.md`, `modes/*.md`, or `core/report-spec.md` | Move rule out of `candidate-rules.md`, add to target file, append to `evolution/changelog.md`, and increment compaction counter. |
-| **Tier 2 — Promote (Fast-Track)** | First sighting (`Hits: 1`) that caused a **Foundational Blocker** miss, a **Silent Failure** miss, or a **critical False Positive** | Target playbook, `catalogs/*.md`, `modes/*.md`, or `core/report-spec.md` | Promote immediately without staging; log in `evolution/changelog.md` and increment compaction counter. |
+1. **Promotion Threshold:** Promote a rule from `evolution/candidate-rules.md` into a target leaf's `## Learned Edge Cases` when it has `>= 2` observed occurrences OR `>= 1` Critical (`C`-level) real-world miss.
+2. **Rule Conciseness:** Each promoted bullet in `## Learned Edge Cases` must be `<= 2` lines, domain-generalized, scrubbed of private context, and include trigger + failure + fix.
+3. **12-Bullet Cap & Consolidation:** If a leaf's `## Learned Edge Cases` reaches 12 bullets, either merge/generalize two overlapping bullets or graduate durable principles into `## Typical Failures` / `## Edge Cases` before adding a new bullet.
+4. **Candidate Pruning:** Retire entries in `evolution/candidate-rules.md` that fail to recur after 10 audits or prove artifact-specific, keeping `<= 30` active entries.
+5. **Changelog Compaction:** Increment `Promotions since last compaction` in `evolution/changelog.md` on each promotion; compact superseded notes every 5 promotions.
 
----
+## 4. Topic-Gap Leaf Creation Rules (`S-A`)
 
-## 3. Hard Line Budgets (Anti-Bloat Guardrails)
-
-| File / Folder | Hard Cap | Action When Cap Is Reached |
-|---|---|---|
-| `SKILL.md` | ≤ 95 lines | Push details down into `modes/` or `core/`. |
-| `modes/audit-pipeline.md` | ≤ 170 lines | Tighten wording or push optional detail into `catalogs/`. |
-| `core/report-spec.md` | ≤ 160 lines | Tighten field examples without dropping rubric precision. |
-| `modes/apply-mode.md` | ≤ 90 lines | Keep strictly Turn-2+ subject execution and pushback. |
-| `modes/retro-mode.md` | ≤ 90 lines | Keep policy/caps strictly in this file; never duplicate. |
-| Each `playbooks/*.md` | ≤ 110 lines (`## Learned Edge Cases` ≤ 12 bullets) | Merge overlapping bullets or generalize two narrow checks into one sharper rule. |
-| `catalogs/stress-scenarios.md` | ≤ 160 lines | Fold narrow scenarios into existing 11 dimensions before adding new bullets. |
-| `evolution/candidate-rules.md` | ≤ 30 entries | Prune oldest `Hits: 1` entries that have not recurred. |
-
----
-
-## 4. Compaction & Hygiene Cadence
-
-- Track promotions via `**Promotions since last compaction:** N / 5` at the top of `evolution/changelog.md`.
-- Whenever the counter reaches **5 / 5**—or any file breaches its line cap—include a **C.A.R. Hygiene Pass** (`S-C` merge overlapping heuristics, `S-R` prune redundant/stale rules) and reset the counter to `0 / 5` once committed.
-- **Proposal-first always:** Present all skill changes with `S-C`, `S-A`, `S-R` IDs and wait for explicit user approval before persisting.
+When an audit reveals a recurring domain gap not covered by existing leaves:
+1. Verify no existing leaf in `skill/tree.json` already covers `>= 70%` of the topic (prefer extending an existing leaf first).
+2. Scaffold `playbooks/<pillar>/<subdomain>/<new-leaf>.md` (`<= 180` lines) with:
+   - YAML frontmatter: `id`, `pillar`, `subdomain`, `tags` (5 concrete lowercase tags).
+   - `# Domain Playbook: <Title>` and `*Covers: ...*`.
+   - All 6 H2 headings: `## Map`, `## Simulate`, `## Typical Failures` table, `## Edge Cases`, `## Personas`, `## Learned Edge Cases`.
+3. Register the new leaf in its parent folder's `_index.md` (and keep `_index.md <= 60` lines).
+4. Pass the Mandatory Privacy & Secret Scrubbing Gate in `modes/retro-mode.md` before any upstream submission.
+5. Regenerate and verify indexes (`car-audit index` and `car-audit lint`) so `skill/tree.json` and `llms.txt` remain in sync.
