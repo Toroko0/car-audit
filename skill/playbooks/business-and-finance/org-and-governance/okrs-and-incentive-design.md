@@ -1,0 +1,49 @@
+---
+id: business-and-finance/org-and-governance/okrs-and-incentive-design
+pillar: business-and-finance
+subdomain: org-and-governance
+tags: [okrs, incentives, metrics, goodhart-law, alignment]
+---
+# Domain Playbook: OKRs & Incentive Design
+
+*Covers: Company/team OKR trees, sales/bonus commission plans, KPI scorecards, and cross-functional incentive alignment.*
+
+## Map
+1. **Outcome vs. Output Separation**: Classify every Key Result as a measurable behavior/business change (`Reduce onboarding TTFV from 12m to 4m`) vs. disguised to-do task (`Launch new wizard`).
+2. **Owner & Control Boundary**: Verify the assigned team actually controls the levers moving each KR (e.g., don't make Infra team own "Sales ARR" with zero direct influence).
+3. **Counter-Metric Pairing**: Pair every aggressive growth/speed metric with a guardrail quality/margin metric (`New Demos Booked` paired with `Demo-to-SQL %` and `Discount Floor`).
+4. **Comp & Bonus Linkage**: Trace how cash bonuses, commissions, and promo criteria interact with OKRs (`OKR != individual performance grade` unless deliberate).
+
+## Simulate
+1. **Goodhart's Law Gaming Audit**: Read every metric as a rational self-interested employee trying to hit `100%` bonus with minimum real effort:
+   - `"Close 500 tickets/week"` -> agent splits 1 bug into 5 tickets and closes prematurely before fix verified.
+   - `"Sign $500k new ARR"` with zero clawback -> AE signs 3-month-opt-out bad-fit buyers who churn at Day 91.
+   - `"Ship 10 features"` -> engineering skips tests and splits 1 flow into 4 half-baked toggles.
+2. **Cross-Team Collision Check**: Compare Sales, Product, CS, and Finance targets side-by-side; if Sales is rewarded purely on raw logos while CS is penalized on churn, Sales dumps terrible-fit customers onto CS!
+3. **Stretch vs. Committed Ambiguity Test**: Verify whether `70%` achievement is celebrated (aspirational stretch) or punished (committed SLA/revenue target) — mixing both in one sheet breaks trust.
+4. **Denominator & Attribution Audit**: Check whether two departments claim `100%` credit for the exact same metric win without baseline holdouts.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Disguised To-Do List KRs | "Ship V2 dashboard by March 31" | Team ships unused feature on March 30 and declares 1.0 |
+| Single Metric Without Counter-Metric | Optimizing pure MQL volume or ticket speed | Junk leads flood AEs; tickets closed unresolved to boost SLA |
+| Tying OKRs 1:1 to Bonus | 70% score cuts pay; 100% gets bonus | Teams sandbag easy targets; zero ambitious bets attempted |
+| Unaligned Sales vs. CS Comp | AE paid upfront on uncollected, churn-prone ARR | High Year-1 churn; company pays commission on phantom revenue |
+| 14 Objectives per Team | Every ongoing chore stuffed into quarterly OKRs | Zero focus; 80% of KRs silently forgotten by Week 5 |
+| Orphaned Mid-Quarter Metrics | Metrics lack live dashboard or baseline number | End-of-quarter grading turns into subjective storytelling |
+
+## Edge Cases
+- **Clawback & Net-Paid Commission Rules**: Paying full annual commission on monthly or opt-out deals without 90-180 day clawback/collection gates encourages artificial pull-forwards.
+- **Platform / Infra Invisible Work**: Forcing platform reliability teams into feature-style quarterly OKRs penalizes necessary multi-quarter debt paydown unless reliability/latency SLOs count natively.
+- **Sandbagging Across Fiscal Boundaries**: Reps holding signed Q4 contracts until Jan 2 (or pulling Jan deals into Dec 30 with 40% discounts) distorts quarterly cadence unless accelerators are smoothed.
+- **Startup Pivot Mid-Quarter**: Treating January OKRs as sacred when market feedback invalidates the thesis in February creates zombie execution.
+
+## Personas
+- **Quota-Maximizing Sales Rep**: Finds every loophole in accelerator tiers, discount approvals, and cancellation windows.
+- **Sandbagging Team Lead**: Negotiates trivial KRs that guarantee 1.0 green status every quarter.
+- **Cross-Functional Victim (CS/Support)**: Inherits churn bombs from unchecked Sales/Marketing volume incentives.
+- **Data-Literal PM**: Measures exact dashboard baseline, counter-metrics, and data source before quarter kickoff.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
