@@ -1,0 +1,49 @@
+---
+id: technology/games-and-interactive/level-design-and-onboarding
+pillar: technology
+subdomain: games-and-interactive
+tags: [level-design, onboarding, accessibility, difficulty-curve, ux]
+---
+# Domain Playbook: Level Design and Onboarding
+
+*Covers: First-5-minute onboarding, spatial sightlines, teach-test-twist pacing, checkpoint fairness, and colorblind/motor accessibility.*
+
+## Map
+- **First-5-Minute Flow**: Trace boot -> title -> first interactive input -> first core mechanic mastery -> first meaningful reward.
+- **Spatial Affordances & Sightlines**: Audit landmarks, lighting/color leading lines, choke points, cover balance, and clear vs blocked paths.
+- **Teach-Test-Twist Arc**: Verify every mechanic is taught in a safe sandbox, tested under low pressure, and combined under high pressure.
+- **Checkpoints & Backtracking**: Map respawn locations, shortcut unlocks, dead-end traps, and co-op/multi-entity collision widths.
+- **Accessibility & Comfort**: Inspect colorblind palettes (non-color redundancy), remappable controls, one-handed/hold-vs-toggle options, subtitles, and motion/FOV safety.
+
+## Simulate
+- **Time-to-First-Play Audit**: Time from pressing "New Game" to player character control; flag > 90 seconds of unskippable logos/cutscenes/text dumps as Day-1 drop-off hazard.
+- **5-Minute Silent Playtest**: Strip all spoken explanation and watch a naive player navigate Level 1; track where they hesitate > 15s, misread interactive props, or die to untaught hazards.
+- **Colorblind & Contrast Simulation**: View UI, enemy silhouettes, status rings, and puzzle wires in Deuteranopia, Protanopia, Tritanopia, and grayscale; require 100% distinction via shape, icon, or pattern (`contrast >= 4.5:1`).
+- **One-Handed / Remap Ergonomics Check**: Attempt core onboarding + combat using remapped keys or toggle-instead-of-hold settings; flag impossible simultaneous chord inputs or unremappable hardbound keys.
+- **Map Geometry & Spawn Trap Audit**: Check doorway widths (>= 2x character capsule for co-op/NPC passing), pitfall escape paths, and spawn-camp line-of-sight distance in PvP maps.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|---|---|---|
+| Modal text-wall tutorial | 8 consecutive popups explain controls before player moves | Players mash skip, learn nothing, and die confused in encounter 1 |
+| Red-vs-green-only telemetry | Ally/enemy or safe/lava puzzles differ solely by hue | ~8% of male players cannot tell friend from foe or hazard |
+| Sudden mechanics spike | Level 1 teaches jump; Level 2 requires mid-air dash-cancel | Massive player churn at specific level bottleneck |
+| Invisible-wall ambiguity | Identical knee-high rock is climbable in zone A, solid in zone B | Breaks player trust and induces endless wall-humping |
+| Checkpoint before long dialog | Dying on boss respawns player before 45s unskippable trigger | Turns challenging encounter into infuriating chore |
+| Asymmetric PvP spawn sightline | Team A sees Team B spawn exit within 2s of round start | Immediate spawn-trapping destroys match fairness |
+
+## Edge Cases
+- **Aspect ratio / ultrawide & Steam Deck 800p**: Tutorial prompts or critical minimap markers clip off-screen at 21:9 or become unreadable 6pt font on handhelds.
+- **Motion sickness / head-bob / low FOV**: Forced < 65-degree FOV, chromatic aberration, or camera shake without toggle causes nausea within 10 minutes.
+- **Co-op tether & camera split**: Second player lags behind in puzzle room while Player 1 triggers doorway cutoff, trapping Player 2.
+- **Audio-only hazard cues**: Stealth enemy or off-screen sniper relies 100% on stereo sound without directional visual indicator for deaf/muted players.
+
+## Personas
+- **First-5-Min Impatient Newcomer**: Skips every popup immediately; learns only from spatial affordances and immediate safe feedback.
+- **Deuteranopia / Low-Contrast Player**: Sees red and green identically; relies on shapes, silhouettes, and icon labels.
+- **One-Handed / Toggle-Mode Player**: Cannot hold 3 simultaneous keys or mash rapid QTE buttons; needs full remapping and hold-to-toggle.
+- **PvP Spawn-Camper**: Immediately sprints to highest sightline at `t=0` to exploit asymmetric cover and choke points.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- *No promoted rules yet.*

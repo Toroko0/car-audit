@@ -1,0 +1,49 @@
+---
+id: technology/games-and-interactive/ttrpg-campaigns-and-liveops
+pillar: technology
+subdomain: games-and-interactive
+tags: [ttrpg, campaigns, liveops, encounter-balance, session-design]
+---
+# Domain Playbook: TTRPG Campaigns and LiveOps
+
+*Covers: Session Zero safety/boundaries, encounter action economy, non-linear clues, spotlight sharing, and seasonal LiveOps cadence.*
+
+## Map
+- **Session Zero & Safety Tools**: Verify tone alignment, scheduling cadence, lines/veils, X-card/pause protocol, and absent-player handling.
+- **Scenario & Clue Topology**: Trace investigation/plot nodes via the Three-Clue Rule (every critical bottleneck has >= 3 independent discovery paths).
+- **Encounter & Action Economy**: Map monster/hazard count vs party actions/turn, rest/attrition pacing, and non-combat win/retreat conditions.
+- **Spotlight & Agency Balance**: Audit combat vs social vs exploration share across classes/builds so no character sits passive for an hour.
+- **LiveOps / West Marches / Season Cadence**: For ongoing multi-table or live campaigns, track faction clocks, canonical state log, and catch-up onboarding for new/returning players.
+
+## Simulate
+- **Action Economy Ratio Check**: Compare party actions/round vs enemy actions/round; a lone "boss" with 1 turn vs 5 PCs dies in 1.5 rounds unless given legendary actions/lair hazards/minions (`ratio >= 0.7:1`).
+- **Single-Roll Bottleneck Audit**: Walk scenario assuming party fails every Perception/Persuasion roll; verify progress stalls only in cost/time/complication ("fail forward"), never a dead-end campaign lock.
+- **Session Clock Pacing Math**: In a 180-min session (minus 20m recap/breaks = 160m play), budget 1-2 major scenes + 1 tactical encounter (`<= 60m`); flag 6-room dungeon crawls scheduled into a 3-hour slot.
+- **Absent-Player / TPK Continuity Plan**: Simulate 2 players cancelling 2 hours before session or a Total Party Kill; verify flexible hook/backup roster keeps campaign alive cleanly.
+- **New-Player Power Gap Check (LiveOps)**: If a Level 1 joiner enters a Level 7 guild/season, verify bounded accuracy, sidekick scaling, or tiered brackets prevent instant one-shot irrelevance.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|---|---|---|
+| Single-clue investigation gate | Crucial plot door opens only on DC 18 Investigation check | Party rolls 7; entire 3-hour session grinds to awkward halt |
+| Solo boss vs 5-player nova | Single high-HP boss with 1 initiative turn | Crowd-controlled or burst-downed before acting twice |
+| Pre-scripted "must-win" railroading | Players bypass villain via clever spell; GM forces scripted capture | Destroys player agency and trust in world consistency |
+| Unbounded attrition mismatch | 1 combat/day lets long-rest casters dump max slots every fight | Casters overshadow martial characters by 3x output |
+| LiveOps FOMO / burnout spiral | Weekly mandatory story events punish anyone missing 1 session | Core players burn out; returning players feel lost and quit |
+| Unaligned table tone/boundaries | Grimdark betrayal or horror sprung on lighthearted table | Player discomfort/conflict forces sudden campaign collapse |
+
+## Edge Cases
+- **Split-party spotlight starvation**: Rogue scouts ahead for 45 real-time minutes while 4 other players watch silently.
+- **Save-or-suck paralysis lock**: Player fails one Wisdom save at round 1 and sits out an entire 90-minute boss combat doing nothing.
+- **LiveOps economy / magic-item inflation**: West Marches servers handing out unrestricted gold/artifacts break lower-tier tables within 2 months.
+- **Scheduling death spiral**: Waiting for 100% of 6 adults to be free cancels 4 sessions in a row; set minimum quorum rule (e.g., play if `>= N-1` attend).
+
+## Personas
+- **Dice-Cursed Investigator**: Fails every skill check in Act 1 to test whether fail-forward clues keep the mystery moving.
+- **5-Turn Alpha-Strike Party**: Dumps every daily cooldown on round 1 to expose solo-boss action economy collapse.
+- **Creative Rule-Bender**: Uses utility spells (`Fly`, `Teleport`, `Speak with Dead`) to bypass linear dungeon walls.
+- **Biweekly Busy Adult**: Misses every third session and needs a 3-minute recap + graceful drop-in hook without losing loot/XP parity.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- *No promoted rules yet.*
