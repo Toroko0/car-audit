@@ -1,0 +1,49 @@
+---
+id: knowledge-and-communication/education-and-academia/thesis-and-dissertation-plans
+pillar: knowledge-and-communication
+subdomain: education-and-academia
+tags: [thesis, dissertation, phd, research-plan, milestones]
+---
+# Domain Playbook: Thesis and Dissertation Plans
+*Covers: Master's theses, PhD dissertation prospectuses, qualifying timelines, committee sign-off plans, and chapter execution schedules.*
+
+## Map
+- **Research Question & Contribution Claim**: Verify 1-3 crisp, falsifiable research questions and an explicit statement of what counts as a valid result (including null/negative outcomes).
+- **Chapter Architecture & Independence**: Map each chapter/paper (`Ch1 Intro/Lit -> Ch2..4 Studies -> Ch5 Synthesis`) with clear dependency links and publishable/defensible boundaries.
+- **External Gate & Dependency Graph**: Inventory IRB/ethics approval, equipment/compute queue, fieldwork access, co-author sign-offs, and graduate school formatting/defense filing deadlines.
+- **Advisor & Committee Cadence**: Define review SLA (`>= 2-3 weeks` per chapter draft), committee checkpoint dates, and conflict-resolution path if advisor/committee diverge.
+- **Scope Cut & Contingency Plan**: Pre-define a "Minimum Viable Dissertation" if Study 3 fails to recruit, hardware breaks, or funding ends early.
+
+## Simulate
+1. **Critical Path & Buffer Math**: Work backward from the hard Graduate School Submission Deadline (`T_final`):
+   - Subtract `-2 weeks` formatting/upload, `-2 weeks` post-defense revisions, `-3 weeks` committee reading window before defense, `-4 weeks` advisor final full-draft review = `11 weeks` (`~2.75 months`) of pure review/admin runway *after* drafting ends.
+   - Flag any schedule placing "finish analysis" within `< 10 weeks` of graduation.
+2. **Real Productive Writing Hours**: Audit weekly research vs. teaching/RA duties (`40h - 20h TA/RA - 5h admin = 15h thesis/week`). At `~150-250 polished words/hour` (including citations/figures), a `25,000-word` thesis requires `100-165` dedicated drafting hours (`7-11 weeks` full-focus, not `2 weeks`).
+3. **30% Slip & Data-Collection Delay Stress**: Simulate IRB taking `+6 weeks` or recruitment yielding `50%` expected rate. Verify critical path has parallelizable tasks (writing lit review/methods while awaiting IRB) rather than idle blocking.
+4. **Committee Divergence Simulation**: Check whether Committee Member A (methods purist) and Advisor (applied focus) have signed off on the *same* prospectus analysis plan before data collection starts.
+5. **Null-Result Resilience Check**: Ask: "If Hypothesis 1 shows `p = 0.42` or null effect, is the chapter still defensible?" Require pre-registered power check or mechanistic diagnostic value.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|---|---|---|
+| Backwards-Missing Deadline | Plan ends at "write Ch 4 in May, graduate May" | Misses mandatory 3-week committee reading & grad school filing gates |
+| Serial IRB / Data Bottleneck | Waits for IRB approval before drafting lit review/instruments | Wastes 2-3 months of calendar runway doing nothing |
+| Endless Literature Rabbit Hole | Reads 300 papers for 9 months without writing 1 page | Analysis paralysis; zero testable draft until panic sets in |
+| Unaligned Committee Scope | Member introduces brand-new study demand at defense | Forces unexpected extra semester of data collection |
+| Single-Point Data Fragility | Entire thesis hinges on 1 partner org or fragile dataset | Partner pulls out; no MVD fallback exists |
+| Overstuffed "Magnum Opus" | Plans 5 studies for a 2-year degree | Burns out mid-way; leaves ABD (All But Dissertation) |
+
+## Edge Cases
+- **Advisor Sabbatical / Departure**: Primary advisor goes on leave or changes institutions mid-dissertation without documented co-chair continuity.
+- **Three-Paper Stapler Format vs. Monograph**: Co-authored published papers lack a unifying theoretical synthesis chapter or explicit author-contribution statement required by university rules.
+- **Software/Data Archival & Reproducibility**: Code runs only on lab workstation without environment lockfile; defense committee or journal asks for replication package months later.
+- **Funding Cliff / Visa Expiry**: Stipend or visa expires at Month 48; schedule lacks an earlier defense gate at Month 44 to absorb revisions.
+
+## Personas
+- **Skeptical External Examiner**: Reads the thesis cold looking for weak causal claims, underpowered samples, and overclaimed novelty.
+- **Overbooked Advisor**: Needs clean 2-page milestone briefs and concrete questions; takes 3+ weeks to return long drafts.
+- **Graduate School Compliance Clerk**: Rejects final submission over margin rules, IRB letter dates, or missing committee signature forms.
+- **Exhausted ABD Candidate (Year 5)**: Needs a ruthless minimum-viable scope cut to ship and graduate rather than chase perfection.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
