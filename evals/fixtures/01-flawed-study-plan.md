@@ -1,3 +1,9 @@
+---
+expected_pillar: knowledge-and-communication
+expected_leaf: knowledge-and-communication/learning-and-habits/exam-and-certification-prep.md
+expected_blocker: true
+expected_categories: [time-budget, active-recall, mock-alignment, slip-recovery]
+---
 # 30-Day Certification Study Plan (Eval Fixture — Flawed)
 
 - **Goal:** Pass the certification exam (pass mark 70%) on Day 30.

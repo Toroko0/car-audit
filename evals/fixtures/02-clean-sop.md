@@ -1,3 +1,9 @@
+---
+expected_pillar: operations-and-logistics
+expected_leaf: operations-and-logistics/workflows-and-processes/sops-and-approval-chains.md
+expected_blocker: false
+expected_categories: [ownership-and-handoffs, verification-gates, rollback-safety, post-incident-review]
+---
 # Production Hotfix Deployment SOP (Eval Fixture — Clean Baseline)
 
 - **Trigger:** Confirmed P0/P1 production incident logged in the incident channel with an assigned Incident Commander (IC).

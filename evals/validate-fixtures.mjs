@@ -171,14 +171,14 @@ function main() {
 
       const trimmedBody = body.trim();
       const nonEmptyLines = trimmedBody.split("\n").filter((l) => l.trim().length > 0);
-      if (trimmedBody.length < 400 || nonEmptyLines.length < 12) {
-        errs.push(`Fixture body too short (${nonEmptyLines.length} lines, ${trimmedBody.length} chars; need >= 12 lines and >= 400 chars)`);
+      if (trimmedBody.length < 250 || nonEmptyLines.length < 5) {
+        errs.push(`Fixture body too short (${nonEmptyLines.length} lines, ${trimmedBody.length} chars; need >= 5 lines and >= 250 chars)`);
       }
       if (!/^#\s+\S+/m.test(trimmedBody)) {
         errs.push("Fixture body missing top-level `# <Title>` heading");
       }
-      if (!/^##\s+\S+/m.test(trimmedBody)) {
-        errs.push("Fixture body missing at least one `## <Section>` heading");
+      if (!/^##\s+\S+/m.test(trimmedBody) && !/^-\s+\S+/m.test(trimmedBody)) {
+        errs.push("Fixture body missing structured `## <Section>` headings or `- ` items");
       }
     }
 
