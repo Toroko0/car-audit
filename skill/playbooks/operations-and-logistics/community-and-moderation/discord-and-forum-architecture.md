@@ -1,0 +1,53 @@
+---
+id: operations-and-logistics/community-and-moderation/discord-and-forum-architecture
+pillar: operations-and-logistics
+subdomain: community-and-moderation
+tags: [discord, forums, community, permissions, onboarding]
+---
+# Domain Playbook: Discord and Forum Architecture
+
+*Covers: Discord/Slack/Discourse server design, channel taxonomy, role-based permissions, onboarding verification, and searchability.*
+
+## Map
+- **Channel & Category Discipline:** Verify total visible channels stay `<= 15–20` for new members so active conversations concentrate rather than dying in 50 ghost channels.
+- **Synchronous Chat vs. Indexed Forum Split:** Confirm real-time banter stays in chat while troubleshooting, Q&A, and bug threads use Forum channels or Discourse so answers remain Google/search-indexable.
+- **Least-Privilege Role & Bot Matrix:** Audit `@everyone`, `@Helper`, `@Moderator`, and third-party bot permissions—no non-admin role or utility bot should hold `Administrator`, `Mention Everyone`, or `Manage Server`.
+- **Onboarding & Anti-Spam Friction Balance:** Check the first-60-second join funnel (`Landing -> Rules/Verify -> First Post`) so bots are slowed down without trapping legitimate newcomers in broken CAPTCHA loops.
+- **Archival & Channel Sunset Rules:** Define explicit monthly message-volume thresholds (`< 10 messages / 60 days`) that trigger channel merge or read-only archive.
+
+## Simulate
+- **New-Member 60-Second Join Walkthrough:** Join with a brand-new unprivileged test account: count clicks/seconds to read rules, pass verification, find `#help`, and ask one question. Flag if > 3 confusing gates or if welcome DMs get blocked by Discord privacy defaults.
+- **Permission Privilege-Escalation Check:** Inspect `@everyone` and every bot role for `@here`/`@everyone` ping ability, webhook creation, thread creation in announcement channels, and invite-link spam rights.
+- **10x Join Surge Simulation:** Simulate 500 legitimate newcomers + 50 spam bots joining in 10 minutes after a Product Hunt or release post: verify AutoMod keyword blocks, slow-mode triggers, and newcomer onboarding don't rate-limit real users.
+- **Knowledge Retrieval Test:** Search the platform for 3 common errors solved last month: verify whether solutions live in searchable Forum/Discourse threads with "Solved" tags or are buried inside 10,000 lines of `#general` chat scrollback.
+- **Bot Outage Fallback:** Turn off the primary welcome/verification bot for 2 hours: verify manual mod override or native platform onboarding still lets real users verify and read docs.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| Premature 45-channel sprawl | Dedicated channel created for every minor topic | 38 dead channels make an active 500-person community feel deserted |
+| Support trapped in live chat | Users ask complex debugging questions in `#general` | Same 5 questions re-asked daily; Google search finds zero answers |
+| Over-privileged helper bots | Random leveling/music bot granted `Administrator` | Compromised bot token raids server, deletes channels, and bans members |
+| `@everyone` / `@here` unblocked | Role hierarchy error leaves mass-ping enabled for newbies | Troll wakes 8,000 members at 03:00 with phishing spam link |
+| Broken verification gate | DM-only verification bot used by default | 40% of newcomers have "Allow DMs from server members" off and get stuck |
+| Zero archival hygiene | Old seasonal/beta channels accumulate indefinitely | Newcomers post questions in retired channels nobody monitors |
+| Role-color & ping clutter | 25 overlapping pingable vanity roles | Notification fatigue causes members to mute the entire server permanently |
+
+## Edge Cases
+- **Discord webhook hijack:** Stale webhook URL in an abandoned channel left active and later abused by an external leak.
+- **Screen-reader / emoji-spam barrier:** Channel names built with Unicode stylized fonts (`#📢・𝗮𝗻𝗻𝗼𝘂𝗻𝗰𝗲𝗺𝗲𝗻𝘁𝘀`) become unreadable gibberish to screen readers and un-typable in search.
+- **Private mod-log channel exposure:** Misconfigured category sync accidentally inherits `@everyone: Read History` onto `#mod-logs` or `#ban-appeals`.
+- **DM-scam impersonation loop:** Newcomers post questions in public `#support` and immediately get DM'd by fake "Admin Support" scammers offering wallet/account sync links.
+- **Forum tag sprawl:** 30 overlapping tags in a Help Forum cause posters to pick random tags, breaking maintainer triage filters.
+
+## Personas
+- **First-Time Newcomer (With DMs Disabled):** Joins for one urgent bug question; exposes confusing verification flows, dead channels, and missing search pointers.
+- **Compromised Third-Party Bot / Rogue Mod:** Attempts channel deletion, `@everyone` ping, or mass ban; tests least-privilege role scoping.
+- **Screen-Reader / Low-Vision Member:** Navigates channels via keyboard and voice-over; exposes decorative Unicode font names and unlabeled image-only rules.
+- **Returning Problem-Solver:** Searches for an answer resolved 4 months ago; tests Forum/Discourse indexing vs. ephemeral chat scrollback.
+- **Overloaded Volunteer Moderator:** Triages 80 threads/day; tests pinned templates, solved-tag automation, and clean private `#mod-logs`.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Never require open DMs for newcomer verification; use native platform onboarding or an in-channel ephemeral button, and strip `Administrator` from all non-core bots.
+- Route all troubleshooting and Q&A into indexed Forum/Discourse threads rather than linear chat so solutions stay searchable and reusable.
