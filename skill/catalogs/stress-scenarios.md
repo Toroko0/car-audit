@@ -1,0 +1,104 @@
+# Stress-Test Scenario Catalog
+
+Load in the Audit Mode batch for **Step 2c**. Select **4–6 scenarios (Small subjects)** or **8–15 scenarios (Medium/Large subjects)** that directly attack the subject's riskiest components. Running irrelevant scenarios is padding; running too few misses whole classes of failure.
+
+---
+
+## 1. Scenario Selection Rules
+
+1. Identify the subject's **riskiest components** (highest dependencies, biggest assumptions, highest stakes).
+2. Aim at least one scenario below directly at each risky component.
+3. Always include at least:
+   - **1 worst-case** scenario
+   - **1 competent-person misread** scenario
+   - **1 interruption / handoff** scenario
+   - **1 repetition-over-time** scenario
+4. Prefer *plausible* over *exotic*—a weekly failure beats a once-a-decade failure unless the rare event is catastrophic.
+5. Log executed scenarios using the telemetry template in `modes/audit-pipeline.md` (Step 2e), and summarize tested scenarios (including meaningful `pass` results) in Section 0 so coverage is verifiable.
+
+---
+
+## 2. Scenario Library (11 Dimensions)
+
+### 2.1 State
+- **Empty / zero state:** first run, no data, no history, no users.
+- **Cold start vs. warm state:** Day 1 vs. months of accumulated clutter.
+- **Full / maximum capacity:** storage full, slots maxed, budget exhausted.
+- **Stale state:** previously valid info that has aged out.
+- **Corrupt / inconsistent state:** two parts disagree on ground truth.
+
+### 2.2 Inputs
+- **Extreme values:** zero, negative, huge, tiny, ultra-long, empty.
+- **Malformed / unexpected:** wrong type, missing/extra fields, special characters, RTL/non-ASCII scripts, mismatched units.
+- **Ambiguous input:** fits two categories simultaneously.
+- **Contradictory input:** two inputs that cannot both hold.
+- **Missing or late input:** required piece never arrives or arrives after the dependent step.
+
+### 2.3 Resources
+- **Time scarcity:** half the time; deadline pulled forward.
+- **Budget scarcity:** 30% cut or 2x cost spike.
+- **Attention / energy scarcity:** tired, distracted, multitasking operator.
+- **Tool / person scarcity:** critical tool, file, or person unavailable.
+- **Abundance:** 2x resources arrive—can it absorb them without breaking?
+
+### 2.4 Humans (Error & Misinterpretation)
+- **Honest mistake:** typo, wrong click, skipped line, misremembered value.
+- **Misreading:** a competent person adopts a plausible alternate reading (write down that reading).
+- **Skipped step:** omitted silently—does anything catch it?
+- **Out-of-order execution:** steps done out of sequence.
+- **Shortcutting:** the lazy path—is it safe and still effective?
+- **Gaming (Goodhart's law):** optimizing the tracked metric at the expense of the real goal.
+- **Adversarial / malicious actor:** intentionally exploits loopholes or abuses privileges.
+- **Cold handoff:** a stranger takes over mid-flight with zero context.
+
+### 2.5 Sequence & Control Flow
+- **Reorder:** valid steps run in a different order.
+- **Skip:** optional (or implicitly required) step omitted.
+- **Repeat:** step executed twice—idempotent or double-applied?
+- **Interrupt:** stop mid-way; resume a day or week later.
+- **Reverse / undo:** roll back a completed step after dependents built on it.
+- **Concurrency:** two actors act on the same item simultaneously.
+- **Unbounded loop:** retry or rework loop with no exit cap.
+
+### 2.6 Time
+- **Day 1 vs. Week 4 vs. Month 12:** novelty fade, fatigue, drift.
+- **Compounding:** small errors or gains amplifying over cycles.
+- **Decay:** forgotten knowledge, stale docs, worn gear.
+- **Calendar quirks:** weekends, holidays, month/quarter/year ends, DST, leap years, seasons.
+- **Deadline compression:** same scope in half the calendar window.
+
+### 2.7 Scale
+- **10x / 100x volume:** what breaks first?
+- **0.1x volume:** does overhead crush small-scale value?
+- **Complexity growth:** adding one more user type, region, category, or exception.
+- **Stakes growth:** cost of error rises 100x.
+
+### 2.8 Environment & Context
+- **Adverse conditions:** noise, glare, poor connectivity, tiny screen, low battery, rain, crowds.
+- **Cross-context shift:** different country, language, culture, regulation, platform, or device.
+- **Audience shift:** novice, expert, older adult, accessibility needs, non-native speaker.
+- **External rule change:** platform, partner, law, or vendor changes behavior.
+
+### 2.9 Dependencies
+- **Upstream failure:** required input arrives late, wrong, or missing.
+- **Single point of failure:** losing the one person, tool, file, or rule everything depends on.
+- **Third-party change:** external service changes pricing, API, or terms.
+- **Hidden dependency:** relies on an unstated default, habit, or tribal knowledge.
+
+### 2.10 Rule Interactions
+- **Conflicting rules:** two rules collide with no stated precedence.
+- **Simultaneous triggers:** two conditions fire at once.
+- **Boundary thresholds:** exact limit values (0 remaining, tie scores, exact cutoff).
+- **Feature interaction:** two sensible parts combine into a broken outcome.
+
+### 2.11 Recovery & Exit
+- **Failure recovery:** path and time required to restore a good state.
+- **Detection latency:** how anyone discovers a failure—and how long it stays invisible.
+- **Graceful degradation:** partial failure isolates cleanly vs. collapses the whole system.
+- **Exit & migration:** how to stop, export, hand off, or leave cleanly.
+
+---
+
+## 3. Learned Cross-Domain Scenarios
+
+*(Populated via `modes/retro-mode.md` when a recurring cross-domain failure scenario graduates from `evolution/candidate-rules.md`.)*

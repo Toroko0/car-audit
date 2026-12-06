@@ -1,0 +1,30 @@
+{
+  "name": "car-audit",
+  "version": "2.1.0",
+  "description": "Simulation-first, folder-as-agents C.A.R. (Change, Add, Remove) audit skill installer and linter",
+  "type": "module",
+  "bin": {
+    "car-audit": "./bin/car-audit.js"
+  },
+  "files": [
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "lint": "node ./bin/car-audit.js lint",
+    "status": "node ./bin/car-audit.js status"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "car-audit",
+    "architecture-review",
+    "stress-testing",
+    "claude-code",
+    "gemini",
+    "cursor"
+  ],
+  "license": "MIT"
+}
