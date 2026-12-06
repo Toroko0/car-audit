@@ -1,0 +1,56 @@
+---
+id: physical-world/spaces-and-interiors/storage-and-declutter-systems
+pillar: physical-world
+subdomain: spaces-and-interiors
+tags: [storage, decluttering, shelving, pantry, home-organization]
+---
+
+# Domain Playbook: Storage & Declutter Systems
+
+*Covers: Point-of-use storage zoning, shelf depth and load ratings, vertical reach ergonomics, container standardization, seasonal rotation, and daily reset friction.*
+
+## Map
+- **Frequency & Reach Tiers**:
+  - *Prime Zone* (shoulder-to-hip, `75–145 cm`): daily-use items.
+  - *Secondary Zone* (knee-to-ankle & overhead `145–190 cm`): weekly items.
+  - *Archive Zone* (`> 190 cm` or deep closets/attic): seasonal/annual gear.
+- **Point-of-Use Proximity**: Distance in steps from storage bin to usage site (e.g., vacuum near center of floorplan, wrapping/tools near entry/utility).
+- **Structural Container Specs**: Shelf span, bracket stud anchoring, load per linear meter (`kg/m`), clear bin depth vs interior shelf depth, and vertical headroom.
+- **Intake & Exit Valves**: Donation/sell staging bin, recycling buffer, and "one-in-one-out" capacity cap per category.
+
+## Simulate
+1. **Hands-Full & 10-Second Put-Away Test**:
+   - Pick the 5 messiest daily items (shoes, coats, keys, mail, cookware). Count actions required to put each away: `open door + pull bin + unstack lid + insert + close`. Any item needing `> 2 actions` or two hands when arriving full-handed will end up on the counter/floor.
+2. **Shelf Sag & Anchor Load Math**:
+   - Particleboard `18 mm` spans `> 75 cm` under books/cast iron (`~25–35 kg/m`) will bow visibly within 6 months. Check `span <= 60 cm` for 18 mm MDF/particleboard or `<= 80 cm` for 19 mm plywood/solid wood, and verify drywall toggle vs stud lag (`>= 2 studs` per upright rail).
+3. **Depth-to-Visibility Ratio**:
+   - Shelves deeper than `35–40 cm` for small goods (pantry cans, toiletries, cables) create a hidden back row that expires or gets double-bought. Verify either pull-out drawers/turntables or `<= 30 cm` stepped risers.
+4. **Reset Effort & 80% Fill Rule**:
+   - Calculate total item volume vs bin volume. A system filled to `100%` on Day 1 has zero buffer for new groceries/laundry and collapses within 2 weeks. Target `<= 80%` fill capacity with a dedicated `20%` expansion/staging buffer.
+
+## Typical Failures
+| Anti-Pattern | Symptom / Trigger | Failure Mode |
+| :--- | :--- | :--- |
+| **Buying bins before purging/measuring** | Aesthetic containers ordered on impulse | Bins overhang shelf lip by 3 cm or waste 30% width; unused items stay boxed forever |
+| **Deep un-divided shelves (>45 cm)** | Closet or pantry stocked front-to-back | Back 50% becomes invisible graveyard; food expires and duplicate tools get purchased |
+| **Heavy items stored above eye level** | Dutch ovens or luggage on 200 cm shelf | Wrist/shoulder strain and drop injury risk when retrieving one-handed |
+| **Lidded stacked bins for daily gear** | 3-high opaque totes for shoes or cables | Unstacking friction kills compliance; items pile permanently on top of the stack |
+| **Drywall plastic anchors on heavy racks** | Closet rod or pantry rack loaded >30 kg | Anchors pull out of gypsum board, collapsing the entire wardrobe/pantry wall |
+| **Zero donation/exit staging zone** | Outgrown clothes or broken gear linger | Clutter recirculates into active drawers or forms permanent hallway piles |
+| **Unlabeled opaque storage** | Identical closed boxes across garage/attic | Every retrieval requires opening 4–6 boxes; user re-buys items instead of searching |
+
+## Edge Cases
+- **Humidity & Thermal Zones (Attic / Unconditioned Basement / Garage)**: Cardboard wicks moisture and attracts silverfish/mold; batteries, adhesives, and photos degrade above `30°C` or `>60% RH`. Require gasketed PP totes + desiccants or climate-zone reassignment.
+- **Top-Heavy Freestanding Shelving Without Anti-Tip Strap**: Tall bookcases (`> 120 cm`) tip forward when bottom drawers open or toddlers/pets climb; must anchor into studs.
+- **Oversized Odd-Geometry Gear**: Bicycles, strollers, skis, and vacuum cleaners break rectangular shelf math and need dedicated vertical wall hooks or floor bays (`>= 45 × 120 cm`).
+- **Shared Household Naming Mismatch**: One partner's "misc tech" is another's "desk supplies"; require plain-English category labels visible at standing eye level.
+
+## Personas
+- **Busy Family of Four**: Needs open-top drop bins at kid height (`50–90 cm`), zero-lid shoe cubbies, and visible labels/icons so kids can reset independently.
+- **ADHD / Visual-Memory Organizer**: "Out of sight = out of existence"; requires clear bins, open hooks, shallow single-layer trays, and sub-10-second put-away paths.
+- **Collector / Hobbyist**: Needs modular uniform totes, inventory tags, moisture/UV protection, and a hard physical shelf-boundary cap (`"container concept"`).
+- **Renter Avoiding Wall Holes**: Needs tension-pole systems, freestanding heavy-base steel racks, and over-door hangers with felt pads to protect paint and trim.
+
+## Learned Edge Cases
+*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- Always leave the lowest 15 cm of closet/pantry floor clear or on rolling casters so vacuuming and spill cleanup do not require unloading bottom bins.
