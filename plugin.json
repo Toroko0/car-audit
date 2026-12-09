@@ -1,0 +1,10 @@
+{
+  "name": "car-audit",
+  "version": "3.0.0",
+  "description": "Adversarial pre-execution auditing, stress-testing, and plan refinement across software, AI, business, operations, knowledge, creative work, health, and physical systems.",
+  "skills": [
+    "skill"
+  ],
+  "repository": "https://github.com/Toroko0/car-audit",
+  "license": "MIT"
+}

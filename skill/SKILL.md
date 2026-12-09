@@ -17,11 +17,14 @@ Adversarial pre-execution audit engine. Stress-test artifacts before executionâ€
 
 ## Mode Router
 
-| User Intent / Trigger | Load Mode File |
-| :--- | :--- |
-| Audit, review, critique, stress-test, or red-team an artifact | `modes/audit-pipeline.md` + `core/report-spec.md` |
-| Apply approved fix IDs (e.g. `C1, A2, R1`, `apply all`) | `modes/apply-mode.md` |
-| Learn from a miss, rule promotion, or `contribute` upstream | `modes/retro-mode.md` + `evolution/promotion-policy.md` |
+| User Intent / Trigger | Load Mode File | NOT This |
+| :--- | :--- | :--- |
+| Audit, review, critique, stress-test, or red-team an artifact | `modes/audit-pipeline.md` + `core/report-spec.md` | `modes/apply-mode.md` |
+| Apply approved fix IDs (e.g. `C1, A2, R1`, `apply all`) | `modes/apply-mode.md` | `modes/audit-pipeline.md` |
+| Learn from a miss, rule promotion, or `contribute` upstream | `modes/retro-mode.md` + `evolution/promotion-policy.md` | `modes/audit-pipeline.md` |
+
+- **Tie-breakers:** Specificity wins (exact mode trigger overrides generic review); if ambiguous, ask one clarifying question rather than guessing.
+- **Shared Context Protocol:** (1) Reference prior findings instead of re-auditing unchanged sections; (2) Don't re-discover repo structure already mapped in-session; (3) Extract context from user-supplied files to skip redundant questions.
 
 ## Macro-Pillar Playbook Router (7 Pillars + Fallback)
 
