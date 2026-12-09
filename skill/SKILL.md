@@ -44,6 +44,6 @@ Select 1–2 Macro-Pillars below, traverse `_index.md` routers (or `tree.json`) 
 
 No local clone or install is required to run an audit against the full atlas:
 
-- **1-Hop Fast Lookup (`tree.json`):** Fetch `https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json` (via `web_fetch`, `curl`, `gh api`, or GitHub MCP `get_file_contents` on `Toroko0/car-audit`) to search all pillars, subdomains, tags, and leaf paths in one request, then fetch only the 1–2 matching leaf URLs under `https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/<leaf.path>`.
-- **Multi-Hop Router Traversal:** When `tree.json` is not used, fetch `https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/<pillar>/_index.md` -> subdomain `_index.md` -> target leaf `.md` (or fall back to `playbooks/_first-principles-fallback.md`).
+- **1-Hop Fast Lookup (`tree.json`):** Fetch `https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json` (via `web_fetch`, `curl`, `gh api`, or GitHub MCP `get_file_contents` on `Toroko0/car-audit`) to search all pillars, subdomains, tags, and leaf paths in one request, then fetch only the 1–2 matching leaf URLs under `https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/{leaf.path}`.
+- **Multi-Hop Router Traversal:** When `tree.json` is not used, fetch `https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/{pillar}/_index.md` -> subdomain `_index.md` -> target leaf `.md` (or fall back to `playbooks/_first-principles-fallback.md`).
 - **Upstream Contributions:** If the audit discovers a reusable edge case or Topic Gap, wait for the user to reply `contribute`, then follow `modes/retro-mode.md` (scrubbed privacy gate + 3 remote GitHub channels).
