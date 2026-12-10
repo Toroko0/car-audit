@@ -48,3 +48,4 @@ tags: [secrets, iam, supply-chain, sbom, least-privilege]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Staging and inbox files bypass the scrub gate**: Trigger: a candidate/inbox file records source context with a real client, project, or app name; Failure: the identifier is committed and persists in git history because scrub gates inspect only PR drafts; Fix: record neutral domain classes and extend the scrub gate to all committed staging files.

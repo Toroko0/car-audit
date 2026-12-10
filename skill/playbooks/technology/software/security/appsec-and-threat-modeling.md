@@ -35,6 +35,12 @@ tags: [appsec, threat-modeling, owasp, ssrf, injection]
 - **DNS Rebinding Attacks**: Attacker DNS responds with public IP initially, then returns `127.0.0.1` on second lookup. Prevent by pinning resolved IP to socket connection.
 - **Proof Oracle Verification Gap**: Unverified hypotheses reported as critical bugs inflate false positives. Always validate via reproducible test cases or code AST proofs.
 
+## Personas
+- **Cloud-Metadata SSRF Hunter**: Tests redirects, IPv6-mapped IPv4, decimal IPs, and DNS rebinding against every URL preview/webhook field.
+- **Mass-Assignment Prober**: Injects `role`, `tenant_id`, `credits`, and `__proto__` into every `POST`/`PATCH` JSON body.
+- **Polyglot File Uploader**: Uploads malicious SVGs, zip bombs, and `../../` filenames to avatar/import endpoints.
+- **ReDoS & Timing Attacker**: Sends pathological regex strings and measures millisecond differences on auth/reset checks.
+
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 

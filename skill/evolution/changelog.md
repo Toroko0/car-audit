@@ -4,7 +4,7 @@ Promotions since last compaction: 0 / 5
 
 ## v3.0.0 (2026-12-06) — Universal Life & Systems Atlas
 
-- **7-Pillar Universal Atlas:** Replaced the 11 flat playbooks with a hierarchical 7-pillar, 30-subdomain, 43-router (`_index.md`), 223-leaf-playbook atlas (`technology`, `business-and-finance`, `operations-and-logistics`, `knowledge-and-communication`, `creative-and-media`, `health-and-lifestyle`, `physical-world`) plus `playbooks/_first-principles-fallback.md`.
+- **7-Pillar Universal Atlas:** Replaced the 11 flat playbooks with a hierarchical 7-pillar, 30-subdomain, 43-router (`_index.md`), 224-leaf-playbook atlas (`technology`, `business-and-finance`, `operations-and-logistics`, `knowledge-and-communication`, `creative-and-media`, `health-and-lifestyle`, `physical-world`) plus `playbooks/_first-principles-fallback.md`.
 - **Deep-Dive Leaf & Router Standards:** Standardized YAML frontmatter (`id`, `pillar`, `subdomain`, `tags`), 6 mandatory H2 sections (`Map`, `Simulate`, `Typical Failures`, `Edge Cases`, `Personas`, `Learned Edge Cases`), `<= 180` lines per leaf, `<= 60` lines per `_index.md`, and updated core caps (`SKILL.md <= 95`).
 - **Machine Index & Zero-Dependency CLI v3.0:** Added deterministic `skill/tree.json` and root `llms.txt` generation (`car-audit index` / `index --check`), `search`, `tree`, `status`, recursive `lint` (orphan `_index.md` check, URL allowlist, secret scanner), and selective `--pillars` installs/updates.
 - **GitHub-Direct Contribution Loop:** Added `"contribute"` invitation in `core/report-spec.md`, Topic-Gap scaffolding (`S-A`), Mandatory Privacy & Secret Scrubbing Gate, and 3 Remote GitHub Submission Channels in `modes/retro-mode.md`.
