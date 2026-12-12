@@ -62,3 +62,4 @@ file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.py", "build.gradle.kts"
 
 * **[Dynamic Wheel SHA-256 Bypass]**: Extracting downloaded Python wheels directly without verifying `expectedSha256` digest against PyPI release metadata allows execution of modified archives -> Enforce SHA-256 check before unzipping.
 * **[Non-Atomic Active Version Flag]**: Writing `active_version.txt` before verifying extracted script integrity corrupts engine state on network drop -> Write version flag only after hash verification and directory extraction complete.
+* **[`PendingIntent.FLAG_MUTABLE` Implicit Intent Crash (Android 14+)]**: Creating a mutable `PendingIntent` with an implicit `Intent` on `targetSdk >= 34` throws `SecurityException` and risks intent hijacking -> Default to `FLAG_IMMUTABLE`, and use `FLAG_MUTABLE` only with explicit intents when mutation is required.
