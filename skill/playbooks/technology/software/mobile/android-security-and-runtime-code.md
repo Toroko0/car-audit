@@ -62,3 +62,4 @@ file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.py", "build.gradle.kts"
 
 * **[Dynamic Wheel SHA-256 Bypass]**: Extracting downloaded Python wheels directly without verifying `expectedSha256` digest against PyPI release metadata allows execution of modified archives -> Enforce SHA-256 check before unzipping.
 * **[Non-Atomic Active Version Flag]**: Writing `active_version.txt` before verifying extracted script integrity corrupts engine state on network drop -> Write version flag only after hash verification and directory extraction complete.
+* **[WebView `setAllowFileAccess(true)` + JS on Untrusted Content]**: Enabling `setJavaScriptEnabled(true)` alongside `setAllowFileAccess(true)` when rendering external Markdown/HTML allows untrusted scripts to probe local files or JS bridges -> Set `setAllowFileAccess(false)`, use `WebViewAssetLoader` for local assets, and sanitize untrusted HTML.
