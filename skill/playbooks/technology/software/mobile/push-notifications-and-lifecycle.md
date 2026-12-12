@@ -59,3 +59,4 @@ file_types: ["*.kt", "*.java", "*.swift", "*.dart", "*.ts", "AndroidManifest.xml
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Android 15 `dataSync` foreground service 6-hour timeout crash**: Declaring `foregroundServiceType="dataSync"` on `targetSdk >= 35` without overriding `Service.onTimeout()` throws `ForegroundServiceDidNotStopInTimeException` after 6 hours in 24h; override `onTimeout()` to call `stopSelf()` immediately and migrate long transfers to `WorkManager`.
