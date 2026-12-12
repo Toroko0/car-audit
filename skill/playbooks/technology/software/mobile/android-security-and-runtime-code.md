@@ -62,3 +62,5 @@ file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.py", "build.gradle.kts"
 
 * **[Dynamic Wheel SHA-256 Bypass]**: Extracting downloaded Python wheels directly without verifying `expectedSha256` digest against PyPI release metadata allows execution of modified archives -> Enforce SHA-256 check before unzipping.
 * **[Non-Atomic Active Version Flag]**: Writing `active_version.txt` before verifying extracted script integrity corrupts engine state on network drop -> Write version flag only after hash verification and directory extraction complete.
+* **[Biometric Keystore `InvalidKeyException` OEM Quirk]**: Catching only `KeyPermanentlyInvalidatedException` when initializing a biometric `Cipher` crashes on OEM devices that throw a plain `InvalidKeyException` -> Catch `InvalidKeyException` as well and prompt re-authentication/re-enrollment.
+* **[`FLAG_SECURE` Missing on `Dialog` Windows]**: Setting `WindowManager.LayoutParams.FLAG_SECURE` on an `Activity` does not protect `Dialog` windows, which use separate `Window` instances and leak sensitive content in screenshots -> Apply `FLAG_SECURE` explicitly on every sensitive `Dialog.getWindow()`.
