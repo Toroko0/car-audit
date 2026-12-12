@@ -59,3 +59,4 @@ file_types: ["*.kt", "*.java", "*.swift", "*.dart", "*.ts", "*.tsx", "*.sql"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **DataStore `CorruptionException` permanent lockout**: Unhandled `.preferences_pb` corruption on disk causes `DataStore` to throw `CorruptionException` on every launch; initialize `DataStore` with a `ReplaceFileCorruptionHandler` returning a clean default state.
