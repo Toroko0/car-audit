@@ -53,7 +53,7 @@ file_types: ["SKILL.md", "_index.md", "tree.json", "*.md"]
 - **Table-to-filesystem parity**: Confirm every `.md` file in a directory (except `_index.md`) has a corresponding row in its parent `_index.md` table and zero orphan/dead links exist.
 
 ## Verification Commands
-- `node cli/bin/car-audit.js index` — regenerates `skill/tree.json` and verifies frontmatter parsing across all leaves.
+- `node cli/bin/car-audit.js index --check` — verifies `skill/tree.json` and `llms.txt` parity and frontmatter parsing across all leaves without mutating files.
 - `node evals/validate-fixtures.mjs` — validates router schemas, mandatory headings, line caps, and fixture parity.
 - `rg -n "\\\\\\\\" skill/` — checks for accidental Windows path separators in markdown links or generated paths.
 
@@ -61,3 +61,7 @@ file_types: ["SKILL.md", "_index.md", "tree.json", "*.md"]
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Remote `web_fetch` URL-provenance blocks**: Chat agents whose `web_fetch` policy rejects URLs not returned by a prior search fail to fetch `tree.json`-derived leaf paths; instruct agents to run a `web_search` for the literal path first or include explicit leaf URLs in zero-install prompts.
 - **Zero-install vs. local-state mode mismatch**: Routing read-only zero-install chat sessions to local-mutation modes (`retro-mode.md` / `candidate-rules.md`) fails without a filesystem; explicitly gate local-evolution modes behind `car-audit init` and fall back to text-only contribution output.
+- **Fence-blind structural checks**: A required heading satisfied only inside a fenced code block passes `car-audit lint` and `validate-fixtures.mjs`, so a structurally broken playbook ships green while the same blind spot false-positives on fenced examples; strip fenced regions before heading and bullet counting.
+- **Verification commands that mutate the audited tree**: A leaf whose `## Verification Commands` names a generator (`car-audit index` rather than `index --check`) makes a read-only audit rewrite the target's tracked files and silently revert local edits; prescribe only non-mutating flags and treat any write-capable command as prohibited during an audit.
+- **Extension-glob routing fan-out**: When `file_types` use extension globs (`*.md`), one artifact type matches 100+ leaves, so "load every matching leaf" breaks the context budget while an alphabetical tie-break returns an unrelated leaf; rank by pattern specificity, cap the loaded set, and state one cardinality rule across the entry docs.
+- **Structural counters measuring the wrong unit**: When an enforcement counter counts list items and headings instead of the documented table rows, the hard cap it guards never fires and can false-positive on the other format; count the unit the target file actually uses and test both formats.
