@@ -59,3 +59,5 @@ file_types: ["*.kt", "*.java", "*.swift", "*.dart", "*.ts", "AndroidManifest.xml
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **FCM background `onMessageReceived` bypass**: Sending an FCM payload with a `notification` block while backgrounded/killed routes directly to the system tray and skips `onMessageReceived()`; use `data`-only payloads to guarantee callback execution.
+- **`PendingIntent` extra overwrite collision**: Reusing the same `requestCode` (e.g., `0`) across multiple notification `PendingIntent`s causes OS caching to overwrite extras; use unique `requestCode` values with `FLAG_IMMUTABLE | FLAG_UPDATE_CURRENT`.
