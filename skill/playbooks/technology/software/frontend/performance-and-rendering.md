@@ -60,3 +60,4 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.html", "*.css", "*.vue", "*.sv
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Widget `TransactionTooLargeException` binder crash**: Passing unscaled bitmaps into `RemoteViews` or Jetpack Glance exceeds the 1MB Binder limit and blanks/crashes the widget; downsample bitmaps to physical widget dimensions before attaching.

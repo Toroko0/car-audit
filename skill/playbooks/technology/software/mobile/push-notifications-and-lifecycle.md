@@ -59,3 +59,4 @@ file_types: ["*.kt", "*.java", "*.swift", "*.dart", "*.ts", "AndroidManifest.xml
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Exact alarm revocation `SecurityException`**: Calling `AlarmManager.setExact()` on API 31+ after the user revokes "Alarms & reminders" in Settings crashes with `SecurityException`; check `canScheduleExactAlarms()` first and degrade to `setWindow()` or prompt for access.

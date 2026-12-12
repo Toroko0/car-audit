@@ -62,3 +62,5 @@ file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.py", "build.gradle.kts"
 
 * **[Dynamic Wheel SHA-256 Bypass]**: Extracting downloaded Python wheels directly without verifying `expectedSha256` digest against PyPI release metadata allows execution of modified archives -> Enforce SHA-256 check before unzipping.
 * **[Non-Atomic Active Version Flag]**: Writing `active_version.txt` before verifying extracted script integrity corrupts engine state on network drop -> Write version flag only after hash verification and directory extraction complete.
+* **[`USE_EXACT_ALARM` Play Store Policy Rejection]**: Declaring `USE_EXACT_ALARM` for non-clock/non-calendar apps triggers automated Play Store rejection -> Use `SCHEDULE_EXACT_ALARM` with explicit user consent or `WorkManager`.
+* **[`FileProvider` ClipData URI Read Denial]**: Setting `FLAG_GRANT_READ_URI_PERMISSION` only on the root `ACTION_SEND` intent can fail to propagate to chooser targets -> Set `intent.clipData = ClipData.newRawUri("", uri)` alongside `FLAG_GRANT_READ_URI_PERMISSION`.
