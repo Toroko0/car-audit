@@ -60,3 +60,5 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.html", "*.css", "*.vue", "*.sv
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Hidden `ContentProvider` cold-start ANR**: 3rd-party SDKs auto-initializing via `ContentProvider.onCreate()` block the main thread before `Application.onCreate()`; disable auto-init with Jetpack App Startup (`tools:node="remove"`) and defer to background coroutines.
+- **`PdfRenderer` thread-safety crash**: Decoding PDF pages concurrently across multiple threads/coroutines with `PdfRenderer` causes native `SIGSEGV` memory corruption; serialize `openPage()`/`render()` calls on a single-thread dispatcher or `Mutex`.
