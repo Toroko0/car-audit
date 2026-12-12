@@ -59,3 +59,4 @@ file_types: ["*.kt", "*.java", "*.swift", "*.dart", "*.ts", "*.tsx", "*.sql"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Room + Paging 3 infinite invalidation loop**: Updating metadata columns (e.g., read status) on the same Room table backing a `PagingSource` triggers table-level invalidation and endless UI refresh loops; normalize high-frequency metadata into a separate table.

@@ -59,3 +59,4 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rb", "*.cs"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Credential Manager false-positive auth failure**: Catching `GetCredentialCancellationException` or `CreateCredentialCancellationException` in a generic `Exception` block flashes error dialogs on user dismissal; handle cancellation exceptions explicitly as no-ops before generic auth errors.
