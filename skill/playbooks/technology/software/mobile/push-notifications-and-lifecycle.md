@@ -59,3 +59,4 @@ file_types: ["*.kt", "*.java", "*.swift", "*.dart", "*.ts", "AndroidManifest.xml
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Notification channel immutability trap**: Modifying sound, vibration, or importance on an existing `NotificationChannel` in code is ignored by Android after creation; version channel IDs (e.g., `alerts_v2`) and delete the old channel.

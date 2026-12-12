@@ -60,3 +60,4 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.yaml",
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **OkHttp `Authenticator` infinite 401 loop**: Retrying token refresh when the refresh endpoint itself returns 401 causes an infinite retry loop; check `response.priorResponse?.code == 401` or the refresh URL and return `null` to force logout.
