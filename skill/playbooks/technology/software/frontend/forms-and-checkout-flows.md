@@ -59,3 +59,4 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Play Billing `PENDING` state ignored**: Handling only `PURCHASED` and `UNSPECIFIED_STATE` in `BillingClient` either grants unpaid items or drops delayed cash/bank purchases; persist `PENDING` state and grant entitlements only on verified async `PURCHASED` webhooks.

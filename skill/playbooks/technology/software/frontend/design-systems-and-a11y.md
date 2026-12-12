@@ -60,3 +60,4 @@ file_types: ["*.tsx", "*.jsx", "*.css", "*.scss", "*.vue", "*.svelte", "*.html"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Locale-dependent machine string corruption**: Calling `String.format()` without an explicit locale for JSON, SQL, or URLs injects regional decimal commas or Arabic numerals; always force `Locale.US` for machine-to-machine strings.
