@@ -1,0 +1,6 @@
+# Candidate: Coffee Roasting Chaff Collector Thermal Fire
+
+Target: playbooks/coffee-roasting-chaff-collector-fire.md
+Rule: Chaff collector cyclones must include continuous airflow pressure differential monitoring and spark suppression interlocks.
+Source Context: Industrial drum coffee roaster exhaust system collecting silver-skin chaff during second crack.
+Evidence: Airflow restriction in exhaust ducting caused chaff accumulation near heat exchanger, initiating thermal runaway fire in cyclone collector.
