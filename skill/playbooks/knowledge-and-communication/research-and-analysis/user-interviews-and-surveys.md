@@ -60,3 +60,9 @@ file_types: ["*.json", "*.yaml"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **User Interview Asking Hypothetical Would-You-Pay Questions**: When discovery interviews ask users whether they would buy or use a future feature, politeness bias produces false positives; anchor questions to recent past behavior, workarounds, and money already spent.
+- **Survey Instrument Using Leading Question Framing**: When survey questions embed positive assumptions or double-barreled clauses, respondents acquiesce and skew demand estimates; neutralize wording and separate each question to a single construct.
+- **Survey Response Bot Detection False Positive**: Combine timing analysis with honeypot verification before filtering survey responses to avoid flagging fast human respondents as bots.
+- **Hypothetical Future Questions in User Interviews**: Asking interview participants hypothetical future-intent questions elicits polite false positives rather than reliable demand signal. Anchor questions in past concrete behavior, existing workarounds, and actual budget spent.
+- **Qualitative Interview N-of-5 Quantitative Extrapolation**: Extrapolating quantitative product conversion estimates from small qualitative interview sample sizes leads to false projections. Use qualitative interviews solely for problem discovery and validate with quantitative surveys.
+- **User Survey Leading Question Bias Flaw**: Framing survey questions with implicit positive or negative bias skews user feedback metrics. Formulate neutral non-leading survey questions with balanced response choices.

@@ -60,3 +60,13 @@ file_types: ["*.js", "*.json", "*.schema.json"]
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
+- **Structured Output Additional Properties Schema Leak**: Defining JSON schema for LLM structured output response format without additionalProperties false allows model to inject arbitrary unvalidated fields. Explicitly set additionalProperties false in root schema definitions.
+- **JSON Schema additionalProperties Ignored in Strict Mode**: Explicitly set "additionalProperties": false in JSON Schema to prevent the LLM from hallucinating extra fields in structured outputs.
+- **Missing JSON Schema Descriptions Cause Field Hallucination**: Include detailed description fields for every property in the JSON schema to guide the LLM's mapping logic.
+- **LLM JSON Schema Pattern RegEx ECMAScript Incompatibility**: When passing regex patterns in LLM structured output JSON schemas, non-ECMAScript regex syntax triggers silent engine schema compilation failure or fallback; validate all JSON schema pattern strings against standard ECMAScript regex syntax.
+- **LLM Wraps Raw JSON in Markdown Fences**: Strip markdown fences from the LLM response before parsing it as JSON.
+- **Strict Type Validation Fails on LLM Float Coercion**: Use generous type hints in Pydantic models when accepting numerical IDs from LLMs to prevent coercion errors.
+- **Structured Output Pydantic Optional Default Mismatch**: Defining Pydantic fields with `= None` defaults omits them from generated JSON Schema `required` arrays, failing strict-mode grammar compilers; keep all fields required with nullable types and normalize defaults in application code.
+- **Structured Output Strict Mode Requires All Fields in Required**: In provider `strict: true` structured output mode, omitting any `properties` key from the `required` array causes HTTP 400 schema rejection; list every property in `required` and model optionality via nullable union types.
+- **Structured Output Unhandled Refusal Field**: When a model refuses a request under `strict: true` structured outputs, providers return `refusal` with `content: null`, causing unconditional `JSON.parse(content)` calls to crash; check `message.refusal` before parsing `message.content`.
+- **Structured Output Prompt Relying on Prose JSON Instructions**: When an LLM pipeline requests JSON via prompt prose alone without schema-constrained decoding or parser validation, markdown fences and trailing commas break downstream callers; enforce strict JSON schema mode and validate before use.

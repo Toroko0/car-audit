@@ -60,3 +60,15 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **CSS 100vw includes vertical scrollbar and causes horizontal overflow**: Setting `width: 100vw` on a full-bleed element when the page has a vertical scrollbar includes the scrollbar width, making the element wider than the viewport and triggering horizontal scroll. Use `width: 100%` instead of `100vw`.
+- **CSS flex child overflows without min-width zero**: Placing long text or `text-overflow: ellipsis` inside a CSS flex child without `min-width: 0` fails to shrink because flex items default to `min-width: auto`, overflowing the container. Add `min-width: 0` on the flex child to allow truncation.
+- **CSS position sticky broken by ancestor overflow hidden**: Setting `overflow: hidden` or `overflow-x: hidden` on any ancestor of a `position: sticky` element creates a scroll container that traps sticky positioning. Replace `overflow: hidden` with `overflow: clip` on ancestors or move the sticky element outside the overflow container.
+- **Ancestor overflow: hidden Breaks position: sticky**: Applying `overflow: hidden` or `overflow-x: hidden` to any ancestor of a `position: sticky` element silently disables sticky positioning; use `overflow: clip` on ancestors instead.
+- **CSS z-index ignored on position static elements**: Applying `z-index` to an element with default `position: static` outside a flex or grid container has no effect because `z-index` only applies to positioned elements and flex or grid items. Add `position: relative` when layering static elements.
+- **CSS z-index Fails Across Isolated Stacking Contexts**: Setting `transform`, `opacity` < 1, or `filter` on a parent element creates a new CSS stacking context, trapping child `z-index: 9999` modals or tooltips behind sibling containers. Render overlays in a top-level portal outside transformed ancestors.
+- **Login Redirect Loop**: Clear the "redirect_url" from local storage or URL parameters immediately after a successful authentication redirect to prevent infinite loops.
+- **Silent Refresh Iframe Block**: Handle `X-Frame-Options` and partitioned cookie restrictions gracefully when using hidden iframes for silent OAuth2 token refresh.
+- **Multi-Tab Auth Desync**: Listen to the `storage` event or use a `BroadcastChannel` to synchronize login/logout state across all open browser tabs instantly.
+- **Frontend Debounce Stale Closure**: Creating a debounced search handler inside a component without ref-wrapping state captures initial closure values -> Store mutable state in useRef or update dependency arrays correctly.
+- **Web History API State PushState Browser Back Desync**: Calling window.history.pushState without attaching a popstate window event listener desynchronizes client UI state from browser URL on back navigation. Listen for popstate events to sync client router state.
+- **Broad Context Re-renders**: Split monolithic Context providers into smaller, logically grouped contexts to prevent unnecessary re-renders of unrelated components.

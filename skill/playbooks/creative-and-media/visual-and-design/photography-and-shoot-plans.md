@@ -66,3 +66,5 @@ rg -ni 'TBD 2>/dev/null |MISSING|UNCONFIRMED' call-sheet.md shot-list.csv || tru
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always shoot a ColorChecker frame at the start of every new lighting setup so multi-camera or multi-day edits match skin tones and brand colors accurately in post.
+- **Photo Shoot Plan Omitting Multi-Aspect Framing Specs**: When a commercial shoot captures tight 16:9 framing without leaving safe margins for 9:16 vertical and 1:1 social crops, post-production cuts off subjects or logos; specify all target aspect ratios on the shot list before shooting.
+- **Commercial Photography Mixed Color Temperature Cast**: Combining 3200K tungsten ambient lights with 5600K daylight key strobes in studio photography produces uncorrectable color casts. Match all studio light source color temperatures or apply gel filters.

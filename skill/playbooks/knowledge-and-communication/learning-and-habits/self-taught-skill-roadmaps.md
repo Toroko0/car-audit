@@ -66,3 +66,6 @@ python3 -c "import re,urllib.request; urls=re.findall(r'https?://[^\s\)\>]+',ope
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Self-Taught Roadmap Stuck in Guided Tutorial Loops**: When a self-study roadmap chains video courses back-to-back without building unscaffolded projects from scratch, illusion of competence masks gaps; require one unguided capstone build after every foundational module.
+- **Tutorial Hell Without Unguided Capstone Projects**: Watching consecutive coding or design courses without building unguided projects creates tutorial dependency where learners freeze at a blank editor. Require an independent build-from-scratch capstone after each core module.
+- **Self-Taught Technical Skill Passive Tutorial Hell**: Following guided video tutorials sequentially without building unguided projects stalls practical skill development. Enforce a 1:1 ratio between video tutorial consumption and unguided project building.

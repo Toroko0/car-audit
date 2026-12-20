@@ -60,3 +60,15 @@ file_types: ["*.yml", "*.yaml", "*.json", "*.promql", "*.tf", "*.go"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Broken Trace Context Propagation**: Explicitly inject and extract trace context headers (e.g., W3C Traceparent) when publishing and consuming asynchronous messages from queues.
+- **Synchronous I/O Logging**: Use asynchronous logging appenders that write to a memory buffer before flushing to disk or network, preventing disk I/O from blocking the main application thread.
+- **Unbounded Log Volume**: Implement dynamic log level controls (e.g., via feature flags) to allow downgrading verbose DEBUG logs to WARN globally without requiring a deployment.
+- **Split Multiline Stack Traces**: Configure log forwarders (like Fluentd/Promtail) to detect and group multiline Java/Python stack traces into a single log entry.
+- **Unclosed Tracing Spans**: Always close telemetry spans in a `finally` block to ensure they are recorded and do not leak memory if the business logic throws an exception.
+- **100% Trace Sampling Exhaustion**: Use probabilistic sampling or tail-based sampling for distributed tracing in high-throughput environments to prevent overwhelming the telemetry backend.
+- **Alert Fatigue on Non-Actionable Errors**: Route expected client errors like 400 Bad Request or 401 Unauthorized to informational dashboards, not paging alerts.
+- **High Cardinality Metric Explosion**: Never use unbounded values like user IDs, email addresses, or full URLs as metric labels or tags to prevent time-series database crashes.
+- **Production Debug Flag Left On**: Enforce environment-specific configurations that strictly disable framework debug modes (e.g., Django DEBUG, Laravel APP_DEBUG) in production.
+- **Unstructured Log Parsing Failures**: Output application logs in structured JSON format to ensure telemetry parsers can reliably extract trace IDs and metadata.
+- **PII in URL Paths**: Avoid designing REST APIs that place Personally Identifiable Information (PII) like emails or SSNs directly in the URL path, as URLs are logged globally.
+- **Stack Trace Variable Leak**: Ensure global exception handlers sanitize or suppress local variable dumps in stack traces sent to error tracking tools (e.g., Sentry) to prevent secret leakage.

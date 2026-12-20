@@ -66,3 +66,6 @@ rg -n "(TBD|TODO|PLACEHOLDER|0% slope)" *garden* *irrigation* *layout* *.svg 2>/
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Keep soil, mulch, and paver grades at least 15 cm below exterior siding/stucco weep screeds to prevent moisture wicking and concealed termite entry.
+- **Outdoor Garden Irrigation Timed During Peak Midday Evaporation**: Running overhead sprinklers during hot midday sun wastes significant water to wind drift and evaporation while leaving foliage damp and susceptible to scorching or fungal stress. Water at root level with drip lines in early morning hours before peak heat and group plants by shared moisture needs.
+- **Outdoor Garden Drip Irrigation Pressure Regulator Omission**: Connecting low-flow garden drip irrigation tubing directly to municipal hose bibbs without pressure regulators bursts emitters. Install a 25 PSI pressure regulator and backflow preventer on garden drip supply lines.
+- **Aggressive-Root Plantings Near Sewer Lines and Patios**: Planting running bamboo or aggressive-root trees near home foundations, patios, or sewer laterals without a deep root barrier leads to heaved pavers and pipe intrusion. Install a 30-inch HDPE root barrier or select clumping non-invasive species.

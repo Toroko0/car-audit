@@ -75,3 +75,8 @@ for f in glob.glob('*maintenance*.csv')+glob.glob('*schedule*.csv'):
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always stock 2–3 exact spare HVAC filters, sump fuses, and detector batteries directly inside the utility closet so a scheduled reminder never stalls on a hardware-store errand.
+- **Smart Thermostat Hysteresis Short Cycling**: Set minimum compressor runtime and deadband hysteresis in HVAC control algorithms to prevent rapid short cycling equipment damage.
+- **Tank Water Heater Rust From Neglected Anode Rod**: Failing to flush sediment and inspect the sacrificial anode rod in a storage water heater allows internal tank corrosion to cause sudden leaks. Flush the tank and check the anode rod every 1 to 2 years.
+- **HVAC Filter Static Pressure Efficiency Drop**: When selecting residential HVAC air filters, installing high-MERV rated filters without verifying system blower static pressure capacity restricts airflow and overheats heat exchangers; match filter MERV rating to furnace static pressure specifications.
+- **Home Maintenance Schedule Omitting Water Heater Anode**: When preventive home maintenance tracks HVAC filters without inspecting the tank water heater sacrificial anode rod and sediment flush, tank corrosion causes premature leaks; flush sediment annually and inspect the anode every 2 to 3 years.
+- **Downspout Extension Omission Foundation Water Intrusion**: Terminating roof downspouts adjacent to exterior foundation walls without 5-foot extension pipes or splash blocks directs storm runoff directly into basement perimeter soils. Require downspout extensions discharging at least 5 feet away from foundation walls.

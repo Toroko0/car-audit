@@ -59,3 +59,7 @@ file_types: ["*.tex", "*.bib"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Literature Review Omitting Null and Contradictory Studies**: When a literature review cites only supportive papers without documenting search terms and null results, confirmation bias invalidates the synthesis; log inclusion criteria and explicitly report disconfirming evidence.
+- **Literature Search Query Controlled Vocabulary Omission Bias**: Restricting literature search strings to titles and abstracts without controlled thesaurus terms or synonym expansions omits high-relevance studies using alternate terminology. Combine controlled mesh terms with title and abstract boolean queries.
+- **Literature Reviews Skewed by Publication Bias**: Synthesizing only peer-reviewed positive findings while omitting pre-registered null results and preprints exaggerates true effect sizes. Query trial registries and grey literature to assess publication bias before concluding efficacy.
+- **Systematic Literature Review Confirmation Bias**: Executing literature review searches using biased query terms excludes contradictory published evidence. Use Boolean search strings combining synonyms across multiple independent research databases.

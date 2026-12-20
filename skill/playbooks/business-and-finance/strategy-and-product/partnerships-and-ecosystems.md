@@ -68,3 +68,6 @@ for p in glob.glob('*.md'):
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Ecosystem Partnership Shipping Integration Without Co-Sell Plan**: When teams build a partner integration without agreeing on shared referral attribution, support routing, and joint launch enablement, usage flatlines after press day; lock co-selling ownership and support SLAs before engineering starts.
+- **Ecosystem Partnership Announced Without Co-Selling Ownership**: Signing strategic partnership agreements and press releases without assigning dedicated field owners, shared pipeline targets, and joint enablement kits produces zero incremental revenue after launch week. Define clear referral incentives, named channel managers, and ninety-day joint pipeline reviews before announcement.
+- **Co-Selling Partnerships Without Pipeline Accountability**: Launching co-selling or ecosystem partnerships without defined lead-handoff SLAs and symmetric incentives yields announcement press releases with zero closed revenue. Tie partner benefits to verified sourced pipeline and quarterly joint reviews.

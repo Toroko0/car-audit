@@ -60,3 +60,15 @@ file_types: ["*runbook*", "*postmortem*", "*.sh", "*.tf"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Disaster Recovery Backup Restore Drill**: Conduct automated monthly disaster recovery restore drills into isolated staging environments to verify database snapshot integrity and validate actual recovery time objectives.
+- **Verify Backups With Automated Restore Drills**: Schedule automated restore-and-query verification drills into an isolated environment rather than relying solely on backup job exit codes, because missing WAL archives, expired KMS keys, or silent dump corruption otherwise surface only during a live disaster.
+- **Inc Resp DR Backup Restore Drill**: Conduct automated monthly disaster recovery restore drills to verify snapshot integrity.
+- **Inc Resp Out Of Band Comms**: Maintain independent out-of-band communication channels separate from corporate IT systems.
+- **Inc Resp Postmortem Deadline**: Assign explicit single owners and strict completion deadlines to all postmortem items.
+- **Incident Out-Of-Band Communication Channel**: Maintain an independent out-of-band communication and video bridging platform separate from primary corporate IT systems to ensure unhindered command operations during severe infrastructure outages.
+- **Deployment Rollout Lacks Automated Rollback Trigger on Error-Rate Spike**: Deploying canary or rolling releases without automated rollback thresholds on 5xx error rate or p99 latency forces manual intervention while customer errors accumulate. Configure automated canary rollback gates on SLO burn alerts.
+- **Paging Alerts Without Actionable Runbook Links Cause Burnout**: Sending on-call pages for noisy symptom alerts (e.g., high CPU) without a linked runbook or customer-impact SLO condition causes alert fatigue and slow incident triage. Page only on actionable SLO burn and attach a runbook URL to every alert.
+- **Incident Postmortem Without Assigned Action Owners Repeats Outages**: Writing a blameless postmortem with generic recommendations ("improve monitoring") but no single-threaded owner, tracking ticket, or due date allows the exact same root cause to recur months later. Assign a named owner and tracked ticket to every P0/P1 remediation item.
+- **Disaster Recovery Restoration Drill Enforcement**: Untested disaster recovery backup restoration protocols lead to unrecoverable data corruption during outages; enforce automated quarterly restore drills.
+- **SRE Disaster Recovery Unverified Backup Restoration**: Performing automated database backups without running scheduled automated restore verification tests leads to unrecoverable backup corruption. Implement automated monthly backup restoration drills in sandbox environments.
+- **Postmortem Action Item Ownership Deadline**: Assign explicit single-owner accountability and strict completion deadlines to all postmortem remediation tasks within 48 hours to prevent recurring operational outages.

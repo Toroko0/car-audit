@@ -66,3 +66,8 @@ markdownlint *.md
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Mentorship Sessions Running Without Pre-Sent Agenda**: When a mentee joins recurring mentorship calls with no pre-sent questions or specific artifact to review, sessions drift into vague advice and lose momentum; send 2 to 3 concrete questions 24 hours before each call.
+- **Mentorship Relationship Unstructured Cadence Drift**: Establishing mentorship arrangements without explicit goal milestones or meeting cadences leads to relationship stagnation. Draft formal mentorship charters defining 90-day objectives and bi-weekly check-in agendas.
+- **Mentorship Calls Without Pre-Sent Decision Questions**: Joining a mentorship session without a pre-sent agenda wastes limited senior time on generic small talk. Send two specific decision questions and background context 24 hours before each meeting.
+- **Mentorship Meetings Without Written Pre-Read Agendas**: Running recurring mentorship sessions without a brief mentee-submitted agenda turns check-ins into unstructured status chats that repeat surface topics. Require two concrete questions or blockers twenty-four hours beforehand and track action commitments in a shared running log.
+- **Mentorship Pairings Lacking Explicit Time-Boxed Charter**: Launching informal mentorship relationships without agreeing on duration, focus goal, and confidentiality expectations causes sessions to drift awkwardly without clear closure. Start with a six-month charter specifying one core learning objective and run a midpoint check to confirm mutual fit.

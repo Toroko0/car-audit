@@ -66,3 +66,6 @@ rg -n 'TODO 2>/dev/null |TBD|\[\[|\]\]|\{\{' chapters/ || true
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Never end 5+ chapters in a row on fake-out cliffhangers that immediately resolve harmlessly in paragraph 1 of the next chapter; alternate genuine setbacks with earned mini-victories.
+- **Serialized Webnovel Breaking Established Power Scaling**: When a serialized story escalates stakes by silently contradicting earlier progression tiers or timeline rules, longtime readers lose trust and disengage; maintain a canon bible locking power tiers and timelines.
+- **Serialized Fiction Canon Drift Without a Series Bible**: Publishing weekly serialized chapters without maintaining a live canon bible leads to contradictory timelines, forgotten injuries, and resurrected minor characters. Update a searchable series bible after every published chapter.
+- **Serialized Webnovel Artificial Cliffhanger Exhaustion**: Ending every daily webnovel chapter on artificial life-or-death cliffhangers desensitizes reader engagement. Alternate high-stakes cliffhangers with character-driven resolution endings.

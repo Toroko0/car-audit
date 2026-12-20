@@ -65,3 +65,6 @@ rg -n '!\[\]\( 2>/dev/null |internal\.|staging\.|TODO|TBD' *.md *.mdx *.html || 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always state one explicit "What failed or what I'd change in v2" insight per flagship case study; honest post-project reflection signals senior judgment faster than flawless victory lap prose.
+- **Portfolio Case Study Showing Final Deliverables Without Context**: When a portfolio case study displays polished screenshots without stating the initial constraint, rejected options, and measurable outcome, hiring managers cannot evaluate problem-solving; structure each study as problem, tradeoffs, and verified result.
+- **Portfolio Case Studies Omitting Constraints and Outcomes**: Showcasing portfolio work as polished screenshots without explaining the business problem, technical constraints, or measurable outcome fails senior hiring and client evaluations. Structure every case study around problem, constraints, trade-offs, and outcome.
+- **Portfolio Case Study Stale External Link Decay**: Publishing portfolio case studies linking to un-versioned live project URLs causes broken links when target sites update. Link to static archived project snapshots or self-hosted video walkthroughs.

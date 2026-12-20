@@ -65,3 +65,6 @@ rg -n "track\(|analytics\.track|onboarding_step" --glob "*.{tsx,jsx,ts,js}" . 2>
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **User Onboarding Measuring Account Creation as Activation**: When growth teams treat email signup as activation instead of tracking first core value delivery, leaky onboarding hides behind high top-of-funnel volume; define activation around the aha-moment action.
+- **Mandatory Setup Wizard Blocking Day-Zero Activation**: Forcing new users through a mandatory multi-step configuration wizard before showing product value causes high Day-0 abandonment. Provide a pre-populated sample workspace or progressive setup after the first core action.
+- **User Onboarding Deferred Email Verification Feature Lockout**: When allowing users to access core product onboarding flows before verifying email addresses, unverified session timeouts block onboarding completion without clear re-verification triggers; preserve onboarding progress state across email re-verification loops.

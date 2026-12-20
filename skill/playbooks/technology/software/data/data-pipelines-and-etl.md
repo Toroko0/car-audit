@@ -59,3 +59,15 @@ file_types: ["*.py", "*.sql", "*.scala", "*.yaml", "*.yml"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Airflow DAG Retries Duplicate Data**: Ensure all orchestration tasks are strictly idempotent prior to configuring automatic task retries to prevent duplicate data insertion during transient worker timeouts.
+- **Implicit Timezone Truncation**: Use explicit timezone-aware timestamp types in database schemas to prevent implicit and destructive local time conversions.
+- **Columnar SELECT * Anti-Pattern**: Strictly explicitly select only the required columns when querying columnar databases to minimize disk I/O and memory decompression costs.
+- **The Small Files Problem**: Compact streaming data into large contiguous files (e.g., 100MB+ Parquet files) before loading into a data warehouse to prevent I/O and metadata overhead.
+- **Ineffective Sort Keys**: Align the physical sort keys (or cluster keys) of data warehouse tables with the most frequently used WHERE clause filters to enable aggressive data skipping.
+- **Non-Idempotent Airflow Task**: Design all data pipeline tasks to be strictly idempotent (e.g., using UPSERTs or partition overwrites) so they can be safely re-run after a failure.
+- **Late Arriving Data Omission**: Implement watermark windows or explicit reprocessing triggers for streaming data pipelines to correctly handle events that arrive days late.
+- **ETL Memory Exhaustion**: Stream database cursor results chunk-by-chunk in ETL scripts rather than loading entire tables into RAM.
+- **Null Coalescing Analytics Crash**: Apply COALESCE or default values during data extraction to handle unexpected nulls gracefully in downstream consumers.
+- **Upstream Schema Drift**: Implement strict schema validation (e.g., JSON Schema) at the ingress boundary to detect and quarantine malformed payloads.
+- **Breaking Schema Evolution**: Use schema evolution features in modern data lakes (e.g., Delta Lake, Iceberg) or handle column defaults gracefully to prevent upstream additions from breaking downstream ETL.
+- **Silent String Truncation**: Enable strict SQL modes to fail fast on data truncation rather than silently inserting partial strings.

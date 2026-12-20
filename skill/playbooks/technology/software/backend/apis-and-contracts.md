@@ -60,4 +60,15 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.yaml",
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- None yet.
+- **Conflict-Free Candidate Rule Contributions**: <Trigger + failure mechanism + concrete fix in <= 2 concise lines.>
+- **AES ECB Cipher Pattern Leakage**: Encrypting structured sensitive data using AES in Electronic Codebook (ECB) mode reveals underlying visual and structural patterns of the plaintext. Fix: Use AES in Galois/Counter Mode (AES-GCM) or Cipher Block Chaining (CBC) with a cryptographically secure random Initialization Vector (IV).
+- **API Pagination Using Offset Breaks Under Concurrent Inserts**: Implementing deep collection pagination with SQL OFFSET and LIMIT causes skipped or duplicated items whenever new records insert ahead of the reader's current page and slows linearly as offset grows. Use stable keyset cursor pagination tied to an indexed monotonic sort tuple.
+- **Asynchronous Consent Revocation Lag**: Delaying user consent opt-out synchronization across downstream marketing data pipelines leads to illegal communications after opt-out requests. Fix: Publish user consent revocation events immediately to an event bus and enforce real-time consent state checks prior to sending marketing messages.
+- **Breaking API Enum Additions**: Treat adding new values to an existing enum as a breaking change for statically typed API clients.
+- **Accidental Public Cache**: Explicitly set `Cache-Control: private` on endpoints returning user-specific data to prevent shared intermediate proxies from caching the response.
+- **REST Content-Type Charset Header Parameter Deserialization Bypass**: Strict string matching on Content-Type header values drops requests or bypasses validation when clients append parameters like charset=utf-8. Parse Content-Type headers using media type utilities rather than exact string equality.
+- **BigInt JSON Number Precision Loss**: Serializing 64 bit integer IDs as raw JSON numbers causes truncation in JavaScript client applications -> Format 64 bit integer IDs as string types in JSON API schemas.
+- **Content Disposition Filename Encoding Corruption**: Including non-ASCII characters in Content-Disposition filenames without RFC 5987 encoding corrupts upload names -> Use filename* parameter with UTF-8 byte directives.
+- **Array Query Parameter Parsing Mismatch**: Passing array values in REST query parameters without defining serialization styles causes client server parsing errors -> Specify explicit OpenAPI query array serialization styles like explode matrix.
+- **Cursor Decoding Exception**: Wrap base64 cursor decoding in a try-catch block and return a 400 Bad Request rather than throwing a 500 Internal Server Error.
+- **Cursor Pagination Data Leak**: Encrypt or securely sign pagination cursors to prevent clients from reverse-engineering internal database auto-increment IDs.

@@ -59,3 +59,8 @@ file_types: ["*.xlsx"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Weighted Decision Matrix Double-Counts Correlated Criteria**: Including closely overlapping attributes as separate rows in a weighted scoring matrix silently amplifies one factor and distorts objective trade-off comparisons. Group correlated sub-criteria under a single normalized parent weight and run a quick sensitivity check on the top weights.
+- **Decision Matrix Lacking Must-Have Pass-Fail Knockouts**: Scoring candidate options purely on weighted averages lets a strong score in nice-to-have features mask a fatal failure in a mandatory security, legal, or budget constraint. Screen options against explicit binary must-have knockout gates before computing weighted tradeoff scores.
+- **Decision Matrix Tweaking Weights to Fit Pre-Selected Winner**: When a weighted decision matrix adjusts criterion weights after scoring options so a favored vendor wins, the exercise becomes post-hoc rationalization; lock criteria and weights before scoring any candidate.
+- **Unweighted Decision Matrices Masked by Trivial Criteria**: Scoring vendor or architecture options with equal weights across trivial conveniences and mission-critical requirements lets minor perks outscore fatal blockers. Assign normalized importance weights and apply hard pass-fail dealbreaker gates first.
+- **Decision Matrix Equal Weighting Distortion**: Evaluating vendor selection decision matrices with equal weighting assigned to all criteria distorts strategic priorities. Assign weighted importance coefficients summing to 1.0 based on business critical path items.

@@ -70,3 +70,5 @@ for s in *release*.sh *qa*.sh; do [ -f "$s" ] && bash -n "$s"; done
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Separate destructive DB cleanup (`DROP`/`ALTER`) into a `N+1` release after the previous app version is 100% drained so code rollbacks stay safe.
 - Every release checklist item over 5 minutes must specify a concrete verification artifact (log snippet, curl status, or test run URL) rather than a bare checkbox.
+- **Skipping Release Smoke Checks During Urgent Hotfixes**: Bypassing basic smoke tests and rollback verification during urgent hotfixes frequently triggers secondary production regressions. Enforce a streamlined 5-minute mandatory hotfix checklist even under incident pressure.
+- **Release QA Checklist Skipping Mobile Viewport Checks**: When a release checklist verifies critical flows only on wide desktop browsers without testing small mobile viewports and touch targets, sticky headers or modals block mobile checkout; require at least one 375px viewport smoke pass per release.

@@ -64,3 +64,8 @@ npx html-validate wireframes/*.html
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always design the "first-run empty state" with a single clear CTA and example preview; blank tables without guidance cause immediate user drop-off.
+- **Destructive UI Action Lacking Undo or Typed Confirm**: When a destructive action like deleting a workspace or billing history sits next to routine controls with a single click, accidental clicks cause irreversible loss; separate destructive actions visually and pair with undo or explicit confirmation.
+- **UI Wireframes Designing Only the Happy-Path State**: When UI wireframes specify only populated ideal states without empty, loading, error, or long-text states, engineering invents ad-hoc fallbacks during build; include all four edge states in every screen spec.
+- **UI Wireframes Omitting Empty and Error States**: Delivering UI wireframes that show only populated happy-path data forces developers to improvise empty, loading, and error states, leading to broken layouts. Specify empty, skeleton-loading, and error-recovery states for every screen.
+- **UI Wireframe Modal Dialog Keyboard Focus Trap Missing**: When designing modal dialog user flows, omitting explicit focus traps allows keyboard navigation to interact with obscured background elements; require focus trapping and ESC key dismissal in modal wireframe interaction specs.
+- **UI Wireframe Touch Target Minimum Dimension Violation**: Designing interactive UI touch targets smaller than 44x44 CSS pixels causes mis-taps on mobile viewports. Enforce a minimum 44x44 pixel touch target bounding box in design wireframes.

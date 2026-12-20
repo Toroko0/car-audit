@@ -63,4 +63,15 @@ file_types: ["*nginx*", "*caddy*", "*envoy*", "*traefik*", "*haproxy*", "*ingres
 ## Learned Edge Cases
 
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- None yet.
+- **Sticky Session Imbalance**: Avoid sticky sessions (session affinity) in load balancers; they defeat auto-scaling and cause severe traffic imbalances.
+- **Thundering Herd on Startup**: Implement warm-up periods or slow-start load balancing algorithms so new instances are not immediately crushed by traffic.
+- **Uneven Round-Robin**: Use least-connections or exponentially weighted moving average (EWMA) routing instead of round-robin for workloads with varying response times.
+- **Failed Cert Rotation**: Automate mTLS certificate rotation and ensure the infrastructure supports overlapping validity periods to prevent immediate connection drops.
+- **Missing Certificate Revocation**: Implement OCSP stapling or active CRL (Certificate Revocation List) checks to ensure compromised mTLS client certificates are immediately rejected.
+- **Massive Trust Bundle**: Keep TLS trust bundles small by relying on intermediate CAs; passing a massive list of allowed client certificates directly in the handshake increases latency and overhead.
+- **DNS CNAME at zone apex breaks MX and TXT records**: Placing a `CNAME` record at the DNS zone apex (`example.com`) violates RFC 1034 because `CNAME` cannot coexist with `SOA`, `NS`, `MX`, or `TXT` records, breaking email and domain verification. Use `ALIAS`/`ANAME` flattening or apex `A`/`AAAA` records instead.
+- **DNS CNAME Subdomain Takeover**: Promptly prune dangling DNS CNAME records pointing to decommissioned third-party cloud SaaS endpoints to prevent malicious subdomain takeover attacks.
+- **Infinite DNS Caching Routes Traffic to Stale Cloud IPs**: Long-lived runtimes with infinite DNS caching (`networkaddress.cache.ttl=-1`) continue sending requests to terminated load-balancer or pod IPs after blue-green swaps or failovers. Configure a bounded DNS TTL (30-60s) and refresh pooled connections.
+- **DNS Negative Caching (NXDOMAIN) Delays Newly Provisioned Services**: Querying a newly provisioned subdomain before DNS propagation completes caches an `NXDOMAIN` negative response in recursive resolvers for the SOA `MINIMUM` TTL (often 1-24 hours). Avoid pre-provisioning health checks against uncreated DNS records and keep SOA negative TTLs low (60-300s).
+- **HSTS Missing Preload Header**: Configure HTTP Strict Transport Security (HSTS) with `includeSubDomains` and `preload` directives on web servers to secure initial HTTP connections against SSL stripping attacks.
+- **Kubernetes Ingress TLS SNI Passthrough Routing Failure**: Routing encrypted TLS traffic directly to backend pods using NGINX Ingress without enabling ssl-passthrough terminates TLS at the ingress controller. Enable ssl-passthrough on ingress controllers requiring end-to-end TLS encryption.

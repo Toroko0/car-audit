@@ -62,4 +62,15 @@ file_types: ["*.test.*", "*.spec.*", "test_*.py", "*_test.go", "playwright.confi
 ## Learned Edge Cases
 
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- None yet.
+- **Component Snapshot Dynamic Timestamp Fragility**: Mock dynamic timestamps and random ID generators inside component snapshot tests to prevent test suites from failing due to non-deterministic rendered values.
+- **E2E Test Hardcoded Sleep Delays**: Avoid using hardcoded arbitrary sleep timers in E2E browser test suites, relying instead on explicit element state auto-waiting assertions to eliminate test flakiness.
+- **Flaky Test Retries Masking Race Condition**: Avoid configuring blanket CI test retry plugins as a substitute for fixing root-cause non-deterministic timing and concurrency bugs in integration tests.
+- **Flaky Test Sleep Dependency**: Using fixed Thread.sleep() or arbitrary delay timers in integration tests introduces test flakiness under heavy server load.
+- **Flaky Test Synchronization Prevention**: Flaky UI test assertions without explicit synchronization cause false-positive build failures; enforce deterministic polling primitives.
+- **E2E Test Suite Shared Database Pollution**: Running automated E2E test suites against a persistent shared test database without per-test transaction rollbacks causes non-deterministic test failures. Isolate test databases using dynamic containers or transaction rollbacks.
+- **Integration Test Teardown Omission**: Explicitly reset mock timers and clear stubbed network interceptors in `afterEach` test cleanup hooks to prevent test state leakage across test suites.
+- **Mock API Contract Drift**: Regularly validate mocked third-party API integration tests against live provider schemas using contract testing frameworks to prevent silent client-server drift.
+- **Mock Over Specification Fragility**: Verifying internal private method invocation sequences in unit mocks tightly couples tests to implementation details, causing tests to break during harmless refactoring. Fix: Mock only boundary network or database dependencies and verify state or return values rather than internal execution order.
+- **Node.js require cache ignores test process.env overrides**: Mutating `process.env` in a Node.js test after a module that reads `process.env` at top-level import time has been loaded has no effect because `require` caches exports on first load. Read environment variables lazily inside functions or reset the module cache between tests.
+- **Playwright networkidle Flakes on Pages With Polling or Analytics**: Using `waitForLoadState('networkidle')` in Playwright tests causes intermittent timeouts on pages that open WebSockets, SSE streams, or periodic analytics beacons. Assert on specific DOM locators or `waitForResponse()` for the target API call instead.
+- **Shared Database State Test Contamination**: Isolate parallel test worker data by wrapping each test case in an isolated transaction rollback or unique schema namespace to prevent cross-test data contamination.

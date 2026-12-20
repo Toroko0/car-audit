@@ -67,3 +67,5 @@ jupyter nbconvert --to notebook --execute --inplace labs/*.ipynb
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Technical Bootcamp Lecture Overload Low-Practice Gap**: Delivering technical workshops with 90 percent lecture slides and minimal hands-on coding causes learner drop-outs. Structure workshops with a 1:2 ratio between concept lectures and hands-on lab exercises.
+- **Live Workshop Packing Labs Without Buffer Time**: When a hands-on workshop schedules back-to-back lab exercises without catch-up buffers, one environment setup issue stalls half the cohort for the rest of the day; reserve 20 percent buffer time and provide a pre-configured cloud sandbox fallback.

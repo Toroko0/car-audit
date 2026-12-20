@@ -59,3 +59,7 @@ file_types: ["*.cpp", "*.hpp", "*.urdf", "*.xacro", "*.launch.py", "*.yaml"]
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
+- **Software-Only Emergency Stop Without Hardware Relay**: Implementing an emergency stop solely in high-level control software fails to cut actuator power when the main compute loop hangs or deadlocks. Wire E-stop switches through a hardware safety relay that removes motor bus power independently of software.
+- **PID Controller Integral Windup on Actuator Saturation**: Accumulating PID integral error while an actuator is saturated against a mechanical limit or torque ceiling causes severe overshoot once the target reverses. Clamp the integral term and enable conditional integration anti-windup.
+- **Robotics Watchdog Timer Missing Under Software E-Stop**: Relying purely on software exception handlers to zero motor commands leaves actuators energized if the main control loop freezes or drops serial packets. Pair a hardware emergency-stop relay cutting actuator power with a strict communication watchdog that disables torque within milliseconds of missed heartbeats.
+- **Robot Emergency Stop Implemented Only in Software Loop**: When an actuator emergency stop is routed only through a microcontroller polling loop without a hardware-wired power cutoff relay, firmware hangs disable the E-stop; wire physical E-stop switches to cut actuator power independently.

@@ -60,3 +60,15 @@ file_types: ["Dockerfile", "Dockerfile.*", "docker-compose*.yml", "*.yaml", "*.y
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Strict Affinity Scheduling Lock**: Use `preferredDuringSchedulingIgnoredDuringExecution` instead of strict `requiredDuringScheduling` for node affinities to prevent pods from remaining forever pending.
+- **Conntrack Table Exhaustion**: Monitor and increase the nf_conntrack_max limit on Kubernetes nodes handling massive amounts of short-lived TCP connections (e.g., IoT gateways).
+- **CoreDNS Bottleneck**: Enable NodeLocal DNSCache in large Kubernetes clusters to prevent CoreDNS from becoming a bottleneck during traffic spikes.
+- **CFS Quota Latency Spike**: Avoid setting strict CPU limits on latency-critical applications; rely on CPU requests for scheduling and allow bursting to prevent CFS throttling.
+- **CFS CPU Throttling**: Set CPU requests for baseline usage but remove strict CPU limits for latency-sensitive applications to avoid CFS throttling.
+- **Exposed Docker Socket**: Never mount the Docker daemon socket into untrusted containers, as it grants full root-level control over the host node.
+- **Ephemeral Storage Exhaustion**: Set ephemeral-storage requests and limits on pods that write temporary files to prevent them from filling up the underlying node disk.
+- **MTU Mismatch in Overlay Network**: Ensure the MTU (Maximum Transmission Unit) of the container overlay network (e.g., Flannel, Calico) is slightly lower than the host network MTU to accommodate encapsulation overhead.
+- **Ignored SIGTERM Signal**: Trap SIGTERM signals in the application entrypoint to gracefully drain active requests before process exit.
+- **Ingress Timeout Mismatch**: Ensure ingress controller timeouts are slightly longer than application server timeouts to prevent opaque 504 Gateway Timeouts.
+- **Liveness Probe Thread Starvation**: Run health check endpoints on a separate, dedicated HTTP server or thread pool so they remain responsive even if the main application pool is exhausted.
+- **Cascading Liveness Failure**: Isolate liveness probes from downstream dependencies to prevent cascading pod restarts during external outages.

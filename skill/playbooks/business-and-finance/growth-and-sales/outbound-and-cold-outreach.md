@@ -67,3 +67,7 @@ python3 -c "import csv, re, sys; rows=list(csv.DictReader(open(sys.argv[1]))); b
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Cold Outbound Sending From Primary Corporate Domain**: When cold sales sequences send high-volume outreach from the primary corporate domain, spam complaints blacklist transactional password resets and customer invoices; isolate outbound campaigns onto warmed secondary lookalike domains.
+- **Cold Outreach Domain Reputation SPF Alignment Fail**: When configuring email outreach domains, sending cold email sequences via third-party email tools without matching SPF envelope sender domains causes DMARC alignment failures; configure custom Return-Path DNS records for outreach domains.
+- **Outbound Cadences Ignoring Unsubscribe Requests Across Tools**: Exporting suppression lists manually between separate cold-email sequencers and the main CRM causes opted-out prospects to receive fresh outreach from another sales rep weeks later. Maintain one centralized real-time suppression list synced automatically across every outbound tool and campaign.
+- **High-Volume Cold Outbound Without Domain Warmup or DMARC**: Launching high-volume cold email sequences from a newly registered domain without SPF, DKIM, DMARC alignment and gradual volume ramp-up triggers spam-filter throttling and burns sender reputation across the primary domain. Send from isolated warmed subdomains with strict bounce and complaint caps.

@@ -69,3 +69,5 @@ python3 -c 'import csv,datetime as dt,sys; r=list(csv.DictReader(open(sys.argv[1
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always verify passport validity against `return_date + 6 months` AND check transit-country visa rules before purchasing non-refundable flights.
 - Keep 100% of prescription meds (in original labeled bottles), travel documents, spare lithium batteries (`<= 100 Wh`), and 48h clothes in carry-on only.
+- **International Itinerary Ignoring Six-Month Passport Rule**: When international travel planning checks only visa exemptions without verifying that passports have at least six months of validity beyond return dates, airlines deny boarding at check-in; verify 6-month passport validity 90 days ahead.
+- **Six-Month Passport Validity Rule Causing Denied Boarding**: Booking international travel on a passport with less than 6 months of remaining validity past the return date causes airlines to deny boarding at check-in. Audit passport expiration dates at least 90 days before international trips.

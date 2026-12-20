@@ -60,3 +60,14 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rb", "*.cs"]
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Credential Manager false-positive auth failure**: Catching `GetCredentialCancellationException` or `CreateCredentialCancellationException` in a generic `Exception` block flashes error dialogs on user dismissal; handle cancellation exceptions explicitly as no-ops before generic auth errors.
+- **Bearer Token Query Parameter Leakage**: Accepting access tokens in HTTP GET query parameters leaks credentials to server access logs -> Require Bearer tokens exclusively in Authorization HTTP request headers.
+- **Missing Login Rate Limit**: Implement strict IP and user-based rate limiting on all authentication endpoints to prevent credential stuffing.
+- **OAuth Callback Session Drop via SameSite Strict**: Setting SameSite Strict on authentication cookies drops session headers on top level cross site GET redirects -> Use SameSite Lax for session cookies supporting OAuth callback navigations.
+- **SameSite Cookie CSRF Bypass**: Set SameSite=Lax or Strict on all session cookies to prevent cross-site request forgery.
+- **Static IP Binding Risk**: Avoid strictly binding session cookies to a single IP address, as mobile users frequently jump between cellular and WiFi networks, destroying UX.
+- **Array IDOR Vulnerability**: Validate ownership for every single ID when bulk processing an array of entity IDs, not just the first one.
+- **Predictable IDOR Vulnerability**: Use unpredictable UUIDs instead of sequential auto-incrementing integers for public-facing resource identifiers.
+- **Hardcoded JWKS Keys**: Fetch and cache JSON Web Key Sets (JWKS) dynamically with automatic background refresh to support seamless upstream key rotation.
+- **JWT None Algorithm Vulnerability**: Enforce asymmetric signature validation by strictly hardcoding the expected algorithm list during verification. Reject "none" alg headers.
+- **JWT Audience Claim Wildcard Subdomain Auth Bypass**: Using wildcard regular expression matches for JWT audience aud validation allows cross-service token replay across subdomains. Enforce strict string equality on expected audience identifiers.
+- **Unbounded JWT Expiry**: Set short expiration times on JWTs (e.g., 15 minutes) and implement refresh token rotation to limit exposure window.

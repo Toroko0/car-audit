@@ -63,3 +63,7 @@ python3 -c "import glob, csv; [print(f, i, r) for f in glob.glob('*onboarding*.c
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Employee Onboarding Lacking 30-60-90 Day Checkpoints**: When new hires receive laptop setup without written 30-60-90 day expectations and an assigned onboarding buddy, ramp time doubles and early misalignment goes undetected; ship a role-specific 30-60-90 plan before day one.
+- **Employee Onboarding Lacking Thirty-Sixty-Ninety Milestones**: Assigning new hires ad-hoc starter tickets without defined thirty-sixty-ninety-day expectations leaves roles ambiguous and delays independent productivity. Pair every new hire with an assigned peer buddy, a documented starter project, and written milestone check-ins across the first ninety days.
+- **Employee Onboarding SSO Group Deprovisioning Access Orphan**: When automating employee access provisioning through SSO group assignments, failing to map nested group memberships during role changes leaves orphaned permissions active; audit nested directory group assignments during role transitions.
+- **New Hire Onboarding Without 30-60-90 Day Milestones**: Onboarding new hires without written 30-60-90 day expectations leaves them uncertain of success criteria and extends ramp time. Publish concrete 30-60-90 day deliverables and pair each hire with a peer onboarding buddy.

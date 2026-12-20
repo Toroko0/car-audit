@@ -75,3 +75,7 @@ for f in glob.glob('*workshop*.csv')+glob.glob('*garage*.csv'):
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always put workshop overhead lighting on a completely separate breaker from power-tool outlets so a stalled cut never leaves a spinning blade in the dark.
+- **Workshop Dust Collector Running Open Branch Lines**: When a woodworking shop runs a single dust collector to multiple stationary tools without blast gates at each branch, static pressure drops across unused ports and fine dust escapes at the active tool; install and close blast gates on idle branches.
+- **Single-Stage Dust Collector Fine-Filter Clogging**: Place a cyclone separator upstream of a fine-particle filter when pairing dust collection with both planers and sanders; sending mixed shavings and fine dust straight into a single-stage filter cakes the media quickly and drops airflow below capture velocity.
+- **Workshop Dust Collector Table Saw Concurrent Power Draw**: Running heavy stationary workshop tools and dust collectors on a shared 15-amp branch circuit trips breakers continuously. Install dedicated 20-amp dual circuits for high-draw power tools and dust extractors.
+- **Enclosed Maker Workshops Lacking Dust Extraction**: Running saws, sanders, or resin printers in an enclosed garage workshop without point-of-source dust collection or exhaust venting accumulates hazardous fine particulates and VOCs. Couple power tools to HEPA extraction and vent resin fumes outdoors.

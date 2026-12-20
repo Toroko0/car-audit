@@ -69,3 +69,5 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *floorplan* *layout* *.svg 2>/dev/null || true
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always verify sofa and mattress delivery geometry across elevator/stairwell turns before ordering; rigid 220 cm frames fail 90° turns in <95 cm hallways.
+- **Narrow Home Circulation Pinch Points Behind Swing Doors**: Designing hallways or furniture arrangements with less than ninety centimeters of clear passage beside inward-swinging doors creates bottlenecks where two people or laundry baskets cannot pass cleanly. Verify full door-swing arcs on floor plans before placing storage cabinets or entry seating.
+- **Residential Hallway Bedroom Door Swing Collision**: Positioning adjacent bedroom doors opening directly into narrow hallway circulation paths creates collision risks. Inset door frames or adjust door swing directions to maintain 36-inch clear hallway circulation.

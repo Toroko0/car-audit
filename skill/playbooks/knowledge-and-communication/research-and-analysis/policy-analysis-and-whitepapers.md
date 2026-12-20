@@ -60,3 +60,5 @@ file_types: ["*.mdx"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Policy Analysis Ignoring Second-Order Gaming Incentives**: When a policy proposal or whitepaper models only direct first-order compliance without analyzing how actors adapt to game thresholds or quotas, unintended side effects reverse the goal; include a red-team incentive analysis section.
+- **Policy Whitepaper Single-Stakeholder Regulatory Analysis**: Recommending policy changes focusing solely on primary business metrics without evaluating secondary compliance burdens causes regulatory pushback. Conduct multi-stakeholder impact assessments in policy whitepapers.

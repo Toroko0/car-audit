@@ -69,3 +69,8 @@ for f in *.wav; do [ -f "$f" ] && ffmpeg -nostats -i "$f" -af astats=metadata=1:
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always listen through an AAC/MP3 preview codec encoder before shipping masters with aggressive `-0.1 dBTP` ceilings; lossy encoding adds +0.5 to +1.2 dB of peak overshoot that clips cheap DACs.
+- **Variable Frame Rate Audio Desync**: Transcode variable frame rate screen recordings to constant frame rate before editing to prevent cumulative audio sync drift.
+- **Film Post-Production Ambient Noise Floor Phase Clash**: Editing dialogue tracks from multiple microphone sources without cross-fading room tone introduces abrupt background noise drop-outs. Match ambient room tone tracks continuously across all dialogue edits.
+- **Audio Mix Delivered Without Loudness Normalization Target**: When an audio mix is exported by ear without measuring integrated LUFS and true-peak ceilings, streaming platforms apply aggressive limiting or gain reduction; meter to target loudness before final bounce.
+- **Audio Mix Checked Only on Consumer Bass-Boosted Headphones**: When a mix is finalized solely on consumer bass-heavy headphones without checking mono compatibility or small speakers, low-end levels translate thin or phase-cancel elsewhere; reference mixes in mono and on at least one secondary speaker pair.
+- **Inter-Sample Clipping During Lossy Audio Transcoding**: Mastering audio to 0.0 dBFS without true-peak headroom causes inter-sample clipping and audible distortion after AAC or MP3 transcoding. Set a true-peak limiter ceiling at -1.0 dBTP or lower before exporting masters.

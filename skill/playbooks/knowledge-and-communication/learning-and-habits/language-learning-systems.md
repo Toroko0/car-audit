@@ -56,3 +56,8 @@ file_types: []
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Language Learning Relying Only on Passive Input**: When a language study plan tracks only listening or app streaks without scheduled speaking and writing output, comprehension outpaces active recall and learners freeze in real conversations; pair daily input with timed output practice.
+- **Language Immersion Jumping Too Far Above Comprehensible Input**: Listening solely to rapid native news broadcasts with minimal vocabulary overlap overwhelms working memory and produces fatigue instead of steady acquisition. Choose graded comprehensible input slightly above current fluency so context reveals unfamiliar terms naturally.
+- **Language Learning Drills Neglecting Output Production**: Spending months exclusively tapping multiple-choice flashcard apps builds passive recognition while leaving speaking and writing fluency stalled under real conversation speed. Pair daily spaced-repetition input with scheduled low-stakes speaking or journaling output sessions from week one.
+- **Language Immersion Uncomprehensible Input Overwhelm**: Consuming native-level language media without 90+ percent vocabulary comprehension leads to cognitive fatigue and minimal acquisition. Use comprehensible input materials matched to current vocabulary levels plus one step.
+- **Language Study Without Active Speaking Output**: Devoting all language study time to passive flashcard streaks and reading without active speaking or writing delays conversational fluency. Pair comprehensible input with scheduled weekly speaking sessions and corrective feedback.

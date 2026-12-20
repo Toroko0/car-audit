@@ -58,3 +58,7 @@ file_types: ["*.mdx", "*.txt"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Persuasive Essay Attacking Weakened Counterargument**: When an argument refutes a caricatured strawman version of the opposing view rather than its strongest steelmanned case, skeptical readers dismiss the entire thesis; state and address the strongest counterargument directly.
+- **Persuasive Essays Ignoring Strongest Counterarguments**: Presenting only favorable evidence while dismissing opposing views as strawmen convinces skeptical readers that the argument is incomplete or biased. State the strongest opposing case fairly, acknowledge valid trade-offs, and explain directly why the proposed thesis still holds on balance.
+- **Persuasive Arguments Using Unbounded Jargon for Mixed Audiences**: Packing cross-functional proposals with unexplained domain acronyms alienates non-specialist decision makers and obscures core business stakes. Define essential technical terms in plain language on first use and keep acronyms to a minimum throughout executive sections.
+- **Opinion Essay Weak Counterargument Caricature**: Addressing weak caricatures of opposing viewpoints in persuasive essays undermines argument credibility. Steel-man opposing viewpoints by articulating their strongest counterarguments before offering rebuttal.

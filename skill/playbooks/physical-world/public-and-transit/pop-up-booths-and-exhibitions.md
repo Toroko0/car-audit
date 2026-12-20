@@ -76,3 +76,6 @@ for f in glob.glob('*booth*.csv')+glob.glob('*loadin*.csv'):
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always verify venue line-of-sight height limits (typically 2.4 m back / 1.2 m side projection for inline booths) and carry NFPA 701 fire-retardant certificates for every fabric banner to avoid forced teardown.
+- **Exhibition Pop-Up Booth Electrical Power Overload**: Connecting high-draw exhibition booth AV gear and lighting to a single 15-amp circuit breaker trips venue power during peak show hours. Calculate total booth wattage and request dedicated 20-amp circuits.
+- **Exposed Exhibition Booth Floor Cables Creating Trip Hazards**: Running power or Ethernet cables across exhibition booth walkways without beveled cable ramps violates venue safety codes and creates trip hazards. Secure all floor runs with high-visibility cable covers or request overhead power drops.
+- **Exhibition Booth Omitting Cord Covers and Cellular Backup**: When a trade-show booth runs power cables across walkways without bevelled cord covers or relies solely on venue Wi-Fi for live demos, trip hazards and congested networks ruin demos; tape cord covers down and bring a cellular hotspot.

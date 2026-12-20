@@ -69,3 +69,5 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["v
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require a dedicated holding zone (covered patio, gallery, or lounge) whenever the rain plan relies on flipping the same room from ceremony to dining.
 - Put tipping envelopes, final vendor contact sheet, and marriage-license/ring responsibility on a non-host point person 48 hours prior.
+- **Private Event Timeline Missing Vendor Load-In Buffers**: When a private event schedule stacks floral, catering, and AV setup into the same single hour without staggered load-in windows, vendors block dock access and push ceremony start times late; assign staggered dock slots with 30-minute buffers.
+- **Outdoor Private Events Without Contracted Rain Backup**: Confirming an outdoor event venue without a contracted indoor backup room or tent hold leaves guests exposed to last-minute weather cancellations. Secure a written rain-plan hold with a clear 72-hour weather-call deadline.

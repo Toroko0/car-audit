@@ -62,3 +62,6 @@ python3 -c "import glob, re, os; [print(f, m) for f in glob.glob('*.md') for m i
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Board Update Highlighting Only Vanity Wins**: When board packets omit churn spikes, missed hiring targets, or runway compression until crisis point, directors cannot help early and lose trust; include a fixed top-risks and misses section in every board memo.
+- **Board Updates Burying Bad News Beneath Vanity Slide Decks**: Sending board packets dominated by cherry-picked growth graphs while omitting cash runway, churn drivers, and key risks erodes director trust and wastes meeting time on basic fact-finding. Open every board update with standardized KPI actuals versus plan, top three challenges, and explicit decisions requested.
+- **Board Meetings Without 48-Hour Pre-Read Decks**: Presenting major financial variances or strategic pivots live in a board meeting without a 48-hour pre-read deck forces reactive questioning and delays approvals. Distribute the board packet 48 hours ahead and reserve meeting time for discussion.

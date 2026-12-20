@@ -54,3 +54,7 @@ file_types: []
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
+- **Core Loop Progression Pacing Hitting Flat Grind Wall**: Scaling late-stage upgrade costs exponentially while keeping quest reward payouts flat creates an abrupt mid-game stall where session momentum collapses. Balance progression curves against measured earn rates per session and introduce parallel horizontal unlocks to sustain meaningful goals.
+- **Game Core Loop Inventory Trade Race Condition**: Exchanging items between player inventories across concurrent network threads without database-level atomic row locking enables item duplication exploits. Wrap item transfer logic in isolated database transaction locks.
+- **Quest-Critical Items Sold Causing Progression Softlock**: Allowing players to sell, drop, or dismantle unique quest items before quest completion permanently softlocks story progression. Mark quest-required items as non-sellable and non-destructible, or provide an automatic vendor buyback or respawn fallback.
+- **Live-Service Progression Relying on Punitive Daily Login Chores**: When core progression locks essential power behind strict 24-hour login streaks without catch-up mechanics, returning players feel permanently behind and churn; use weekly caps or rested-XP catch-up pools.

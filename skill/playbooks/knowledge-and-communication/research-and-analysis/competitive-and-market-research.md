@@ -60,3 +60,8 @@ file_types: ["*.xlsx", "*.yaml", "*.json"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Competitive Analysis Focusing Only on Direct Incumbents**: Benchmarking strictly against named direct software rivals overlooks the non-consumption status quo such as spreadsheets, manual emails, and internal scripts that actually win most deals. Include workaround substitutes and do-nothing cost estimates in every competitive teardown.
+- **Competitive Analysis Relying on Undated Pricing Snapshots**: When competitive matrices cite vendor pricing or feature tiers without capture dates and plan URLs, stale data misleads positioning decisions; timestamp every competitor data point and re-verify before strategic reviews.
+- **Competitive Feature Checklists Driving Product Bloat**: Treating a competitor feature-comparison matrix as a build backlog without validating customer demand bloats the product with unused capabilities. Weight competitive gaps by verified buyer urgency and win-loss interview evidence.
+- **Competitive Analysis Market Leader Feature Copying Bias**: Copying feature matrices directly from market leaders without analyzing discontinued features introduces legacy bloat. Audit user engagement data for competitor features before adopting them into roadmap plans.
+- **Survey Analysis Ignoring Non-Response Selection Bias**: Extrapolating product roadmap priorities from voluntary email survey replies without weighting against the full customer base over-represents vocal enthusiasts and disgruntled outliers. Report response rates alongside demographic comparisons against the target population before drawing general conclusions.

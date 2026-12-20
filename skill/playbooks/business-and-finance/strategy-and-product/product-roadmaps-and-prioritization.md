@@ -76,3 +76,6 @@ for p in glob.glob('*.xlsx'):
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Product Roadmap Driven by Single-Customer Escalations**: When a product roadmap prioritizes bespoke features for one loud prospect without validating broader segment demand, the product fragments into one-off toggles; require multi-customer evidence or funded custom-services scoping.
+- **Bespoke Prospect Requests Hijacking Core Roadmap**: Committing to bespoke one-off features for a single enterprise prospect turns a scalable SaaS roadmap into custom agency work with permanent maintenance debt. Accept custom requests only when generalized into reusable platform capabilities.
+- **Shipping Experiments Without Post-Launch Kill Criteria**: Launching new product bets without pre-agreed 90-day adoption thresholds and sunset criteria leaves low-usage zombie features accumulating permanent maintenance debt. Define explicit kill criteria before engineering starts.

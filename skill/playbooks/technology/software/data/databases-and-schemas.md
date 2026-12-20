@@ -59,3 +59,15 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.ts", "*.go", "*.java", "*.kt"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **B-Tree Page Split Churn**: Storing large, unbounded text or BLOB columns directly inline within a relational table causes severe page splits and low index density during B-Tree traversals. Fix: Store large text payloads out-of-line (e.g., using S3 or TOAST / off-page storage) and keep core relational rows under 1KB.
+- **NoSQL Hot Partition Throttling**: Append random suffixes or use compound partition keys in NoSQL databases to distribute write-heavy workloads evenly across partitions.
+- **Application Level Cascades**: Enforce foreign key constraints with ON DELETE CASCADE at the database level rather than relying entirely on application code.
+- **Soft Delete Unique Constraint Race**: Include the deletion timestamp or status flag in unique database constraints to allow recreation of soft-deleted records.
+- **Blocking Index Creation**: Always use CONCURRENTLY (or engine equivalent) when creating indexes on live production tables to prevent blocking writes.
+- **DB Connection Leak on Error**: Always use context managers or finally blocks for DB connections to prevent pool starvation during error bursts.
+- **Autoscaling Connection Storm**: Calculate the maximum absolute database connections (`max_pods * connections_per_pod`) to ensure aggressive auto-scaling does not exceed the database server's hard connection limit.
+- **Transaction Log Exhaustion**: Batch large data backfills (e.g., UPDATE 10 million rows) into chunks of 10,000 rows to prevent blowing up the transaction log/WAL.
+- **Unhandled DB Deadlock**: Catch serialization and deadlock exceptions and implement application-level retries with exponential backoff.
+- **Blocking Enum Alteration**: Use lookup tables with foreign keys instead of native ENUM types if the allowed values change frequently to avoid table locks.
+- **SELECT FOR UPDATE Blocking**: Use SELECT FOR UPDATE SKIP LOCKED for queue-like workloads to prevent workers from blocking each other on the same rows.
+- **Missing Foreign Key Index**: Always create indexes on foreign key columns to prevent full table scans when cascading deletes or filtering by relations.

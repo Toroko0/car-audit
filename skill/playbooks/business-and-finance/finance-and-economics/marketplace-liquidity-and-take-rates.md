@@ -73,3 +73,6 @@ for p in glob.glob('*.xlsx'):
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Marketplace Raising Take Rate Before Liquidity Density**: When an early two-sided marketplace sets a high take rate before achieving reliable match liquidity, high-value buyers and sellers disintermediate off-platform; keep early take rates modest and tie increases to escrow or workflow value.
+- **Two-Sided Marketplace Subsidies Masking Low Liquidity**: Subsidizing both buyers and sellers simultaneously with heavy discounts before proving organic repeat transactions attracts mercenary users who churn once promos end. Subsidize only the supply-constrained side and track unsubsidized repeat retention.
+- **Marketplace Take-Rate Hikes Triggering Off-Platform Disintermediation**: Raising transaction take rates on repeat high-value bookings without providing commensurate ongoing value like payment protection, insurance, or workflow tools pushes buyers and sellers to transact directly off-platform. Align take rates with recurring trust and software value and monitor repeat-pair leakage rates.

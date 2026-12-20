@@ -59,3 +59,15 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.sh", "*.yaml", "*.yml"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Expand-Contract Migration Pattern Enforcement**: Destructive database schema migrations without backward-compatible rollout phases cause downtime; enforce multi-phase expand-contract migration patterns.
+- **Online Database Schema Column Rename Breaking Change**: Renaming database table columns directly in single-step migrations breaks running application instances expecting old column names. Follow expand-contract migration patterns using views or dual-write columns.
+- **Database Migration Transactional DDL**: Execute database schema migrations within transactional DDL blocks (`BEGIN ... COMMIT`) to ensure atomic application and prevent partial schema states when errors occur.
+- **DNS TTL Migration Outage**: Executing a live DNS cutover to a new cloud provider without lowering the Time-To-Live (TTL) record days in advance causes rolling outages due to ISP cache delays. Fix: Drop the TTL to 60 seconds at least 48 hours prior to the migration, perform the cutover, and then raise the TTL back to standard length.
+- **Large Table Backfill Batching Locks**: When backfilling columns on large production tables, process updates in small batched increments with transaction pauses to prevent prolonged table lock contention and transaction log bloat.
+- **Mig Backups Batch Backfill Chunks**: Process historical table backfills in small batched increments to prevent table lock contention.
+- **Mig Backups Transactional Ddl**: Execute database schema migrations within transactional DDL blocks to ensure atomic application.
+- **Mig Backups Wal Archiving Retention**: Configure Point-In-Time Recovery WAL archiving retention windows of at least 7 days.
+- **Partial Restore Sequence Failure**: Restoring a relational database from a snapshot without strictly ordering the restoration of reference tables before foreign-key constrained tables causes massive constraint violations. Fix: Disable all foreign key checks during the bulk insert phase, or orchestrate the restore in a topologically sorted DAG.
+- **PITR WAL Archiving Retention Window**: Configure automated Point-In-Time Recovery (PITR) WAL archiving retention windows of at least 7 to 30 days to protect production databases against silent data corruption bugs.
+- **Adding NOT NULL Constraint Directly Locks Production Table**: Running `ALTER TABLE ... ADD CONSTRAINT ... NOT NULL` on a large PostgreSQL table acquires an `ACCESS EXCLUSIVE` lock while scanning every row, blocking all reads and writes. Add a `CHECK (col IS NOT NULL) NOT VALID` constraint, `VALIDATE CONSTRAINT` online, then promote to `NOT NULL`.
+- **Database Backups Never Tested With Automated Restore Drills**: Taking daily automated database snapshots without periodically running an automated restore into an isolated staging instance leaves silent corruption, missing WAL archives, or wrong KMS permissions undiscovered until an outage. Schedule automated restore drills and verify row counts.

@@ -73,3 +73,6 @@ for p in glob.glob('*.md'):
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Early GTM Targeting Five Verticals Simultaneously**: When an early-stage GTM plan pitches five unrelated industry verticals with a small team, messaging stays generic and reference customers never compound; win one narrow beachhead segment before expanding adjacently.
+- **GTM Strategy Assuming Viral Self-Serve Converts Enterprise Buyers**: Relying strictly on frictionless self-serve signups to close large enterprise contracts ignores procurement, security review, SSO, and multi-stakeholder approval workflows. Pair product-led acquisition funnels with a dedicated sales-assisted expansion track once organizational usage hits team thresholds.
+- **Premature Enterprise Pivot Before Core Product-Market Fit**: Pursuing custom enterprise contracts before establishing repeatable retention in the core segment fragments engineering across bespoke SLAs and compliance work. Validate repeatable core retention before committing to enterprise-only features.

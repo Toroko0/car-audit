@@ -75,3 +75,6 @@ python3 -c "import re; t=open('consent.md').read(); s=max(1,len(re.findall(r'[.!
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Collecting Human Subjects Data Before IRB Approval**: Collecting human-subjects survey or experimental data prior to formal IRB approval or exemption determination renders the dataset unpublishable in peer-reviewed venues. Obtain written IRB clearance before recruiting any participants.
+- **Institutional Review Board (IRB) Protocol Data Handling Gap**: Collecting human subject research data prior to obtaining formal Institutional Review Board (IRB) approval invalidates research findings. Secure full IRB protocol approval before recruiting human participants.
+- **IRB Consent Form Exceeding Participant Reading Level**: When an informed consent form uses dense legal or clinical jargon above an eighth-grade reading level, participants sign without understanding risks and ethics boards reject the protocol; rewrite consent in plain language and verify readability.

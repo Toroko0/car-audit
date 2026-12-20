@@ -59,3 +59,15 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.proto"
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Async Consumer Unbounded Channel Buffer OOM Crash**: Consuming broker messages into unbounded internal memory channels without applying backpressure causes worker OOM crashes; enforce bounded internal channel capacity and pause broker ingestion when internal buffers reach high watermarks.
+- **Async Message Queue W3C Trace Context Propagation Loss**: Publishing asynchronous queue messages without explicitly serializing W3C trace context headers breaks distributed trace correlation; inject telemetry headers into broker metadata and extract them in consumer context initialization.
+- **2PC Coordinator Crash**: Avoid Two-Phase Commit (2PC) over synchronous networks; if the coordinator crashes after the prepare phase, participating databases are locked indefinitely.
+- **Bound AMQP Consumer Prefetch**: Set a bounded AMQP consumer prefetch count matched to worker concurrency; an unlimited prefetch can push the full backlog into one consumer's memory.
+- **Circuit Breakers Need a Half-Open Recovery Probe**: After a cooldown, transition an open circuit breaker to half-open and allow bounded probes; close it only after successful probes so a recovered dependency can become reachable without an operator restart.
+- **Service Mesh Routing Loop**: Use trace headers or hop-count limits in service meshes to detect and break infinite routing loops caused by misconfigured ingress rules.
+- **Stale Endpoint Cache**: Implement active health checking and low TTLs in service discovery client caches to prevent routing traffic to dead, terminated instances.
+- **Thundering Registration**: Introduce random jitter when services register with the discovery server upon startup to prevent DDoS-ing the registry during massive cluster reboots.
+- **Unbounded Message Prefetch**: Set a sensible prefetch count on message consumers to prevent a single slow worker from hoarding thousands of unacknowledged messages.
+- **Infinite DLQ Redrive**: Implement a maximum receive count and ensure redrive scripts do not unconditionally push poison pills back into the main queue.
+- **Out of Order Webhooks**: Implement state machines or version vectors to reject older payload versions if a newer payload has already been processed.
+- **Consumer Group Rebalance Storm**: Tune session timeouts and heartbeat intervals in message brokers to prevent frequent consumer rebalancing under heavy CPU load.

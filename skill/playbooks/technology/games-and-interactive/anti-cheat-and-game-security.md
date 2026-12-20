@@ -58,3 +58,6 @@ file_types: ["*.cs", "*.cpp", "*.h", "*.rs", "*.go", "*.lua"]
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
+- **Client-Authoritative Hit Validation Allows Impossible Reach**: Trusting client-reported damage events or target positions without server-side raycast and distance verification lets tampered clients hit targets across walls or beyond weapon range. Reconcile combat hits on the server using bounded lag-compensated position history and reject out-of-envelope claims.
+- **Client-Authoritative Cooldown and Inventory Validation**: Enforcing ability cooldowns or consumable deductions solely on the game client allows modified clients to bypass limits via packet replay or memory edits. Validate cooldown timestamps and inventory mutations authoritatively on the server.
+- **Anti-Cheat Memory Scanner Signature False Positive**: Scanning game client process memory for plain string signatures without memory protection page checks flags legitimate background tools as cheats. Restrict memory scanner to executable memory regions and verify digital signatures.

@@ -64,3 +64,7 @@ python3 -c "import csv, sys; rows=list(csv.DictReader(open(sys.argv[1]))); bad=[
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Retention Program Reacting Only After Cancellation Click**: When customer success intervenes only when a user clicks cancel, switching decisions are already locked in; instrument leading usage-drop and seat-utilization alerts 30 to 60 days ahead of renewal.
+- **Churn Surveys Triggered Only After Subscription Cancellation**: Collecting cancellation reasons exclusively via exit popups captures lagging symptoms weeks after engagement silently collapsed and offers little chance to save the account. Trigger proactive health checks and contextual check-ins on leading disengagement signals such as declining weekly active usage.
+- **Friction-Heavy Cancellation Driving Chargebacks**: Blocking self-serve subscription cancellation behind phone-only support or multi-step dark patterns prompts frustrated customers to file bank chargebacks, harming payment processor standing. Offer clear self-serve cancellation with optional pause or downgrade alternatives.
+- **Retention Win-Back Campaigns Offering Perpetual Deep Discounts**: Automatically emailing large percentage discounts whenever a customer clicks cancel trains price-sensitive subscribers to churn and re-subscribe repeatedly to harvest promotional rates. Limit win-back incentives strictly by cooling-off windows and diagnose value or onboarding gaps before discounting.

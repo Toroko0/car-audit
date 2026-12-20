@@ -77,3 +77,9 @@ python3 -c "new_cards=12; budget_min=20; est_min=new_cards*10*10/60; print(f'Est
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Spaced Repetition Cards Trapped in Ease Hell**: When repeated lapses drive a card's ease factor to the minimum floor, review intervals collapse and daily backlog explodes; enable FSRS or set a leech suspend threshold with card reformulation.
+- **Spaced Repetition New-Card Burst Causing Review Cliff**: When a learner adds 100 new flashcards in a single weekend without capping daily new cards, scheduled reviews spike 7x over the next two weeks and trigger deck abandonment; cap daily new cards to roughly 10 percent of sustainable daily review capacity.
+- **Spaced Repetition Timezone Interval Shift**: Calculate flashcard review intervals using UTC timestamps rather than local device dates to avoid algorithm distortion across travel timezones.
+- **Anki Ease Hell From Unsuspended Leech Cards**: Repeatedly failing ambiguous flashcards drives their ease factor to the 130 percent floor, flooding daily review queues with leech cards. Configure automatic leech suspension after 8 lapses and rewrite failed cards into atomic prompts.
+- **Spaced Repetition Card Information Density Overload**: Creating flashcards containing multiple facts or long paragraph prompts increases recall failure rates. Enforce the Minimum Information Principle by splitting flashcards into single atomic question-answer pairs.
+- **Spaced Repetition Review Backlog Abandonment**: Accumulating hundreds of overdue flashcard reviews leads to overwhelm and deck abandonment. Cap daily review limits or suspend un-reviewed cards into manageable daily review batches.

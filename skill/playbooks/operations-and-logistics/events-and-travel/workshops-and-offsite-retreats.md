@@ -69,3 +69,5 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Lock a dedicated indoor fallback room for every outdoor activity and verify sustained Wi-Fi bandwidth (`>= 5 Mbps/attendee`) plus power strips at every table before booking remote retreat venues.
 - Schedule the offsite action-item synthesis review for `T+48h` on the calendar *before* the trip starts so whiteboard decisions convert into owners and dates.
+- **Offsite Retreat Venue WiFi Bandwidth Chokepoint**: When organizing technical team offsite retreats, relying on standard hotel WiFi without dedicated symmetric bandwidth guarantees causes video calls and code pushes to stall; audit venue uplink capacity and provision cellular backup hotspots.
+- **Overpacked Offsite Agendas Causing Attendee Burnout**: Scheduling back-to-back mandatory workshops from morning through dinner during a multi-day team offsite exhausts attendees and kills organic collaboration. Cap structured sessions at 5 hours per day and preserve unscheduled afternoon blocks.

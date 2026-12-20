@@ -60,3 +60,15 @@ file_types: [".github/workflows/*.yml", ".github/workflows/*.yaml", ".gitlab-ci.
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Unsigned Build Artifacts**: Cryptographically sign container images and build artifacts in CI, and enforce signature verification at deployment time.
+- **Leaked Secrets in CI Cache**: Ensure that sensitive files generated during tests (like temporary keystores or `.env` files) are explicitly excluded from CI/CD caching mechanisms.
+- **CI Cache Poisoning**: Include the hash of dependency lockfiles (e.g., package-lock.json) in the CI cache key to prevent restoring incompatible packages across branches.
+- **Dropped Connections on Termination**: Configure load balancers with connection draining (deregistration delay) before terminating old container instances.
+- **Concurrent DB Migrations**: Wrap automated database migrations in a distributed lock or use deployment queues to ensure only one migration runs against the database at a time.
+- **Inefficient Docker Layer Caching**: Order Dockerfile instructions from least-frequently changed (dependencies) to most-frequently changed (source code) to maximize layer caching.
+- **Flaky E2E Blocking Deploys**: Isolate flaky or non-deterministic end-to-end tests into a separate non-blocking pipeline to prevent continuous deployment gridlock.
+- **Broad OIDC Trust Policy**: Strictly scope Cloud OIDC trust relationships for CI/CD providers to specific repositories and branch refs (e.g., `repo:my-org/my-repo:ref:refs/heads/main`).
+- **Concurrent Deployment Race**: Enforce pipeline concurrency limits or deployment locks to prevent two simultaneous PR merges from deploying in overlapping, destructive orders.
+- **Non-Backward Compatible Schema**: Separate schema additions from code deployments and defer column drops to subsequent releases to enable safe rollbacks.
+- **CI Script Injection**: Never directly interpolate untrusted context variables (like GitHub PR titles or branch names) into inline bash scripts in CI/CD pipelines.
+- **CI/CD Log Secret Leak**: Mask sensitive environment variables in CI/CD pipeline outputs and avoid printing raw configuration objects.

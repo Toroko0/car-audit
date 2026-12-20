@@ -65,3 +65,6 @@ python3 -c "import re, sys; txt=open(sys.argv[1]).read(); pcts=[int(x) for x in 
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Client SOW Missing Deemed-Acceptance Timeout Clause**: When a statement of work ties milestone invoicing to client sign-off without a deemed-acceptance window, silent non-response blocks billing indefinitely; include a 10-business-day review window with automatic acceptance absent written defects.
+- **Fixed-Fee SOW With Unlimited Revision Clauses**: Signing a fixed-fee Statement of Work with open-ended deliverables or unlimited revisions exposes delivery teams to unbounded scope creep and negative margins. Cap revision rounds explicitly and route additional changes through a priced change order.
+- **Client SOW Missing Explicit Change-Request Procedure**: Signing fixed-price statements of work without a formal written change-order clause and clear acceptance-testing timelines traps delivery teams in uncompensated scope expansion and open-ended sign-off delays. Define deemed-acceptance windows and written pricing approval gates for every change request.

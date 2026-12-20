@@ -62,3 +62,4 @@ rg -ni "TBD|TODO|placeholder|estimated" *rfp* *vendor* *tco* *scoring* *.md *.cs
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Vendor RFP Omitting Data Export and Exit Terms**: Awarding an enterprise software contract without verifying bulk data-export formats and renewal uplift caps creates severe vendor lock-in. Require machine-readable export SLAs and explicit price-cap clauses during RFP evaluation.

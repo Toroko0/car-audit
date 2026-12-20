@@ -56,3 +56,5 @@ file_types: []
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Reading Workflow Highlighting Without Own-Words Synthesis**: When a reading habit highlights passages passively without writing brief own-words summaries or testable questions, retention decays within days; convert key highlights into atomic synthesis notes immediately after each chapter.
+- **Nonfiction Reading Passive Highlighting Illusion of Competence**: Highlighting non-fiction text passages passively without writing active marginal notes produces false mastery illusions. Synthesize highlighted concepts in original prose marginal notes upon chapter completion.

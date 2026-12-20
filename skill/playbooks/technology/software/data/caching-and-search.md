@@ -59,3 +59,15 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.json", "*.yaml
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Big Key Redis Latency**: Paginate or chunk large datasets instead of storing massive JSON blobs in a single cache key to avoid blocking the Redis event loop.
+- **Thundering Herd on Boot**: Pre-warm critical caches during application startup or deployment phases before opening the load balancer health checks.
+- **Dirty Reads on Eviction**: Configure application logic to treat a missing cache key as a MISS, not an authoritative NULL, to prevent falsely overwriting the database.
+- **Missing Cache Rebuild Mutex**: Use a distributed lock to ensure only a single background thread rebuilds an expensive cache entry when it expires.
+- **Missing Expiry Jitter**: Add random jitter (e.g., +/- 15%) to cache TTLs when bulk-loading data to prevent all keys from expiring and stampeding the database simultaneously.
+- **Stale Read after Write**: Use write-through caching or emit cache invalidation events synchronously with database commits to avoid stale reads.
+- **Out of Order Invalidation**: Use logical clocks, version numbers, or defer cache invalidations until strictly after the database transaction commits to prevent race conditions.
+- **Hash Key Collision**: Separate cache namespaces explicitly using prefixes (e.g., `user:123` vs `org:123`) to prevent accidental key collisions across different entity types.
+- **Local Cache Drift**: Use a distributed cache (e.g., Redis) or a pub/sub invalidation mechanism when running multiple instances to prevent local memory drift.
+- **Redis Default OOM**: Configure Redis maxmemory-policy to allkeys-lru or volatile-lru for cache workloads to prevent OOM errors.
+- **Probabilistic Early Expiration**: Use Probabilistic Early Expiration (XFetch algorithm) to proactively rebuild hot cache keys in the background before they actually expire.
+- **Read Replica Staleness**: Do not rely on asynchronous cache replicas for immediate read-after-write consistency; read from the primary node for critical transactional flows.

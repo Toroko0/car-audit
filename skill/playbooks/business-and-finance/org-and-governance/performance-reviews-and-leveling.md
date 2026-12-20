@@ -63,3 +63,6 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*calibration*.csv
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Annual Performance Review Dominated by Recency Bias**: When managers write annual performance evaluations from memory in December without reviewing quarterly logs, projects from the final six weeks overshadow the entire year; maintain running quarterly evidence notes per report.
+- **Performance Reviews Skewed by Recency Bias**: Writing annual performance reviews from manager memory overweights the final six weeks and overlooks major early-year impact. Require a year-round accomplishment log and calibrate ratings against written leveling rubrics.
+- **Performance Reviews Surfacing Critical Feedback Only Once Annually**: Saving actionable performance gaps exclusively for annual compensation reviews denies employees time to course-correct and creates avoidable attrition and fairness disputes. Require continuous documented feedback during regular one-on-ones so formal review ratings contain zero surprises.

@@ -69,3 +69,5 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["i
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Never equate raw public upvote count with roadmap priority; pair forum votes with support-ticket frequency and account impact, and require problem-context before accepting solution requests.
 - Reserve `Planned` strictly for committed items with a target release window, and batch-close `Not Planned` requests with a crisp architectural rationale rather than silent stale-bot auto-closes.
+- **Feature Request Merge Dedup Voter Notification Loss**: When consolidating duplicate community feature request threads, merging items without migrating subscriber votes drops user notification triggers upon feature release; transfer all upvotes and subscriber IDs to the canonical request entry.
+- **Unstructured Beta Feedback Buried in Chat Channels**: Collecting beta tester bug reports in an unstructured chat channel without issue tracking or a triage SLA causes critical regressions to be lost and discourages testers. Route feedback into structured forms and publish weekly triage updates.

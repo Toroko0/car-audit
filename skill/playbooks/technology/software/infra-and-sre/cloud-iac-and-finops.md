@@ -63,4 +63,15 @@ file_types: ["*.tf", "*.tfvars", "*.hcl", "*terragrunt*", "*pulumi*", "*cdk*"]
 ## Learned Edge Cases
 
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- None yet.
+- **AWS EBS Unencrypted Root Volume**: Explicitly enable encryption (`encrypted = true`) on all EBS block storage volumes and RDS databases defined in cloud templates to comply with data-at-rest security standards.
+- **Missing IaC State Lock**: Configure robust remote state locking (e.g., DynamoDB for Terraform) to prevent CI/CD pipelines from corrupting infrastructure state during concurrent runs.
+- **API Gateway Hard Timeout**: Decouple long-running operations using asynchronous queues or webhooks instead of waiting synchronously against hard API Gateway timeouts.
+- **Serverless Payload Size Limit**: Exclude massive development dependencies and large binary assets from serverless deployment bundles to stay under platform limits.
+- **NAT Gateway Cost Explosion**: Route traffic to managed cloud services (like S3 or DynamoDB) through VPC Endpoints instead of NAT Gateways to avoid exorbitant data processing fees.
+- **Idle Public IPv4 Charges**: Release unattached Elastic IPs and consolidate public-facing services behind shared Application Load Balancers to minimize public IPv4 holding costs.
+- **Permissive S3 CORS**: Restrict S3 CORS configurations to exact known domains (no wildcard Origins) to prevent cross-site data exfiltration directly from the browser.
+- **Object Ownership Override**: Enable "Bucket owner enforced" in S3 Object Ownership settings to disable legacy ACLs and prevent cross-account uploaders from retaining object control.
+- **Accidental Deletion via Versioning**: Combine S3 Object Versioning with MFA Delete or strict IAM policies to protect critical data backups against compromised credentials.
+- **Cross-AZ Data Transfer**: Align highly chatty microservices (like web nodes and their caching layer) in the same Availability Zone where possible to mitigate cross-AZ data transfer costs.
+- **Massive NAT Gateway Costs**: Use VPC Endpoints (PrivateLink) for high-bandwidth traffic between private subnets and managed cloud services (like S3/DynamoDB) to bypass expensive NAT Gateway data processing fees.
+- **Orphaned Cloud Volumes**: Implement automated lifecycle policies or IaC deletion rules to purge unattached EBS volumes and abandoned snapshots after instance termination.

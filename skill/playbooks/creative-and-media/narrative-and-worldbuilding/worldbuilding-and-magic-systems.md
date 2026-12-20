@@ -54,3 +54,8 @@ file_types: []
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Whenever a world rule grants healing, resurrection, or mind-reading, explicitly specify legal, forensic, and military countermeasures before drafting murder mysteries or political plots.
+- **Magic System Lacking Hard Costs or Failure Limits**: When a speculative magic or tech system grants power without explicit costs, cooldowns, or failure modes, late-act stakes collapse into deus ex machina; define hard resource limits and irreversible consequences upfront.
+- **Opening Chapter Front-Loading Lore Encyclopedia Dump**: When chapter one opens with pages of fictional history, calendars, and faction names before introducing a character problem, readers quit before the story starts; reveal world rules only at the moment they constrain a character's immediate choice.
+- **Hard Magic System Energy Conservation Paradox**: Designing hard magic systems without cost or energy conservation boundaries creates narrative plot holes. Establish strict costs, limitations, and conservation rules for magic system mechanics.
+- **Fantasy Worldbuilding Monetary Unit Value Disconnect**: Creating fictional world currencies without establishing purchasing power benchmarks yields absurd transaction prices. Benchmark fictional coin values against basic everyday staples like bread or lodging.
+- **Costless Magic Systems Creating Deus Ex Machina**: Designing a rule-based magic system without explicit resource costs, physical limits, or failure modes turns plot climaxes into arbitrary deus ex machina resolutions. Establish clear constraints and costs before drafting major conflicts.

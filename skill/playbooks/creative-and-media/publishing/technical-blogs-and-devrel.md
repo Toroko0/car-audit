@@ -64,3 +64,8 @@ rg -n '!\[\]\(' *.md *.mdx 2>/dev/null || true
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always include the exact expected terminal output or JSON response right below every non-trivial command so readers can self-verify step-by-step without guessing.
+- **Technical Blog Publishing Untested Code Snippets**: When a developer tutorial embeds code snippets written from memory without executing them against the current SDK version in CI, readers hit breaking imports on step one; run tutorial snippets in an automated smoke test before publishing.
+- **DevRel Code Snippet Deprecated API Version Rot**: When publishing technical tutorial blogs, including unpinned code snippets referencing volatile library APIs leads to broken reader examples within months; link snippets to version-pinned runnable repository branches.
+- **Technical Blog Snippets Untested Against Live SDKs**: Publishing developer tutorials with hand-typed code blocks that are never compiled or executed in CI causes readers to hit broken imports on the first step. Source tutorial snippets from tested example files verified in continuous integration.
+- **Technical Blog Code Copy Button Line Number Capture**: Implementing code block copy buttons without excluding line number CSS elements includes line numbers in copied text. Exclude line number elements from DOM copy ranges using user-select none CSS.
+- **Technical Blog Code Block Syntax Highlight Contrast Barrier**: Formatting code blocks in technical blogs using low-contrast dark themes compromises code snippet legibility for readers. Select WCAG AAA compliant syntax highlighting color themes.

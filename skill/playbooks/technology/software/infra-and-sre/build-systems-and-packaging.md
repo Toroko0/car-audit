@@ -60,3 +60,13 @@ file_types: ["build.gradle", "build.gradle.kts", "settings.gradle.kts", "gradle.
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **R8 nested DTO silent nullification (Gson/Moshi)**: Applying `@Keep` only to a top-level DTO lets R8 obfuscate nested/inner classes in release builds, silently nullifying fields; use `kotlinx.serialization`/Moshi CodeGen or annotate all nested DTOs with `@Keep`.
+- **Cargo Dependency Lockfile Missing**: Always commit Cargo.lock to version control for reproducible dependency graphs.
+- **Dockerfile Timestamp Cache Busting**: Avoid inserting volatile timestamps or dynamic build dates into intermediate Dockerfile layers, as non-deterministic instructions invalidate layer caching and slow down CI builds.
+- **Git Submodule Detached HEAD Drops Unpushed Commits**: Editing files inside a Git submodule without checking out a branch commits to a detached `HEAD`, which `git submodule update` silently orphans. Always check out a named branch inside the submodule before committing and push the submodule before the superproject.
+- **Gradle Dynamic Version Range Non-Determinism**: Never use dynamic version ranges (e.g., `1.+`) in Gradle or Maven dependency declarations, because dynamic resolution breaks reproducible builds and risks silent dependency breakage.
+- **Build Toolchain Version Pinning Enforcement**: Unpinned compiler toolchain versions introduce silent artifact drift; enforce strict lockfile and toolchain version constraints.
+- **Dockerfile Layer Copy Cache Invalidation Thrashing**: Copying full application source code before installing dependency manifests in Dockerfiles invalidates dependency layer cache on every code change. Copy dependency manifests first and run package installation before copying source code.
+- **Maven BOM Omission**: Declare dependency management BOMs in multi-module Maven projects to prevent version conflicts.
+- **PNPM Strict Hoisting**: Configure explicit hoisting settings when migrating monorepos to PNPM.
+- **Python Pip Install Hash Pinning**: Pin Python package dependencies with exact cryptographic hashes (`--hash=sha256:...`) in requirements files to prevent package tampering and supply-chain replacement during installation.
+- **Terraform State Lock Contention in CI/CD Parallel Pipeline Runs**: Running parallel Terraform apply pipelines without distributed state locking causes remote state corruption -> Configure DynamoDB state locking with S3 backend.

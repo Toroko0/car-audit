@@ -68,3 +68,6 @@ rg -n -i "TODO 2>/dev/null |TBD|FIXME|XXX|\?\?" chapters/*.tex *.md || true
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Doctoral Dissertation Un-Segmented Schedule Slippage**: Structuring doctoral dissertation writing without monthly chapter submission deadlines leads to multi-year graduation delays. Break dissertation writing into monthly sub-chapter milestone deliverables with advisor sign-offs.
+- **Dissertation Scope Creep Without Committee Sign-Off**: Adding new experimental aims to a thesis mid-stream without formal committee approval extends time-to-degree indefinitely. Lock a written dissertation prospectus with explicit completion criteria signed off by the full committee.
+- **Dissertation Proposal Coupling Aim Two to Aim One Success**: When a multi-year thesis plan makes Aim 2 entirely dependent on a risky positive result in Aim 1 without an independent fallback dataset or hypothesis, an early null result stalls graduation; design decoupled aims with explicit contingency paths.

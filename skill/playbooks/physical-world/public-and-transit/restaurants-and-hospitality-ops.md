@@ -68,3 +68,5 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *layout* *floorplan* *kitchen* *.svg 2>/dev/null 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always separate incoming dirty bus-tub drop-off from the clean food pickup pass, even in compact kitchens, using a pass-through window or two-door one-way loop.
+- **Restaurant Service Door Single-Hinged Collision Hazard**: Installing a single bi-directional swinging door between commercial kitchen prep areas and dining rooms causes server collision hazards. Install separate dedicated in and out one-way service doors with vision panels.
+- **Single Kitchen Printer Bottleneck During Dinner Rush**: Routing dine-in and delivery orders to a single thermal kitchen printer without a digital KDS backup or paper-out alert causes silent ticket loss during peak service. Use redundant kitchen display screens or audible paper-low alarms.

@@ -52,3 +52,7 @@ file_types: []
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Product Sunsetting Without Self-Serve Data Export Window**: When a product or feature is sunsetted with short notice and no self-serve data export tool, customer trust erodes and support queues flood; give 90-day notice and ship one-click export before shutdown.
+- **Product Pivot Announcements Leaving Existing Customers Stranded**: Reallocating entire engineering teams onto a new pivot bet without maintaining basic security fixes or communication for paying legacy accounts erodes founder credibility across future launches. Publish a clear support horizon and migration incentives for legacy cohorts before shifting focus.
+- **Product Sunset Without Self-Serve Export and Notice Window**: Deprecating a customer-facing feature or product without a multi-month notice period and self-serve data export tooling triggers contractual disputes and damages brand trust during future launches. Publish a phased sunset timeline, read-only grace period, and verified export path before shutdown.
+- **Product Sunsetting Without Export Tooling or Notice**: Deprecating a legacy product or API tier without advance notice, a migration window, and self-serve data export tooling triggers customer churn and contractual disputes. Publish deprecation timelines early and ship automated export or migration paths.

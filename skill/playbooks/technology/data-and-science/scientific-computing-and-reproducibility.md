@@ -59,3 +59,7 @@ file_types: ["*.py", "*.ipynb", "*.r", "*.R", "*.jl", "requirements*.txt", "pypr
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
+- **Non-Deterministic GPU Kernels Breaking Reproducibility**: Fixing Python and NumPy seeds while leaving cuDNN autotuning and non-deterministic GPU atomic reductions enabled produces irreproducible training runs. Enable deterministic algorithm flags and disable cuDNN benchmark mode when exact reproducibility is required.
+- **Scientific Notebooks With Out-of-Order Hidden Cell State**: Publishing analysis findings from interactive notebooks edited non-linearly hides mutated variables and deleted cells so results fail to reproduce when run top to bottom. Enforce clean-kernel restart-and-run-all verification and extract reusable logic into tested versioned modules.
+- **Single Global RNG Seed Fails Across Parallel Workers**: Setting only a single global random seed does not guarantee reproducible outputs across multithreaded workers or asynchronous numeric kernels with variable scheduling order. Spawn independent per-worker seed sequences from a root seed and enable deterministic execution flags for audit runs.
+- **Scientific Pipeline Omitting Random Seed and Lockfile Pins**: When a computational experiment runs without pinning PRNG seeds, package versions, and input dataset checksums, results cannot be reproduced across machines; record exact lockfiles, seeds, and data hashes per run.

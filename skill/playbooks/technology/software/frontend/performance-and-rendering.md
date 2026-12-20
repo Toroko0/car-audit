@@ -60,3 +60,15 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.html", "*.css", "*.vue", "*.sv
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **CLS on Dynamic Font Loading Without Fallback Size**: Loading custom web fonts without declaring properly sized fallback fonts causes text to visually jump when the font swaps, destroying Cumulative Layout Shift scores.
+- **CLS Unsized Media Layout Shift**: Always specify explicit `width` and `height` attributes or CSS aspect-ratio rules on images, videos, and dynamic embeds to reserve space and prevent Cumulative Layout Shift (CLS) during page loading.
+- **Lazy Route Without Suspense and ErrorBoundary Crashes**: Lazy-loading route components with `React.lazy()` without a `<Suspense>` boundary or error boundary crashes the app when a chunk fails to load on flaky networks; wrap lazy routes in `<Suspense>` and a retryable ErrorBoundary.
+- **CSS Will-Change Layer Memory Bloat**: Overusing the CSS `will-change` property forces the browser to create excessive compositor layers, leading to massive memory bloat and potential crashes on low-end devices. Use `will-change` sparingly and remove it after the animation completes.
+- **DOM Node Leak on Detached Event Listeners**: Failing to remove event listeners on the window or document objects when a component unmounts prevents the garbage collector from freeing the detached DOM nodes, leading to severe memory leaks over time.
+- **Dynamic Import Waterfall Delay**: Chaining sequential dynamic imports creates a deep network waterfall that delays Time to Interactive. Preload critical chunks or use Promise.all for parallel dynamic imports.
+- **Animate Transform Instead of Layout Properties**: Animate compositor-friendly `transform` and `opacity` where possible instead of `top`, `left`, `width`, or `height`, which can trigger layout work on every frame.
+- **Apply Saved Theme Before First Paint**: Apply the saved color theme before first paint rather than waiting for client hydration; otherwise a dark-mode visit can flash the default light theme.
+- **Unhandled Audio Suspend**: Actively call `AudioContext.suspend()` when the browser tab loses visibility to conserve battery life and CPU on mobile devices.
+- **Suspended Audio Context**: Resume the AudioContext within a direct user interaction callback (click/touch), as browsers auto-suspend audio initialized on page load.
+- **Audio GC Interruptions**: Pre-allocate audio buffers and avoid creating new objects in tight audio processing loops to prevent Garbage Collection audio stuttering.
+- **Audio GC Stuttering**: Avoid creating short-lived objects inside tight `onaudioprocess` loops (ScriptProcessorNode) to prevent Garbage Collection pauses from causing audio stuttering.

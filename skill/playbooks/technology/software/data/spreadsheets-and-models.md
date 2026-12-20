@@ -59,3 +59,11 @@ file_types: ["*.xlsx", "*.xlsm", "*.csv", "*.tsv", "*.gs"]
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **CSV Export Formula Injection**: Sanitize CSV export cell values starting with formula trigger characters (`=`, `+`, `-`, `@`) to prevent spreadsheet applications from executing arbitrary injected formulas upon opening.
+- **Financial Spreadsheet Model Circular Reference Calculation Loop**: Authoring financial spreadsheet data models with unhandled self-referencing cell formulas causes calculation stack overflow errors. Enable iterative calculation limits or break circular dependency loops.
+- **Externalized Calculation Assumption Constants**: Hardcoded financial calculation parameters in spreadsheet models lead to silent accounting errors; enforce externalized assumption constants.
+- **Spreadsheet Circular Reference Calculation**: Prevent unintended circular formula references in financial models, or explicitly configure iterative calculation settings with strict convergence thresholds if recursion is required.
+- **Spreadsheet VLOOKUP Exact Match Omission**: Always set the fourth argument of `VLOOKUP` to `FALSE` or `0` for exact matching, because omitting it defaults to approximate matching on unsorted tables and returns erroneous lookup rows.
+- **Spreadsheets Models Circular Reference Check**: Avoid unintended circular formula references in financial models to prevent calculation stoppage.
+- **Spreadsheets Models Csv Formula Sanitize**: Sanitize CSV export cell values starting with formula trigger characters to prevent CSV injection.
+- **Spreadsheets Models Vlookup Exact Match**: Set fourth argument of VLOOKUP to false for exact matching to prevent approximate matching errors.

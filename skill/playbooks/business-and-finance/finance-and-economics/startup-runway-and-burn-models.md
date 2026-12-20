@@ -76,3 +76,5 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|#VALUE!|NaN" *.csv 2>/dev/null || true
 
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+- **Cash Runway Model Ignoring Receivable Collection Lag**: When a runway forecast books signed annual contracts as immediate cash instead of modeling net-60 invoice collection lag, payroll shortfalls hit despite strong bookings; model cash-basis collections separately from GAAP revenue.
+- **Runway Models Ignoring Downside Churn Scenarios**: Projecting startup cash runway assuming uninterrupted top-line growth while ignoring customer churn overstates available months to zero cash. Model net burn under both zero-new-sales and elevated-churn downside cases.

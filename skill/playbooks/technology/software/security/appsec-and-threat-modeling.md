@@ -56,3 +56,14 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.cs", "*.rb", "
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 
 - **Immutable `String` password exposure**: Zeroing derived keys and `ByteArray` buffers in `finally` does not clear an immutable `String` password passed by a caller; prefer `CharArray` at UI/crypto boundaries to bound heap retention.
+- **Static Hardcoded Password Salt**: Generate a unique, random salt for every individual user password hash rather than relying on a global static pepper or salt.
+- **Predictable Token Generation**: Always use a cryptographically secure pseudo-random number generator for password resets, session IDs, and auth tokens.
+- **String Comparison Timing Attack**: Use constant-time string comparison functions when verifying API keys, HMAC signatures, or passwords to prevent timing attacks.
+- **Magic Byte Spoofing**: Verify file contents using magic numbers (file signatures) instead of relying solely on the user-provided Content-Type header or extension.
+- **Path Traversal on Download**: Never construct file paths directly from user input. Use hashes or UUIDs to map database records to local disk files.
+- **Zip Slip Vulnerability**: Validate file paths inside extracted archives to ensure they do not contain ../ sequences that escape the target extraction directory.
+- **GraphQL Alias Amplification**: Enforce strict query complexity analysis that accurately scores and limits the use of GraphQL aliases to prevent CPU exhaustion attacks.
+- **Batching Denial of Service**: Limit the number of operations allowed in a single GraphQL batch request to prevent CPU exhaustion attacks.
+- **Cost Analysis Bypass**: Apply query complexity cost analysis before execution, and ensure aliases cannot be used to bypass depth limits.
+- **Introspection Leak**: Disable GraphQL introspection in production environments to prevent attackers from mapping the entire API surface and internal schemas.
+- **Java Object Deserialization**: Never accept serialized Java objects (e.g., ObjectInputStream) from untrusted client requests. Mandate JSON or Protocol Buffers for data exchange.

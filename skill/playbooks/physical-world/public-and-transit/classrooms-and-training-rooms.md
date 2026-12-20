@@ -69,3 +69,5 @@ rg -n "(TBD|TODO|PLACEHOLDER|15A)" *layout* *classroom* *av* *.svg 2>/dev/null |
 ## Learned Edge Cases
 *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always wire the front row of ceiling lights on an independent switch or dimmer from the student seating area so the projection screen stays crisp while learners still have 300+ lux desk illumination for notes.
+- **Classroom Projection Screen Viewing Angle Distortion**: Arranging classroom seating at angles exceeding 45 degrees relative to primary projection screens causes severe visual distortion and eye strain. Keep all student seating within a 45-degree cone from screen centerline.
+- **Training Room Layouts Blocking Sightlines With Floor Pillars**: Placing long rows of chairs in rooms with structural columns or low ceilings prevents rear participants from reading projected slides or viewing the presenter clearly. Map sightline cones from the outermost rear seats before finalizing capacity and add repeater displays where obstructions exist.
