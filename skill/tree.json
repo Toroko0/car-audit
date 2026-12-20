@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 240
+    "leaves": 268
   },
   "overlays": [
     "overlays/security.md",
@@ -20,7 +20,7 @@
       "id": "technology",
       "title": "Technology",
       "index": "playbooks/technology/_index.md",
-      "leaf_count": 68,
+      "leaf_count": 96,
       "subdomains": [
         {
           "id": "ai-and-prompts",
@@ -50,7 +50,7 @@
           "id": "software",
           "title": "Software Engineering",
           "index": "playbooks/technology/software/_index.md",
-          "leaf_count": 40
+          "leaf_count": 68
         }
       ]
     },
@@ -4437,6 +4437,27 @@
       ]
     },
     {
+      "id": "technology/software/backend/apis-and-contracts-part-2",
+      "path": "playbooks/technology/software/backend/apis-and-contracts-part-2.md",
+      "pillar": "technology",
+      "subdomain": "backend",
+      "title": "Apis And Contracts (Part 2)",
+      "covers": "Additional edge cases overflowed from `apis-and-contracts.md`.",
+      "tags": [
+        "backend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
+      ]
+    },
+    {
       "id": "technology/software/backend/apis-and-contracts",
       "path": "playbooks/technology/software/backend/apis-and-contracts.md",
       "pillar": "technology",
@@ -4462,6 +4483,27 @@
         "*.yml",
         "*.proto",
         "*.graphql"
+      ]
+    },
+    {
+      "id": "technology/software/backend/auth-and-sessions-part-2",
+      "path": "playbooks/technology/software/backend/auth-and-sessions-part-2.md",
+      "pillar": "technology",
+      "subdomain": "backend",
+      "title": "Auth And Sessions (Part 2)",
+      "covers": "Additional edge cases overflowed from `auth-and-sessions.md`.",
+      "tags": [
+        "backend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
       ]
     },
     {
@@ -4562,6 +4604,27 @@
       ]
     },
     {
+      "id": "technology/software/backend/microservices-and-queues-part-2",
+      "path": "playbooks/technology/software/backend/microservices-and-queues-part-2.md",
+      "pillar": "technology",
+      "subdomain": "backend",
+      "title": "Microservices And Queues (Part 2)",
+      "covers": "Additional edge cases overflowed from `microservices-and-queues.md`.",
+      "tags": [
+        "backend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
+      ]
+    },
+    {
       "id": "technology/software/backend/microservices-and-queues",
       "path": "playbooks/technology/software/backend/microservices-and-queues.md",
       "pillar": "technology",
@@ -4655,6 +4718,27 @@
         "*.scala",
         "*.yaml",
         "*.yml"
+      ]
+    },
+    {
+      "id": "technology/software/data/databases-and-schemas-part-2",
+      "path": "playbooks/technology/software/data/databases-and-schemas-part-2.md",
+      "pillar": "technology",
+      "subdomain": "data",
+      "title": "Databases And Schemas (Part 2)",
+      "covers": "Additional edge cases overflowed from `databases-and-schemas.md`.",
+      "tags": [
+        "data",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
       ]
     },
     {
@@ -4767,6 +4851,27 @@
       ]
     },
     {
+      "id": "technology/software/frontend/design-systems-and-a11y-part-2",
+      "path": "playbooks/technology/software/frontend/design-systems-and-a11y-part-2.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Design Systems And A11Y (Part 2)",
+      "covers": "Additional edge cases overflowed from `design-systems-and-a11y.md`.",
+      "tags": [
+        "frontend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
+      ]
+    },
+    {
       "id": "technology/software/frontend/design-systems-and-a11y",
       "path": "playbooks/technology/software/frontend/design-systems-and-a11y.md",
       "pillar": "technology",
@@ -4788,6 +4893,27 @@
         "*.vue",
         "*.svelte",
         "*.html"
+      ]
+    },
+    {
+      "id": "technology/software/frontend/forms-and-checkout-flows-part-2",
+      "path": "playbooks/technology/software/frontend/forms-and-checkout-flows-part-2.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Forms And Checkout Flows (Part 2)",
+      "covers": "Additional edge cases overflowed from `forms-and-checkout-flows.md`.",
+      "tags": [
+        "frontend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
       ]
     },
     {
@@ -4814,6 +4940,48 @@
       ]
     },
     {
+      "id": "technology/software/frontend/performance-and-rendering-part-2",
+      "path": "playbooks/technology/software/frontend/performance-and-rendering-part-2.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Performance And Rendering (Part 2)",
+      "covers": "Additional edge cases overflowed from `performance-and-rendering.md`.",
+      "tags": [
+        "frontend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
+      ]
+    },
+    {
+      "id": "technology/software/frontend/performance-and-rendering-part-3",
+      "path": "playbooks/technology/software/frontend/performance-and-rendering-part-3.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Performance And Rendering (Part 3)",
+      "covers": "Additional edge cases overflowed from `performance-and-rendering.md`.",
+      "tags": [
+        "frontend",
+        "edge-cases",
+        "audit",
+        "part-3",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
+      ]
+    },
+    {
       "id": "technology/software/frontend/performance-and-rendering",
       "path": "playbooks/technology/software/frontend/performance-and-rendering.md",
       "pillar": "technology",
@@ -4836,6 +5004,48 @@
         "*.css",
         "*.vue",
         "*.svelte"
+      ]
+    },
+    {
+      "id": "technology/software/frontend/web-ui-and-state-part-2",
+      "path": "playbooks/technology/software/frontend/web-ui-and-state-part-2.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Web Ui And State (Part 2)",
+      "covers": "Additional edge cases overflowed from `web-ui-and-state.md`.",
+      "tags": [
+        "frontend",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
+      ]
+    },
+    {
+      "id": "technology/software/frontend/web-ui-and-state-part-3",
+      "path": "playbooks/technology/software/frontend/web-ui-and-state-part-3.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Web Ui And State (Part 3)",
+      "covers": "Additional edge cases overflowed from `web-ui-and-state.md`.",
+      "tags": [
+        "frontend",
+        "edge-cases",
+        "audit",
+        "part-3",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
       ]
     },
     {
@@ -4935,6 +5145,27 @@
         "*.tf",
         "*.hcl",
         "*.sh"
+      ]
+    },
+    {
+      "id": "technology/software/infra-and-sre/cloud-iac-and-finops-part-2",
+      "path": "playbooks/technology/software/infra-and-sre/cloud-iac-and-finops-part-2.md",
+      "pillar": "technology",
+      "subdomain": "infra-and-sre",
+      "title": "Cloud Iac And Finops (Part 2)",
+      "covers": "Additional edge cases overflowed from `cloud-iac-and-finops.md`.",
+      "tags": [
+        "infra-and-sre",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
       ]
     },
     {
@@ -5111,6 +5342,66 @@
       ]
     },
     {
+      "id": "technology/software/mobile/android-security-and-runtime-code-part-2",
+      "path": "playbooks/technology/software/mobile/android-security-and-runtime-code-part-2.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Security And Runtime Code (Part 2)",
+      "covers": "Additional edge cases overflowed from `android-security-and-runtime-code.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/android-security-and-runtime-code-part-3",
+      "path": "playbooks/technology/software/mobile/android-security-and-runtime-code-part-3.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Security And Runtime Code (Part 3)",
+      "covers": "Additional edge cases overflowed from `android-security-and-runtime-code.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-3",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/android-security-and-runtime-code-part-4",
+      "path": "playbooks/technology/software/mobile/android-security-and-runtime-code-part-4.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Security And Runtime Code (Part 4)",
+      "covers": "Additional edge cases overflowed from `android-security-and-runtime-code.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-4",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
       "id": "technology/software/mobile/android-security-and-runtime-code",
       "path": "playbooks/technology/software/mobile/android-security-and-runtime-code.md",
       "pillar": "technology",
@@ -5170,6 +5461,166 @@
       ]
     },
     {
+      "id": "technology/software/mobile/native-and-cross-platform-part-2",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-2.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 2)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-3",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-3.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 3)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-3",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-4",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-4.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 4)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-4",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-5",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-5.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 5)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-5",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-6",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-6.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 6)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-6",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-7",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-7.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 7)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-7",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-8",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-8.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 8)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-8",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/native-and-cross-platform-part-9",
+      "path": "playbooks/technology/software/mobile/native-and-cross-platform-part-9.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Native And Cross Platform (Part 9)",
+      "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-9",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
       "id": "technology/software/mobile/native-and-cross-platform",
       "path": "playbooks/technology/software/mobile/native-and-cross-platform.md",
       "pillar": "technology",
@@ -5192,6 +5643,46 @@
         "*.dart",
         "AndroidManifest.xml",
         "Info.plist"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/offline-first-and-sync-part-2",
+      "path": "playbooks/technology/software/mobile/offline-first-and-sync-part-2.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Offline First And Sync (Part 2)",
+      "covers": "Additional edge cases overflowed from `offline-first-and-sync.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/offline-first-and-sync-part-3",
+      "path": "playbooks/technology/software/mobile/offline-first-and-sync-part-3.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Offline First And Sync (Part 3)",
+      "covers": "Additional edge cases overflowed from `offline-first-and-sync.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-3",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
       ]
     },
     {
@@ -5233,6 +5724,66 @@
       "file_types": [
         "*.pro",
         "proguard-rules.*"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/push-notifications-and-lifecycle-part-2",
+      "path": "playbooks/technology/software/mobile/push-notifications-and-lifecycle-part-2.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Push Notifications And Lifecycle (Part 2)",
+      "covers": "Additional edge cases overflowed from `push-notifications-and-lifecycle.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/push-notifications-and-lifecycle-part-3",
+      "path": "playbooks/technology/software/mobile/push-notifications-and-lifecycle-part-3.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Push Notifications And Lifecycle (Part 3)",
+      "covers": "Additional edge cases overflowed from `push-notifications-and-lifecycle.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-3",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/push-notifications-and-lifecycle-part-4",
+      "path": "playbooks/technology/software/mobile/push-notifications-and-lifecycle-part-4.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Push Notifications And Lifecycle (Part 4)",
+      "covers": "Additional edge cases overflowed from `push-notifications-and-lifecycle.md`.",
+      "tags": [
+        "mobile",
+        "edge-cases",
+        "audit",
+        "part-4",
+        "overflow"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
       ]
     },
     {
@@ -5278,6 +5829,27 @@
         "*mcp*",
         "*guardrail*",
         "*.rego"
+      ]
+    },
+    {
+      "id": "technology/software/security/appsec-and-threat-modeling-part-2",
+      "path": "playbooks/technology/software/security/appsec-and-threat-modeling-part-2.md",
+      "pillar": "technology",
+      "subdomain": "security",
+      "title": "Appsec And Threat Modeling (Part 2)",
+      "covers": "Additional edge cases overflowed from `appsec-and-threat-modeling.md`.",
+      "tags": [
+        "security",
+        "edge-cases",
+        "audit",
+        "part-2",
+        "overflow"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.css"
       ]
     },
     {

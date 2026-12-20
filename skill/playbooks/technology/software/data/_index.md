@@ -9,3 +9,4 @@ Routes audits of database schemas, migrations, backups, ETL pipelines, caching, 
 | Data Pipelines & ETL | Batch/streaming DAGs, watermarks, late data, schema drift, dq checks | `playbooks/technology/software/data/data-pipelines-and-etl.md` |
 | Caching & Search | Redis/CDN caching, stampedes, invalidation, Elasticsearch/vector sync | `playbooks/technology/software/data/caching-and-search.md` |
 | Spreadsheets & Models | Excel/Sheets formulas, lookup tables, financial models, data hygiene | `playbooks/technology/software/data/spreadsheets-and-models.md` |
+| **Databases And Schemas (Part 2)** | Additional edge cases overflowed from `databases-and-schemas.md`. | `playbooks/technology/software/data/databases-and-schemas-part-2.md` |

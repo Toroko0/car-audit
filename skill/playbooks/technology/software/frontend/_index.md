@@ -10,3 +10,9 @@ Routes audits of web UI state management, design systems, accessibility, renderi
 | Forms & Checkout Flows | Multi-step validation, double-submit, payment intents, cart sync | `playbooks/technology/software/frontend/forms-and-checkout-flows.md` |
 | CSS Layout & Animations | Sticky/stacking, flexbox/grid, viewport units, GPU animations | `playbooks/technology/software/frontend/css-layout-and-animations.md` |
 | Browser APIs & Storage | IndexedDB, Service Workers/PWA, WebRTC, Canvas/WebGL, storage | `playbooks/technology/software/frontend/browser-apis-and-storage.md` |
+| **Design Systems And A11Y (Part 2)** | Additional edge cases overflowed from `design-systems-and-a11y.md`. | `playbooks/technology/software/frontend/design-systems-and-a11y-part-2.md` |
+| **Forms And Checkout Flows (Part 2)** | Additional edge cases overflowed from `forms-and-checkout-flows.md`. | `playbooks/technology/software/frontend/forms-and-checkout-flows-part-2.md` |
+| **Performance And Rendering (Part 2)** | Additional edge cases overflowed from `performance-and-rendering.md`. | `playbooks/technology/software/frontend/performance-and-rendering-part-2.md` |
+| **Web Ui And State (Part 2)** | Additional edge cases overflowed from `web-ui-and-state.md`. | `playbooks/technology/software/frontend/web-ui-and-state-part-2.md` |
+| **Web Ui And State (Part 3)** | Additional edge cases overflowed from `web-ui-and-state.md`. | `playbooks/technology/software/frontend/web-ui-and-state-part-3.md` |
+| **Performance And Rendering (Part 3)** | Additional edge cases overflowed from `performance-and-rendering.md`. | `playbooks/technology/software/frontend/performance-and-rendering-part-3.md` |

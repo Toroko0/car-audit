@@ -12,3 +12,4 @@ Routes audits of CI/CD pipelines, containers and Kubernetes, observability/alert
 | Cloud IaC & FinOps | Terraform/Pulumi/CDK, remote state locking, IAM least privilege, cost caps | `playbooks/technology/software/infra-and-sre/cloud-iac-and-finops.md` |
 | Networking, DNS & TLS | DNS records/TTLs, TLS chains, reverse proxies, CORS/HSTS, mTLS | `playbooks/technology/software/infra-and-sre/networking-dns-and-tls.md` |
 | Automated Testing & QA | Test isolation, determinism, mocking boundaries, flake elimination | `playbooks/technology/software/infra-and-sre/automated-testing-and-qa.md` |
+| **Cloud Iac And Finops (Part 2)** | Additional edge cases overflowed from `cloud-iac-and-finops.md`. | `playbooks/technology/software/infra-and-sre/cloud-iac-and-finops-part-2.md` |
