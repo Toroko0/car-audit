@@ -79,4 +79,5 @@ file_types: ["*.js", "*.go", "*.json"]
 - Returning raw full-table database rows or unpaginated API dumps from a tool handler blows past model context limits and degrades downstream reasoning accuracy. Enforce server-side pagination, explicit field projection, and hard byte caps with clear truncation summaries on every tool response.
 - Validate file paths and URLs passed to MCP tools against an explicit workspace allowlist or private-IP blocklist before execution, because LLM-generated arguments from untrusted context can trigger path traversal or SSRF against internal metadata endpoints.
 - When an MCP or CLI tool returns raw multi-megabyte logs or full directory trees directly into the model context, token limits overflow and earlier instructions drop; truncate with head-tail caps and return a file path for inspection.
+- Returning vague failure text like failed to execute from an MCP tool gives the calling model zero signal on whether the error is transient rate-limiting, invalid input, or a permanent permission denial, causing pointless retry loops. Return structured error payloads distinguishing retryable faults from caller fixes with actionable messages.
 

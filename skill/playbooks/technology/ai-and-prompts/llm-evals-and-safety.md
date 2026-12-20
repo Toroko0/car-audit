@@ -78,4 +78,5 @@ file_types: ["*.js", "*.jsonl", "*.yaml", "*.yml"]
 - Splitting markdown or technical documents at fixed 512-token boundaries slices tables, JSON schemas, and code blocks in half, destroying semantic retrieval accuracy. Use structure-aware chunking that respects headings, code fences, and table boundaries.
 - Appending updated document chunks to a vector store without deleting or tombstoning superseded `doc_id` embeddings causes RAG retrieval to surface outdated facts alongside new ones. Delete or upsert by stable `doc_id` and `chunk_index` on re-ingestion.
 - When an evaluation dataset overlaps with few-shot examples embedded in the system prompt, benchmark scores reflect memorization rather than generalization; enforce strict hash-based deduplication between few-shot exemplars and eval splits.
+- Asking a model judge to pick the better response between candidate A and candidate B without swapping presentation order systematically favors the first or second slot. Randomize and double-score every pair in both AB and BA orders and count only position-consistent wins.
 

@@ -74,3 +74,5 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *layout* *office* *floorplan* *.svg 2>/dev/null |
 - **Open-Plan Offices Lacking Enclosed Call Booths**: Designing an open-plan office or coworking floor without enclosed acoustic phone booths forces video calls into shared desk zones and destroys deep-focus work. Provision at least one sound-isolated booth for every 8 to 10 open seats.
 - **Open Office Layout Omitting Enclosed Call Booths**: When an open-plan office or coworking space seats focused workers together without enclosed acoustic phone booths, hybrid video calls disrupt the entire floor; provide at least one sound-isolated booth per 8 to 10 desks.
 - **HVAC Occupancy Sensor Deadband**: Implement minimum presence duration delays before switching HVAC systems to unoccupied eco mode during brief occupant absences.
+- Installing sealed acoustic phone pods without quiet baffled supply-and-exhaust ventilation builds CO2 and interior heat within twenty minutes of a video call. Specify continuous low-sone airflow with acoustic duct baffles so privacy and comfort hold together.
+

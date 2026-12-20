@@ -64,3 +64,5 @@ file_types: ["*.xlsx"]
 - **Decision Matrix Tweaking Weights to Fit Pre-Selected Winner**: When a weighted decision matrix adjusts criterion weights after scoring options so a favored vendor wins, the exercise becomes post-hoc rationalization; lock criteria and weights before scoring any candidate.
 - **Unweighted Decision Matrices Masked by Trivial Criteria**: Scoring vendor or architecture options with equal weights across trivial conveniences and mission-critical requirements lets minor perks outscore fatal blockers. Assign normalized importance weights and apply hard pass-fail dealbreaker gates first.
 - **Decision Matrix Equal Weighting Distortion**: Evaluating vendor selection decision matrices with equal weighting assigned to all criteria distorts strategic priorities. Assign weighted importance coefficients summing to 1.0 based on business critical path items.
+- Treating easily reversible experiments with the same heavy committee scoring matrix as irreversible platform lock-ins slows execution velocity needlessly. Classify choices explicitly as reversible two-way doors or irreversible one-way doors and scale analysis rigor to match reversibility.
+

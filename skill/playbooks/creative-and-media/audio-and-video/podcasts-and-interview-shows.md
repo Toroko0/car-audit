@@ -81,4 +81,5 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER)" *.md || true
 - Hosting podcast MP3/M4A files on a server or CDN that omits `Accept-Ranges: bytes` and `206 Partial Content` responses breaks scrubbing and causes Apple Podcasts validation to fail. Serve audio from a range-capable CDN.
 - Naming podcast episodes solely with numbered labels or cryptic inside references hides topic relevance from new listeners scanning directory feeds and search results. Lead titles with the concrete topic or guest expertise solved and keep episode numbers trailing cleanly at the end.
 - Exporting podcast episodes without integrated loudness normalization (`-16 LUFS` stereo or `-19 LUFS` mono, `-1.5 dBTP` true-peak ceiling) forces listeners to constantly adjust volume between episodes and platforms. Normalize loudness before final export.
+- Spending the opening several minutes of an interview show on lengthy sponsor reads, banter, and full biography recitals drives new listeners to skip away before hearing the guest's core insight. Open with a brief high-signal teaser clip and enter the central topic directly within sixty seconds.
 

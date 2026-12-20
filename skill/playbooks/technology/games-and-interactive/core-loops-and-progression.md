@@ -58,3 +58,5 @@ file_types: []
 - **Game Core Loop Inventory Trade Race Condition**: Exchanging items between player inventories across concurrent network threads without database-level atomic row locking enables item duplication exploits. Wrap item transfer logic in isolated database transaction locks.
 - **Quest-Critical Items Sold Causing Progression Softlock**: Allowing players to sell, drop, or dismantle unique quest items before quest completion permanently softlocks story progression. Mark quest-required items as non-sellable and non-destructible, or provide an automatic vendor buyback or respawn fallback.
 - **Live-Service Progression Relying on Punitive Daily Login Chores**: When core progression locks essential power behind strict 24-hour login streaks without catch-up mechanics, returning players feel permanently behind and churn; use weekly caps or rested-XP catch-up pools.
+- Locking essential progression materials behind rigid twenty-four-hour login tasks transforms fun play into stressful obligation and triggers abrupt churn once a single streak breaks. Allow weekly banked quest pools and catch-up multipliers so returning players never feel permanently behind.
+

@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 232
+    "leaves": 240
   },
   "overlays": [
     "overlays/security.md",
@@ -20,7 +20,7 @@
       "id": "technology",
       "title": "Technology",
       "index": "playbooks/technology/_index.md",
-      "leaf_count": 60,
+      "leaf_count": 68,
       "subdomains": [
         {
           "id": "ai-and-prompts",
@@ -50,7 +50,7 @@
           "id": "software",
           "title": "Software Engineering",
           "index": "playbooks/technology/software/_index.md",
-          "leaf_count": 32
+          "leaf_count": 40
         }
       ]
     },
@@ -4416,6 +4416,27 @@
       ]
     },
     {
+      "id": "technology/software/backend/api-caching-and-pagination",
+      "path": "playbooks/technology/software/backend/api-caching-and-pagination.md",
+      "pillar": "technology",
+      "subdomain": "backend",
+      "title": "API Caching, Pagination & Contracts",
+      "covers": "HTTP caching (`ETag`/`Vary`/`Cache-Control`), cursor vs offset pagination, rate limiting, and webhooks.",
+      "tags": [
+        "backend",
+        "api",
+        "caching",
+        "pagination",
+        "http"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.js",
+        "*.py",
+        "*.go"
+      ]
+    },
+    {
       "id": "technology/software/backend/apis-and-contracts",
       "path": "playbooks/technology/software/backend/apis-and-contracts.md",
       "pillar": "technology",
@@ -4706,6 +4727,46 @@
       ]
     },
     {
+      "id": "technology/software/frontend/browser-apis-and-storage",
+      "path": "playbooks/technology/software/frontend/browser-apis-and-storage.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "Browser APIs, Storage & Realtime Web",
+      "covers": "IndexedDB, Service Workers/PWA, WebRTC, Canvas/WebGL, localStorage, Workers, and media APIs.",
+      "tags": [
+        "frontend",
+        "indexeddb",
+        "pwa",
+        "webrtc",
+        "canvas"
+      ],
+      "file_types": [
+        "*.ts",
+        "*.tsx",
+        "*.js"
+      ]
+    },
+    {
+      "id": "technology/software/frontend/css-layout-and-animations",
+      "path": "playbooks/technology/software/frontend/css-layout-and-animations.md",
+      "pillar": "technology",
+      "subdomain": "frontend",
+      "title": "CSS Layout, Responsive & Animations",
+      "covers": "Sticky positioning, stacking contexts, flexbox/grid, viewport units, typography, and GPU animations.",
+      "tags": [
+        "css",
+        "layout",
+        "animations",
+        "responsive",
+        "typography"
+      ],
+      "file_types": [
+        "*.css",
+        "*.scss",
+        "*.tsx"
+      ]
+    },
+    {
       "id": "technology/software/frontend/design-systems-and-a11y",
       "path": "playbooks/technology/software/frontend/design-systems-and-a11y.md",
       "pillar": "technology",
@@ -4991,6 +5052,65 @@
       ]
     },
     {
+      "id": "technology/software/mobile/android-build-and-gradle",
+      "path": "playbooks/technology/software/mobile/android-build-and-gradle.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Build, AGP & Gradle",
+      "covers": "Android Gradle Plugin (AGP), Gradle configuration cache, KSP, desugaring, packaging, and resources.",
+      "tags": [
+        "android",
+        "gradle",
+        "agp",
+        "ksp",
+        "build"
+      ],
+      "file_types": [
+        "*.gradle",
+        "*.gradle.kts",
+        "gradle.properties"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/android-media-and-camera",
+      "path": "playbooks/technology/software/mobile/android-media-and-camera.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Media, Audio & Camera",
+      "covers": "Media3/ExoPlayer, CameraX/Camera2, AudioTrack/AudioRecord, MediaCodec, MediaMuxer, and MediaPlayer.",
+      "tags": [
+        "android",
+        "media3",
+        "camerax",
+        "audio",
+        "codec"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/android-platform-apis-and-hardware",
+      "path": "playbooks/technology/software/mobile/android-platform-apis-and-hardware.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Platform APIs & Hardware",
+      "covers": "Bluetooth/BLE, NFC, Sensors, Location, Telephony, USB, Wi-Fi, AppWidgets, and system services.",
+      "tags": [
+        "android",
+        "bluetooth",
+        "nfc",
+        "sensors",
+        "location"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
       "id": "technology/software/mobile/android-security-and-runtime-code",
       "path": "playbooks/technology/software/mobile/android-security-and-runtime-code.md",
       "pillar": "technology",
@@ -5009,6 +5129,44 @@
         "*.java",
         "AndroidManifest.xml",
         "*.whl"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/android-views-and-drawables",
+      "path": "playbooks/technology/software/mobile/android-views-and-drawables.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Android Views, Canvas & Drawables",
+      "covers": "Legacy View hierarchy, RecyclerView, Canvas/Paint, Drawables, Animations, and Material Views.",
+      "tags": [
+        "android",
+        "views",
+        "recyclerview",
+        "canvas",
+        "drawables"
+      ],
+      "file_types": [
+        "*.kt",
+        "*.java",
+        "*.xml"
+      ]
+    },
+    {
+      "id": "technology/software/mobile/compose-ui-and-state",
+      "path": "playbooks/technology/software/mobile/compose-ui-and-state.md",
+      "pillar": "technology",
+      "subdomain": "mobile",
+      "title": "Jetpack Compose UI & State",
+      "covers": "Compose layouts, recomposition, state hoisting, modifiers, semantics, and animations.",
+      "tags": [
+        "compose",
+        "android",
+        "kotlin",
+        "ui",
+        "state"
+      ],
+      "file_types": [
+        "*.kt"
       ]
     },
     {

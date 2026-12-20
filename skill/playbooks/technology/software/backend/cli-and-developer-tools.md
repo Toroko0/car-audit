@@ -105,4 +105,5 @@ file_types: ["*.py", "*.ts", "*.js", "*.go", "*.rs", "*.sh", "Makefile"]
 - Spawning worker goroutines without listening to `ctx.Done()` channels leaks background routines when parent HTTP requests cancel -> Pass `context.Context` to all worker loops.
 - Rendering interactive confirmation prompts in a CLI without checking TTY availability or offering a non-interactive flag hangs automated pipelines until timeout. Detect non-TTY stdin and exit with a clear error unless an explicit confirmation flag is supplied.
 - When wrapping or spawning a child process from a CLI tool, stream the output via `spawn` rather than capturing it entirely in memory via `exec` to prevent `RangeError: maxBuffer exceeded` crashes on unexpectedly large outputs.
+- Spawning child build servers or background watchers from a CLI wrapper without forwarding SIGINT and SIGTERM leaves orphaned processes holding open ports and file locks after Ctrl-C. Trap termination signals, forward graceful shutdown to child process groups, and exit with conventional status codes.
 

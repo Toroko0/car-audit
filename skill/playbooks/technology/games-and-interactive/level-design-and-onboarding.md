@@ -58,3 +58,5 @@ file_types: []
 - **Game Tutorial Soft-Lock UI Input Freeze**: Disabling general player UI input during forced onboarding step without action completion timeout soft-locks player progress if target objective triggers fail. Add an automated fallback timer to restore UI interactivity.
 - **Modal Tutorial Walls Blocking First-Minute Play**: Presenting consecutive modal text popups before allowing player movement causes steep first-minute drop-off. Introduce core mechanics incrementally through safe, interactive micro-challenges in the opening level.
 - **Game Onboarding Front-Loading Wall-of-Text Tutorials**: When level-one onboarding locks players into modal text popups explaining every system before they act, retention drops steeply in the first five minutes; teach one mechanic at a time through playable level geometry.
+- Building open arenas with uniform lighting and cluttered props leaves players wandering aimlessly after respawns or cutscenes instead of spotting the next doorway immediately. Guide player navigation subconsciously with lighting contrast, architectural leading lines, and distinct landmark silhouettes.
+

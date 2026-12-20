@@ -99,4 +99,5 @@ file_types: ["*.py", "*.sh", "*.go", "*.rs", "*.ts", "*.js", "*.c", "*.cpp"]
 - Document parsing pipelines extracting text or metadata from PDF files must maintain a visited set of indirect object identifiers and set strict recursion limits to prevent circular dictionary object references from hanging the parser.
 - Executing CPU-bound cryptographic operations (`bcrypt` / `argon2`) directly inside the main asyncio event loop blocks all concurrent coroutines -> Offload CPU-bound tasks to `run_in_executor`.
 - Including `Content-Type` when generating an S3 presigned `PUT` URL requires the client upload to send the exact same `Content-Type` header or S3 rejects it with `403 SignatureDoesNotMatch`. Pass the exact signed `Content-Type` from the client or omit it from the presigned signature.
+- Decoding untrusted compressed images strictly after checking encoded byte size lets tiny multi-gigapixel decompression bombs exhaust worker RAM and crash image-processing pods. Enforce hard decoded width, height, and total pixel limits before allocating image buffers.
 

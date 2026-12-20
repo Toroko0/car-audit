@@ -79,4 +79,5 @@ file_types: ["*.c", "*.h", "*.cpp", "*.hpp", "*.rs", "*.S", "CMakeLists.txt", "M
 - When configuring RTOS task stack sizes, failing to account for nested interrupt service routine stack allocation context causes silent memory corruption during high-frequency interrupt preemption; size task stacks for worst-case nested ISR depth.
 - Sizing RTOS task stacks by guessing without measuring high-water mark usage causes silent memory corruption of neighboring task control blocks when printf formatting or nested interrupts fire. Enable hardware stack-overflow detection hooks and measure worst-case high-water marks under peak load before freezing firmware.
 - When an interrupt service routine invokes dynamic heap allocation or blocking mutexes, priority inversion and heap corruption crash the RTOS deterministically; keep ISRs minimal and defer work to pre-allocated static queues.
+- Leaving the independent hardware watchdog disabled during slow peripheral initialization lets a hung I2C sensor or bus deadlock leave remote devices frozen permanently until physically power-cycled. Enable the watchdog early and gate periodic kicks on verified subsystem health checks.
 

@@ -76,4 +76,5 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 - Append-only list reducers in shared agent state graphs accumulate full intermediate tool outputs across handoffs, causing quadratic token growth and context overflow; cap retained history or summarize completed turns via a bounded reducer.
 - Passing either only the final message or the entire raw transcript during an agent handoff drops upstream constraints or floods the target agent with irrelevant tool noise; apply an input filter that forwards structured goal, constraints, and artifact paths.
 - When parallel subagents write to the same working directory concurrently without branch or workspace isolation, git index locks fail and edits overwrite each other; assign disjoint file ownership or isolated worktrees per worker.
+- Allowing autonomous agent-to-agent delegation loops to exchange messages until both agree they are done risks runaway token burn whenever two agents enter polite critique cycles. Enforce a hard max-turn budget, detect repeated states, and escalate gracefully to a fallback summary when limits hit.
 

@@ -11,3 +11,4 @@ Routes audits of APIs, distributed messaging, authentication, automation bots, r
 | Realtime & WebSockets | Socket lifecycles, heartbeats, fanout, reconnect storms | `playbooks/technology/software/backend/realtime-and-websockets.md` |
 | CLI & Developer Tools | Arg parsing, exit codes, TTY vs pipe, cross-OS packaging | `playbooks/technology/software/backend/cli-and-developer-tools.md` |
 | Media & Binary Pipelines | FFmpeg/transcoding, subprocess wrappers, temp cleanup, codec caps | `playbooks/technology/software/backend/media-and-binary-pipelines.md` |
+| API Caching & Pagination | ETag/Vary/Cache-Control, cursor vs offset paging, rate limits | `playbooks/technology/software/backend/api-caching-and-pagination.md` |

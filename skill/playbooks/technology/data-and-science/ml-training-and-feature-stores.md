@@ -73,4 +73,5 @@ file_types: ["*.py", "*.ipynb", "*.sql", "*.yaml", "*.yml"]
 - Using `train_test_split(shuffle=True)` on time-ordered events lets future observations leak into training folds, inflating backtest accuracy. Use chronological walk-forward splits with a purge gap between train and validation windows.
 - Running model training without fixing Python, NumPy, and PyTorch/JAX random seeds—and without logging dataset snapshot hashes—makes metric regressions impossible to reproduce. Pin all PRNG seeds and log dataset/code hashes per run.
 - When offline training uses batch SQL aggregations while online inference computes features in application code, subtle null-handling or windowing drift degrades accuracy; share one feature definition or log point-in-time snapshots.
+- Joining historical training labels to feature snapshots using naive equality keys rather than point-in-time as-of joins leaks future updates backward into training rows and produces illusory offline accuracy. Enforce strict event-time point-in-time lookups across all training dataset builders.
 

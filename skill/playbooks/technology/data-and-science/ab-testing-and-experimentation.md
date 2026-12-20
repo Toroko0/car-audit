@@ -75,4 +75,5 @@ file_types: ["*.py", "*.r", "*.R", "*.sql", "*.ipynb"]
 - Interpreting A/B test lift when observed variant traffic splits diverge significantly from the configured allocation indicates broken randomization, redirect loss, or bot skew. Run a chi-square Sample Ratio Mismatch check before trusting any experiment metric.
 - Aggregating conversion rates across unequal traffic segments without stratification can reverse the apparent winning variant due to Simpson's paradox. Compute stratified or segment-weighted treatment effects before declaring experiment lift.
 - When an experiment dashboard is checked daily and stopped as soon as p falls below 0.05 without alpha spending or sequential testing, false-positive rates multiply; pre-register sample size or use sequential boundaries.
+- Reading conversion lift from an experiment whose observed traffic split deviates significantly from the configured allocation hides logging drops, caching bugs, or bot contamination. Run an automated chi-square sample ratio mismatch check daily and halt decision-making whenever mismatch triggers.
 

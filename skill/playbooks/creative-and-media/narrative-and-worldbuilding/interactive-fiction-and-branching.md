@@ -73,3 +73,5 @@ rg -n '\{\{.*\}\} 2>/dev/null |<<set |VAR ' src/ || true
 - **Interactive Narrative Choice Tree Orphan Node Deadend**: When designing branching interactive narrative scripts, omitting return transitions on non-fatal choice branches leaves narrative state locked in orphan dead-ends; run graph traversal linting to ensure every branch reaches a valid outcome node.
 - **Branching Dialogue Deadlock**: Validate state variable prerequisites on branching dialogue choices to prevent unhandled narrative lockouts and soft-locks.
 - **Combinatorial Branching Explosion in Interactive Fiction**: Allowing every minor player choice to spawn an independent unmerged story branch causes exponential content explosion that exhausts writing budgets. Route choices through bottleneck convergence nodes and tracked state variables.
+- Writing divergent response options whose underlying phrasing flips abruptly between snarky, timid, and formal jars readers out of character immersion. Keep core voice invariants stable across branches while varying emotional stance, tact, and risk tolerance intentionally.
+

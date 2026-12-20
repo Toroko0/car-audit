@@ -77,3 +77,6 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER)" *.md *.yaml || true
 - **Self-Published Book Print ISBN Barcode Mismatch**: Printing physical books without embedding a 13-digit EAN-13 barcode matching assigned ISBN numbers causes bookstore distribution rejection. Embed vector EAN-13 barcodes on back cover artwork matching assigned ISBNs.
 - **Digital EPUB File Unmanifested Asset Validation Rejection**: Generating EPUB e-books with unlisted font or image files in package OPF manifests causes e-reader distribution rejection. Validate EPUB archives using epubcheck before distributor uploading.
 - **EPUB Embedded Font Obfuscation Failure**: Apply standard font obfuscation algorithms to proprietary embedded OTF/TTF fonts in EPUB files to comply with distributor licensing mandates.
+- Concentrating every marketing effort on day-one release buzz while omitting follow-up review requests leaves new titles stalled below storefront visibility thresholds weeks later. Schedule gentle email follow-ups to advance readers and early buyers across the first thirty days post-launch.
+- Exporting EPUB manuscripts from word processors without validating internal hyperlink anchors breaks chapter navigation on e-ink readers and triggers storefront quality rejections. Validate EPUB files with automated conformance checks and preview across multiple screen sizes before launch.
+

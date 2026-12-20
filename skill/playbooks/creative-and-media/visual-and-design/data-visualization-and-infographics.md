@@ -79,3 +79,5 @@ rg -L '<title>' charts/*.svg 2>/dev/null || true
 - **Bar Charts With Truncated Non-Zero Y-Axes**: Starting a bar chart's y-axis above zero visually exaggerates minor differences because bar length encodes magnitude relative to baseline. Anchor bar charts at zero or use a line or dot plot with an explicit axis-break label.
 - **Infographic Red-Green Color Vision Deficiency Blindness**: Using red and green as sole distinguishing categorical colors in infographics makes charts indecipherable for colorblind users. Combine colorblind-safe color palettes with distinct line patterns or direct data labels.
 - **Infographic Dual-Axis Y-Axis Scale Truncation Distortion**: Plotting trend lines on dual-axis charts with truncated Y-axis baseline scales exaggerates relative metric changes. Start continuous Y-axes at zero baseline or indicate scale breaks prominently.
+- Plotting two independent variables on mismatched dual vertical axes encourages viewers to perceive false correlations wherever arbitrary scales cause lines to cross. Split unrelated metrics into aligned small-multiple panels sharing a clean horizontal time axis.
+

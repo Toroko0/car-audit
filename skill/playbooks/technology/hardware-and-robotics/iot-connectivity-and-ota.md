@@ -72,4 +72,5 @@ file_types: ["*.c", "*.cpp", "*.rs", "*.json", "*.bin"]
 - Hardcoding a short-lived server leaf certificate instead of a long-lived Root CA bundle in IoT device flash bricks the entire fleet's cloud connectivity when the server certificate rotates. Pin the Root CA bundle and support OTA CA rotation.
 - Use dual-bank (A/B) flash partitioning with a bootloader watchdog rollback timer that requires explicit post-boot application health confirmation, because single-bank in-place updates or unconfirmed boots brick remote devices on power loss or regression.
 - When an embedded device writes OTA firmware updates in-place over the active boot partition without A/B slots and a watchdog-verified rollback flag, power loss bricks deployed units; use dual-bank A/B partitions with automatic boot-health fallback.
+- Streaming sensor readings directly over MQTT or HTTP with zero local ring buffer silently loses critical field telemetry whenever cellular towers drop temporarily. Persist timestamped batches to non-volatile flash ring buffers with backoff replay once connectivity returns.
 

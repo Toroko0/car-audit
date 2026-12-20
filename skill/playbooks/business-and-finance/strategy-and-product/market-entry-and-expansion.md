@@ -55,3 +55,5 @@ file_types: []
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **International Expansion Launches Without Local Payment Methods**: Translating a product interface for a new region while supporting only single-currency credit cards causes high checkout abandonment in markets dominated by local bank transfers or digital wallets. Enable regional payment rails, local currency display, and localized tax handling before scaling acquisition spend.
 - **Market Entry Launches Ignoring Local Regulatory Licensing**: Committing marketing spend and sales headcount to a new country before clearing regional data-residency, payments, or sector licensing requirements forces abrupt launch freezes after brand hype peaks. Gate regional GTM budgets on completed local legal readiness reviews.
+- Selling actively into distant timezones while staffing support strictly inside domestic office hours forces international buyers to wait an entire business day for routine onboarding answers. Add staggered support coverage or clear regional SLA expectations before scaling overseas acquisition.
+

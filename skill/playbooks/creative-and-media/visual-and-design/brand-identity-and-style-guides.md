@@ -73,3 +73,6 @@ rg -n 'font-family:' styles/*.css 2>/dev/null || true
 - **Brand Kits Omitting Dark-Background Logo Variants**: Shipping a brand identity guide with only a dark-ink logo mark causes dark-mode UIs and partner sponsor bars to display illegible or boxy logos. Provide vector SVG variants for light, dark, and monochrome backgrounds with clear-space rules.
 - **Variable Font Weight Clamping Overflow**: Clamp font-weight property values to defined variable font axis ranges to prevent browser rendering fallback anomalies.
 - **Brand Style Guide CMYK Color Gamut Out-Of-Bounds Clip**: Defining digital brand primary colors in RGB without verifying CMYK print equivalencies results in dull desaturated physical print marketing materials. Define matching PANTONE or calibrated CMYK color tokens.
+- Showing only ideal logo applications leaves external vendors guessing about drop shadows, stretching, low-contrast overlays, and unapproved color recoloring. Include a concise visual do-not-do grid illustrating the most frequent mark distortions explicitly.
+- Handing off finalized brand marks exclusively as flattened bitmap images prevents crisp scaling on large signage, dark backgrounds, or embroidered merchandise. Deliver clean master vector files in SVG, PDF, and EPS formats alongside monochrome and reversed lockup variants.
+
