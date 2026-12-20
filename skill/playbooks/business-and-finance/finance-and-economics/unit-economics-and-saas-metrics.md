@@ -75,7 +75,7 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|NaN" *.csv *.md 2>/dev/null || true
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **SaaS LTV Calculation Omitting Gross Margin Adjustment**: When customer lifetime value is computed from gross revenue instead of gross-margin-adjusted contribution, AI or support-heavy products overstate payback health; multiply LTV by gross margin percentage before comparing to CAC.
 - **Blended CAC Fallacy**: Calculating Customer Acquisition Cost (CAC) by blending paid and highly viral organic channels masks the unsustainable cost of the paid channels. Fix: Segment and report CAC strictly by acquisition channel (e.g., Paid Social CAC vs Organic Search CAC) to determine true campaign viability.
 - **Churn Cohort Masking**: Reporting top-line global churn rate during a period of hyper-growth mathematically dilutes and hides severe retention failures in older, mature user cohorts. Fix: Analyze and report churn using triangular cohort analysis (retention by sign-up month over time) to expose aging decay.

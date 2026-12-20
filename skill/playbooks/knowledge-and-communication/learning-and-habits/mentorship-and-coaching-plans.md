@@ -65,7 +65,7 @@ markdownlint *.md
 - **HR / L&D Program Lead**: Audits program ROI, completion rates, and clear manager-vs-mentor confidentiality guardrails.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Mentorship Sessions Running Without Pre-Sent Agenda**: When a mentee joins recurring mentorship calls with no pre-sent questions or specific artifact to review, sessions drift into vague advice and lose momentum; send 2 to 3 concrete questions 24 hours before each call.
 - **Mentorship Relationship Unstructured Cadence Drift**: Establishing mentorship arrangements without explicit goal milestones or meeting cadences leads to relationship stagnation. Draft formal mentorship charters defining 90-day objectives and bi-weekly check-in agendas.
 - **Mentorship Calls Without Pre-Sent Decision Questions**: Joining a mentorship session without a pre-sent agenda wastes limited senior time on generic small talk. Send two specific decision questions and background context 24 hours before each meeting.

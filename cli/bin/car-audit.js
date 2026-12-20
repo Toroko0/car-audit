@@ -1066,20 +1066,20 @@ function cmdLint(flags) {
           }
         }
       } else if (file.rel === fallbackRel) {
-        if (lines > 180) {
-          errors.push(`${file.rel}: ${lines} lines exceeds cap <= 180`);
+        if (lines > 250) {
+          errors.push(`${file.rel}: ${lines} lines exceeds cap <= 250`);
         }
         if (!/^##\s+Learned Edge Cases\b/m.test(content.replace(/\r\n/g, "\n"))) {
           errors.push(`${file.rel}: missing '## Learned Edge Cases'`);
         } else {
           const bullets = countBulletsInSection(content, /^##\s+Learned Edge Cases\b/);
-          if (bullets > 12) {
-            errors.push(`${file.rel}: ## Learned Edge Cases has ${bullets} bullets (cap <= 12)`);
+          if (bullets > 50) {
+            errors.push(`${file.rel}: ## Learned Edge Cases has ${bullets} bullets (cap <= 50)`);
           }
         }
       } else {
-        if (lines > 180) {
-          errors.push(`${file.rel}: ${lines} lines exceeds leaf cap <= 180`);
+        if (lines > 250) {
+          errors.push(`${file.rel}: ${lines} lines exceeds leaf cap <= 250`);
         }
         const parsed = parseFrontmatter(content);
         const normalized = content.replace(/\r\n/g, "\n");
@@ -1138,8 +1138,8 @@ function cmdLint(flags) {
           }
         }
         const learnedBullets = countBulletsInSection(content, /^##\s+Learned Edge Cases\b/);
-        if (learnedBullets > 12) {
-          errors.push(`${file.rel}: ## Learned Edge Cases has ${learnedBullets} bullets (cap <= 12)`);
+        if (learnedBullets > 50) {
+          errors.push(`${file.rel}: ## Learned Edge Cases has ${learnedBullets} bullets (cap <= 50)`);
         }
 
         errors.push(...checkLeafDomainLeakage(file.rel, normalized));

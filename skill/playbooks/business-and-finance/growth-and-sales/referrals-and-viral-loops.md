@@ -62,7 +62,7 @@ python3 -c "import csv, re, sys; norm=lambda e: re.sub(r'\+[^@]+','',e.lower().s
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Two-Sided Referral Rewards Exploited by Self-Referrals**: Granting two-sided cash or credit referral bonuses upon email signup without verifying distinct payment instruments invites self-referral farming. Gate referral reward payouts on settled paid invoices and unique billing methods.
 - **Referral Prompts Buried Deep in Account Settings**: Hiding referral invite links inside nested billing or profile settings misses peak user enthusiasm and yields negligible viral sharing. Surface referral prompts immediately after a user completes a high-satisfaction milestone.
 - **Instant Referral Payouts Without Fraud Velocity Limits**: Issuing cash or credit referral bonuses immediately upon signup without verifying payment clearance, device uniqueness, or per-account velocity caps invites automated self-referral abuse. Delay reward disbursement until a qualifying non-refundable milestone completes and enforce rate limits.

@@ -64,7 +64,7 @@ pdfimages -list print-ready.pdf
 - **Compliance / Legal Reviewer**: Audits mandatory warnings, net weight font height, and country-of-origin marks.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always knock out ink and varnish on glue-flap zones; glossy UV coatings prevent packaging adhesives from bonding, causing boxes to pop open in transit.
 - **Print Packaging Exported in RGB Without Bleed Margins**: When print-ready artwork is exported in sRGB without 3mm bleed margins or outlined fonts, presses shift colors and trim cuts leave white edges; convert to CMYK, include bleed, and outline or embed fonts.
 - **Print Artwork Exported in RGB Without Bleed**: Sending packaging or print files in RGB without bleed margins or outlined fonts causes dull color shifts and white trim slivers after die-cutting. Convert to CMYK with the printer's ICC profile, include 3mm bleed, and outline all fonts.

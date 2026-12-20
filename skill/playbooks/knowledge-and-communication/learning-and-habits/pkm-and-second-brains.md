@@ -65,7 +65,7 @@ python3 -c "import yaml,pathlib,re; errs=[str(p) for p in pathlib.Path('.').rglo
 - **Compliance-Bound Enterprise Employee**: Needs clean separation between personal learning notes and company-confidential artifacts.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Personal Knowledge Base Inbox Without Weekly Triage**: When a second-brain workflow captures highlights continuously without a scheduled weekly triage, the inbox turns into an unsearchable graveyard; enforce a weekly 20-minute prune-or-archive cadence.
 - **Second-Brain System Stalled by Rigid Tag Taxonomies**: When a personal knowledge system enforces deep nested folders and 50 mandatory metadata tags on every note, capture friction kills note-taking; keep folder hierarchies flat and rely on full-text search plus selective backlinks.
 - **PKM Collectors Fallacy Without Own-Words Synthesis**: Saving full web clippings into a personal knowledge base without summarizing key claims in your own words creates an unsearchable write-only archive. Require a brief own-words synthesis and topic link before moving notes out of inbox.

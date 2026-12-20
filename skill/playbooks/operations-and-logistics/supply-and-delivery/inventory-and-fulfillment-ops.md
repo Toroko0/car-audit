@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always enforce explicit barcode + unit-of-measure verification (`eaches` vs. `cases`) at warehouse receiving (`ASN check`) and quarantine all customer returns out of `Available_To_Promise` until inspected.
 - Set the storefront same-day dispatch cutoff `>= 90 minutes` prior to actual carrier trailer pull so late orders do not breach paid expedited SLAs.
 - **Cycle Counting Omitting High-Value ABC Velocity Tiers**: Auditing every warehouse SKU at the same annual frequency lets shrinkage and miscounts accumulate unnoticed in fast-moving high-value items while over-checking slow low-cost stock. Classify inventory with ABC velocity tiers and schedule frequent cycle counts on top revenue and shrinkage SKUs.

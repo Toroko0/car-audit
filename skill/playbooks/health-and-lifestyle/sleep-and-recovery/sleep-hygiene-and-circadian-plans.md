@@ -56,7 +56,7 @@ Run quantitative window, half-life, and schedule-drift checks across a 7-day cyc
 - **Untreated Snorer**: Sleeps 8.5 hours yet wakes with morning headaches and midday microsleeps (requires medical screen).
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Wake-Time Anchor First**: Fixing morning wake time (+/-30 min daily) plus outdoor daylight within 30 minutes of waking stabilizes circadian phase faster than forcing an earlier bedtime.
 - **20-Minute Out-of-Bed Rule**: When awake and frustrated >20 minutes, leaving bed to read dim paper material breaks bed-arousal conditioning better than staying under covers checking the clock.
 - **Circadian Blue Light Filter Melatonin Suppression Timing**: When implementing evening blue-light filtering protocols, applying screen tinting less than 60 minutes before bedtime fails to prevent suppression of natural melatonin onset; activate blue-light filters at least 2 hours prior to targeted sleep window.

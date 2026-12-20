@@ -55,7 +55,7 @@ Run quantitative friction, bypass, and time-reclamation checks:
 - **Solo Remote Worker**: Scrolls out of loneliness between tasks; needs scheduled social breaks and tactile desk alternatives.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **First-and-Last-Hour Leverage**: Protecting just the first 45 minutes after waking and last 60 minutes before sleep eliminates >70% of circadian and mood damage without requiring monastic daytime abstinence.
 - **Standalone Alarm + Hallway Charger**: Moving the phone charger out of the bedroom paired with a cheap standalone alarm clock is the highest-compliance single intervention in screen audits.
 - **Digital Detox Without Offline Replacement Activity Triggers Relapse**: Deleting social apps or blocking evening screens without staging an accessible offline wind-down replacement leaves sudden boredom gaps that drive quick app reinstalls. Place a physical book, journal, or low-effort hobby directly where the phone used to sit before starting the block window.

@@ -59,7 +59,7 @@ file_types: ["*.tsx", "*.jsx", "*.css", "*.scss", "*.vue", "*.svelte", "*.html"]
 - `npx playwright test` (with `@axe-core/playwright`) — runs automated WCAG 2.2 AA and keyboard-navigation checks.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **A11y ARIA Expanded Toggle Screen Reader State Desync**: When building accessible disclosure components, toggling DOM visibility without updating aria-expanded attributes keeps screen readers out of sync with visual state; update aria-expanded attributes synchronously on click events.
 - **ARIA Live Region Rapid Queue Truncation**: Updating aria-live region inner text rapidly without debouncing or queuing causes screen readers to drop preceding announcements before they finish speaking; debounce state notifications or append items into an accessible notifications log.
 - **Combobox Active Descendant Selection State Mismatch**: Managing combobox listbox selection via aria-activedescendant without synchronizing DOM focus attributes or option element IDs causes screen readers to read outdated list item selections; update aria-activedescendant on arrow navigation and maintain matching item DOM IDs.
@@ -72,3 +72,42 @@ file_types: ["*.tsx", "*.jsx", "*.css", "*.scss", "*.vue", "*.svelte", "*.html"]
 - **Hover-Only Tooltip Unreachable by Keyboard Users**: Triggering tooltips exclusively on `onMouseEnter` leaves keyboard-only and touch users unable to read them; trigger tooltips on both `:hover` and `:focus-visible` and dismiss on `Escape`.
 - **Tooltip Hover Dismissal and Keyboard Escape Defect**: Displaying hover tooltips on focused elements without supporting Escape key dismissal or hover persistence violates WCAG content on hover or focus rules; handle Escape key events to dismiss tooltips without altering keyboard focus.
 - **ARIA Live Assertive Announcement Spam**: Avoid setting `aria-live="assertive"` on frequently updating UI regions (such as keystroke counters or live feeds), as assertive politeness interrupts screen reader speech immediately; use `polite` instead.
+- Attaching ria-live="polite" or ssertive to highly volatile UI elements (like a countdown timer or a typing indicator) floods the screen reader with continuous, un-interruptible announcements. Fix: Restrict ARIA live regions to discrete, critical state changes (e.g., 'Form submitted successfully') and use ria-hidden="true" for rapid cosmetic updates.
+- Setting `height: 100vh` on a full-screen mobile container sizes it to the maximum viewport height, causing bottom buttons or modals to clip behind the browser's dynamic toolbar. Use `100dvh` with a `100vh` fallback.
+- Never apply global CSS `outline: none` without providing a distinct custom focus indicator using `:focus-visible`, because removing focus rings blocks keyboard navigation accessibility.
+- Defining component design tokens as root CSS custom properties without scoping context overrides causes child components to inherit parent container variables; scope component-level token overrides to explicit wrapper attributes or shadow DOM roots.
+- Overriding global design system CSS variables with hardcoded color hex values inside local component stylesheets causes visual theme inconsistencies and breaks dark mode toggling. Fix: Enforce linter rules (stylelint-declaration-strict-value) that forbid hardcoded hex colors and mandate semantic design token usage.
+- Ensure design system card and button components support dynamic font scaling up to 200% without text clipping or vertical overflow by avoiding fixed pixel heights on text parent containers.
+- Toggling DOM visibility of accordion panels without updating aria-expanded attributes on trigger buttons keeps screen readers out of sync. Update aria-expanded attributes synchronously on click events.
+- Never apply aria-hidden="true" to focusable elements, as it creates focus traps for screen reader users.
+- Using aria-live assertive for non-critical notification toasts interrupts active screen reader speech output prematurely. Use aria-live polite for standard notifications and reserve assertive for critical system alerts.
+- Use aria-live="polite" sparingly and avoid injecting rapidly changing values (like a ticking timer) that overwhelm screen readers.
+- Creating nav element breadcrumb hierarchies without an aria-label Breadcrumb attribute causes screen readers to announce generic navigation landmarks. Label breadcrumb nav landmarks explicitly.
+- Use semantic <button> elements instead of <div role="button"> to automatically inherit keyboard focus and Enter/Space keybindings.
+- Combine color with icons or text labels to convey error or success states for colorblind users.
+- Designing primary buttons or form controls with text contrast ratios below 4.5:1 fails WCAG 2.2 AA standards. Enforce minimum contrast ratios across light and dark design tokens.
+- Implementing composite dropdown widgets like Combobox without roving tabindex or aria-activedescendant forces screen reader users to tab through every item. Manage option focus via aria-activedescendant or Arrow keys.
+- Implement strict keyboard arrow-key navigation and roving tabindex if designating a component with `role="grid"` for complex, spreadsheet-like interactions.
+- Implementing custom checkbox components with click handlers but omitting Space key listener prevents keyboard interaction -> Handle keydown events for Space key to toggle checked state.
+- Use native `<select>` elements whenever possible, or strictly follow the ARIA combobox pattern if building a custom dropdown to preserve keyboard navigation.
+- Add `aria-modal="true"` and `role="dialog"` to modal containers to explicitly instruct screen readers to constrain reading to the modal content.
+- Always attach a global event listener to close active modals, dropdowns, and tooltips when the user presses the Escape key.
+- Programmatically return keyboard focus to the exact button that opened the modal when the modal is closed to maintain the user's position.
+- Applying low opacity to disabled button states without maintaining text contrast makes text unreadable -> Use explicit design token color combinations meeting WCAG 2 2 contrast ratios for interactive text.
+- Attaching onClick handlers to non-interactive div or span elements without tabIndex and keyboard event listeners renders actions unreachable for keyboard users. Use native button or link elements for click interactions.
+- Always provide alternative keyboard interactions (e.g., Space to pick up, Arrows to move) for drag-and-drop interfaces.
+- Use aria-live regions to announce the current position and drop targets when a user is interacting with a keyboard-accessible drag component.
+- Use setPointerCapture on drag start to ensure fast mouse movements do not slip off the draggable element and cancel the interaction.
+- Wrap grouped radio buttons and checkboxes in a `<fieldset>` and provide a `<legend>` to ensure screen readers announce the overarching question.
+- Actively move focus to a logical adjacent element or fallback container before removing the currently focused element from the DOM.
+- Never set outline: none without providing an accessible, highly visible custom :focus or :focus-visible style.
+- Setting outline none or outline 0 on interactive elements without providing a replacement focus-visible style leaves keyboard users with no visible focus indicator. Always supply an explicit high-contrast focus ring.
+- Rendering form inputs with adjacent text without explicit label for associations or aria-label tags leaves screen readers unable to announce input purpose. Explicitly pair label element IDs with input IDs.
+- Creating icon buttons without inner visible text, aria-label, or aria-labelledby leaves screen reader users with an unannounced button role. Supply descriptive aria-label text for all icon-only buttons.
+- Ensure that elements with `opacity: 0` or visually hidden using clip patterns are also removed from the tab sequence using `tabindex="-1"`.
+- Dynamically toggle the aria-expanded attribute on accordion triggers and dropdown buttons so users know the current state.
+- Always associate an explicit `<label>` with every form input using the `htmlFor`/`id` attributes, never rely solely on the `placeholder` attribute.
+- Opening a modal dialog without applying aria hidden true to sibling main content root allows screen readers to navigate background content -> Toggle aria hidden true on main content root node when modal is open.
+- Opening modal dialogs without trapping keyboard focus allows users to tab into hidden background page elements. Implement explicit focus traps and restore focus on modal dismissal.
+- Binding keydown Escape listeners to document window without unbinding on modal unmount leaves orphaned event handlers active. Remove window keydown listeners inside component teardown or useEffect cleanup.
+

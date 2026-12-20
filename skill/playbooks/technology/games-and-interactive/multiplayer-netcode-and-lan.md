@@ -56,7 +56,7 @@ file_types: ["*.cs", "*.cpp", "*.h", "*.rs", "*.go"]
 - `dotnet test` / `npx tsc --noEmit` — verifies netcode serialization and rollback frame-budget tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Unthrottled Game Netcode Sending Full World State Per Tick**: Broadcasting every entity's complete transform and state on every server simulation tick exhausts client downstream bandwidth in crowded scenes and triggers packet fragmentation. Use delta compression against the last acknowledged snapshot combined with spatial interest culling per client.
 - **Unbounded Snapshot Jitter Buffer Inflates Input Delay**: Allowing a client snapshot interpolation jitter buffer to grow without a hard ceiling after transient packet bursts leaves players stuck with permanent multi-hundred-millisecond visual delay even after the network recovers. Cap buffer depth and gradually shrink excess ticks back toward target latency.

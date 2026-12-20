@@ -62,7 +62,7 @@ pdffonts deck-backup.pdf
 - **AV Stage Technician**: Needs embedded fonts, 16:9 aspect ratio, local video assets, and PDF fallback.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always export a flattened PDF backup alongside Keynote/PowerPoint files in case venue machines lack custom fonts or trigger version-skew layout shifts.
 - For study or reference slide decks with a zero-omission requirement (all definitions, numbers, and units must be preserved), enforce the `<= 90 words/slide` ceiling by splitting dense topics across multiple slides and routing secondary nuance to Speaker Notes rather than cramming text or dropping facts.
 - **Keynote Slide Deck Packing Dense Body Copy**: When presentation slides cram full paragraphs in small fonts, the audience reads ahead instead of listening to the speaker; cap slides to one core claim and move supporting prose into speaker notes or handouts.

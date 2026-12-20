@@ -57,7 +57,7 @@ file_types: ["*.cpp", "*.hpp", "*.urdf", "*.xacro", "*.launch.py", "*.yaml"]
 - `clang-tidy src/*.cpp` / `ruff check .` — checks C++/Python control-loop safety and lint rules.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Software-Only Emergency Stop Without Hardware Relay**: Implementing an emergency stop solely in high-level control software fails to cut actuator power when the main compute loop hangs or deadlocks. Wire E-stop switches through a hardware safety relay that removes motor bus power independently of software.
 - **PID Controller Integral Windup on Actuator Saturation**: Accumulating PID integral error while an actuator is saturated against a mechanical limit or torque ceiling causes severe overshoot once the target reverses. Clamp the integral term and enable conditional integration anti-windup.

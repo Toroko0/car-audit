@@ -59,7 +59,7 @@ file_types: [".env*", "*.tf", "*.hcl", "*.yaml", "*.yml", "package-lock.json", "
 - `terraform validate` / `npm audit --audit-level=high` — validates IaC syntax and high/critical dependency vulnerabilities.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **AWS IAM S3 Wildcard Principal Leak**: Never configure S3 bucket policies with wildcard principals (`"Principal": "*"`) unless accompanied by explicit condition statements restricting access to authorized accounts.
 - **Container Registry Pull Credential Exposure**: Store private container registry pull credentials in encrypted cluster secret vaults or dedicated image pull secrets rather than baking docker authentication files into container images.
 - **Container Running as Root UID 0 Amplifies Breakout Risk**: Running application containers as the default `root` user (`UID 0`) without `USER nonroot` or `runAsNonRoot: true` gives any container-escape or RCE exploit root-level capabilities on the container filesystem. Set an explicit non-root `USER` in the Dockerfile and enforce `runAsNonRoot: true` in Kubernetes.
@@ -72,3 +72,16 @@ file_types: [".env*", "*.tf", "*.hcl", "*.yaml", "*.yml", "package-lock.json", "
 - **Workflow Unpinned Action SHA**: Pin all workflow third-party action references to immutable full-length commit SHAs instead of floating mutable version tags to prevent supply-chain code injection.
 - **GitHub Actions Mutable Tag Reference Enables Supply-Chain Compromise**: Referencing third-party GitHub Actions by mutable branch or version tag (`@v3` or `@main`) allows an upstream tag force-push to execute malicious code in your CI pipeline. Pin third-party actions to full 40-character commit SHAs.
 - **Hardcoded API Secrets Client Binary**: Never embed master API keys or database connection strings directly inside client application binaries, as binary reverse engineering and decompilation expose plaintext credentials immediately.
+- When caching temporary security credentials in multi-threaded microservices, renewing tokens exactly at expiration time allows concurrent requests to fetch expired cached tokens during the renewal window; proactively refresh credentials 5 minutes prior to expiration.
+- Avoid mounting database passwords and private keys via plaintext environment variables in container specs, as cluster debugging commands expose raw secrets.
+- Publishing internal npm or PyPI packages with unscoped names (e.g., `acme-auth`) without reserving them on public registries allows attackers to publish higher-version packages that CI installs instead. Always use scoped names (`@org/pkg`) and pin private registry routing.
+- Always commit and enforce package lockfiles in version control and run automated dependency auditing tools to prevent silent malicious dependency substitution attacks.
+- Using `npm install` instead of `npm ci` in CI pipelines silently ignores `package-lock.json` integrity hashes when `package.json` ranges allow newer versions, enabling unreviewed transitive package updates. Always use `npm ci` (or `--frozen-lockfile`) in CI.
+- Scrub `Authorization`, `Cookie`, and API-key headers plus sensitive environment variables before serializing HTTP request dumps or error stack traces to logs, because unredacted telemetry persists bearer tokens in third-party log aggregators.
+- Creating an S3 bucket without account- or bucket-level `BlockPublicAccess` enabled allows a single misconfigured `public-read` object ACL or bucket policy to expose private customer exports. Enable `BlockPublicAccess` on all non-public buckets.
+- Merging pull requests modifying package lockfile integrity hashes without verifying package checksums against official package registries risks supply chain compromise. Enforce automated lockfile checksum validation in CI.
+- Defining AWS IAM role trust policies with Principal wildcard star without sts:ExternalId or aws:PrincipalOrgID conditions allows cross-account role assumption attacks. Restrict Principal ARNs and require ExternalId.
+- Provisioning cloud S3 storage buckets without enabling BlockPublicAccess settings exposes bucket objects to public web indexing. Enforce account-level BlockPublicAccess configuration on all S3 buckets.
+- Unverified package registries permit supply chain artifact tampering; require cryptographic hash locking and SLSA provenance checks.
+- Bind internal packages to an explicit registry scope or private-only index configuration rather than mixing public and private registries without scope pinning, because unscoped package names allow attackers to publish higher-versioned public packages that override internal dependencies.
+

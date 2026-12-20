@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[i+2 
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Cap ambassador cohorts to fixed 6-month renewable terms tied to qualitative impact (never raw message/referral counts) and enforce automatic alumni offboarding on inactivity.
 - Require explicit FTC/sponsorship disclosure guidelines and verify cross-border payout/customs logistics *before* announcing global perks or swag.
 - **Ambassador Programs Without Clear Disclosure Requirements**: Providing free swag, early access, or referral stipends to community ambassadors without requiring clear affiliation disclosures exposes both the advocate and the brand to deceptive-endorsement complaints. Provide concise disclosure templates and monitor public partner posts periodically for compliance.

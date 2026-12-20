@@ -66,7 +66,7 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*renewal*.csv') +
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Anchor all SaaS renewal alerts to `notice_deadline - 30 days` (never `contract_end_date`) so cancellation decisions happen before auto-renewal locks in.
 - Any vendor bank/ACH detail change must require voice/video callback to a previously verified phone number on file, never email reply alone.
 - **Unvetted Shadow SaaS Purchased on Corporate Cards**: Allowing departments to expense recurring SaaS subscriptions on corporate cards without procurement or security intake creates duplicate tools and unvetted data exposure. Require a lightweight pre-approval check for any recurring software spend.

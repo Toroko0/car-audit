@@ -71,7 +71,7 @@ for f in glob.glob('*rent*.csv')+glob.glob('*tco*.csv'):
 - **Aspirational "Accidental Landlord"**: Assumes negative-cashflow primary home easily converts into a profitable rental.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **The 5% Unrecoverable Cost Heuristic**: Quickly cross-check annual unrecoverable ownership costs (~1% property tax + ~1% maintenance + ~3% cost of capital/mortgage rate drag on value) against annual rent before trusting complex spreadsheets.
 - **Immediate Post-Close Capex Reserve**: Treat Year-1 inspection items, locks, blinds, appliances, and moving fees (~2–3% of purchase price) as mandatory upfront cash alongside closing costs.
 - **Home Purchase Post-Sale Property Tax Reassessment Deficit**: Budgeting home purchase monthly mortgage payments using seller historical property tax amounts leads to severe escrow deficits upon purchase price reassessment. Estimate property taxes based on actual purchase price assessment.

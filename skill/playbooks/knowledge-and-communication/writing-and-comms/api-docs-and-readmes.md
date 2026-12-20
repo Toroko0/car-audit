@@ -58,7 +58,7 @@ file_types: ["*.mdx", "openapi.*", "swagger.*"]
 - `rg -n "(sk_live_|ghp_|AKIA|localhost:[0-9]+|TODO|FIXME)" *.md *.mdx 2>/dev/null || true` — catches leaked token prefixes, unreplaced local URLs, and draft markers.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **API READMEs Showing Requests Without Error Response Payloads**: Documenting only happy-path HTTP 200 examples forces integrators to guess failure schemas, retryability, and rate-limit headers by provoking errors in staging. Pair every endpoint reference with representative 4xx and 5xx error bodies, idempotency guidance, and runnable minimal curl examples.
 - **API Docs Search Index Stemming Acronym Precision Loss**: When indexing technical documentation with aggressive stemming algorithms, short technical acronyms are stemmed into common words, degrading search relevance; apply custom stop-word and non-stemmed token protection rules for domain-specific acronyms.
 - **API Quickstart Guides Skipping Authentication Prerequisite Steps**: Showing endpoint request snippets that assume pre-configured environment variables or API keys without documenting where to generate credentials stalls first-time developers before their first 200 response. Link directly to token setup, required scopes, and rate-limit defaults at the top of every quickstart.

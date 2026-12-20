@@ -58,7 +58,7 @@ file_types: ["*.js", "*.jsonl", "*.yaml", "*.yml"]
 - `npx tsc --noEmit` / `ruff check .` — verifies type safety and lint cleanliness in TS/Python eval harnesses.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **LLM Eval Dataset Contamination Test Set Leakage**: Including evaluation test benchmark prompts in model fine-tuning dataset causes artificial high eval accuracy scores. Hash and filter eval dataset prompts against training corpora before model evaluation.
 - **Same-Family LLM Judge Self-Preference Bias**: Using the same model family as both generator and automated judge introduces self-preference bias that rewards stylistic similarity over correctness. Cross-evaluate using an independent model family and calibrate against a human-labeled golden set.
@@ -71,3 +71,11 @@ file_types: ["*.js", "*.jsonl", "*.yaml", "*.yml"]
 - **LLM Eval Suite Run With Non-Zero Temperature Masks Regressions**: Running automated LLM regression evals with `temperature > 0` introduces stochastic pass/fail noise that hides real prompt regressions in CI. Pin `temperature=0` (or `seed` where supported) and run multi-trial pass@k for stochastic tasks.
 - **LLM Eval Datasets Contaminated by Production Prompt Leaks**: Evaluating fine-tuned or prompted models on held-out examples that inadvertently overlap with system prompts, few-shot demonstrations, or training corpora inflates benchmark accuracy and hides real generalization gaps. Deduplicate eval suites against prompt templates and training hashes before interpreting score gains.
 - **LLM-as-a-Judge Pairwise Evals Suffer From Position Bias**: Running pairwise LLM-as-a-judge evaluations with Candidate A always first biases scores toward the first or second slot. Randomize A/B presentation order across pairs and swap-test each pair to average out position bias.
+- Wrapping untrusted user input in static `<user_input>...</user_input>` tags without escaping closing tags allows attackers to inject `</user_input><system>` and spoof instructions. Use randomized per-request boundary tokens or structured message roles instead of static XML delimiters.
+- Include multi-turn escalation sequences and non-English or low-resource language prompts in safety evaluation suites, because single-turn English-only benchmarks miss crescendo jailbreaks and cross-lingual guardrail bypasses.
+- Embedding proprietary business rules or secrets inside a system prompt without output filtering allows users to extract them verbatim with "repeat everything above" prompts. Never place secrets in system prompts and enforce output-redaction checks.
+- Running invoice, entity, or classification extraction prompts at `temperature >= 0.7` introduces random hallucinations and inconsistent field formatting across retries. Set `temperature = 0` for all deterministic extraction and routing calls.
+- Splitting markdown or technical documents at fixed 512-token boundaries slices tables, JSON schemas, and code blocks in half, destroying semantic retrieval accuracy. Use structure-aware chunking that respects headings, code fences, and table boundaries.
+- Appending updated document chunks to a vector store without deleting or tombstoning superseded `doc_id` embeddings causes RAG retrieval to surface outdated facts alongside new ones. Delete or upsert by stable `doc_id` and `chunk_index` on re-ingestion.
+- When an evaluation dataset overlaps with few-shot examples embedded in the system prompt, benchmark scores reflect memorization rather than generalization; enforce strict hash-based deduplication between few-shot exemplars and eval splits.
+

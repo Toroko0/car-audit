@@ -65,7 +65,7 @@ npx --yes license-checker --summary 2>/dev/null || python3 -c "import json, glob
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Proprietary Binary Shipping Strong Copyleft Dependencies**: When a commercial product links or bundles GPL/AGPL dependencies into proprietary binaries without license-gate checks in CI, distribution triggers source-disclosure obligations; run automated SBOM license policy checks on every build.
 - **Open Source Notice Files Omitted From Redistributed Docker Images**: Generating attribution NOTICE files only for application source code while overlooking base OS packages inside redistributed container images violates permissive license redistribution obligations. Produce a complete SBOM covering every container layer and bundle consolidated attribution notices inside release artifacts.
 - **Proprietary Product Bundling Copyleft Dependencies**: Linking or bundling AGPL-3.0 or GPL-3.0 dependencies into proprietary software without compliance triggers copyleft source-disclosure obligations. Run automated license scanning in CI and isolate or replace incompatible copyleft packages.

@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["r
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Maintain an out-of-band crisis kit (encrypted offline PDF + secondary non-SSO chat/bridge + verified phone roster) tested quarterly so an identity-provider outage never blocks recovery.
 - Never publish "zero customer impact / no data compromised" assertions in early holding statements; state confirmed scope, active mitigations, and exact next update time (`T+2h`).
 - **Business Continuity Plan Hosted Only Inside Primary SaaS**: Storing incident runbooks, emergency contact trees, and failover checklists exclusively inside the same cloud identity provider or wiki that goes down during a major outage blocks responders from coordinating recovery. Maintain encrypted offline or out-of-band copies updated on a quarterly drill schedule.

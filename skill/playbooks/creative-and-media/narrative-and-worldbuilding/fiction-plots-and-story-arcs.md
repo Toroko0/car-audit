@@ -53,7 +53,7 @@ file_types: []
 - **Impatient Skimmer**: Skips descriptive blocks if no immediate goal, obstacle, or conflict is visible.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - When an outline hides a twist from the reader via an unreliable narrator, verify that all observable external facts remain 100% consistent under a literal re-read.
 - If a subplot occupies > 20% of word count without altering the A-plot climax outcome, merge its thematic role into an existing A-plot beat.
 - **Fiction Plot Driven Solely by Coincidence and Reaction**: When a protagonist only reacts to external events without making active choices that cause later consequences, Act II momentum stalls into episodic drift; connect scenes with therefore-or-but causal choices.

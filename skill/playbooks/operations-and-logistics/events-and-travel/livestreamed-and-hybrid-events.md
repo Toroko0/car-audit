@@ -66,7 +66,7 @@ rg -n "DTSTART.*(TZID=|Z$)" *.ics 2>/dev/null || true
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always feed slides directly via capture card/clean screen-share into the switcher (never film a room screen) and capture dual local recordings alongside the cloud stream.
 - Use royalty-free/cleared hold music exclusively on any public-platform livestream to prevent automated mid-event DMCA stream kills.
 - **Hybrid Event Audio Loop From Unmuted Stage Monitors**: Feeding remote presenter audio simultaneously into in-room PA speakers and an unisolated broadcast mix-minus bus creates jarring echo and feedback loops for remote attendees. Route dedicated mix-minus feeds to every remote contributor and verify acoustic isolation during full rehearsal before doors open.

@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x fo
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require `>= 180 minutes` buffer for any self-transfer (separate PNR) or international-to-domestic bag-recheck connection, and never take the final flight of the day before a hard next-morning commitment.
 - For arrivals between `00:00` and `06:00`, book the hotel starting the previous calendar night and send an explicit late-arrival note so the room is not released at night audit.
 - **Timezone Boundary Overnight Flight Booking**: Normalize itinerary event times to UTC with local offset preserve when calculating hotel check-in dates across international date line flight crossings.

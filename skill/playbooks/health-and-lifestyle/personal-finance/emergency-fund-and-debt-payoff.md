@@ -70,7 +70,7 @@ for f in glob.glob('*debt*.csv')+glob.glob('*payoff*.csv'):
 - **Serial Consolidator**: Takes a 0% balance transfer without cutting underlying overspending or freezing the cleared cards.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Barebones Denominator for Runway**: Size emergency funds against barebones survival expenses (often 65–75% of normal spending), not discretionary restaurant/travel budgets, so targets stay achievable.
 - **Card Freeze After Consolidation**: Any debt consolidation or balance-transfer plan must explicitly specify removing the paid-off cards from saved digital wallets so balances do not double-stack.
 - **Debt Payoff Plans Skipping High-APR Revolving Minimums**: Directing extra cash toward low-interest installment loans while carrying revolving credit card debt above twenty percent APR slows net payoff substantially and compounds interest charges daily. Cover all minimum payments on time and route extra principal to the highest-APR balance first unless behavioral wins require a small quick payoff.

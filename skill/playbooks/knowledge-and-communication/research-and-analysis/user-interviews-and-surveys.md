@@ -59,7 +59,7 @@ file_types: ["*.json", "*.yaml"]
 - `rg -n "would you (pay|use|buy)|how frustrated|and (pricing|support|quality)" *.md *.json *.yaml 2>/dev/null || true` — flags hypothetical willingness-to-pay prompts, leading wording, and double-barreled items.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **User Interview Asking Hypothetical Would-You-Pay Questions**: When discovery interviews ask users whether they would buy or use a future feature, politeness bias produces false positives; anchor questions to recent past behavior, workarounds, and money already spent.
 - **Survey Instrument Using Leading Question Framing**: When survey questions embed positive assumptions or double-barreled clauses, respondents acquiesce and skew demand estimates; neutralize wording and separate each question to a single construct.
 - **Survey Response Bot Detection False Positive**: Combine timing analysis with honeypot verification before filtering survey responses to avoid flagging fast human respondents as bots.

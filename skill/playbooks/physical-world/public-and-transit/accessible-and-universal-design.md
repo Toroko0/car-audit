@@ -67,7 +67,7 @@ rg -n "(TBD|TODO|PLACEHOLDER|knob|1:4|1:6)" *layout* *accessibility* *plan* *.sv
 - **Neurodivergent / Sensory-Sensitive Visitor**: Needs predictable pre-visit spatial map, quiet decompression space away from PA speakers/hand dryers, and clear plain-language signage.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always verify automatic door push-buttons sit outside the door's outward swing arc and latch-side wall clearance is >= 45–60 cm; otherwise a wheelchair user must back into traffic or get struck opening the door.
 - **Accessible Doorways With Heavy Self-Closers Blocking Wheelchairs**: Installing standard commercial hydraulic door closers at maximum spring tension creates opening forces exceeding accessibility limits for wheelchair users, parents with strollers, and older adults. Calibrate closer opening force and sweep delay to code maximums and provide power-assist actuators at primary entrances.
 - **Curb Ramp Cross-Slope Caster Drift**: Audit sidewalk and curb-ramp cross-slope independently of running slope and keep it within 2 percent; steep cross-slopes pull wheelchair casters and rolling aids sideways toward the street even when the forward grade meets standards.

@@ -64,7 +64,7 @@ for f in *.xliff; do [ -f "$f" ] && xmllint --noout "$f"; done
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Never sort or store localized lists alphabetically using English code keys; enforce locale-aware collation (`Intl.Collator`) and explicit sort orders for translated dropdowns.
 - **Localization Pipeline Breaking With Concatenated Strings**: When editorial or UI copy concatenates sentence fragments in code, translators cannot reorder grammar for target languages; use full-sentence ICU message templates with named placeholders.
 - **Localization Pipeline Skipping RTL Layout Mirroring**: When a publication translates content into Arabic or Hebrew using hardcoded left-right margins and directional icons, navigation arrows and alignment break; use CSS logical properties and test RTL screenshots before release.

@@ -69,7 +69,7 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER|\[ \])" *run-of-show*.md *.md *.yaml |
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always verify every scene's audio monitor/output matrix before going live; a muted mic on the "Screen Share" scene is the single most common 5-minute silent broadcast failure.
 - **Live Stream OBS Studio Audio Sync Offset Drift**: Encoding live streams where webcam video processing introduces frame delays causes out-of-sync audio. Measure video capture latency and apply matching millisecond audio sync offsets in streaming software.
 - **Live Broadcast Launched Without Unlisted Test Stream**: When a live broadcast goes straight to the public stream key without a prior unlisted bitrate and audio-sync test, encoder drops and echo hit the live audience; run a 10-minute private test stream beforehand.

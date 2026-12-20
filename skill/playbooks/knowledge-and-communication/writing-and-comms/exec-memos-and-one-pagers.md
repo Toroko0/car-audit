@@ -57,7 +57,7 @@ file_types: ["*.txt"]
 - `rg -n "\b(TBD|TODO|for discussion|execute well|significantly)\b" *.md *.txt 2>/dev/null || true` — flags vague qualifiers, missing decisions, and unresolved placeholders.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Executive Memos Mixing Multiple Unrelated Decisions in One Doc**: Bundling budget approvals, hiring requests, and technical architecture choices inside one long memo slows consensus because blockers on any minor item freeze approval of the whole document. Split independent decisions into separate concise memos with single clear owners and deadlines.
 - **Executive One-Pagers Burying the Decision Ask at the End**: Writing executive memos in chronological narrative order buries the requested decision, budget impact, and deadline beneath pages of background context. Lead with a bottom-line-up-front summary stating the recommendation, explicit trade-offs, and exact ask before supporting evidence.
 - **Executive One-Pager Presenting Single-Point Forecasts**: When a one-page investment memo shows a single headline ROI estimate without listing key assumptions or a downside range, decision-makers cannot calibrate risk; show base, upside, and downside bands alongside the deciding assumption.

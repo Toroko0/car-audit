@@ -56,7 +56,7 @@ file_types: ["*.go", "*.rs", "*.cs", "*.cpp"]
 - `npx tsc --noEmit` — validates lobby state-machine types and queue configuration schemas.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Slow Rating Volatility in Placement Matchmaking**: Initializing new competitive accounts with low rating volatility traps experienced alt accounts in low-rank lobbies for dozens of matches. Use elevated rating deviation or K-factor during placement games to converge skill ratings rapidly.
 - **Matchmaking Low Concurrency Skill Rating Inflation**: Widening skill rating matchmaking tolerance pools continuously during low-concurrency off-peak hours pits novice players against elite tiers. Cap max skill rating expansion delta and add dynamic queue wait notifications.

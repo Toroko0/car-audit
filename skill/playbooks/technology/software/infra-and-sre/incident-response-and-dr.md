@@ -59,7 +59,7 @@ file_types: ["*runbook*", "*postmortem*", "*.sh", "*.tf"]
 - `npx markdownlint-cli2 "runbooks/**/*.md"` — verifies runbook markdown structure and code-block formatting.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Disaster Recovery Backup Restore Drill**: Conduct automated monthly disaster recovery restore drills into isolated staging environments to verify database snapshot integrity and validate actual recovery time objectives.
 - **Verify Backups With Automated Restore Drills**: Schedule automated restore-and-query verification drills into an isolated environment rather than relying solely on backup job exit codes, because missing WAL archives, expired KMS keys, or silent dump corruption otherwise surface only during a live disaster.
 - **Inc Resp DR Backup Restore Drill**: Conduct automated monthly disaster recovery restore drills to verify snapshot integrity.

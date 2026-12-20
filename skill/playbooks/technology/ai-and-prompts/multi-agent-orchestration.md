@@ -58,7 +58,7 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 - `npx tsc --noEmit` / `ruff check .` — catches type mismatches in message schemas and state-machine transitions.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Agentic Tool-Retry Loop Burns Token Budget Without Step Cap**: Allowing an autonomous agent to retry failing tool calls indefinitely without a per-task step cap or circuit breaker burns massive token budgets on deterministic errors (e.g., 403 or invalid schema). Enforce `max_steps` and abort after consecutive identical tool errors.
 - **Multi-Agent Handoff Loops Without Hop Budget**: Allowing peer agents to delegate tasks back and forth without a maximum hop counter or cycle detector causes infinite token-burning loops. Enforce a strict max-hops limit and pass a visited-agent trace on every handoff.
@@ -71,3 +71,9 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 - **Require Idempotency Keys for Multi-Agent Retries**: Attach a deterministic idempotency key to every side-effecting subagent action before retrying after a timeout or lost acknowledgment, because blind retries execute external mutations twice when the first worker actually succeeded.
 - **Parallel Subagent Shared Mutable State Race**: Running parallel subagents that write directly to shared mutable state keys without locking or reducers lets slower workers silently overwrite earlier outputs. Isolate writes to per-agent keys or branches and reconcile results in a single deterministic reducer step.
 - **Parallel Agents Mutating Shared JSON State File Lose Updates**: Having multiple parallel subagents read, modify, and overwrite the same shared JSON or markdown progress file without file locking or coordinator-owned aggregation causes last-writer-wins data loss. Have workers return results via messages and let the coordinator write shared state.
+- Spawning multiple writer subagents in the same working directory without isolated git worktrees or disjoint file ownership causes concurrent edits to overwrite each other and corrupt `git` index locks. Give parallel writers isolated workspaces or strict disjoint file scopes.
+- Launching 20+ parallel subagents simultaneously against the same LLM API key saturates tokens-per-minute (TPM) quotas and causes cascading `429 Too Many Requests` failures. Bound parallel agent concurrency with a semaphore and exponential backoff.
+- Append-only list reducers in shared agent state graphs accumulate full intermediate tool outputs across handoffs, causing quadratic token growth and context overflow; cap retained history or summarize completed turns via a bounded reducer.
+- Passing either only the final message or the entire raw transcript during an agent handoff drops upstream constraints or floods the target agent with irrelevant tool noise; apply an input filter that forwards structured goal, constraints, and artifact paths.
+- When parallel subagents write to the same working directory concurrently without branch or workspace isolation, git index locks fail and edits overwrite each other; assign disjoint file ownership or isolated worktrees per worker.
+

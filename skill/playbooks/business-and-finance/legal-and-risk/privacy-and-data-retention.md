@@ -62,7 +62,7 @@ rg -ni "retention|ttl_days|purge|indefinite|forever" --glob "*.{json,yaml,md}" .
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Data Retention Policy Ignoring Immutable Backup Erasure**: When a GDPR deletion workflow deletes rows from the primary database without a documented backup-expiration or tombstoning policy, restored backups resurrect erased user data; enforce bounded backup TTLs and post-restore deletion replay.
 - **Erasure Requests Ignored in Immutable Backup Archives**: Deleting personal records only from primary databases while retaining unencrypted or unindexed copies in long-term backups risks resurrecting erased users during disaster recovery. Maintain a deletion tombstone log replayed after every restore and document finite backup expiration windows.
 - **Incomplete GDPR Erasure Across Logs and Search Indexes**: Deleting a user row from the primary database on a GDPR erasure request while leaving PII in analytics logs or search indexes violates right-to-erasure obligations. Propagate deletion or cryptographic erasure to downstream stores and document backup TTLs.

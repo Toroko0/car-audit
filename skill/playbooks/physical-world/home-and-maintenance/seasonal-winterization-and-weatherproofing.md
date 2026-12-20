@@ -67,7 +67,7 @@ rg -n "(TBD|TODO|PLACEHOLDER|\[ \]|rock salt|unvented)" *winter* *checklist* 2>/
 - **Mountain Cabin / Seasonal Property Owner**: Needs full 20-minute winterization drain-down + RV antifreeze checklist laminated right beside main shutoff valve.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always disconnect every outdoor garden hose before the first freeze—even on frost-free sillcocks—because a trapped hose holds water inside the wall stem where it bursts silently until spring.
 - **Trapped Water Behind Exterior Shutoff Valve**: When shutting off exterior hose bibs before freezing weather, disconnect hoses and open both the exterior faucet and the interior bleeder cap after closing the supply valve; leaving water trapped between the valve and the sillcock freezes and splits the pipe inside the wall.
 - **Exterior Hoses Left Connected Through First Freeze**: Leaving garden hoses attached to exterior frost-free sillcocks during freezing temperatures traps water inside the valve stem and splits the interior pipe. Disconnect all hoses, close interior shutoff valves, and bleed exterior lines before the first freeze.

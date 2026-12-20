@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; from collections import defaultdict; r=list(csv.Dict
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require a pre-dispatch intake packet (`model/serial`, `symptom photo`, `site access/parking/clearance check`) before confirming an appointment window to protect First-Time Fix Rate.
 - Schedule at `<= 70%` gross shift hours for wrench time and trigger automated customer SMS updates whenever ETA slips `> 15 minutes`.
 - **Field Dispatch Routes Ignoring Urban Loading-Zone Windows**: Generating delivery and technician routes purely from standard passenger-car travel times causes missed service windows whenever commercial curb restrictions or loading-dock appointments block access. Model dock hours, parking access, and realistic unload buffers directly inside dispatch schedules.

@@ -58,7 +58,7 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.json", "*.yaml
 - `pytest -q tests/cache/` / `npm test` / `go test ./...` — runs tenant-key isolation, stampede coalescing, and search-ACL tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Big Key Redis Latency**: Paginate or chunk large datasets instead of storing massive JSON blobs in a single cache key to avoid blocking the Redis event loop.
 - **Thundering Herd on Boot**: Pre-warm critical caches during application startup or deployment phases before opening the load balancer health checks.
 - **Dirty Reads on Eviction**: Configure application logic to treat a missing cache key as a MISS, not an authoritative NULL, to prevent falsely overwriting the database.
@@ -71,3 +71,38 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.json", "*.yaml
 - **Redis Default OOM**: Configure Redis maxmemory-policy to allkeys-lru or volatile-lru for cache workloads to prevent OOM errors.
 - **Probabilistic Early Expiration**: Use Probabilistic Early Expiration (XFetch algorithm) to proactively rebuild hot cache keys in the background before they actually expire.
 - **Read Replica Staleness**: Do not rely on asynchronous cache replicas for immediate read-after-write consistency; read from the primary node for critical transactional flows.
+- Use atomic increment operations or Lua scripts for caching counters instead of fetching, adding, and writing back locally.
+- Ensure properly configured quorum sizes in cache clustering (e.g., Redis Sentinel) to prevent network partitions from creating two active primaries.
+- Serve slightly stale cached data to users (Stale-While-Revalidate) if the backend database query times out during a cache rebuild.
+- Implement probabilistic early expiration or mutex locks to prevent cache stampedes when hot keys expire.
+- Always prefix cache keys with the tenant ID or user ID in multi-tenant systems to prevent accidental cross-account data leakage.
+- Implement cache-aside mutex locks (dogpiling protection) so only the first request hitting a MISS initiates the expensive database query.
+- Use search_after instead of from/size for deep pagination in Elasticsearch to prevent massive memory allocations.
+- Keep Elasticsearch heap size under 32GB to maintain zero-based compressed oops and avoid massive stop-the-world garbage collection pauses.
+- Disable dynamic mapping for arbitrary JSON payloads to prevent Elasticsearch clusters from crashing due to mapping explosions.
+- Configure Append-Only File (AOF) rewrite policies carefully on slow storage to prevent massive I/O spikes from blocking main thread operations.
+- Ensure Redis instances have at least 50% free RAM during heavy write workloads to prevent the OS from killing the process during a background RDB snapshot (BGSAVE).
+- Use cluster-aware Redis clients that actively cache the cluster topology to avoid suffering MOVED redirect latency penalties on every request.
+- Use Hash Tags (e.g., {user123}:profile) to ensure all keys involved in a multi-key operation or Lua script are hashed to the same Redis cluster slot.
+- Monitor activedefrag and memory fragmentation ratios in Redis when frequently updating varying-sized strings.
+- Distribute massive global sets across multiple keys or utilize client-side caching to prevent a single hot shard from bottlenecking the Redis cluster.
+- Ensure Redis Lua scripts execute in under 1ms, as they block the entire single-threaded event loop for all other clients.
+- Never mix persistent queues/sessions with volatile cache keys in the same Redis database if relying on LRU eviction policies, or the persistent data will be deleted.
+- Do not use Redis Pub/Sub for critical events; it is fire-and-forget. Use Redis Streams or Kafka for guaranteed delivery.
+- Atomically invalidate or update corresponding cache keys immediately following database mutations to prevent serving stale records to users.
+- Enforce explicit index mapping schemas rather than dynamic detection to prevent type conflicts.
+- Implement probabilistic early expiration or distributed locking when refreshing high-traffic cache keys.
+- Atomically invalidate cache keys upon database mutations to prevent serving stale records.
+- When preventing cache stampedes with distributed lock re-computation, setting mutex lock timeouts shorter than DB query execution time causes waiting threads to timeout and launch duplicate DB queries; extend lock TTLs beyond maximum query duration.
+- Stale cache entries without time-to-live expiration cause data inconsistency; require explicit TTL invalidation hooks on write mutations.
+- Ingesting unstructured JSON documents with arbitrary dynamic key names into Elasticsearch causes index mapping explosion. Disable dynamic mapping or set index.mapping.total_fields.limit bounds.
+- Evicting popular cache keys without probabilistic early expiration or mutual exclusion locking triggers database thundering herd spikes. Implement probabilistic early expiration or mutex locks during cache re-computation.
+- Enforce explicit index mapping schemas rather than relying on automatic dynamic field type detection to prevent silent type conflicts and search query failures.
+- Serving gzip or brotli compressed responses without `Vary: Accept-Encoding` lets shared proxies and CDNs cache one encoding and serve it to clients expecting another. Always emit `Vary: Accept-Encoding` on content-negotiated responses.
+- Implement probabilistic early expiration or distributed locking when refreshing high-traffic cache keys to prevent simultaneous cache stampede database overloads.
+- Assigning an identical fixed TTL to hot cache keys without jitter or request coalescing (`singleflight`) causes all concurrent requests to miss simultaneously on expiration and overwhelm the database. Add random TTL jitter and coalesce concurrent misses.
+- Executing `KEYS` on a production Redis instance blocks the single-threaded event loop for O(N) keyspace size, stalling all clients and triggering health-check timeouts. Use incremental `SCAN` cursor iteration instead.
+- Running BullMQ, Celery, or Sidekiq on a Redis instance configured with `appendonly no` (RDB-only or no persistence) loses all queued jobs since the last snapshot on an unexpected restart. Enable `appendonly yes` with `appendfsync everysec` on queue Redis instances.
+- Running Redis as a cache with the default `noeviction` policy causes all `SET` and `INCR` commands to fail with `OOM command not allowed` once `maxmemory` is reached. Configure `allkeys-lru` or `volatile-lru` for cache instances.
+- Indexing mixed data types (string vs integer) into unconstrained Elasticsearch fields triggers dynamic mapping conflicts -> Explicitly define field mappings in index templates.
+

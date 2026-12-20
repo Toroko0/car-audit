@@ -52,7 +52,7 @@ file_types: []
 - **Cultural Anthropologist**: Questions monocultures, naming patterns, and non-Western/non-modern assumptions.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Whenever a world rule grants healing, resurrection, or mind-reading, explicitly specify legal, forensic, and military countermeasures before drafting murder mysteries or political plots.
 - **Magic System Lacking Hard Costs or Failure Limits**: When a speculative magic or tech system grants power without explicit costs, cooldowns, or failure modes, late-act stakes collapse into deus ex machina; define hard resource limits and irreversible consequences upfront.
 - **Opening Chapter Front-Loading Lore Encyclopedia Dump**: When chapter one opens with pages of fictional history, calendars, and faction names before introducing a character problem, readers quit before the story starts; reveal world rules only at the moment they constrain a character's immediate choice.

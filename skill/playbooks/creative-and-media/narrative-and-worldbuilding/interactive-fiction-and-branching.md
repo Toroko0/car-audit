@@ -65,7 +65,7 @@ rg -n '\{\{.*\}\} 2>/dev/null |<<set |VAR ' src/ || true
 - **QA Graph Walker**: Tests unreachable nodes, unset variables, and missing fallback paths.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always write explicit default/fallback prose for `else` branches on multi-state conditions so unusual combinations never display empty lines or raw template variables.
 - **Branching Fiction Choices Offering Cosmetic Illusion Only**: Presenting dramatic player choices that converge onto identical next-paragraph prose with zero change in tone, relationship state, or future options breaks reader trust in interactivity. Acknowledge every meaningful choice immediately in reaction text and track durable state callbacks downstream.
 - **Branching Narrative Dead-Ends From Unchecked State Flags**: Gating downstream dialogue choices on combinations of boolean story flags without a fallback branch creates silent dead-ends where players exhaust options and cannot advance the scene. Validate reachability across flag states and always author an unconditional default exit node.

@@ -62,7 +62,7 @@ rg -n '!\[\]\(' *.md *.mdx 2>/dev/null || true
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always include the exact expected terminal output or JSON response right below every non-trivial command so readers can self-verify step-by-step without guessing.
 - **Technical Blog Publishing Untested Code Snippets**: When a developer tutorial embeds code snippets written from memory without executing them against the current SDK version in CI, readers hit breaking imports on step one; run tutorial snippets in an automated smoke test before publishing.
 - **DevRel Code Snippet Deprecated API Version Rot**: When publishing technical tutorial blogs, including unpinned code snippets referencing volatile library APIs leads to broken reader examples within months; link snippets to version-pinned runnable repository branches.

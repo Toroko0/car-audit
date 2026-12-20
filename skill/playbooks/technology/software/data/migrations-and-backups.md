@@ -58,7 +58,7 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.sh", "*.yaml", "*.yml"]
 - `rg -n "CREATE INDEX (?!CONCURRENTLY)" migrations/ 2>/dev/null || true` — flags blocking non-concurrent index creations in production migrations.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Expand-Contract Migration Pattern Enforcement**: Destructive database schema migrations without backward-compatible rollout phases cause downtime; enforce multi-phase expand-contract migration patterns.
 - **Online Database Schema Column Rename Breaking Change**: Renaming database table columns directly in single-step migrations breaks running application instances expecting old column names. Follow expand-contract migration patterns using views or dual-write columns.
 - **Database Migration Transactional DDL**: Execute database schema migrations within transactional DDL blocks (`BEGIN ... COMMIT`) to ensure atomic application and prevent partial schema states when errors occur.
@@ -71,3 +71,7 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.sh", "*.yaml", "*.yml"]
 - **PITR WAL Archiving Retention Window**: Configure automated Point-In-Time Recovery (PITR) WAL archiving retention windows of at least 7 to 30 days to protect production databases against silent data corruption bugs.
 - **Adding NOT NULL Constraint Directly Locks Production Table**: Running `ALTER TABLE ... ADD CONSTRAINT ... NOT NULL` on a large PostgreSQL table acquires an `ACCESS EXCLUSIVE` lock while scanning every row, blocking all reads and writes. Add a `CHECK (col IS NOT NULL) NOT VALID` constraint, `VALIDATE CONSTRAINT` online, then promote to `NOT NULL`.
 - **Database Backups Never Tested With Automated Restore Drills**: Taking daily automated database snapshots without periodically running an automated restore into an isolated staging instance leaves silent corruption, missing WAL archives, or wrong KMS permissions undiscovered until an outage. Schedule automated restore drills and verify row counts.
+- Dumping large PostgreSQL databases with default plain-SQL `pg_dump > dump.sql` forces single-threaded `psql` restores that take hours during an outage. Use custom directory format (`pg_dump -Fc` or `-Fd`) so `pg_restore -j <N>` can parallelize table and index loads.
+- Creating indexes concurrently (`CREATE INDEX CONCURRENTLY`) inside Prisma migration transactions throws syntax errors because Prisma wraps migrations in explicit transactions -> Run concurrent index creation outside transactions.
+- Relying strictly on RAID mirroring for long-term magnetic storage backups without active scrubbing allows silent data corruption (bit rot) to mirror to the backup disk. Fix: Use a checksum-aware file system (like ZFS or BTRFS) that periodically scrubs and heals corrupted sectors against valid parity before mirroring.
+

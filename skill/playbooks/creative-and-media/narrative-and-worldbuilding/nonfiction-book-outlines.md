@@ -62,7 +62,7 @@ rg -ni '\[citation needed\] 2>/dev/null |TODO|TBD|\(source\?\)' outline.md chapt
 - **Fact-Checker / Legal Reviewer**: Audits attribution, defamatory claims, and primary-source verification.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - If the book's central framework requires more than 5 steps or acronyms to summarize on a napkin, simplify the top-level model before drafting chapter outlines.
 - **Nonfiction Book Outline Lacking Clear Reader Transformation**: When a nonfiction proposal organizes chapters as an encyclopedia of topics without defining what the reader can do differently by the final chapter, chapters read like disconnected essays; anchor every chapter to a sequential reader outcome.
 - **Nonfiction Book Outline Chapter Premise Drift**: Outlining nonfiction book chapters without explicit core thesis statements creates repetitive overlapping content. Define a distinct non-overlapping central thesis for each outlined chapter.

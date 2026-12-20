@@ -74,7 +74,7 @@ for p in glob.glob('*.xlsx'):
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Legacy Pricing Grandfathering Without Sunset Clause**: When a pricing migration promises forever grandfathering without a defined sunset or usage cap, legacy plans accumulate technical debt and distort unit economics; set a fixed transition grace period with clear upgrade incentives.
 - **Commercial NNN Lease CAM Uncapped Spike**: Signing a Triple Net (NNN) commercial property lease without negotiating annual caps on Common Area Maintenance (CAM) expenses leaves tenants vulnerable to massive budget spikes. Fix: Negotiate a cumulative annual cap (e.g., max 5% per year) strictly on controllable CAM expenses in lease agreements.
 - **Concurrent Coupon Stacking Exploit**: Processing promotional discount codes without atomic database locks allows buyers to issue parallel API calls that stack mutually exclusive percentage-off coupons on a single cart. Fix: Wrap cart discount validation inside an isolated database transaction with a SELECT FOR UPDATE row lock.
@@ -87,3 +87,6 @@ for p in glob.glob('*.xlsx'):
 - **SaaS Leap Year Proration**: Calculating subscription proration based on strict calendar days during February in a leap year causes unexpected billing discrepancies for mid-month upgrades. Fix: Use a standardized day-count convention (e.g., 30/360) for all monthly billing proration.
 - **SaaS Tiered Usage Pricing Overage Tier Rounding Gap**: When defining tiered usage-based pricing models, failing to specify fractional unit rounding rules across tier thresholds creates invoice calculation discrepancies; define explicit ceiling or floor rounding rules for usage metrics.
 - **Permanent Legacy Pricing Locks Blocking NDR Growth**: Grandfathering early-adopter plans indefinitely without a sunset horizon forces teams to support fragmented billing SKUs and suppresses net dollar retention. Time-box legacy price locks to 12 or 24 months and migrate cohorts with advance notice.
+- Offering flat-rate unlimited pricing on a product with linear third-party API or LLM inference costs creates unbounded negative gross margins on heavy users. Include explicit usage allowances or tiered overage billing aligned with marginal cost.
+- Failing to submit qualified construction invoices before the Tenant Improvement (TI) allowance expiration deadline in a lease contract results in forfeiting landlord reimbursement funds. Fix: Track TI allowance drawdown deadlines in project management timelines and submit partial reimbursement claims progressively.
+

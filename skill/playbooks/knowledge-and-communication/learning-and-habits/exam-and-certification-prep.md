@@ -69,7 +69,7 @@ rg -n -i "TBD 2>/dev/null |TODO|untagged" study_plan.* error_log.* *.md || true
 - **Accommodations / Non-Native Language Candidate**: Needs explicit pacing buffers (`sec/question` tracking) on dense multi-paragraph scenario stems.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Cramming Retention Decay**: Concentrating 40 hours of intensive study into the 48 hours preceding a professional certification exam results in rapid memory decay immediately after testing. Fix: Mandate a minimum 4-week study schedule with distributed daily practice blocks and mandatory full-night sleep cycles prior to the exam.
 - **Exam Study Schedules Omitting Simulated Time Pressure**: Completing untimed practice problems comfortably leaves candidates unprepared for pacing traps, fatigue, and rapid triage required on timed certification exams. Schedule full-length timed mock exams under realistic break rules and review skipped or rushed items in an error log.
 - **Certification Prep Relying Solely on Passive Video Consumption**: Preparing for technical certification exams exclusively by watching lectures and re-reading notes creates an illusion of mastery that collapses under timed scenario questions. Shift majority study time to closed-book active recall, spaced repetition, and full-length timed practice exams with error logs.

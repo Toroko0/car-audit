@@ -57,7 +57,7 @@ file_types: ["*.xlsx"]
 - `python3 -c "import csv; r=list(csv.DictReader(open('claims.csv'))); print('Unverified:', sum(1 for x in r if x.get('status')!='Verified Primary'), '/', len(r))"` — quantifies primary-source verification coverage across the claim ledger.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Due Diligence Summaries Omitting Unresolved Open Risks**: Presenting diligence memos that smooth over unverified vendor claims or missing documentation creates false certainty during high-stakes approvals. Explicitly separate verified facts, inferred assumptions, and open unresolved questions with named owners and deadlines.
 - **Due Diligence Secondary Source Citation Loop Error**: When conducting research due diligence, relying on secondary news reporting without tracing claims to primary court filings or SEC disclosures risks propagating unverified circular reporting errors; mandate primary source verification for key diligence facts.
 - **Fact-Checking Chains Relying on Circular Secondary Citations**: Treating multiple blog posts or summaries that repeat the same figure as independent confirmation propagates fabricated or outdated statistics through circular citation chains. Trace every quantitative claim back to its primary dataset, filing, or original peer-reviewed publication before citing it.

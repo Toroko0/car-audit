@@ -59,7 +59,7 @@ file_types: ["*.yml", "*.yaml", "*.json", "*.promql", "*.tf", "*.go"]
 - `pytest -q tests/telemetry/` / `npm test` — verifies log redaction filters and `trace_id` propagation across async boundaries.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Broken Trace Context Propagation**: Explicitly inject and extract trace context headers (e.g., W3C Traceparent) when publishing and consuming asynchronous messages from queues.
 - **Synchronous I/O Logging**: Use asynchronous logging appenders that write to a memory buffer before flushing to disk or network, preventing disk I/O from blocking the main application thread.
 - **Unbounded Log Volume**: Implement dynamic log level controls (e.g., via feature flags) to allow downgrading verbose DEBUG logs to WARN globally without requiring a deployment.
@@ -72,3 +72,16 @@ file_types: ["*.yml", "*.yaml", "*.json", "*.promql", "*.tf", "*.go"]
 - **Unstructured Log Parsing Failures**: Output application logs in structured JSON format to ensure telemetry parsers can reliably extract trace IDs and metadata.
 - **PII in URL Paths**: Avoid designing REST APIs that place Personally Identifiable Information (PII) like emails or SSNs directly in the URL path, as URLs are logged globally.
 - **Stack Trace Variable Leak**: Ensure global exception handlers sanitize or suppress local variable dumps in stack traces sent to error tracking tools (e.g., Sentry) to prevent secret leakage.
+- High-cardinality alert metrics without deduplication create alert fatigue; enforce symptom-based SLO alerting thresholds.
+- Exporting Prometheus metrics with unbounded dynamic labels like user IDs or request IPs causes TSDB memory exhaustion. Relabel or drop high-cardinality labels before metric ingestion.
+- Avoid using high-cardinality values as metric labels to prevent time-series database OOM.
+- Implement automated log masking to sanitize sensitive tokens from structured log payloads.
+- Explicitly propagate W3C trace context headers across asynchronous message queues.
+- Explicitly propagate W3C trace context headers across asynchronous message queues and inter-service HTTP calls to maintain end-to-end distributed tracing visibility.
+- Recording large HTTP request/response bodies or SQL result sets as OpenTelemetry span attributes inflates collector memory and drops spans. Cap attribute lengths, sample traces at head/tail, and keep large payloads out of spans.
+- Never use high-cardinality values (such as raw user IDs, email addresses, or unconstrained UUIDs) as Prometheus metric label keys to prevent time-series database memory exhaustion.
+- Never attach unbounded values such as `user_id`, `request_id`, or unparameterized URL paths as Prometheus metric labels, because each unique label combination creates a new time series and causes cardinality explosion and OOM crashes.
+- Using Prometheus's default `[0.005..10]` histogram buckets for sub-100ms or multi-second batch SLOs puts all observations into one bucket, making `histogram_quantile(0.99, ...)` linear-interpolation inaccurate. Define custom buckets bracketing your exact SLO thresholds.
+- Attaching unbounded values such as user IDs, request IDs, or raw URL paths as Prometheus metric labels causes time-series cardinality explosion and collector OOM crashes. Restrict metric labels to bounded enums and record high-cardinality IDs in logs or traces.
+- Implement automated middleware log masking to sanitize sensitive personal data, authorization tokens, and credentials from structured log payloads before emission.
+

@@ -63,7 +63,7 @@ for f in *backup*.sh; do [ -f "$f" ] && bash -n "$f"; done
 - **Downloads-Folder Hoarder**: Has 18,400 unnamed files and cannot find last year's lease in under 20 minutes.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Separate Immutable From Live Sync**: Pair daily live cloud sync for convenience with a separate versioned/immutable backup (or quarterly cold external drive stored offsite) so silent deletions cannot propagate across every copy.
 - **Quarterly 1-File Restore Check**: Scheduling a 5-minute calendar reminder every 90 days to restore one random tax PDF and one photo folder catches silent backup failures and forgotten encryption keys before disaster strikes.
 - **Personal Backup Routine Never Running a Restore Test**: When automated backups run continuously without periodic restore drills, silent encryption-key loss or corrupted archives go unnoticed until drive failure; test restoring sample files quarterly.

@@ -61,7 +61,7 @@ file_types: ["*ledger*", "*invoice*", "*tax*", "*reconcil*", "*payout*", "*kyc*"
 
 ## Learned Edge Cases
 
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Annual Prepaid SaaS Revenue Recognized Upfront Instead of Ratably**: Booking the full cash value of an annual prepaid subscription as immediate monthly revenue distorts ARR/MRR and violates ASC 606 / IFRS 15 accrual accounting. Record upfront cash as deferred revenue and recognize it ratably over the 12-month service period.
 - **Upfront Recognition of Annual Prepaid Revenue**: Recognizing annual prepaid subscription cash upfront as current-month revenue instead of amortizing it over the service period distorts MRR and GAAP reporting. Record annual prepayments as deferred revenue and recognize ratably each month.
 - **Commingled Personal and Business Bank Accounts**: Paying business expenses from personal accounts or depositing company revenue into personal checking risks piercing the corporate veil and complicates tax audits. Maintain strictly separated business bank accounts and corporate cards from day one.

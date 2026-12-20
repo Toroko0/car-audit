@@ -55,7 +55,7 @@ Run quantitative 24-hour conservation, transition-drag, and disruption checks:
 - **Week-6 Drifter**: Sticks firmly for 14 days on adrenaline, then quietly drops everything once boredom sets in.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Define the Worst-Day Floor First**: Designing the 10-minute Minimum Viable Day (e.g., 5 push-ups + 1 glass water + 1 top priority) *before* the ideal day cuts post-disruption abandonment dramatically.
 - **Evening Launchpad Staging**: Moving morning friction into the evening (gym bag packed, coffee prepped, desk cleared) shrinks morning activation energy by >50% when willpower is lowest.
 - **Daily Time Blocking Without Slack Buffer Between Deep Tasks**: Packing personal calendars end to end with zero transition or catch-up blocks lets a single unexpected errand derail every remaining afternoon commitment. Leave fifteen-to-thirty-minute open buffers between deep blocks and cap planned focus hours below total waking availability.

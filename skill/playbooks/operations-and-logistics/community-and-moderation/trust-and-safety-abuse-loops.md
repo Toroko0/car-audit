@@ -67,7 +67,7 @@ rg -n "NFKC|unicodedata\.normalize" *automod* *rules* *.py *.js *.ts 2>/dev/null
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require `2FA` for every moderator/admin role, restrict media/link posting for Day-0 accounts by trust tier, and never wire mass-report counts directly to automated permanent bans.
 - Normalize Unicode (NFKC + strip zero-width chars) before text matching and pair raid circuit-breakers with 1-click bulk purge by join-window timestamp.
 - **Automated Suspension Triggered by Unweighted Mass Reports**: When a trust-and-safety pipeline auto-suspends accounts solely on raw report count without weighting reporter age or coordinated brigading signals, bad actors weaponize mass reporting; require human review or brigading-adjusted thresholds before hard bans.

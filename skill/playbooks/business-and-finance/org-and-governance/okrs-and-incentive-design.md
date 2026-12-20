@@ -64,7 +64,7 @@ rg -ni "TBD|TODO|ship |launch |placeholder" *okr* *kpi* *commission* *incentive*
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Quarterly OKRs Measuring Output Tasks Instead of Outcomes**: When key results track shipping features or holding meetings rather than measurable user or business behavior change, teams hit 100 percent of OKRs with zero impact; phrase key results as verifiable outcome deltas.
 - **OKR Reviews Grading Effort Instead of Verifiable Outcomes**: Marking task completion checklists as key results rewards busy output such as shipped features or held meetings while leaving customer adoption and reliability flat. Rewrite key results as measurable outcome deltas with baseline values, target values, and verified data owners.
 - **Tying Compensation Directly to Stretched OKRs Triggers Sandbagging**: Linking bonuses or promotion ratings directly to aspirational OKR completion percentages incentivizes teams to set easily achievable targets and avoid ambitious bets. Decouple stretched OKRs from compensation formulas and pair output key results with guardrail quality metrics.

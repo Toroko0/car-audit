@@ -64,7 +64,7 @@ afterwriting --source script.fountain --pdf /tmp/script-check.pdf
 - **Lead Actor**: Hunts for playable verbs, contradictions, and cuts redundant exposition lines.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - When two characters argue without shifting power dynamics across 2+ pages, inject a physical task, ticking timer, or third-party interruption that forces an immediate choice.
 - **Screenplay Dialogue Delivering Flat On-the-Nose Exposition**: When characters state their exact feelings or backstories aloud solely to inform the audience, scenes feel artificial and lose subtext; convey exposition through conflicting goals, action, or concealed motives.
 - **Feature Screenplay Expositional Dialogue Subtext Deficit**: Conveying character backstory and plot motivation exclusively through spoken dialogue produces unnatural expositional speeches. Show character motivations visually through action lines and subtext.

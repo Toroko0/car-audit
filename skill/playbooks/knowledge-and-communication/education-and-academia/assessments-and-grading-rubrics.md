@@ -66,7 +66,7 @@ rg -n -i "\bNOT\b.*\b(un 2>/dev/null |in|dis|non-)\w+" exam.* quiz.* *.md || tru
 - **Grade-Appeal Litigator**: Compares their graded sheet word-for-word against a friend's to exploit vague partial-credit gaps.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Academic Assessment Subjective Grading Rubric Ambiguity**: Grading open-ended student assignments without explicit criterion-referenced rubrics causes grade appeal disputes. Publish detailed analytic grading rubrics outlining performance expectations per letter grade.
 - **Subjective Rubric Descriptors Causing Grader Drift**: Grading open-ended assignments with vague rubric labels such as good analysis without concrete anchor examples causes wide score variance across teaching assistants. Calibrate graders on shared sample submissions with explicit point anchors.
 - **Assessment Rubric Applies Negative Deductions Without Zero Floor**: Subtracting penalty points (e.g., for style or late submission) without clamping each rubric criterion or question at zero can yield negative scores that distort weighted course averages. Clamp every criterion score at `max(0, score)`.

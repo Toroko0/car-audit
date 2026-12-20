@@ -66,7 +66,7 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *layout* *office* *floorplan* *.svg 2>/dev/null |
 - **Visiting Client / Accessibility Guest**: Needs unmistakable reception wayfinding from elevator, step-free conference seating, and guest Wi-Fi QR visible inside meeting rooms.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always extend quiet/confidential meeting-room partitions full-height above suspended ceiling tiles (or install plenum sound barriers), because speech leaks right over 2.7 m drop-ceiling walls.
 - **Coworking Spaces Undersizing Power Outlets at Hot Desks**: Providing only a single wall outlet per table cluster in shared offices forces members to drape extension cords across walkways, creating trip hazards and seating conflicts. Supply integrated tabletop power and USB-C charging ports at every seat with concealed under-desk cable trays.
 - **Open-Office Layouts Placing Quiet Desks Beside Acoustic Leaks**: Positioning deep-focus workstations directly adjacent to glass-walled phone booths, coffee machines, or high-traffic corridors destroys speech privacy and increases fatigue. Separate noisy collaboration zones from quiet bays with buffer storage, acoustic ceiling absorption, and sound masking.

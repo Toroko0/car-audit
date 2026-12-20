@@ -55,7 +55,7 @@ Run quantitative runway, expected-value, and regret-minimization checks:
 - **Unilateral Dreamer**: Plans an international career switch before aligning on partner work authorization and eldercare.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Run-Toward vs. Run-From Filter**: Decisions motivated >= 80% by escaping current pain ("anything but this") rarely vet the destination; stabilize acute burnout first or test the target domain for 20 hours before committing.
 - **Calendar-Locked Post-Commit Review**: Write down expected 6-month outcomes and explicit abort criteria on decision day so hindsight bias cannot move the goalposts later.
 - **Career Pivot Sunk Cost Fallacy Decision Delay**: Staying in unfulfilling career paths due to historical time or educational investments traps decision makers in unviable roles. Evaluate career pivot decisions based on future expected utility rather than past unrecoverable sunk costs.

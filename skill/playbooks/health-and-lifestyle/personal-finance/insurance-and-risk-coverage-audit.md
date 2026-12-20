@@ -70,7 +70,7 @@ for f in glob.glob('*insurance*.csv')+glob.glob('*policy*.csv'):
 - **Suburban Homeowner in Unmapped Flood Zone**: Assumes homeowners policy covers heavy-rain basement backup and overland flooding.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Umbrella Underlying-Limit Gap**: Buying a $1M umbrella policy without raising underlying auto/home liability to the umbrella's required minimums (commonly 250/500/100) leaves a self-insured gap between policy ceilings.
 - **High-Impact Claim Discipline**: Using auto/home insurance for minor $900 claims near the deductible often triggers 3–5 years of surcharge increases exceeding the payout; reserve claims for major losses and raise deductibles if liquid cash allows.
 - **Disability Insurance Any-Occupation Coverage Gap**: Purchasing disability insurance policies with any-occupation coverage definitions denies benefits if insured can perform any low-wage job. Specify own-occupation disability coverage to protect specialized career earnings.

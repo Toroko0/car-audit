@@ -67,7 +67,7 @@ python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('*sup
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Escalations to Engineering must require a minimum 4-field packet (`tenant_id`, `timestamp_utc`, `repro_steps`, `expected_vs_actual`) enforced by form validation, not free text.
 - Never transfer customer-communication ownership when transferring technical investigation; the support owner keeps the update cadence SLA until resolution.
 - **Customer Support SLA Timer Timezone Business Hours Gap**: When tracking customer support ticket response time SLAs, calculating resolution time without accounting for regional business hours and holiday calendars falsely flags compliant off-hour tickets as SLA breaches; calculate SLA timers using customer-specific working-hour calendars.

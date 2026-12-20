@@ -4,8 +4,8 @@ Triggered when a user wants to record a missed bug/false positive, promote a rul
 
 ## 1. Local Capture vs. Upstream Contribution
 
-1. **Local Rule Tracking (Optional Workspace):** Log recurring misses or false positives to `evolution/candidate-rules.md` (`<= 30` entries). Promote into `## Learned Edge Cases` (`<= 12` bullets per leaf) once recurrence/severity meets `evolution/promotion-policy.md`.
-2. **Upstream Contribution (`contribute` / `S-` IDs):** Default community learned-rule and false-positive submissions to **GitHub Issues** or **drop-in `evolution/candidates/<slug>.md` PRs** (see `evolution/candidates/README.md`) to avoid merge conflicts on shared leaf files and `evolution/candidate-rules.md`. Reserve direct `playbooks/...` PRs for **brand-new Topic-Gap leaves (`S-A`)** or **maintainer batch consolidations** respecting the `<= 12` bullet cap.
+1. **Local Rule Tracking (Optional Workspace):** Log recurring misses or false positives to `evolution/candidate-rules.md` (`<= 30` entries). Promote into `## Learned Edge Cases` (`<= 50` bullets per leaf) once recurrence/severity meets `evolution/promotion-policy.md`.
+2. **Upstream Contribution (`contribute` / `S-` IDs):** Default community learned-rule and false-positive submissions to **GitHub Issues** or **drop-in `evolution/candidates/<slug>.md` PRs** (see `evolution/candidates/README.md`) to avoid merge conflicts on shared leaf files and `evolution/candidate-rules.md`. Reserve direct `playbooks/...` PRs for **brand-new Topic-Gap leaves (`S-A`)** or **maintainer batch consolidations** respecting the `<= 50` bullet cap.
 
 ## 2. Mandatory Privacy & Secret Scrubbing Gate
 
@@ -19,7 +19,7 @@ Before drafting any Issue, PR, branch commit, or shareable URL, run this gate ve
 
 When an audit hits a Topic Gap (missing leaf playbook for a file/artifact type), use the `S-A` New-Leaf Proposal (`id`, `file_types`, starter checks) from `### S`:
 1. Choose the matching pillar and subdomain (`playbooks/<pillar>/<subdomain>/<new-leaf>.md`).
-2. Scaffold a leaf (`<= 180` lines) with YAML frontmatter (`id`, `pillar`, `subdomain`, `tags` [5 lowercase tags], `file_types` [glob/extension patterns or `[]`]), `# Domain Playbook: <Title>`, `*Covers: ...*`, the 6 core H2 headings (`## Map`, `## Simulate`, `## Typical Failures`, `## Edge Cases`, `## Personas`, `## Learned Edge Cases`), plus `## Line-Level & Implementation Checks` (always) and `## Verification Commands` (required when `file_types` is non-empty).
+2. Scaffold a leaf (`<= 250` lines) with YAML frontmatter (`id`, `pillar`, `subdomain`, `tags` [5 lowercase tags], `file_types` [glob/extension patterns or `[]`]), `# Domain Playbook: <Title>`, `*Covers: ...*`, the 6 core H2 headings (`## Map`, `## Simulate`, `## Typical Failures`, `## Edge Cases`, `## Personas`, `## Learned Edge Cases`), plus `## Line-Level & Implementation Checks` (always) and `## Verification Commands` (required when `file_types` is non-empty).
 3. Register the new leaf in its folder's `_index.md` (`<= 60` lines, zero orphans).
 4. Run `car-audit index` to refresh `tree.json`, `routing-map.json`, `routing-tech.json`, `docs/tree.json`, and `llms.txt`, plus `car-audit lint`.
 

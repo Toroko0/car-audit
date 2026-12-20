@@ -72,7 +72,7 @@ for f in glob.glob('*inventory*.csv')+glob.glob('*moving*.csv'):
 - **Family Moving With Young Kids & Pets**: Needs pet kept at daycare/friend's house on load day (doors propped open!), kids' comfort bedding packed last / unloaded first, and instant outlet-cover safety sweep at new home.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always tape disassembled furniture bolts directly to the underside/frame inside a labeled zip bag, label boxes on two adjacent vertical sides, and carry the First-Night Kit + documents + meds in your own car rather than the moving truck.
 - **Moving Truck Household Load Weight Distribution Flaw**: Loading heavy household furniture and appliances entirely on one side of a moving truck causes vehicle handling instability. Distribute heavy cargo weight evenly along truck floor centerline.
 - **Moving Day Boxes Labeled Only by Generic Contents**: Writing vague labels like misc or kitchen on moving boxes leaves crews stacking heavy fragile cartons in wrong rooms and forces hours of unpacking searches. Label at least two sides with destination room, priority tier, and numbered inventory index while keeping a first-night essentials bag separate.

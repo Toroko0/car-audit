@@ -56,7 +56,7 @@ Run quantitative dosing, timing, and real-world friction checks:
 - **Masked Burnout Case**: Uses 400 mg caffeine + cold showers to push through exhaustion while resting HRV drops.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Eyes-Open Movement Fallback**: When seated stillness spikes anxiety, rhythmic bilateral movement (10-minute outdoor walk without headphones) achieves down-regulation with far lower dropout.
 - **Transition Threshold Anchor**: Placing a 3-minute physiological reset physically between work and home (in the parked car or hallway before opening the door) stops stress contagion across roles.
 - **Stress Routine Relying Only on Cognitive Reframing**: When an acute stress protocol uses only mental journaling or cognitive reframing without physiological down-regulation, sympathetic arousal keeps heart rate elevated; pair cognitive reflection with slow exhale-biased breathing or light walking.

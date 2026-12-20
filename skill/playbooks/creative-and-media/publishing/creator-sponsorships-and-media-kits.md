@@ -70,7 +70,7 @@ for f in glob.glob('*.csv'):
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always separate *organic integration fee* from *paid-social whitelisting rights* and *category exclusivity* as distinct line items on every quote—brands frequently cut whitelisting instead of haggling down your base rate.
 - **Creator Media Kit Showing Raw Followers Without Conversion Data**: When a sponsorship media kit lists only vanity follower counts without geographic breakdown, click-through benchmarks, and past sponsor outcomes, brand buyers discount pricing; include verified audience demographics and average link CTR.
 - **Creator Media Kit Reporting Vanity Followers Without Engagement**: Pitching sponsors solely with cumulative follower counts hides declining reach, audience geography mismatches, and weak click-through rates that erode renewal trust. Include recent median views, audience location splits, and verified conversion benchmarks tied to past campaign formats.

@@ -56,7 +56,7 @@ file_types: ["*.c", "*.cpp", "*.rs", "*.json", "*.bin"]
 - `cppcheck --enable=warning src/` / `cargo test` — validates firmware OTA state-machine and partition-parser safety.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Hardcoded Leaf TLS Pinning Bricking IoT Fleet**: Hardcoding a short-lived leaf or intermediate TLS certificate in embedded flash without an OTA trust-store update path severs cloud connectivity upon certificate rotation. Pin a long-lived root CA bundle and include trust-store updates in OTA payloads.
 - **Cellular IoT PSM Deep Sleep Drops Server-Initiated Downlinks**: Enabling LTE-M/NB-IoT Power Saving Mode (PSM) with multi-hour sleep intervals makes devices unreachable for server-initiated commands until their next uplink wake-up. Queue downlink commands in the broker/shadow and deliver them on the device's next check-in window.
@@ -69,3 +69,7 @@ file_types: ["*.c", "*.cpp", "*.rs", "*.json", "*.bin"]
 - **Single-Partition IoT OTA Update Bricks Devices on Power Loss**: Flashing an OTA firmware image directly over the active boot partition without an A/B dual-slot bootloader leaves devices permanently bricked if power drops mid-write. Use dual-slot A/B partitioning with automatic rollback on failed boot health checks.
 - **IoT Bootloader Accepts Unsigned OTA Firmware Images**: Downloading OTA firmware over HTTPS without verifying an asymmetric cryptographic signature (ECDSA/Ed25519) in the bootloader allows compromised CDNs or local MITM proxies to flash arbitrary firmware. Enforce secure-boot signature verification before booting new images.
 - **Provision Unique Per-Device Credentials for IoT Fleets**: Provision unique per-device X.509 certificates or hardware-backed keys (secure element or TPM) rather than flashing a shared static symmetric key or wildcard certificate across the fleet, because a single physical flash dump otherwise compromises every device.
+- Hardcoding a short-lived server leaf certificate instead of a long-lived Root CA bundle in IoT device flash bricks the entire fleet's cloud connectivity when the server certificate rotates. Pin the Root CA bundle and support OTA CA rotation.
+- Use dual-bank (A/B) flash partitioning with a bootloader watchdog rollback timer that requires explicit post-boot application health confirmation, because single-bank in-place updates or unconfirmed boots brick remote devices on power loss or regression.
+- When an embedded device writes OTA firmware updates in-place over the active boot partition without A/B slots and a watchdog-verified rollback flag, power loss bricks deployed units; use dual-bank A/B partitions with automatic boot-health fallback.
+

@@ -52,7 +52,7 @@ file_types: []
 - **Tiebreaker termination**: Confirm the tiebreaker cascade ends with a deterministic final state (or explicit "shared victory") so two tied players never stall.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Tabletop Endgame Kingmaking With Eliminated Players**: Designing multiplayer board games where trailing or eliminated players have no path to victory yet decide which rival wins encourages arbitrary kingmaking. Use hidden endgame scoring or catch-up mechanisms so every player retains agency until the final turn.
 - **Tabletop Game Turn Timer Disconnect Stall**: Advancing turn-based boardgame state machines without active player heartbeat checks stalls match progression indefinitely when active player disconnects. Implement a turn timer countdown with automatic player turn pass routines.

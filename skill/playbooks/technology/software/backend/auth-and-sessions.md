@@ -58,7 +58,7 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rb", "*.cs"]
 - `npx tsc --noEmit` / `ruff check .` — catches type/nullability traps in auth middleware and session claims.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Credential Manager false-positive auth failure**: Catching `GetCredentialCancellationException` or `CreateCredentialCancellationException` in a generic `Exception` block flashes error dialogs on user dismissal; handle cancellation exceptions explicitly as no-ops before generic auth errors.
 - **Bearer Token Query Parameter Leakage**: Accepting access tokens in HTTP GET query parameters leaks credentials to server access logs -> Require Bearer tokens exclusively in Authorization HTTP request headers.
 - **Missing Login Rate Limit**: Implement strict IP and user-based rate limiting on all authentication endpoints to prevent credential stuffing.
@@ -71,3 +71,42 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rb", "*.cs"]
 - **JWT None Algorithm Vulnerability**: Enforce asymmetric signature validation by strictly hardcoding the expected algorithm list during verification. Reject "none" alg headers.
 - **JWT Audience Claim Wildcard Subdomain Auth Bypass**: Using wildcard regular expression matches for JWT audience aud validation allows cross-service token replay across subdomains. Enforce strict string equality on expected audience identifiers.
 - **Unbounded JWT Expiry**: Set short expiration times on JWTs (e.g., 15 minutes) and implement refresh token rotation to limit exposure window.
+- Resolving JSON Web Key Sets dynamically from un-validated client JWT jku header URLs enables Server-Side Request Forgery and internal key injection. Restrict JWKS resolution to pre-configured trusted identity provider domains.
+- Reading public key files using un-sanitized JWT kid header parameters allows attackers to execute path traversal attacks to sign tokens with public local file bytes. Sanitize kid parameters or use whitelist mapping.
+- Allowing the JWT header algorithm alg none or failing to enforce explicit allowed signature algorithms allows unauthenticated attackers to forge arbitrary claims. Pin JWT signature verification algorithms explicitly.
+- Do not encode highly mutable permissions or roles directly in long-lived JWTs. Fetch fine-grained permissions dynamically at the resource server.
+- Keep JWT payloads minimal (e.g., User ID, Roles). Do not store massive profile objects in the token, as it bloats every HTTP request header.
+- Accepting Time-based One-Time Password codes without recording used time steps within the 30-second window allows credential replay attacks. Store used TOTP codes in a cache until the time window expires.
+- Allowing code_challenge_method plain in OAuth2 PKCE flows exposes authorization codes to eavesdropping on mobile custom URI schemes. Enforce code_challenge_method S256 SHA-256 code verifier transformation.
+- Prefix string matching on OAuth2 redirect_uri without strict URL parsing allows path traversal bypasses. Validate redirect_uri using exact URL equality against pre-registered URIs.
+- Omitting CSRF state parameter verification during OAuth2 authorization code callbacks allows attackers to bind malicious external accounts to legitimate victim sessions. Enforce cryptographically binding session-tied state parameters.
+- Always generate, store, and rigorously validate the `nonce` parameter in OIDC flows to prevent CSRF and replay attacks.
+- Relying on browser origin headers without strictly checking clientDataJSON.origin in WebAuthn registration and authentication assertions enables phishing relays. Verify clientDataJSON.origin matches expected RP origin domain.
+- Transition from pure RBAC (Role-Based Access Control) to ABAC (Attribute-Based Access Control) when business rules require hundreds of highly specific, overlapping roles.
+- Granting wildcard permission patterns like tenant star to custom role definitions unintentionally delegates administrative capabilities over sensitive sub-resources. Require explicit permission mapping without top-level wildcards.
+- Implement a short grace period (e.g., 30 seconds) for rotated refresh tokens to accommodate concurrent network requests from the same client.
+- Implement refresh token rotation and automatic reuse detection to revoke access if a refresh token is stolen and used by an attacker.
+- Refreshing access tokens without invalidating previous refresh tokens in a family tree allows compromised refresh tokens to stay active indefinitely. Revoke the entire refresh token family immediately when token reuse is detected.
+- Relying on SameSite Lax cookies for CSRF defense on HTTP POST endpoints allows CSRF when forms are submitted via top-level window navigation. Require explicit anti-CSRF tokens or SameSite Strict on state-changing endpoints.
+- Verifying SAML XML signatures without validating assertion element XPaths allows XML Signature Wrapping attacks that inject fake assertions. Require strict XPath-bound signature validation on SAML assertions.
+- Setting authentication session cookies without the HttpOnly attribute exposes raw session tokens to client-side JavaScript execution during Cross-Site Scripting incidents. Enforce HttpOnly and Secure flags on all session cookies.
+- Maintaining the same HTTP session ID cookie across user login state transitions allows attackers to hijack pre-seeded session keys. Regenerate session identifiers immediately upon successful user authentication.
+- Retaining pre authentication session identifiers after successful user login allows session fixation attacks -> Regenerate session ID and issue new session token immediately upon authentication.
+- Link user accounts strictly using the immutable `sub` (subject) claim from the ID provider, never the mutable email address.
+- Sanitize or mask the Authorization header and query parameters in application logs and APM tools to prevent credential leakage.
+- Maintain a centralized deny-list cache for revoked tokens to allow immediate access cutoff without DB hits.
+- Use constant-time string comparison when verifying session IDs or API tokens to prevent attackers from inferring valid tokens via timing side-channels.
+- Do not rely on CORS alone to protect cookie-authenticated state changes; simple form-encoded cross-site requests can be sent without a preflight, so use CSRF tokens or appropriate SameSite cookies and validate request content types.
+- If logout or administrative revocation must take effect before JWT expiry, check a bounded deny-list keyed by token ID and retain entries only until token expiration; purely stateless validation otherwise preserves access.
+- Strictly validate the redirect_uri parameter against a hardcoded allowlist to prevent open redirect phishing attacks.
+- Enforce PKCE (Proof Key for Code Exchange) on all OAuth2 authorization code flows, especially for public clients like mobile apps.
+- Validating OAuth 2.0 PKCE code verifier strings without checking 43-character minimum length reduces code challenge entropy. Reject PKCE code verifiers shorter than 43 unreserved URL characters.
+- Generate and validate a cryptographically random state parameter in OAuth flows to prevent login cross-site request forgery.
+- Bind a cryptographically random `nonce` to each OpenID Connect login request and verify it against the returned ID token to prevent replay; validate `state` separately for login CSRF.
+- Store password-reset tokens hashed, give them a short expiry, and invalidate them immediately after use so an exposed link cannot be replayed later.
+- Set the `Secure` attribute whenever a cookie uses `SameSite=None` and serve it over HTTPS; modern browsers reject `SameSite=None` cookies without `Secure`.
+- Never automatically link a social SSO login (e.g., Google/GitHub) to an existing account via email unless the identity provider guarantees the email is verified.
+- Ensure SAML parsers strictly validate the signature against the specific XML node containing the assertion, rejecting XML signature wrapping attacks.
+- Store the OAuth state parameter in a secure, HttpOnly, SameSite=Lax cookie rather than localStorage to prevent XSS exfiltration.
+- Allow a bounded TOTP time-step tolerance, typically one 30-second step on either side, so small device-clock drift does not reject legitimate codes; enforce replay protection separately.
+

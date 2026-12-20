@@ -63,7 +63,7 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*scorecard*.csv')
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Hiring Loop Lacking Structured Debrief Calibration**: When interviewers submit free-form impressions after seeing peers' verdicts, anchoring bias and halo effects distort hiring bars; require independent written scorecards before debrief discussion.
 - **Hiring Loops Allowing Interviewers to Read Peer Feedback Early**: Letting interviewers view prior panelists' scores and comments before submitting their own written evaluation induces strong anchoring bias and turns debriefs into groupthink. Enforce blind score submission inside the applicant tracking system before unlocking panel visibility.
 - **Uncalibrated Interview Rubric Drives Panel Scoring Drift**: Running structured interview loops without periodic shadow calibration and anchored rubric examples lets interviewers diverge on hiring bars and base decisions on gut feel. Enforce written evidence tied to rubric levels before debriefs and run quarterly cross-panel calibration reviews.

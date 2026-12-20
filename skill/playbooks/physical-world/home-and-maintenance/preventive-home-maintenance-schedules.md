@@ -73,7 +73,7 @@ for f in glob.glob('*maintenance*.csv')+glob.glob('*schedule*.csv'):
 - **Aging-in-Place / Mobility-Limited Resident**: Needs ground-level accessible shutoffs, zero-ladder gutter guards/service contract, and loud/visual leak & smoke alerts.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always stock 2–3 exact spare HVAC filters, sump fuses, and detector batteries directly inside the utility closet so a scheduled reminder never stalls on a hardware-store errand.
 - **Smart Thermostat Hysteresis Short Cycling**: Set minimum compressor runtime and deadband hysteresis in HVAC control algorithms to prevent rapid short cycling equipment damage.
 - **Tank Water Heater Rust From Neglected Anode Rod**: Failing to flush sediment and inspect the sacrificial anode rod in a storage water heater allows internal tank corrosion to cause sudden leaks. Flush the tank and check the anode rod every 1 to 2 years.

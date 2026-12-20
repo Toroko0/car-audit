@@ -71,7 +71,7 @@ for f in glob.glob('*budget*.csv')+glob.glob('*cashflow*.csv'):
 - **Rising-Fixed-Cost Household**: Leases an expensive car + high rent (72% fixed ratio), leaving zero margin for a single flat tire.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **One-Month Checking Float**: Holding one month of baseline expenses inside the primary bill-pay checking account eliminates 100% of paycheck-timing gymnastics without reducing total net worth.
 - **5-Bucket Compression Rule**: Compressing discretionary categories into 3–5 broad buckets (Fixed Bills, Sinking Funds, Groceries/Fuel, Guilt-Free Spend, Savings) sustains >3x longer compliance than granular SKU tracking.
 - **Zero-Based Budget Irregular Annual Expense Deficit**: Building monthly zero-based budgets without accounting for irregular annual expenses creates recurring budget deficits. Sinking fund monthly allocations for annual car insurance and home maintenance expenses.

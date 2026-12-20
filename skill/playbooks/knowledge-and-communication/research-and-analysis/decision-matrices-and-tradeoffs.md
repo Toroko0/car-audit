@@ -58,7 +58,7 @@ file_types: ["*.xlsx"]
 - `rg -n "TBD|\?\?\?|0\.00" *.md *.csv 2>/dev/null || true` — flags unpopulated criterion scores or placeholder weights.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Weighted Decision Matrix Double-Counts Correlated Criteria**: Including closely overlapping attributes as separate rows in a weighted scoring matrix silently amplifies one factor and distorts objective trade-off comparisons. Group correlated sub-criteria under a single normalized parent weight and run a quick sensitivity check on the top weights.
 - **Decision Matrix Lacking Must-Have Pass-Fail Knockouts**: Scoring candidate options purely on weighted averages lets a strong score in nice-to-have features mask a fatal failure in a mandatory security, legal, or budget constraint. Screen options against explicit binary must-have knockout gates before computing weighted tradeoff scores.
 - **Decision Matrix Tweaking Weights to Fit Pre-Selected Winner**: When a weighted decision matrix adjusts criterion weights after scoring options so a favored vendor wins, the exercise becomes post-hoc rationalization; lock criteria and weights before scoring any candidate.

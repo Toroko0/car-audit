@@ -58,7 +58,7 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.ts", "*.go", "*.java", "*.kt"]
 - `pytest -q tests/db/` / `go test -race ./...` — runs concurrent double-spend, deadlock, and tenant-isolation tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **B-Tree Page Split Churn**: Storing large, unbounded text or BLOB columns directly inline within a relational table causes severe page splits and low index density during B-Tree traversals. Fix: Store large text payloads out-of-line (e.g., using S3 or TOAST / off-page storage) and keep core relational rows under 1KB.
 - **NoSQL Hot Partition Throttling**: Append random suffixes or use compound partition keys in NoSQL databases to distribute write-heavy workloads evenly across partitions.
 - **Application Level Cascades**: Enforce foreign key constraints with ON DELETE CASCADE at the database level rather than relying entirely on application code.
@@ -71,3 +71,42 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.ts", "*.go", "*.java", "*.kt"]
 - **Blocking Enum Alteration**: Use lookup tables with foreign keys instead of native ENUM types if the allowed values change frequently to avoid table locks.
 - **SELECT FOR UPDATE Blocking**: Use SELECT FOR UPDATE SKIP LOCKED for queue-like workloads to prevent workers from blocking each other on the same rows.
 - **Missing Foreign Key Index**: Always create indexes on foreign key columns to prevent full table scans when cascading deletes or filtering by relations.
+- Avoid inserting rows concurrently into the same index gap in InnoDB to prevent gap lock deadlocks.
+- Periodically rebuild heavily updated B-Tree indexes (e.g., REINDEX CONCURRENTLY) to reclaim space and maintain lookup performance.
+- Avoid creating B-tree indexes on low-cardinality boolean or enum columns; use partial indexes or composite indexes instead.
+- Avoid filtering by deeply nested JSON arrays dynamically unless supported by specialized indexes (like GIN), as they force full sequential table scans.
+- Validate JSON payloads against a strict schema (e.g., JSON Schema) before insertion into the database to prevent untyped data rot over time.
+- Use precise JSON manipulation functions (like jsonb_set in PostgreSQL) to update specific keys, rather than pulling, modifying, and rewriting the entire 5MB blob.
+- Use GIN or GiST indexes when frequently querying deeply nested keys inside JSON/JSONB columns to avoid full table sequential scans.
+- Batch massive UPDATE or DELETE statements into smaller chunks to prevent row locks from escalating into a full table lock.
+- Avoid wrapping slow external API calls inside database transactions to prevent locking rows indefinitely.
+- Use atomic relative updates (e.g., SET count = count + 1) rather than read-modify-write loops in application code to prevent lost updates.
+- Provide explicit DEFAULT values combined with NOT NULL in a multi-step migration, or use engine-specific fast-default features to avoid locking entire tables.
+- Use dataloaders or explicit eager loading in ORMs when serializing lists of entities with nested relations.
+- Use transaction pooling mode in PgBouncer for high-concurrency stateless web apps, but never use session-level features (like prepared statements or SET commands) which will leak across requests.
+- Ensure financial reporting queries run under Repeatable Read or higher isolation to prevent phantom rows from appearing mid-query.
+- Never execute slow external HTTP calls or file I/O while holding a database connection from the pool.
+- Keep connection pools small (e.g., CPU cores * 2) to prevent excessive context switching and memory overhead on the database server.
+- Limit the size of string indexes using prefix indexing (e.g., VARCHAR(255)) when the full column length exceeds index engine limits.
+- Configure connection routers to pin a user's session to the primary database for a short window (e.g., 5 seconds) immediately after they perform a write to mask replication lag.
+- Enable test-on-borrow or background connection validation in the pool to cull connections severed by firewalls or database restarts.
+- Force read-your-own-writes by routing queries to the primary database immediately following a mutation.
+- Tune autovacuum settings on high-write relational tables to prevent forced downtime from transaction ID wraparound limits.
+- Use Serializable isolation level or explicit SELECT FOR UPDATE locks to prevent write skew anomalies in concurrent transactions.
+- Use native bulk_update or batch insert methods instead of looping over ORM models to save them individually.
+- Audit ORM filter conditions that span multiple many-to-many relationships to prevent implicit, catastrophic cross joins.
+- Force evaluation of ORM querysets inside the transactional boundary before passing them to background workers or views.
+- Executing long-running synchronous processing tasks inside a message listener loop that exceeds max.poll.interval.ms causes Kafka to mark the consumer dead, triggering endless consumer group rebalance storms. Fix: Offload heavy processing to an asynchronous worker thread pool or increase max.poll.interval.ms to exceed max batch execution time.
+- Unindexed foreign key lookups cause table lock contention under high concurrency; require index coverage validation for all query predicates.
+- Iterating over database query result cursors without enclosing statements in try-with-resources or try-finally blocks leaks database connections. Wrap database cursor iterations in automatic resource management blocks.
+- Do not assume a standalone B-tree index on a low-cardinality flag will improve reads; confirm selectivity and the query plan, and prefer a justified partial or composite index when it matches the access pattern.
+- Executing ALTER TABLE ADD COLUMN with volatile default values on large PostgreSQL tables acquires an ACCESS EXCLUSIVE lock stalling queries. Add column as nullable first, fill default values asynchronously, then apply NOT NULL constraint.
+- Acquire database connections through scoped context managers or release them in `finally` blocks; exceptions that bypass cleanup can exhaust the pool during bursts of failed requests.
+- Configure explicit connection acquisition and idle timeouts on database connection pools to prevent unreleased connections from exhausting the pool and locking out new requests.
+- Using
+- Configure explicit connection acquisition timeouts on connection pools to prevent resource locking.
+- Create explicit indexes on foreign key columns in child tables to avoid full table scan locks.
+- Use serializable isolation or explicit row locking when concurrent transactions mutate shared counters.
+- Executing Two-Phase Commit (2PC) transactions across multiple database shards without enforcing global lock acquisition ordering leads to multi-shard deadlock cycles. Fix: Enforce strict deterministic global lock ordering (e.g., sorting shard locks by shard ID) across all 2PC transaction orchestrators.
+- Configuring MySQL tables or connections with `utf8` (`utf8mb3`) instead of `utf8mb4` restricts storage to 3-byte characters and fails with `Incorrect string value` on emojis or supplementary Unicode characters. Always use `utf8mb4`.
+

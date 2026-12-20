@@ -62,7 +62,7 @@ rg -ni "indemnif|unlimited liability|work made for hire|hereby assigns|train(ing
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **AI Model Finetuning Customer Data Opt Out Omission**: When utilizing customer telemetry or chat logs for AI model fine-tuning, failing to enforce customer opt-out preferences prior to dataset curation violates enterprise data rights agreements; validate tenant data opt-out flags before ingestion into training sets.
 - **AI Training Data Pipelines Missing Provenance and Opt-Out Records**: Ingesting scraped or third-party datasets into model fine-tuning without recording license provenance, terms-of-service boundaries, and customer opt-out flags exposes products to removal mandates and full model retraining costs. Tag every training record with source license metadata and enforce opt-out exclusions before dataset snapshots.
 - **AI Vendor Terms Allowing Silent Model Training on Inputs**: When an enterprise signs an AI tool agreement without verifying zero-data-retention and non-training clauses, proprietary code or customer PII can enter vendor training corpora; require contractual non-training guarantees before onboarding.

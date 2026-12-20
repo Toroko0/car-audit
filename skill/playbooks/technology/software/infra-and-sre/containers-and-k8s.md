@@ -59,7 +59,7 @@ file_types: ["Dockerfile", "Dockerfile.*", "docker-compose*.yml", "*.yaml", "*.y
 - `trivy config .` — scans Dockerfiles and K8s manifests for securityContext and privilege misconfigurations.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Strict Affinity Scheduling Lock**: Use `preferredDuringSchedulingIgnoredDuringExecution` instead of strict `requiredDuringScheduling` for node affinities to prevent pods from remaining forever pending.
 - **Conntrack Table Exhaustion**: Monitor and increase the nf_conntrack_max limit on Kubernetes nodes handling massive amounts of short-lived TCP connections (e.g., IoT gateways).
 - **CoreDNS Bottleneck**: Enable NodeLocal DNSCache in large Kubernetes clusters to prevent CoreDNS from becoming a bottleneck during traffic spikes.
@@ -72,3 +72,35 @@ file_types: ["Dockerfile", "Dockerfile.*", "docker-compose*.yml", "*.yaml", "*.y
 - **Ingress Timeout Mismatch**: Ensure ingress controller timeouts are slightly longer than application server timeouts to prevent opaque 504 Gateway Timeouts.
 - **Liveness Probe Thread Starvation**: Run health check endpoints on a separate, dedicated HTTP server or thread pool so they remain responsive even if the main application pool is exhausted.
 - **Cascading Liveness Failure**: Isolate liveness probes from downstream dependencies to prevent cascading pod restarts during external outages.
+- Set ndots to 1 (or use Fully Qualified Domain Names with a trailing dot) for external API calls to prevent K8s from sequentially searching local cluster domains.
+- Align JVM/V8 heap sizes with Kubernetes memory limits (e.g., -XX:MaxRAMPercentage=75) to prevent the OOMKiller from terminating the pod abruptly.
+- Avoid failing readiness probes solely based on downstream database connectivity, unless the application is completely useless without it (prevents cascading rollout failures).
+- Enforce a read-only root filesystem for containers and mount explicit temporary volumes for necessary runtime writes.
+- Right-size pod resource requests to prevent node fragmentation, where nodes have plenty of aggregate CPU but no single node has enough contiguous capacity to schedule a large pod.
+- Use connection pooling and keepalive to external APIs to prevent SNAT (Source Network Address Translation) port exhaustion on Kubernetes nodes.
+- Use a startup probe for legacy applications with slow initialization times to prevent liveness probes from killing them before they finish booting.
+- Use Pod Topology Spread Constraints to force Kubernetes to distribute pods evenly across availability zones to survive regional outages.
+- Splitting `apt-get update` and `apt-get install` into separate `RUN` layers caches the package index independently, causing subsequent package additions to fail with 404 or install stale versions. Chain `apt-get update && apt-get install -y --no-install-recommends ... && rm -rf /var/lib/apt/lists/*` in one `RUN` instruction.
+- Avoid running container processes as the default root user; explicitly create and switch to a non-privileged user in Dockerfiles and enforce `runAsNonRoot: true` in Kubernetes manifests.
+- Running `COPY . .` in a Dockerfile without excluding `node_modules` or `venv` in `.dockerignore` copies host OS native addons into the Linux container, causing `invalid ELF header` or `Exec format error`. Add `node_modules` and `venv` to `.dockerignore`.
+- Using shell form (`CMD node server.js`) wraps the process in `/bin/sh -c`, which does not forward `SIGTERM` to the child process on `docker stop` or pod eviction. Use exec form (`CMD ["node", "server.js"]`) or an init wrapper like `tini`.
+- Using shell form `CMD app` instead of exec form `CMD ["app"]` in a Dockerfile runs `/bin/sh -c` as PID 1, which does not forward `SIGTERM` to the application and forces a `SIGKILL` after the grace period. Use exec form or `tini` as PID 1.
+- Missing container resource requests and limits lead to noisy-neighbor node exhaustion; enforce mandatory QoS resource quotas.
+- Setting initialDelaySeconds on Kubernetes readiness probes below container application warm-up time marks new pods ready prematurely. Tune initialDelaySeconds and add startupProbe configurations.
+- Mounting a Kubernetes `ConfigMap` or `Secret` using `volumeMounts[].subPath` prevents `kubelet` from updating the mounted file when the `ConfigMap` changes. Mount the parent directory without `subPath` when live config reloads are required.
+- Avoid running container processes as the default root user in Dockerfiles.
+- Configure PodDisruptionBudgets for production services during node drain events.
+- Define distinct startup and liveness probes in Kubernetes manifests to prevent premature kills.
+- Pointing a Kubernetes `livenessProbe` at external databases or downstream services causes cascading pod restarts during transient dependency outages. Keep `livenessProbe` strictly local to process liveness and use `readinessProbe` for dependency checks.
+- Set `resources.requests.memory` equal to `resources.limits.memory` for latency-sensitive or stateful pods rather than leaving requests unset or much lower than limits, because memory-overcommitted `Burstable` pods are evicted first under node memory pressure.
+- Sending `SIGTERM` to a Kubernetes pod happens in parallel with `kube-proxy` and Ingress endpoint removal, so an app that closes its listening socket immediately drops in-flight requests with `502`. Add a 5-second `preStop` sleep before draining connections.
+- Attaching a Kubernetes `HorizontalPodAutoscaler` targeting CPU utilization to a Deployment whose containers omit `resources.requests.cpu` prevents the HPA controller from computing utilization percentages, leaving scaling stuck at `unknown`. Always define `resources.requests.cpu` on autoscaled pods.
+- Configuring a Kubernetes `livenessProbe` to query downstream databases or external APIs causes kubelet to kill and restart healthy pods during transient dependency blips. Reserve `livenessProbe` for local process liveness and use `readinessProbe` for dependency checks.
+- Configuring a tight `livenessProbe` on a JVM or ML container that takes 45+ seconds to initialize causes kubelet to kill and restart the pod in a `CrashLoopBackOff` before it ever becomes ready. Add a `startupProbe` with sufficient `failureThreshold` to guard initialization.
+- Always configure a PodDisruptionBudget specifying minimum available replicas for production services to prevent cluster node draining from evicting all application pods simultaneously.
+- Always define distinct `startupProbe`, `livenessProbe`, and `readinessProbe` configurations in Kubernetes manifests to prevent liveness probes from killing slow-starting containers prematurely.
+- Deploying Kubernetes pods without `resources.requests.memory` and `resources.limits.memory` places them in the `BestEffort` QoS class, causing kubelet to evict them first—or let a single leaky pod OOMKill neighboring node workloads. Set explicit memory requests and limits on every container.
+- Running stateless or quorum services in Kubernetes without a `PodDisruptionBudget` (`minAvailable` or `maxUnavailable`) allows cluster-autoscaler scale-downs or node upgrades to evict all replicas simultaneously. Define a `PodDisruptionBudget` for every multi-replica service.
+- Heavy database schema migrations blocking startup hooks cause Kubernetes liveness probes to kill pods prematurely -> Separate migration jobs from application liveness checks.
+- Closing the HTTP listener immediately upon receiving SIGTERM in Kubernetes races with asynchronous endpoint removal in kube-proxy and ingress controllers, causing 502 errors. Add a preStop sleep hook before graceful server shutdown so load balancers drain traffic first.
+

@@ -67,7 +67,7 @@ for f in *.wav; do [ -f "$f" ] && ffmpeg -nostats -i "$f" -af astats=metadata=1:
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always listen through an AAC/MP3 preview codec encoder before shipping masters with aggressive `-0.1 dBTP` ceilings; lossy encoding adds +0.5 to +1.2 dB of peak overshoot that clips cheap DACs.
 - **Variable Frame Rate Audio Desync**: Transcode variable frame rate screen recordings to constant frame rate before editing to prevent cumulative audio sync drift.
 - **Film Post-Production Ambient Noise Floor Phase Clash**: Editing dialogue tracks from multiple microphone sources without cross-fading room tone introduces abrupt background noise drop-outs. Match ambient room tone tracks continuously across all dialogue edits.

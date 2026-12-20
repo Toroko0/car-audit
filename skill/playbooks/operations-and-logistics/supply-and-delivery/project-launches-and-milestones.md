@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["m
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Cap planned utilization at `<= 75%` of realistic net maker hours (`~24–28 hrs/week` per FTE) and assign every external approval gate its worst-case SLA plus one rejection-and-resubmit cycle.
 - Require an explicit `P1 Cut Trigger Date` (`T-14d` or `T-21d`) in the launch plan so scope sheds cleanly before testing time gets compressed.
 - **Launch Milestone Lacking Code-Freeze and Go/No-Go Gate**: When a cross-functional launch allows non-critical changes right up to launch morning without a formal go/no-go checkpoint, late regressions invalidate QA sign-offs; freeze non-blocker changes 48 hours before launch with explicit go/no-go criteria.

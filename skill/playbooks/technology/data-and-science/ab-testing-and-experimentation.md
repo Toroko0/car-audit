@@ -57,7 +57,7 @@ file_types: ["*.py", "*.r", "*.R", "*.sql", "*.ipynb"]
 - `ruff check .` — checks Python experiment analysis scripts for lint/type issues.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Unfiltered Bot Traffic Dilutes A/B Experiment Conversion Rates**: Including automated crawlers, uptime monitors, and headless scrapers in A/B experiment denominators dilutes true user conversion rates and triggers false SRM alerts. Filter known bot user-agents and require a human-interaction or JS-beacon signal before bucketing.
 - **Reusing Experiment Salt Causes Carryover Bias Between Sequential Tests**: Hashing users into A/B buckets with the same static `experiment_salt` across sequential tests assigns the exact same users to treatment every time, compounding carryover bias. Generate a fresh unique `experiment_id` salt per experiment.
@@ -70,3 +70,9 @@ file_types: ["*.py", "*.r", "*.R", "*.sql", "*.ipynb"]
 - **Short A/B Test Captures Novelty Effect Instead of Steady-State Lift**: Concluding a major UI redesign A/B test after 2-3 days measures temporary curiosity clicks (novelty effect) rather than long-term behavior. Run UI experiments for at least 1-2 full weekly cycles and segment new vs returning users.
 - **A/B Test Early Stopping on Daily P-Value Peeking Inflates False Positives**: Checking fixed-horizon A/B test p-values daily and stopping as soon as `p < 0.05` inflates the false-positive rate well above 5%. Pre-commit to a fixed sample size or use sequential testing (e.g., alpha spending / mSPRT) for continuous monitoring.
 - **A/B Experiment Peeking Without Sequential Correction**: Stopping an online experiment early the first day a fixed-horizon p-value dips below five percent inflates false-positive rates well above the nominal alpha target. Pre-commit sample sizes and minimum run durations or switch to always-valid sequential testing methods with explicit stopping rules.
+- When evaluating A/B test variant metrics, ignoring sample ratio mismatches masks underlying assignment pipeline bugs or differential user drop-off; validate observed versus expected sample counts with chi-square tests before calculating treatment effect sizes.
+- Evaluating twenty secondary metrics in an A/B test at p < 0.05 without multiple-comparison correction guarantees spurious false-positive winners. Pre-register one primary decision metric and apply Benjamini-Hochberg FDR correction to secondary metrics.
+- Interpreting A/B test lift when observed variant traffic splits diverge significantly from the configured allocation indicates broken randomization, redirect loss, or bot skew. Run a chi-square Sample Ratio Mismatch check before trusting any experiment metric.
+- Aggregating conversion rates across unequal traffic segments without stratification can reverse the apparent winning variant due to Simpson's paradox. Compute stratified or segment-weighted treatment effects before declaring experiment lift.
+- When an experiment dashboard is checked daily and stopped as soon as p falls below 0.05 without alpha spending or sequential testing, false-positive rates multiply; pre-register sample size or use sequential boundaries.
+

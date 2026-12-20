@@ -68,7 +68,7 @@ python3 -c "import re,glob; cites=set(k for f in glob.glob('*.tex') for m in re.
 - **Adjacent-Field Reader**: Needs clear notation definitions and motivation before diving into formal equations.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Single-Seed Benchmark Results Hide Variance Across Runs**: Reporting a single best-seed run without mean and standard deviation across multiple random seeds exaggerates small improvements that disappear under reproduction. Report mean and standard deviation across at least 3-5 seeds.
 - **Normalization Before Train-Test Split Causes Evaluation Leakage**: Computing dataset-wide scaling, imputation, or feature selection before splitting into train and test sets leaks test-set distribution statistics into training and inflates reported accuracy. Fit all preprocessing transforms strictly on the training fold.
 - **Empirical Paper Claims Improvement Without Ablation Baseline**: Reporting end-to-end benchmark gains for a multi-component method without an ablation table isolating each component's contribution invites desk-rejection or reviewer skepticism. Include a controlled ablation table with identical hyperparameters.
@@ -81,3 +81,5 @@ python3 -c "import re,glob; cites=set(k for f in glob.glob('*.tex') for m in re.
 - **Peer Review Anonymity Metadata Leak**: Sanitize document metadata and revision histories prior to double-blind reviewer distribution to prevent author identity leaks.
 - **Peer-Review Rebuttal Arguing Without Added Evidence**: When a conference or journal rebuttal argues defensively against reviewer critiques without running requested ablation or baseline checks, reviewers hold scores steady; pair every concession or clarification with concrete new table rows or revised text.
 - **Peer-Review Rebuttals Overlooking Shared Baseline Fairness**: Comparing a proposed method tuned extensively against unoptimized default baselines invites rejection regardless of headline gains. Match hyperparameter tuning budgets, compute constraints, and preprocessing splits symmetrically across every compared baseline and document settings transparently.
+- Highlighting statistical significance thresholds alone obscures whether an observed difference is practically meaningful or merely an artifact of large sample sizes. Report standardized effect sizes and confidence intervals alongside exact p-values for every primary hypothesis test.
+

@@ -57,7 +57,7 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 - `ruff check .` / `npx tsc --noEmit` — validates ingestion and retrieval pipeline code quality and types.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Fixed-Token Chunking Splitting Tables and Code Blocks**: Splitting documents at rigid fixed-token boundaries slices through Markdown tables and code blocks, separating table rows from their column headers. Use structure-aware chunkers that preserve intact tables, headings, and fenced code blocks.
 - **RAG Vector Chunk Boundary Token Splitting Loss**: Chunking documents for RAG vector embeddings using hard character limits without token-aware sliding window overlap cuts semantic sentences across boundaries. Implement token-based chunking with sliding window overlap.

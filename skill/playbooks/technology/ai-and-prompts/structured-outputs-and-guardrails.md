@@ -58,7 +58,7 @@ file_types: ["*.js", "*.json", "*.schema.json"]
 - `npx tsc --noEmit` / `mypy src/` — verifies static type alignment between schemas and consumers.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Structured Output Additional Properties Schema Leak**: Defining JSON schema for LLM structured output response format without additionalProperties false allows model to inject arbitrary unvalidated fields. Explicitly set additionalProperties false in root schema definitions.
 - **JSON Schema additionalProperties Ignored in Strict Mode**: Explicitly set "additionalProperties": false in JSON Schema to prevent the LLM from hallucinating extra fields in structured outputs.

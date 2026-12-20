@@ -56,7 +56,7 @@ Run quantitative load-reduction, recovery-latency, and re-entry checks:
 - **Silent Medical-Fatigue Sufferer**: Assumes chronic exhaustion is "just hustle burnout" while ferritin/thyroid/sleep apnea goes unchecked.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Inbox-Zero Before Leave Trap**: Clearing a 2-week backlog in the 48 hours after returning negates the recovery; schedule a 2-hour triage buffer + auto-archive/delegate policy on re-entry Day 1.
 - **False-Dawn Relapse Window**: Burnout recovery typically feels 80% better around Week 2–3 before deep cognitive stamina returns; hold a 50–70% commitment cap for at least two extra weeks past initial relief.
 - **Burnout Recovery Filled With Unstructured High-Stimulation Scrolling**: Taking time off from demanding work without protecting screen-free rest and nervous-system downshifts fills recovery days with passive doom-scrolling that maintains cognitive arousal. Schedule genuine low-stimulation recovery activities such as outdoor walking, light movement, and uninterrupted sleep windows.

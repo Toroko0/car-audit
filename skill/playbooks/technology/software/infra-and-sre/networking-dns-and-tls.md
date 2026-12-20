@@ -62,7 +62,7 @@ file_types: ["*nginx*", "*caddy*", "*envoy*", "*traefik*", "*haproxy*", "*ingres
 
 ## Learned Edge Cases
 
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Sticky Session Imbalance**: Avoid sticky sessions (session affinity) in load balancers; they defeat auto-scaling and cause severe traffic imbalances.
 - **Thundering Herd on Startup**: Implement warm-up periods or slow-start load balancing algorithms so new instances are not immediately crushed by traffic.
 - **Uneven Round-Robin**: Use least-connections or exponentially weighted moving average (EWMA) routing instead of round-robin for workloads with varying response times.
@@ -75,3 +75,15 @@ file_types: ["*nginx*", "*caddy*", "*envoy*", "*traefik*", "*haproxy*", "*ingres
 - **DNS Negative Caching (NXDOMAIN) Delays Newly Provisioned Services**: Querying a newly provisioned subdomain before DNS propagation completes caches an `NXDOMAIN` negative response in recursive resolvers for the SOA `MINIMUM` TTL (often 1-24 hours). Avoid pre-provisioning health checks against uncreated DNS records and keep SOA negative TTLs low (60-300s).
 - **HSTS Missing Preload Header**: Configure HTTP Strict Transport Security (HSTS) with `includeSubDomains` and `preload` directives on web servers to secure initial HTTP connections against SSL stripping attacks.
 - **Kubernetes Ingress TLS SNI Passthrough Routing Failure**: Routing encrypted TLS traffic directly to backend pods using NGINX Ingress without enabling ssl-passthrough terminates TLS at the ingress controller. Enable ssl-passthrough on ingress controllers requiring end-to-end TLS encryption.
+- Expired TLS certificates cause unexpected production downtime and client trust errors; automate pre-expiration certificate rotation monitoring.
+- Automate TLS certificate renewals using ACME protocol clients to prevent expired certificate outages.
+- Promptly prune dangling CNAME records pointing to decommissioned third-party cloud resources.
+- Configure HTTP Strict Transport Security with preload directives to secure initial connections.
+- Globally setting cleartextTrafficPermitted="true" in
+- Terminating TLS at Nginx or a load balancer without forwarding `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto` causes upstream apps to see HTTP instead of HTTPS and generate broken redirect URLs. Set those headers explicitly in `proxy_set_header`.
+- Defining any `proxy_set_header` directive inside an Nginx `location` block silently drops all `proxy_set_header` directives inherited from `http` or `server` blocks. Repeat all required `proxy_set_header` directives in that `location` block or use a shared `include` file.
+- Catching CancellationException generically in a Retrofit suspend function call breaks Kotlin coroutine structured concurrency. Fix: Always rethrow CancellationException when catching generic Exception or Throwable in coroutine blocks.
+- Querying a new service hostname before DNS propagation completes causes recursive resolvers to cache the NXDOMAIN response for the zone SOA minimum TTL. Pre-provision DNS records before traffic cutover and keep SOA negative-caching TTL low during migrations.
+- Configuring a web server or load balancer with only the leaf certificate instead of the full certificate chain (`fullchain.pem`) passes desktop browser checks (which cache intermediates) but fails with `unable to verify the first certificate` in `curl`, Node.js, and mobile clients. Always serve the complete leaf-plus-intermediate chain.
+- Automate TLS certificate renewal and deployment using ACME protocol clients rather than relying on manual calendar reminders to prevent expired certificate outages.
+

@@ -70,7 +70,7 @@ for f in glob.glob('*tax*.csv')+glob.glob('*cashflow*.csv'):
 - **Delayed-AP Agency Contractor**: Signs Net-60 enterprise contracts with a 2-week checking cushion.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Instant Tax-Bucket Sweep**: Auto-transferring 28–32% of every incoming client deposit into a separate high-yield Tax Vault account on the day it clears prevents accidental tax-money spending.
 - **April 15 Twin-Payment Check**: Any freelance cashflow forecast must explicitly model prior-year final settlement *and* Q1 estimated payment hitting simultaneously on the spring tax deadline.
 - **Freelance Estimated Tax Safe Harbor Provision Omission**: Paying self-employment estimated taxes sporadically based on quarterly cashflow triggers IRS underpayment penalties. Pay at least 100 percent of prior year tax liability via quarterly estimated payments to meet safe harbor requirements.

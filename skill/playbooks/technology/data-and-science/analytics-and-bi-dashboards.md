@@ -57,7 +57,7 @@ file_types: ["*.sql", "*.dbt", "*.lkml", "*.yml", "*.yaml", "*.py"]
 - `pytest -q tests/metrics/` — validates metric parity against golden reconciliation fixtures.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Aggregate Numerators and Denominators Before Dividing in BI**: Compute ratio metrics as `SUM(numerator) / SUM(denominator)` across the selected grain rather than averaging pre-aggregated daily or segment ratios, because averaging ratios weights low-volume buckets equally with high-volume ones and misstates overall KPIs.
 - **BI Dashboard Ratio Metrics Sum Percentages Instead of Re-Aggregating**: Pre-computing conversion rates or averages in a materialized table and averaging those percentages across dashboard filters produces Simpson's-paradox errors. Store raw numerator and denominator counts and compute `SUM(num) / SUM(den)` at query time.
@@ -70,3 +70,5 @@ file_types: ["*.sql", "*.dbt", "*.lkml", "*.yml", "*.yaml", "*.py"]
 - **Constrain Slowly Changing Dimension Joins to Effective Dates**: Join fact tables to Type-2 slowly changing dimensions using the fact timestamp bounded between `valid_from` and `valid_to` (or `is_current = true` for point-in-time views), because an unconstrained natural-key join multiplies fact rows across every historical dimension version.
 - **Divergent Metric Definitions Across BI Dashboards**: Implementing independent SQL definitions for core KPIs such as active users or net retention across separate BI dashboards produces conflicting executive numbers. Centralize canonical metric logic in a shared semantic layer or versioned dbt model.
 - **Breaking Parquet Column Type Changes Crash Downstream Readers**: Changing an existing Parquet/Iceberg column type (e.g., `INT32` to `INT64` or `STRING`) or renaming columns in place breaks older BI and Spark readers with schema-mismatch errors. Add new nullable columns instead and deprecate old ones over a migration window.
+- When multiple BI charts copy-paste slightly different SQL filters for the same KPI like active users, executives see conflicting numbers in the same meeting; centralize canonical metric definitions in a single semantic layer.
+

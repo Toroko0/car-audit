@@ -52,7 +52,7 @@ file_types: []
 - **Auto-save safety predicate**: Confirm auto-save triggers check `!player.inHazard && player.hp > 0 && !player.isFalling` so saves never lock in a lethal frame.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Core Loop Progression Pacing Hitting Flat Grind Wall**: Scaling late-stage upgrade costs exponentially while keeping quest reward payouts flat creates an abrupt mid-game stall where session momentum collapses. Balance progression curves against measured earn rates per session and introduce parallel horizontal unlocks to sustain meaningful goals.
 - **Game Core Loop Inventory Trade Race Condition**: Exchanging items between player inventories across concurrent network threads without database-level atomic row locking enables item duplication exploits. Wrap item transfer logic in isolated database transaction locks.

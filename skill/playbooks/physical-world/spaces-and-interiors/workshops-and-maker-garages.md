@@ -73,7 +73,7 @@ for f in glob.glob('*workshop*.csv')+glob.glob('*garage*.csv'):
 - **Shared Family Utility Garage**: Requires hard physical boundary (`lockable cabinet + master power cutoff switch`) preventing kids from energizing saws or accessing blades/chemicals.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always put workshop overhead lighting on a completely separate breaker from power-tool outlets so a stalled cut never leaves a spinning blade in the dark.
 - **Workshop Dust Collector Running Open Branch Lines**: When a woodworking shop runs a single dust collector to multiple stationary tools without blast gates at each branch, static pressure drops across unused ports and fine dust escapes at the active tool; install and close blast gates on idle branches.
 - **Single-Stage Dust Collector Fine-Filter Clogging**: Place a cyclone separator upstream of a fine-particle filter when pairing dust collection with both planers and sanders; sending mixed shavings and fine dust straight into a single-stage filter cakes the media quickly and drops airflow below capture velocity.

@@ -57,7 +57,7 @@ file_types: ["*.c", "*.h", "*.cpp", "*.hpp", "*.rs", "*.S", "CMakeLists.txt", "M
 - `ctest --output-on-failure` — runs host-side unit tests for ring-buffer, rollover-math, and state-machine logic.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Disabled Brown-Out Detector Corrupts MCU Flash on Battery Sag**: Disabling the microcontroller's hardware Brown-Out Detector (`BOD`) to save microamps allows the CPU to execute erratic instructions and corrupt internal flash/EEPROM when battery voltage sags below spec. Enable `BOD` above the minimum flash-write voltage.
 - **Floating CMOS GPIO Input Triggers Spurious Interrupts and Current Draw**: Leaving unused or open-drain MCU GPIO inputs floating without an internal or external pull-up/pull-down resistor allows electromagnetic noise to toggle the input buffer, causing spurious interrupts and excess sleep-mode current. Configure explicit pulls or analog-input mode on unused pins.
@@ -70,3 +70,13 @@ file_types: ["*.c", "*.h", "*.cpp", "*.hpp", "*.rs", "*.S", "CMakeLists.txt", "M
 - **Blocking Calls or Heap Allocation Inside Hardware ISRs**: Invoking printf, dynamic heap allocation, or blocking mutexes inside an interrupt service routine deadlocks the RTOS scheduler and breaks real-time timing. Keep ISRs minimal and defer processing to a worker task via a lock-free queue.
 - **Unattended Firmware Missing Hardware Watchdog**: Deploying unattended embedded firmware without an enabled hardware watchdog timer leaves remote devices permanently frozen after rare I2C bus lockups or EMI faults. Enable an independent hardware watchdog fed only when all critical tasks complete healthy iterations.
 - **I2C Bus Hangs Without External Pull-Up Resistors**: Relying on weak internal MCU GPIO pull-ups (20-50 kOhm) for an I2C bus with multiple sensors or long traces rounds off rising edges and causes `NACK` or bus lockups at 400 kHz. Add external 2.2-4.7 kOhm pull-up resistors on `SDA` and `SCL`.
+- Axle counter clearing protocols must require physical interlocking sweep confirmation before supervisor reset logic executes.
+- Track circuit occupancy verification must incorporate wheel flange contact monitoring to prevent false clear signals.
+- Enable FPU hardware support and RTOS FPU context-saving (`configENABLE_FPU`) across all tasks and ISRs that perform floating-point math, because unstacked FPU registers are silently corrupted during preemptive context switches.
+- Defer work from interrupt service routines to a RTOS task via `FromISR` queues or task notifications rather than calling `malloc`, `printf`, or blocking mutexes inside the ISR, because non-reentrant heap or blocking calls cause deadlocks and watchdog resets.
+- Guarding shared hardware resources with a plain binary semaphore instead of a priority-inheriting mutex lets a medium-priority task preempt the lock holder and starve a high-priority control task indefinitely. Use mutexes with priority inheritance for all cross-priority critical sections.
+- Sharing a binary semaphore between a low-priority logging task and a high-priority control task allows medium-priority tasks to preempt the lock holder indefinitely (priority inversion). Use a mutex with priority inheritance enabled (`xSemaphoreCreateMutex`).
+- When configuring RTOS task stack sizes, failing to account for nested interrupt service routine stack allocation context causes silent memory corruption during high-frequency interrupt preemption; size task stacks for worst-case nested ISR depth.
+- Sizing RTOS task stacks by guessing without measuring high-water mark usage causes silent memory corruption of neighboring task control blocks when printf formatting or nested interrupts fire. Enable hardware stack-overflow detection hooks and measure worst-case high-water marks under peak load before freezing firmware.
+- When an interrupt service routine invokes dynamic heap allocation or blocking mutexes, priority inversion and heap corruption crash the RTOS deterministically; keep ISRs minimal and defer work to pre-allocated static queues.
+

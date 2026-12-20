@@ -70,7 +70,7 @@ for f in glob.glob('*estate*.csv')+glob.glob('*beneficiar*.csv'):
 - **Solo Business Owner**: Holds payroll, tax logins, and client contracts exclusively in personal email and phone.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **In-Case-of-Emergency (ICE) Two-Tier Split**: Store *where* assets/contacts/instructions live in a plain-language binder accessible to the executor, while keeping master passwords/recovery codes in a separate sealed vault or password-manager emergency-access workflow.
 - **Contingent Beneficiary Completeness**: Always verify *both* primary and contingent (backup) beneficiaries on every account so simultaneous travel accidents do not dump proceeds into default probate.
 - **Outdated Beneficiary Designations Overriding Will Instructions**: Relying on a written will to update retirement-account or life-insurance distributions ignores the legal precedence of direct beneficiary designations on file with custodians. Audit and update beneficiary forms immediately after marriage, divorce, birth, or death alongside the primary estate binder.

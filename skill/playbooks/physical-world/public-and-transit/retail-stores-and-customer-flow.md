@@ -65,7 +65,7 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *layout* *floorplan* *merch* *.svg 2>/dev/null ||
 - **Browser / Destination Shopper**: Lingers at focal vignettes; needs warm (`3000K`, `CRI >= 90`) accent lighting and uncluttered space to step back `1.5 m` to view displays.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always leave at least a 3 m unobstructed decompression runway inside the front doors before the first focal display or directional sign.
 - **Retail Store Display Floor Clearance Clearance Restriction**: Positioning promotional floor displays within primary retail store aisles narrowing width below 36 inches restricts wheelchair access. Maintain a minimum 36-inch continuous clear path along primary shopping aisles.
 - **Retail Checkout Queue Blocking Main Traffic Aisle**: When a retail floor plan places the checkout queue perpendicular to the main entrance aisle without stanchion lanes, peak-hour lines block browsing shoppers; orient queue lanes parallel to walls with clear bypass clearance.

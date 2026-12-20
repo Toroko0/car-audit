@@ -61,5 +61,5 @@ rg -ni "governing law|limitation of liability|12 months|30 days|immediate suspen
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Retroactive Terms of Service Modifications Without Notice**: Modifying Terms of Service silently or applying changes retroactively to pending disputes risks judicial invalidation of the updated terms. Provide 30 days advance notice for material updates and apply changes prospectively only.

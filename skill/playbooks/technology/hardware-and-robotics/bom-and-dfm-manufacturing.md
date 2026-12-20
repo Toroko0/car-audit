@@ -56,7 +56,7 @@ file_types: ["*.xlsx", "*bom*", "*.gerber", "*.gbr", "*.step", "*.stp"]
 - `kicad-cli pcb drc --exit-code-violations board.kicad_pcb` — runs automated PCB Design Rule Check for clearances, annular rings, and silkscreen-over-pad violations.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **BOM Single-Source Component Selection Halts Small-Batch Production**: Locking a bill of materials to proprietary connectors or single-distributor regulators without verified drop-in alternates stalls entire fabrication runs during minor supply shortages. Approve pin-compatible alternate SKUs during schematic capture and verify lifecycle status before releasing assembly files.
 - **Single-Source Components Without Qualified Alternates**: Specifying single-source components in a production BOM without qualified drop-in alternates halts PCB assembly when lead times spike or parts go obsolete. Qualify at least two pin-compatible alternates for critical parts before DFM freeze.

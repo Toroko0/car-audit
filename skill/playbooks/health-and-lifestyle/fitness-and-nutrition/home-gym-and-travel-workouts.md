@@ -63,7 +63,7 @@ rg -n "(TBD|TODO|PLACEHOLDER|barbell|cable machine)" *workout* *travel* 2>/dev/n
 - **Parent in Shared Living Room**: Must pack everything away in 3 minutes after morning training before family wakes.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Minimum Viable Travel Floor**: Replacing a missed 60-minute gym day with a 15-minute hotel-floor circuit (push-ups, split squats, doorway/band rows) preserves >90% strength retention and prevents restart friction.
 - **Unilateral Load Multiplier**: Shifting from bilateral goblet squats to deficit Bulgarian split squats effectively doubles per-leg stimulus with the exact same home dumbbell pair.
 - **Travel Home Gym Resistance Band Anchor Snapback**: Anchoring heavy elastic resistance bands to un-latched doors or lightweight furniture creates snapback impact hazards. Anchor resistance bands exclusively to heavy structural fixtures or door hinge-sides.

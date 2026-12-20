@@ -66,7 +66,7 @@ python3 -c "import glob, xml.etree.ElementTree as ET; [ET.parse(f) and print('OK
 - **Late-Shift / Night Transit Rider**: Prioritizes well-lit busy transfer hubs, verified late-night headway `< 20 min`, and safe last-mile walk `< 400 m`.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always price a multimodal commute using `0.5 × headway` per wait plus `3–4 min` per station vertical/gate transition; "20-minute" rail legs regularly take 45–55 minutes door-to-door.
 - **Multimodal Commute Plans Ignoring Transfer Walk Time**: Building rail-to-bus or bike-share commute schedules using posted arrival timestamps without platform-to-stop walking and signal-wait buffers causes repeated missed transfers on minor delays. Add a realistic door-to-door transfer margin and bookmark one reliable fallback route for peak disruption windows.
 - **Scheduled vs Variance Transfer Buffers**: Size multimodal transfer buffers using empirical late-arrival percentiles (for example p90) rather than scheduled timetable gaps; relying on nominal headways turns minor upstream rail delays into missed low-frequency feeder connections.

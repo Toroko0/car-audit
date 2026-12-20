@@ -66,7 +66,7 @@ rg -n "(TBD|TODO|PLACEHOLDER|space heater)" *desk* *ergonomic* *layout* *.svg 2>
 - **Shared Hot-Desk / Partner Setup**: Needs tool-free 30-second chair/monitor height presets and numbered docking cables so neither user breaks the other's ergonomics.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Under-desk acoustic/CPU mounts attached to a standing desk frame reduce cable flex loops by 70% compared to floor-standing towers.
 - **Ergonomic Desk Monitor Height Causing Cervical Flexion**: Placing primary laptop or external monitors flat on the desk surface forces downward neck flexion for hours and accelerates upper-back and shoulder strain. Raise the top third of the screen to seated eye level using a stand or arm and pair laptops with an external keyboard and mouse.
 - **Ergonomic Desk Setup Missing Foot Support for Shorter Users**: Raising an office chair to match a fixed-height desk without providing a footrest leaves shorter seated users dangling their feet, compressing thigh circulation and tilting the pelvis forward. Adjust seat height so thighs stay supported, add a flat angled footrest when feet do not reach the floor, and keep elbows near ninety degrees.

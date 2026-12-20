@@ -67,7 +67,7 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); total=sum(c["weight
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require a `<= 3-minute` recorded demo video and explicit UTC timestamped deadline (`YYYY-MM-DD HH:MM UTC`) on every hackathon entry, and cap judging load at `<= 15–20` entries per judge via two-round triage.
 - Publish exact country/age payout eligibility, pre-existing code rules, and IP ownership terms on the registration page *before* team formation begins.
 - **Community Event Without Named Code of Conduct Escalation Path**: Publishing a generic Code of Conduct without naming on-duty incident responders and a private reporting channel leaves attendees unable to report harassment in real time. Publish an explicit incident-response contact and escalation SLA before doors open.

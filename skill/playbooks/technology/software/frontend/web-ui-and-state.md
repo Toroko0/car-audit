@@ -59,7 +59,7 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 - `npm test` — runs race-condition, optimistic-rollback, and URL-state persistence tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **CSS 100vw includes vertical scrollbar and causes horizontal overflow**: Setting `width: 100vw` on a full-bleed element when the page has a vertical scrollbar includes the scrollbar width, making the element wider than the viewport and triggering horizontal scroll. Use `width: 100%` instead of `100vw`.
 - **CSS flex child overflows without min-width zero**: Placing long text or `text-overflow: ellipsis` inside a CSS flex child without `min-width: 0` fails to shrink because flex items default to `min-width: auto`, overflowing the container. Add `min-width: 0` on the flex child to allow truncation.
 - **CSS position sticky broken by ancestor overflow hidden**: Setting `overflow: hidden` or `overflow-x: hidden` on any ancestor of a `position: sticky` element creates a scroll container that traps sticky positioning. Replace `overflow: hidden` with `overflow: clip` on ancestors or move the sticky element outside the overflow container.
@@ -72,3 +72,42 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 - **Frontend Debounce Stale Closure**: Creating a debounced search handler inside a component without ref-wrapping state captures initial closure values -> Store mutable state in useRef or update dependency arrays correctly.
 - **Web History API State PushState Browser Back Desync**: Calling window.history.pushState without attaching a popstate window event listener desynchronizes client UI state from browser URL on back navigation. Listen for popstate events to sync client router state.
 - **Broad Context Re-renders**: Split monolithic Context providers into smaller, logically grouped contexts to prevent unnecessary re-renders of unrelated components.
+- Strictly adhere to exhaustive-deps linting rules to ensure effect hooks re-run when referenced state or props change.
+- Use functional state updates or refs when accessing state inside debounced functions or event listeners to avoid stale closures.
+- Wrap IndexedDB write operations in a try-catch and handle `QuotaExceededError` gracefully by falling back or prompting the user to clear space.
+- Always attach `onerror` and `onabort` event handlers to IndexedDB transactions to catch and handle disk quota or schema constraint errors.
+- Never `await` a network request or setTimeout inside an IndexedDB transaction. The browser auto-commits the transaction when the event loop is empty.
+- Listen for the `versionchange` event on active database connections and immediately call `db.close()` so other tabs can apply schema migrations.
+- Always unregister callbacks from global Event Buses or Pub/Sub instances when the subscribing component is destroyed.
+- Clear setInterval handles inside the cleanup function of a React useEffect hook to prevent background execution and memory leaks.
+- Use takeUntil or explicit unsubscribe() patterns on long-lived RxJS observables to prevent memory leaks in Single Page Applications.
+- Memoize object-valued React Context provider values or split state from dispatch; allocating a new value object on each parent render notifies every consumer even when its contents are unchanged.
+- Be aware that events bubbling out of a Shadow DOM are retargeted; the `event.target` will appear to be the host element, breaking naive event delegation.
+- Catch dynamic import() errors to force a hard page reload when old JS chunks are deleted during a new deployment.
+- Configure Access-Control-Max-Age on the server to cache CORS preflight OPTIONS requests and reduce client latency.
+- Ensure all GraphQL responses include unique ID fields so the client-side normalized cache can correctly merge and update entities.
+- Request only the strictly necessary fields in GraphQL queries rather than broadly selecting massive nested objects.
+- Implement explicit client-side timeouts and fallback error states for network requests that hang indefinitely.
+- Enable query batching in GraphQL clients to consolidate multiple simultaneous component queries into a single network request.
+- Keep the pre-mutation value when applying an optimistic update and restore it if the request fails; otherwise the UI can continue showing a change the server rejected.
+- Implement fallback logic or user notifications for Background Sync tasks, as the OS may terminate the Service Worker before the sync completes.
+- Declare icons with the "maskable" purpose in the manifest to prevent Android from shrinking the icon into an ugly white circle.
+- Provide a comprehensive set of correctly sized icons in the web app manifest to ensure valid installation across all mobile platforms.
+- Serve the manifest.json file with the correct application/manifest+json content type and ensure it is valid, strictly-formatted JSON.
+- Close MessageChannel ports explicitly when communication between the main thread and the Service Worker is complete to prevent memory leaks.
+- Ensure the Service Worker includes at least a basic "fetch" event handler, as it is a strict requirement for PWA installability on Android.
+- Avoid caching opaque responses (cross-origin without CORS) in Service Workers, as browsers heavily pad their storage quota limits.
+- Only prompt for Push Notification permissions after a clear user gesture and contextual explanation, never immediately on page load.
+- Implement `notificationclick` event listeners in the Service Worker to focus existing tabs or open specific URLs, otherwise clicking the notification does nothing.
+- Only invoke `skipWaiting()` in the Service Worker if the new code is fully backwards compatible with the currently active open client tabs.
+- Implement a reliable cache invalidation strategy in Service Workers to ensure users receive critical application updates promptly.
+- Handle `pushSubscriptionchange` events to re-subscribe users transparently when browser vendors rotate push subscriptions or VAPID keys expire.
+- Do not use React Context for high-frequency updates (e.g., scroll position, mouse coordinates); use refs or specialized state libraries like Zustand.
+- Always wrap objects and arrays passed to React Context Providers in useMemo to prevent unnecessary re-renders of all consumers.
+- Split UI state (e.g., modal open) and Domain state (e.g., user data) into separate Contexts to minimize render blast radius.
+- Use the functional updater form (`setState(prev => prev + 1)`) inside `setInterval` or event listeners within effects to bypass stale closures.
+- Never update a state variable inside a `useEffect` that is also listed in that effect's dependency array without a strict conditional exit.
+- Use an `ignore` flag inside the `useEffect` cleanup function to discard stale asynchronous responses and prevent race conditions.
+- Limit the use of `forwardRef` and `useImperativeHandle` to focus management, animations, or strict DOM measurements; prefer declarative state for component communication.
+- Account for synthetic events from React portals bubbling through the React component tree even when their DOM nodes are elsewhere; stop propagation at the portal boundary or check the event target before triggering parent actions.
+

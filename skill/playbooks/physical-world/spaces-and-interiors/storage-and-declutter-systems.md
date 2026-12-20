@@ -73,7 +73,7 @@ for f in glob.glob('*storage*.csv')+glob.glob('*shelving*.csv'):
 - **Renter Avoiding Wall Holes**: Needs tension-pole systems, freestanding heavy-base steel racks, and over-door hangers with felt pads to protect paint and trim.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always leave the lowest 15 cm of closet/pantry floor clear or on rolling casters so vacuuming and spill cleanup do not require unloading bottom bins.
 - **Storage System Using Opaque Unlabeled Bins**: When household storage packs seasonal items into opaque stackable totes without exterior labels or a bin index, duplicate purchases multiply because items cannot be found; use clear bins or high-contrast exterior labels.
 - **Storage Closet High Density Shelf Span Deflection**: Loading heavy storage totes onto un-reinforced particleboard shelving spanning over 36 inches causes structural shelf sagging. Install center support brackets or limit unsupported shelf spans to 30 inches.

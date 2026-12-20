@@ -71,7 +71,7 @@ rg -n "(TODO 2>/dev/null |TBD|PLACEHOLDER|\[ \])" *care*.md *roster*.md || true
 - **Split-Team Siblings**: Fight over fairness because remote admin vs. local hands-on work was never explicitly valued or divided.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Remote-Admin Offload Rule**: Shifting 100% of insurance appeals, pharmacy refills, grocery orders, and bill-pay to remote family members frees 5–10 high-friction hours/week for the local hands-on caregiver.
 - **One-Page Fridge Med Sheet**: Keeping a printed, dated 1-page medication, allergy, diagnosis, and emergency-contact sheet taped inside the front door or on the fridge saves critical minutes during EMS arrival.
 - **Family Caregiving Plan Missing Healthcare Proxy Documentation**: Assuming a spouse or adult child can automatically access medical records or authorize emergency care without a signed healthcare proxy (HIPAA release and durable power of attorney) delays urgent decisions. Keep signed copies accessible to all primary caregivers.

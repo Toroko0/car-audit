@@ -56,7 +56,7 @@ Run quantitative clarity, pushback, and follow-through stress tests:
 - **Hostile Pushback Recipient**: Uses guilt or topic-switching immediately when any limit is set.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **State Once, Execute Calmly**: Repeating a boundary once calmly and immediately executing the stated action (ending the call, leaving the room, declining the task) establishes credibility faster than debating fairness.
 - **Separate Diagnosis From Impact**: Never open a boundary conversation by labeling the other person's psychology; stick strictly to observable actions, your limit, and your next step.
 - **Boundary Setting Ambiguous Enforcement Rule Drift**: When establishing interpersonal boundaries in high-stress environments, stating boundaries without explicit consequence enforcement plans leads to boundary erosion; define clear, objective non-negotiable boundaries with immediate action responses.

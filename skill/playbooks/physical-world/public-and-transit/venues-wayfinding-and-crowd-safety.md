@@ -77,7 +77,7 @@ for f in glob.glob('*venue*.csv')+glob.glob('*egress*.csv'):
 - **Concession / Crew Runner**: Needs BOH service corridor separated from GA crush so ice/keg carts never push through dense standing crowds.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always separate ingress security screening from the outer sidewalk/curb by at least 15 m of fenced queue buffer, and never place concession/merch queues perpendicular to a primary egress concourse.
 - **Converging Egress Counter-Flow Bottleneck**: Separate inbound and outbound wayfinding flows during peak dismissal and avoid routing multiple exit streams into a shared narrow choke point; converging signage creates counter-flow jams and raises crush risk well before total exit capacity is reached.
 - **Venue Egress Chokepoints From Merch or Ticket Booths**: Placing merchandise tables or ticket queues inside primary venue exit corridors creates dangerous crowd bottlenecks during peak egress. Separate queuing zones from exit paths and keep egress widths fully unobstructed.

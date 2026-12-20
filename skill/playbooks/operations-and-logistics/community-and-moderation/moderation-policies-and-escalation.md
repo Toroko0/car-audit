@@ -67,7 +67,7 @@ rg -n "SLA|hours|minutes|recus|appeal" *escalation* *runbook* *.md 2>/dev/null |
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Snapshot verbatim message text/screenshots and rule citation into an immutable `#mod-logs` entry *before* deleting offending messages so independent appeals remain auditable.
 - Enforce explicit recusal whenever a moderation ticket involves a moderator's direct dispute, personal friend, or major project sponsor.
 - **Auto Moderation Regex Backtracking DoS**: Validate regex patterns in auto-moderation filters for catastrophic backtracking before executing against long user-submitted content.

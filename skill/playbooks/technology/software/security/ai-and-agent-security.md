@@ -61,7 +61,7 @@ file_types: ["*prompt*", "*agent*", "*mcp*", "*guardrail*", "*.rego"]
 
 ## Learned Edge Cases
 
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Agent Memory Pollution Feedback**: Validate and sanitize long-term memory store updates generated from unstructured user feedback to prevent malicious prompt instructions from persisting across sessions.
 - **Agent Tool DNS Exfiltration**: Restrict autonomous agent browsing and code execution tools to strict outbound network domain allowlists to prevent prompt-injected data exfiltration via DNS lookups.
 - **Agent Tool Output Secondary Injection**: Sanitize raw string outputs returned by external tool executions before re-injecting them into conversation context windows to prevent secondary prompt injection vectors.
@@ -74,3 +74,18 @@ file_types: ["*prompt*", "*agent*", "*mcp*", "*guardrail*", "*.rego"]
 - **Agent Shell Tool Inherits Host Secret Environment Variables**: Spawning agent-invoked shell or code-execution subprocesses with the parent process's full `env` exposes cloud API keys, database URLs, and tokens to prompt-injected commands. Pass a minimal allowlisted environment to agent sandboxes.
 - **Executing LLM-Generated Code via Host eval() or exec()**: Running LLM-generated Python or JavaScript directly inside the host application process via `eval()` or `exec()` allows prompt-injected code to read host memory, secrets, and files. Execute untrusted generated code inside an ephemeral, network-isolated container or WebAssembly sandbox.
 - **Indirect Prompt Injection Web Scraper**: When autonomous agents ingest external data via web scraping or document readers, wrap retrieved content in strict XML data isolation tags and instruct the prompt model to treat payload text purely as inert data.
+- Never initialize provider client SDKs directly in frontend web or mobile applications using raw secret keys; proxy all LLM requests through a secure backend gateway.
+- Always validate model-generated structured JSON outputs against strict backend JSON schema parsers before downstream execution to prevent malformed payload injections.
+- Strip or escape internal system prompt delimiter tags from user inputs to prevent prompt injection attacks designed to extract hidden system instructions.
+- Enforce maximum recursion depth limits and cycle detection on autonomous agent tool-calling loops to prevent infinite self-referential tool execution storms.
+- Strictly resolve and validate file paths against designated root directories in Model Context Protocol (MCP) file reader tools to prevent arbitrary file read traversal vulnerabilities.
+- Enforce strict server-side JSON schema validation and parameter type coercion for Model Context Protocol (MCP) tool executions to prevent attackers from bypassing authorization via type mismatch exploits.
+- Cryptographically sign or isolate chunk source metadata during RAG vector indexing pipelines to prevent uploaded files from injecting forged authorization headers or prompt instructions into search results.
+- Restrict vector search top-K output sizes and apply differential privacy noise to retrieval scores to mitigate model inversion and text reconstruction attacks against private vector indices.
+- Place retrieved RAG documents and external tool outputs strictly in user or tool message roles with explicit untrusted-data framing rather than concatenating them into system or developer prompts, because mixing untrusted text into privileged instruction roles enables indirect prompt injection.
+- Enforce minimum similarity score thresholds and query normalization in RAG retrieval pipelines to prevent synonym flooding from evicting legitimate context documents.
+- Unauthenticated agent tool execution permits privilege escalation; enforce cryptographically signed capability tokens per invocation.
+- Allowing AI agents to render unauthenticated Markdown image tags from external untrusted content enables data exfiltration via URL query parameters. Sanitize rendered Markdown and strip external image URLs in agent responses.
+- Processing user inputs containing zero-width non-printable Unicode characters without input sanitization allows attackers to encode hidden prompt injection instructions. Strip non-printable Unicode control characters from agent inputs.
+- Always include explicit multi-tenant organization ID metadata filters in vector similarity search queries to prevent cross-tenant data leakage in shared RAG indices.
+

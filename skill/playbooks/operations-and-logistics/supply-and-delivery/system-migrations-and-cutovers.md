@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Never attempt a big-bang cutover whose rollback + recovery time exceeds the remaining maintenance window (`Dry_Run + Rollback <= 0.80 * Window`).
 - Always preserve `legacy_external_id` as an indexed field on every migrated record and keep the legacy system read-only for `>= 30–90 days` post-cutover.
 - **Database Migration Dual Write Tombstone Deletion Sync**: When executing zero-downtime database migrations with dual-write proxies, failing to propagate deletion events from the primary to secondary database leaves resurrected phantom records; replicate deletion operations explicitly across dual-write targets.

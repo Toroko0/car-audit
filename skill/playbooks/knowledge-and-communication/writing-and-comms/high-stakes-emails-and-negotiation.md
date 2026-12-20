@@ -57,7 +57,7 @@ file_types: ["*.txt", "*.eml"]
 - `rg -n "<.*>|\[.*\]|TBD|EST|PST|UTC" *.md *.txt *.eml 2>/dev/null || true` — verifies placeholders are filled and deadlines include explicit timezones.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **High-Stakes Emails Using Passive Voice to Blur Ownership**: Explaining delays or mistakes with passive phrases like mistakes were made or delays occurred sounds evasive and undermines executive trust during escalations. Use active voice naming who owns the next action, the concrete fix underway, and the exact timestamp for the next update.
 - **High-Stakes Email Ending Without Explicit Next Step**: When a sensitive negotiation or escalation email ends with vague phrasing like let me know your thoughts without a concrete proposed action and date, threads stall indefinitely; close with a specific decision option and response deadline.
 - **High-Stakes Negotiation Emails Sending Ultimatums Without Alternatives**: Framing difficult contract or deadline emails as rigid take-it-or-leave-it demands triggers defensive escalation and shuts down problem-solving. State constraints calmly, propose two concrete acceptable options with trade-offs, and confirm a clear next-step date to keep dialogue constructive.

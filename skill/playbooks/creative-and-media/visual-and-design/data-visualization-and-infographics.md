@@ -70,7 +70,7 @@ rg -L '<title>' charts/*.svg 2>/dev/null || true
 - **Mobile Report Reader**: Views embedded PNG/SVG on phone; fails if labels drop below 11px equivalent.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - When one extreme outlier compresses 90% of data points into an unreadable sliver, use a clearly marked broken-axis panel or secondary zoom inset rather than quietly dropping the outlier.
 - **Dual-Axis Chart Creating Misleading Visual Crossings**: When a chart overlays two unrelated units on independent left and right Y-axes, arbitrary axis scaling manufactures fake correlations and crossover points; split metrics into stacked small-multiples with aligned time axes.
 - **Bar Chart Truncating Y-Axis Zero Baseline**: When a bar chart starts its vertical axis above zero to emphasize small differences, bar lengths visually exaggerate magnitude by orders of magnitude; start bar chart axes at zero or switch to a dot or line plot.

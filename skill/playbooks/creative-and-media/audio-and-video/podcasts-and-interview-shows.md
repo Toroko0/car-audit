@@ -64,7 +64,7 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER)" *.md || true
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always start the call with a 3-second silent room-tone capture and a simultaneous clap sync across all local recorders before starting conversation.
 - **Audio Normalization Artifacting**: Applying strict peak normalization (-1.0 dBTP) without prior dynamic range compression on a highly dynamic vocal track causes the quiet sections to remain inaudible. Fix: Apply multi-band compression or manual vocal riding to level the dynamic range before the final peak normalization stage.
 - **Podcast Spoken Dialogue Integrated Loudness Normalization**: Exporting podcast spoken dialogue episodes without loudness normalization leads to fluctuating listening volume across distribution platforms. Normalize final podcast master audio to minus 16 Integrated LUFS.
@@ -77,3 +77,8 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER)" *.md || true
 - **Remote Podcast Recording Without Local Double-Ender Backup**: Recording remote interviews solely from the video-call mix bakes network jitter, packet loss, and sample-rate drift into the master track. Record each participant locally (double-ender) and clap-sync at the start.
 - **Podcast Remote Recording Sample Rate Drift Desync**: When multitrack recording remote guest interviews, mixing 44.1kHz and 48kHz audio streams without sample rate conversion causes cumulative lip-sync drift over long episodes; conform all guest recording tracks to 48kHz prior to editing.
 - **Remote Podcast Recordings Relying on Single Compressed Call Track**: Recording a remote interview solely through the video call's mixed output bakes network dropouts, packet jitter, and echo cancellation artifacts permanently into the master file. Capture local double-ender lossless tracks per speaker and keep the call audio strictly as a backup sync reference.
+- Placing a condenser microphone 18+ inches away in an untreated hard-walled room captures excessive room reverb that cannot be cleanly removed in post. Use a dynamic mic 3-5 inches from the mouth in a soft-furnished space.
+- Hosting podcast MP3/M4A files on a server or CDN that omits `Accept-Ranges: bytes` and `206 Partial Content` responses breaks scrubbing and causes Apple Podcasts validation to fail. Serve audio from a range-capable CDN.
+- Naming podcast episodes solely with numbered labels or cryptic inside references hides topic relevance from new listeners scanning directory feeds and search results. Lead titles with the concrete topic or guest expertise solved and keep episode numbers trailing cleanly at the end.
+- Exporting podcast episodes without integrated loudness normalization (`-16 LUFS` stereo or `-19 LUFS` mono, `-1.5 dBTP` true-peak ceiling) forces listeners to constantly adjust volume between episodes and platforms. Normalize loudness before final export.
+

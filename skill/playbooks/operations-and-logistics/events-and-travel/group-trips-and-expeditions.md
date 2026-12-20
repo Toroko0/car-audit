@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["n
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Collect non-refundable lodging/transport deposits upfront with an explicit "you cover your share unless backfilled" rule before putting any group booking on a personal card.
 - Apply a `2.5x` group transition multiplier on all departures, meals, and rest stops for groups of 6+, and build a split-track option into every long activity day.
 - **Group Expeditions Skipping Emergency Rally Point Protocol**: Splitting a group across busy transit hubs or trails without naming a backup offline rally point and check-in time leaves members stranded whenever cellular roaming drops. Share a printed contact card with hotel addresses, embassy numbers, and an explicit lost-party meeting spot before departing.

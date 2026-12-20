@@ -76,7 +76,7 @@ for f in glob.glob('*solar*.csv')+glob.glob('*load*.csv'):
 - **Apartment Renter (Zero Panel Wiring)**: Needs `1–2 kWh` quiet LiFePO4 indoor portable station charged via wall + balcony foldout panels, feeding fridge + router via heavy 12 AWG cords.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always calculate solar string `Voc` at the site's record-low winter temperature (roughly +15% to +20% above STC Voc) before selecting MPPT charge controllers or portable power stations.
 - **Backup Generator Backfeeding Without Transfer Switch Interlock**: Connecting a portable generator directly to a home circuit without an approved transfer switch or mechanical interlock risks energizing utility lines during outages and electrocuting lineworkers or destroying the generator on grid restoration. Always install a code-compliant transfer switch or listed interlock kit.
 - **Whole-Home Battery Backup Without Critical-Loads Subpanel**: Wiring a residential battery system to the entire main panel without a critical-loads subpanel allows central HVAC or electric dryers to deplete backup reserves within an hour. Isolate refrigeration, lighting, and internet circuits on a dedicated subpanel.

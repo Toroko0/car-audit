@@ -55,7 +55,7 @@ Run quantitative blast-radius, single-point-of-failure, and lockout drills:
 - **Single-Profile Family Laptop**: Shares one admin browser profile with kids downloading unvetted extensions.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Break the Circular Recovery Loop**: Never store the password manager's master passphrase, secret key, or 2FA recovery codes *solely* inside the vault or on the single phone it unlocks—keep a printed copy in a secure physical safe.
 - **Carrier Port-Freeze Before Anything Else**: Adding a carrier account PIN and number-transfer lock neutralizes the #1 vector for SMS 2FA takeovers in under 10 minutes.
 - **Primary Email Account Protected Only by SMS Two-Factor**: When a primary email or password-manager account relies on SMS codes for two-factor authentication, SIM-swap attacks expose every linked account; switch critical accounts to hardware keys or app-based TOTP.

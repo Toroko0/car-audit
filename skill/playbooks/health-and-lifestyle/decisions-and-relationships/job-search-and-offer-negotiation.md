@@ -71,7 +71,7 @@ for f in glob.glob('*offer*.csv')+glob.glob('*comp*.csv'):
 - **Clawback-Blind Relocator**: Spends full relocation lump sum without noticing the 24-month prorated repayment clause.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Get It Written Before Resigning**: Never give notice at a current employer on a verbal offer, pending background check, or contingent reference screen; wait for countersigned offer + cleared contingencies.
 - **Hourly-Normalized Comp Formula**: Divide true after-tax, post-commute-expense net income by `(Annual_Work_Hours + Annual_Commute_Hours)` so high-burn roles cannot disguise lower effective hourly pay.
 - **Employment Contract Overbroad Non-Compete Restriction**: Signing employment contracts containing overbroad geographic non-compete clauses restricts future career mobility. Audit non-compete scope and request narrow industry or geographic exclusions prior to offer signing.

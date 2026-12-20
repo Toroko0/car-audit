@@ -67,7 +67,7 @@ rg -ni "continue_on_error|ignore_errors|staging|sandbox|TODO|TBD|@gmail\.com" *z
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always log the immutable `source_event_id` and `run_url` in the destination record so operators can trace and deduplicate replays in < 60 seconds.
 - Any two-way sync must check `actor != service_account` AND compare a field-level diff hash before writing back to the origin system.
 - **No Code Webhook Trigger Infinite Loop Rate Limit Exhaustion**: When configuring bi-directional no-code webhook integrations between two SaaS platforms, updating record fields on webhook receipt without mutation flags triggers endless recursive webhook loops; tag automated webhook edits with origin suppression headers.

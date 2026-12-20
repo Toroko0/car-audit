@@ -66,7 +66,7 @@ gh api repos/<owner>/<repo>/branches/main/protection --jq '{enforce_admins: .enf
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **SOC2 Audit Relying on Manual Year-End Screenshots**: When compliance teams scramble to gather access-review and change-management screenshots only at year-end audit time, missing historical logs trigger Type II exceptions; automate continuous evidence collection throughout the audit window.
 - **GDPR Right to be Forgotten Cascade**: Executing a GDPR 'Right to be Forgotten' deletion request on primary databases without cascading the deletion to analytical data lakes and raw S3 logs results in compliance failure. Fix: Implement a unified deletion orchestration service that cascades user ID purges across transactional DBs, data warehouses, and immutable log archives.
 - **GPL Viral Contamination**: Statically linking or directly embedding a GPL-licensed library into a proprietary closed-source application triggers the viral clause, legally requiring the entire project to be open-sourced. Fix: Replace GPL components with permissive licenses (MIT/Apache 2.0) or isolate them behind an API boundary as a separate service.

@@ -63,7 +63,7 @@ python3 -c "import subprocess, sys; txt=subprocess.check_output(['pdftotext', sy
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Vendor SLA Offering Tiny Fee Credits Without Termination Right**: When a critical SaaS SLA caps remedies at 10 percent monthly fee credits without a chronic-outage termination trigger, buyers stay locked into failing vendors; include a no-penalty termination right after repeated SLA breaches.
 - **Customer SLA Exceeding Upstream Vendor Guarantees**: Committing to a 99.99 percent customer SLA while depending on a single upstream vendor with a 99.9 percent SLA creates an unhedgeable penalty gap. Align customer SLA tiers with upstream guarantees or engineer multi-provider failover.
 - **Vendor SLA Credits Capped Below Operational Impact**: Accepting vendor SLA clauses that define service credits as the sole and exclusive remedy while excluding unannounced emergency maintenance removes termination rights during chronic outages. Negotiate explicit chronic-failure termination triggers and clear advance-notice windows for maintenance.

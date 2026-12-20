@@ -65,7 +65,7 @@ python3 -c "import glob, os; [print(f, os.path.getsize(f)) for f in glob.glob('*
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **A/B Test Layout Flicker**: Injecting client-side A/B testing scripts (like Optimizely or VWO) at the bottom of the <head> or via Tag Manager causes a split-second Flash of Original Content (FOOC), ruining UX and tanking Core Web Vitals (CLS). Fix: Execute rendering-blocking test scripts synchronously at the very top of the <head>, or move experiment bucketing entirely to the server-side edge.
 - **Landing Page Splitting Attention Across Multiple CTAs**: When a campaign landing page presents competing primary actions like book demo, start trial, download whitepaper, and join newsletter above the fold, conversion splits and drops; commit each landing page to one primary conversion goal.
 - **Cross-Domain UTM Parameter Drop**: Redirecting a user from a marketing landing page to a separate checkout subdomain without persisting URL parameters drops all attribution data. Fix: Persist UTM parameters in a root-level cookie or dynamically append them to all cross-domain checkout links.

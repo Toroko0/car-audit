@@ -68,7 +68,7 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER)" *.md *.yaml || true
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always embed an interactive "Sample / Next Book" link in the first 10% or very last screen of an eBook (not after 6 pages of acknowledgments) because Kindle marks books "finished" early.
 - **Book Launch Pre-Orders Split Across Uncoordinated Retailers**: Announcing a book launch without verifying identical metadata, ISBN bindings, and synchronized publication dates across print, ebook, and audio retailers fragments reviews and confuses buyers during peak launch week. Lock BISAC categories, pricing, and on-sale dates in one distribution sheet and verify live retailer pages ahead of launch day.
 - **Book Launch Without Advance Reader Copy Lead Time**: When a book release schedules marketing only after publication day without sending advance reader copies 6 to 8 weeks early, launch week has zero social proof; distribute ARCs at least six weeks pre-launch.

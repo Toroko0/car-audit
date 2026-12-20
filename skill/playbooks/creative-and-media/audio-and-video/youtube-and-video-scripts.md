@@ -62,7 +62,7 @@ python3 -c "import glob, re; [print(f, m.group(1), f'{len(m.group(3).strip())/ma
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Write 3 distinct title/thumbnail combinations *before* writing line 1 of the script; if you cannot frame a clear curiosity or value gap, the topic scope needs sharpening first.
 - **YouTube Video Script Initial Hook Retention Drop**: Structuring YouTube video intros with long channel logos or extended greetings triggers severe 30-second audience retention drop-offs. Deliver main promise in first 5 seconds and insert visual pattern interrupts.
 - **Long-Form Video Script Missing Visual B-Roll Beats**: When a video script writes continuous talking-head narration without marking visual B-roll, graphics, or pacing resets every 15 to 30 seconds, mid-roll drop-off accelerates; script explicit visual beats alongside spoken lines.

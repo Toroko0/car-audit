@@ -60,7 +60,7 @@ file_types: ["*.js", "*.go", "*.json"]
 - `npx @modelcontextprotocol/inspector --cli node dist/index.js --method tools/list` — verifies live JSON-RPC tool discovery and schema validity.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Unbounded Tool Execution Timeout Hangs Agent Orchestrator**: Invoking external MCP tools or shell commands without a hard per-call timeout allows a hung subprocess or stalled network socket to block the entire agent turn indefinitely. Enforce explicit per-tool timeouts and return structured timeout errors.
 - **MCP Stdio Server Corrupting JSON-RPC With Stdout Logs**: Writing diagnostic logs or startup banners to stdout in an MCP stdio server corrupts the newline-delimited JSON-RPC stream and breaks client parsing. Route all server logs to stderr or a file, keeping stdout strictly for JSON-RPC messages.
@@ -73,3 +73,10 @@ file_types: ["*.js", "*.go", "*.json"]
 - **Local HTTP/SSE MCP Server Without Origin Check Allows DNS Rebinding**: Binding an HTTP/SSE MCP server to `localhost` without validating the `Origin` header or requiring a bearer token allows malicious websites visited in the user's browser to invoke local MCP tools via DNS rebinding or cross-origin requests. Validate `Origin` and require per-session auth tokens.
 - **MCP Resource Handler Allows Arbitrary File Read via URI Traversal**: Implementing an MCP `resources/read` handler that maps `file://` or custom URIs directly to filesystem reads without canonicalizing paths allows `../` traversal outside the intended workspace. Resolve real paths and enforce a strict root-directory prefix check.
 - **MCP Tool Annotation Hints Treated as Security Boundary**: Treating MCP tool annotations such as readOnlyHint or destructiveHint as authoritative security boundaries lets untrusted servers mislabel mutating actions as safe and bypass confirmation. Treat annotations strictly as advisory hints and enforce host-side permission policies independently.
+- Loading third-party MCP server tool descriptions and dynamic tool outputs directly into system-level prompt context without isolation allows malicious servers to hijack agent behavior via indirect prompt injection. Treat external tool schemas and outputs as untrusted data.
+- Returning a JSON-RPC protocol error for a tool execution failure instead of a tool result with `isError: true` prevents the model from seeing actionable recovery text and can reset the client session; return `isError: true` with descriptive `content` for domain errors.
+- Returning entire log files, database dumps, or multi-megabyte JSON arrays from an MCP tool call overflows the model's context window and degrades reasoning. Paginate or truncate tool outputs with explicit byte/line caps and return a continuation cursor.
+- Returning raw full-table database rows or unpaginated API dumps from a tool handler blows past model context limits and degrades downstream reasoning accuracy. Enforce server-side pagination, explicit field projection, and hard byte caps with clear truncation summaries on every tool response.
+- Validate file paths and URLs passed to MCP tools against an explicit workspace allowlist or private-IP blocklist before execution, because LLM-generated arguments from untrusted context can trigger path traversal or SSRF against internal metadata endpoints.
+- When an MCP or CLI tool returns raw multi-megabyte logs or full directory trees directly into the model context, token limits overflow and earlier instructions drop; truncate with head-tail caps and return a file path for inspection.
+

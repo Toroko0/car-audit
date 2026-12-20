@@ -58,7 +58,7 @@ file_types: ["*.py", "*.sql", "*.scala", "*.yaml", "*.yml"]
 - `dbt test` / `pytest -q tests/etl/` — runs uniqueness, non-null, idempotent-rerun, and schema-drift tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Airflow DAG Retries Duplicate Data**: Ensure all orchestration tasks are strictly idempotent prior to configuring automatic task retries to prevent duplicate data insertion during transient worker timeouts.
 - **Implicit Timezone Truncation**: Use explicit timezone-aware timestamp types in database schemas to prevent implicit and destructive local time conversions.
 - **Columnar SELECT * Anti-Pattern**: Strictly explicitly select only the required columns when querying columnar databases to minimize disk I/O and memory decompression costs.
@@ -71,3 +71,19 @@ file_types: ["*.py", "*.sql", "*.scala", "*.yaml", "*.yml"]
 - **Upstream Schema Drift**: Implement strict schema validation (e.g., JSON Schema) at the ingress boundary to detect and quarantine malformed payloads.
 - **Breaking Schema Evolution**: Use schema evolution features in modern data lakes (e.g., Delta Lake, Iceberg) or handle column defaults gracefully to prevent upstream additions from breaking downstream ETL.
 - **Silent String Truncation**: Enable strict SQL modes to fail fast on data truncation rather than silently inserting partial strings.
+- Coerce all datetime fields to UTC at the ingestion boundary before writing to the data warehouse.
+- Sanitize 4-byte unicode characters (like emojis) if the target database encoding only supports 3-byte characters (e.g., legacy utf8).
+- Processing long-running batch iterations inside Kafka message listeners without calling poll continuously triggers consumer group rebalances. Tune max.poll.interval.ms or offload batch processing to async thread pools.
+- ETL data pipeline schema drift without validation halts downstream analytics; enforce strict schema contract validation at ingestion.
+- Performing DataFrame joins in Apache Spark on skewed partition keys causes single executor memory overflow. Salting skewed join keys with random integer prefixes balances partition data distribution.
+- Enforce strict schema evolution checks in ingestion pipelines to fail on unexpected schema drift rather than silently dropping newly added columns or corrupting types.
+- Write batch ETL outputs to a temporary staging prefix or table and promote via an atomic rename or partition swap only after validation passes, because writing directly to live partitions exposes downstream consumers to partial or corrupt data on mid-job failure.
+- Retrying a failed batch ETL load with `INSERT INTO` instead of `MERGE` / `UPSERT` or partition-replace (`DELETE` + `INSERT` in one transaction) duplicates rows from partially succeeded chunks. Make every ETL load idempotent by partition or primary key.
+- Configure explicit event-time watermarks and grace periods in streaming data pipelines to correctly process late-arriving events rather than discarding out-of-order records.
+- Ensure all orchestration tasks are strictly idempotent before configuring automatic retries.
+- Enforce strict schema evolution checks in ingestion pipelines to fail on unexpected drift.
+- Configure explicit event-time watermarks and grace periods in streaming data pipelines.
+- Executing individual `INSERT` statements inside a loop for 100k+ ETL rows incurs per-row network round-trips and WAL fsync overhead, slowing loads by 50-100x. Use `COPY` or multi-row batched inserts inside a single transaction.
+- Python `json.dumps()` defaults to `allow_nan=True`, emitting `NaN` and `Infinity` which are invalid in RFC 8259 JSON and rejected by PostgreSQL `jsonb`. Pass `allow_nan=False` and normalize non-finite floats before serialization.
+- Writing ETL outputs with blind append operations without partition replacement or merge upserts duplicates records whenever a transient failure triggers a retry. Make every batch stage idempotent using partition overwrites or deterministic upsert keys.
+

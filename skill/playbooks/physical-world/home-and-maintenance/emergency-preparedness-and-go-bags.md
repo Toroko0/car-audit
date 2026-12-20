@@ -74,7 +74,7 @@ for f in glob.glob('*gobag*.csv')+glob.glob('*emergency*.csv'):
 - **Wildfire / Earthquake / Hurricane Corridor Resident**: Needs 10-minute vehicle load list, physical local paper evacuation maps, N95s/goggles, and waterproof roof/window tarps at home.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always separate the walkable go-bag (<= 10 kg, 2 L water + filter, meds, documents, cash) from the stay-at-home water/food cache (60+ L), and keep a dedicated shutoff wrench tethered directly to the gas meter only for confirmed leaks.
 - **Emergency Go-Bag Stored Without Semi-Annual Battery and Water Rotation**: Packing an emergency go-bag once and leaving it untouched for years results in corroded alkaline batteries, expired medications, and degraded water seals during an actual evacuation. Schedule a semi-annual rotation reminder to test electronics and replace perishables.
 - **Emergency Go-Bag Lacks Small-Denomination Cash for Grid Outages**: Relying solely on credit cards or mobile payments during regional power or telecom outages leaves evacuees unable to buy fuel, water, or food. Keep small-denomination cash bills in the emergency go-bag.

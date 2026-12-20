@@ -62,7 +62,7 @@ npx html-validate wireframes/*.html
 - **Impatient Mobile Commuter**: Uses one thumb on spotty 3G; needs >= 44px targets and resilient retries.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always design the "first-run empty state" with a single clear CTA and example preview; blank tables without guidance cause immediate user drop-off.
 - **Destructive UI Action Lacking Undo or Typed Confirm**: When a destructive action like deleting a workspace or billing history sits next to routine controls with a single click, accidental clicks cause irreversible loss; separate destructive actions visually and pair with undo or explicit confirmation.
 - **UI Wireframes Designing Only the Happy-Path State**: When UI wireframes specify only populated ideal states without empty, loading, error, or long-text states, engineering invents ad-hoc fallbacks during build; include all four edge states in every screen spec.

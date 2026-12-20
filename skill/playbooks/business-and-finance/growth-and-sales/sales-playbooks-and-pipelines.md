@@ -53,7 +53,7 @@ file_types: []
 - **Deal-Desk Approval Mapping**: Verify non-standard terms (Net-60/90, custom SLA, termination for convenience, roadmap commitments) map to explicit Finance/Legal/PM approvers.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **CRM Pipeline Defining Stages Without Buyer-Verified Exit Criteria**: When CRM pipeline stages advance based on rep actions like demo sent rather than buyer commitments, forecasts bloat with dead deals; require verifiable buyer-side exit criteria for every stage transition.
 - **Unqualified Deals Inflating Late-Stage Sales Pipelines**: Advancing enterprise opportunities to late forecast stages without verifying economic buyer access and a mutual close plan fills pipelines with stalled deals. Enforce objective stage-exit criteria before moving opportunities forward.
 - **Sales Pipeline Stages Lacking Verifiable Buyer Exit Criteria**: Advancing CRM deals between stages based on rep intuition or completed internal demos rather than objective buyer actions inflates quarterly forecasts with stalled opportunities. Require verifiable exit criteria such as written champion alignment, security review kickoff, or mutual action plan confirmation at each stage gate.

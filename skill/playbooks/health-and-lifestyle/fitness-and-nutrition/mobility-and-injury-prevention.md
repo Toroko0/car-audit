@@ -56,7 +56,7 @@ Run quantitative adherence, loading, and symptom-response checks:
 - **Impatient Returner**: Feels "90% healed" and jumps straight back into 100% intensity plyometrics.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Tendon 24-Hour Lag Rule**: Tendon irritation often masks itself during warm exercise; never progress tendon-loading plans on intra-session pain alone without a next-morning stiffness check.
 - **Bony Block vs. Soft-Tissue Tightness**: Pinching on the closing side of a joint (front of ankle or hip) signals joint mechanics/impingement rather than muscle tightness and will worsen under aggressive stretching.
 - **Proximal Hamstring Tendinopathy High-Flexion Load Overuse**: Performing deep end-range hamstring stretching during acute proximal hamstring tendinopathy exacerbates tendon compression. Substitute compression-free isometric loading until acute tendon inflammation subsides.

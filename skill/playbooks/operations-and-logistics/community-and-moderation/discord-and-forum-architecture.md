@@ -66,7 +66,7 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); bad=[c["name"] for 
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Never require open DMs for newcomer verification; use native platform onboarding or an in-channel ephemeral button, and strip `Administrator` from all non-core bots.
 - Route all troubleshooting and Q&A into indexed Forum/Discourse threads rather than linear chat so solutions stay searchable and reusable.
 - **Auto-Moderation Keyword Filters Silencing Legitimate Help Threads**: Blocking common technical words with naive substring auto-mod filters catches innocent error logs and security questions, frustrating newcomers asking for help. Use word-boundary regexes, send borderline matches to a quiet review queue rather than instant deletion, and audit false positives monthly.

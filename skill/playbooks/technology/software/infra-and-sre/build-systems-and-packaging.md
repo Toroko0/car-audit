@@ -58,7 +58,7 @@ file_types: ["build.gradle", "build.gradle.kts", "settings.gradle.kts", "gradle.
 - `python3 -m build --wheel && twine check dist/*` — validates Python wheel packaging and metadata completeness.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **R8 nested DTO silent nullification (Gson/Moshi)**: Applying `@Keep` only to a top-level DTO lets R8 obfuscate nested/inner classes in release builds, silently nullifying fields; use `kotlinx.serialization`/Moshi CodeGen or annotate all nested DTOs with `@Keep`.
 - **Cargo Dependency Lockfile Missing**: Always commit Cargo.lock to version control for reproducible dependency graphs.
 - **Dockerfile Timestamp Cache Busting**: Avoid inserting volatile timestamps or dynamic build dates into intermediate Dockerfile layers, as non-deterministic instructions invalidate layer caching and slow down CI builds.

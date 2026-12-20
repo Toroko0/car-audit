@@ -56,7 +56,7 @@ file_types: ["*.json", "*.xlsx"]
 - `python3 -c "import json, glob; [json.load(open(f)) for f in glob.glob('data/**/*.json', recursive=True)]"` — validates economy/drop-table JSON syntax.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Uncapped Currency Faucets Without Matching Sinks**: Adding repeatable soft-currency rewards without proportional sinks or daily decay causes exponential balance accumulation among veteran players and devalues marketplace pricing for newcomers. Track net currency velocity per cohort and pair every new faucet with an intentional recurring sink.
 - **Client-Side Economy Timers Allowing System Clock Manipulation**: Gating daily rewards, energy refills, or idle crafting timers against the player's local device clock lets users advance system dates to bypass cooldowns and duplicate premium payouts. Authoritatively compute all reward cooldowns and claim timestamps on a synchronized game server clock.

@@ -56,7 +56,7 @@ file_types: ["*.cs", "*.cpp", "*.h", "*.rs", "*.go", "*.lua"]
 - `npm test` — runs TypeScript game-server packet fuzzing and rate-limit tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Client-Authoritative Hit Validation Allows Impossible Reach**: Trusting client-reported damage events or target positions without server-side raycast and distance verification lets tampered clients hit targets across walls or beyond weapon range. Reconcile combat hits on the server using bounded lag-compensated position history and reject out-of-envelope claims.
 - **Client-Authoritative Cooldown and Inventory Validation**: Enforcing ability cooldowns or consumable deductions solely on the game client allows modified clients to bypass limits via packet replay or memory edits. Validate cooldown timestamps and inventory mutations authoritatively on the server.

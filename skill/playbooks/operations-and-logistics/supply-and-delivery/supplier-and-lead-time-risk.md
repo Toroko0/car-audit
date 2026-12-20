@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Tie the final `50–70%` supplier payment milestone strictly to a passed third-party Pre-Shipment Inspection (PSI) against a signed golden sample, never to factory self-reporting.
 - Model end-to-end landed lead time (including customs, port dwell, and warehouse intake) and enforce written Engineering Change Notice (ECN) consent before any sub-component substitution.
 - **Single-Port or Carrier Concentration Halting Freight**: Routing all imported inventory through a single ocean port or freight carrier leaves fulfillment paralyzed during dock strikes, weather closures, or customs backlogs. Pre-qualify a secondary carrier and alternate port of entry before peak season.

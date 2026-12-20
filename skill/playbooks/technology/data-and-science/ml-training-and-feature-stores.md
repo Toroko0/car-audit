@@ -57,7 +57,7 @@ file_types: ["*.py", "*.ipynb", "*.sql", "*.yaml", "*.yml"]
 - `sqlfluff lint feature_repo/` — validates offline feature-store SQL definitions.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Accuracy Paradox on Severely Imbalanced Datasets**: Evaluating a binary classifier on a 99-to-1 imbalanced dataset using overall accuracy rewards a degenerate model that always predicts the negative class. Use precision-recall AUC or precision at fixed recall thresholds for imbalanced classification.
 - **Fitting Preprocessing Scalers Before Train-Test Split**: Fitting normalization scalers or missing-value imputers on the full dataset before splitting leaks test distribution statistics into training and inflates validation scores. Fit all preprocessing transformers strictly on the training fold and transform held-out splits.
@@ -70,3 +70,7 @@ file_types: ["*.py", "*.ipynb", "*.sql", "*.yaml", "*.yml"]
 - **Gradient Accumulation Without Loss Scaling Multiplies Effective LR**: Accumulating gradients over `N` micro-batches without dividing the loss by `N` (`loss / accum_steps`) sums `N` gradients instead of averaging them, multiplying the effective learning rate by `N` and causing training divergence. Always normalize loss by `accum_steps`.
 - **Evaluating Imbalanced Classifier With Raw Accuracy Masks Minority Failure**: Optimizing or gating a fraud or anomaly classifier on overall `accuracy` when positives are <1% rewards trivial majority-class predictions that miss all positive cases. Evaluate with PR-AUC, F1, or recall at fixed precision.
 - **Out-of-Fold Target Encoding Omitted Causes Overfitting Leakage**: Computing high-cardinality categorical target encoding (`mean(y)` per category) across the entire training set before cross-validation leaks the target label into the features and severely overfits rare categories. Compute target encoding strictly out-of-fold with smoothing.
+- Using `train_test_split(shuffle=True)` on time-ordered events lets future observations leak into training folds, inflating backtest accuracy. Use chronological walk-forward splits with a purge gap between train and validation windows.
+- Running model training without fixing Python, NumPy, and PyTorch/JAX random seeds—and without logging dataset snapshot hashes—makes metric regressions impossible to reproduce. Pin all PRNG seeds and log dataset/code hashes per run.
+- When offline training uses batch SQL aggregations while online inference computes features in application code, subtle null-handling or windowing drift degrades accuracy; share one feature definition or log point-in-time snapshots.
+

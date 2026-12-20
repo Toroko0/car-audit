@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); segs={x.g
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always include skeptical high-volume frontline users in the Wave-1 pilot and lock a hard read-only sunset date for the legacy tool before launching Wave 2.
 - Measure rollout success by *end-to-end task completion time and garbage-input rate* during Weeks 1–4, not webinar attendance or login counts.
 - **Phased Rollout Skipping Canary Bake Window**: When a rollout promotes from 5 percent canary to 100 percent within minutes without a minimum bake window, slow memory leaks or delayed cron failures hit all customers; enforce an explicit soak timer and error-budget gate between stages.

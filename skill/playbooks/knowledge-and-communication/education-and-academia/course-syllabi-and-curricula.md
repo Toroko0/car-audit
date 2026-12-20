@@ -70,7 +70,7 @@ python3 -c "import csv; [print(r['week'], r['total_hours']) for r in csv.DictRea
 - **Rule-Lawyering Grade Appealer**: Exploits vague late policies, rounded weights (`sum = 98%`), or unwritten collaboration boundaries.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Course Syllabus Omitting Accessibility Accommodation Workflow**: Launching a course without an explicit disability-accommodation statement and lead-time requirement for exam extensions causes last-minute proctoring scrambles. Include the accommodation office contact and request window in the syllabus.
 - **Course Syllabus Overlooking Prerequisite Skill Checks**: Listing formal course prerequisites without verifying practical baseline fluency leaves cohorts split between unprepared students and bored veterans within the first two weeks. Publish a short diagnostic self-check with remediation resources before week one so learners can calibrate readiness early.
 - **Course Syllabus Missing Late-Submission Grace Window and Cap**: Publishing assignment deadlines without an explicit late-submission penalty formula, timezone, and maximum cutoff date creates ad-hoc exception requests and perceived unfairness. Specify the exact timezone, daily deduction, and hard cutoff in the syllabus.

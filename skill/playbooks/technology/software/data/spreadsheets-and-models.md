@@ -58,7 +58,7 @@ file_types: ["*.xlsx", "*.xlsm", "*.csv", "*.tsv", "*.gs"]
 - `csvlint data.csv` (or Python `csv.reader` row-width check) — validates consistent column counts and UTF-8 encoding in CSV exports.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **CSV Export Formula Injection**: Sanitize CSV export cell values starting with formula trigger characters (`=`, `+`, `-`, `@`) to prevent spreadsheet applications from executing arbitrary injected formulas upon opening.
 - **Financial Spreadsheet Model Circular Reference Calculation Loop**: Authoring financial spreadsheet data models with unhandled self-referencing cell formulas causes calculation stack overflow errors. Enable iterative calculation limits or break circular dependency loops.
 - **Externalized Calculation Assumption Constants**: Hardcoded financial calculation parameters in spreadsheet models lead to silent accounting errors; enforce externalized assumption constants.

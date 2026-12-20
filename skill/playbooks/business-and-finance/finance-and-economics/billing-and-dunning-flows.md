@@ -63,7 +63,7 @@ python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('*bil
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Subscription Dunning Canceling on First Soft Card Decline**: When recurring billing cancels a subscription immediately on a first soft payment decline without smart retries and card-update notices, involuntary churn spikes; run a 14-day retry schedule with pre-dunning reminders.
 - **Dunning Retries Without Card Updater Lock Out Involuntary Churn**: Retrying expired or reissued cards on a fixed schedule without integrating network account-updater webhooks or smart retry windows exhausts attempt limits and cancels active subscribers needlessly. Pair automated card updater refreshes with grace-period notifications and targeted decline-code handling.
 - **Billing Systems Lacking Proration Logic on Mid-Cycle Plan Upgrades**: Changing customer subscription tiers mid-billing-cycle without deterministic proration rules either double-charges the remaining period or grants unbilled days on the higher tier. Compute exact time-based credits and debits on one invoice ledger and preview the net prorated amount before confirming upgrades.

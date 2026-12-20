@@ -70,7 +70,7 @@ for f in glob.glob('*pacing*.csv')+glob.glob('*energy*.csv'):
 - **Well-Meaning Athlete Friend Victim**: Follows a healthy friend's "just push through and build stamina" plan straight into relapse.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Pre-Event Banking & Post-Event Buffer**: Mandatory low-load rest days *both* 24 hours before and 24–48 hours after unavoidable high-cost events (medical visits, travel, family gatherings) prevent multi-week crash spirals.
 - **Seated + Batch-Zero Chores**: Converting standing chores (stool at kitchen counter/shower, delivery groceries, paper/dishwasher shortcuts) saves 20–40% of daily energy budget with zero health downside.
 - **Chronic Energy Pacing Exceeded on Good-Day Rebound**: Cramming overdue chores and intense workouts into the first high-energy day after fatigue triggers a multi-day symptom crash known as the boom-bust cycle. Cap daily exertion to a steady sustainable baseline even on good days and increase load gradually only after consistent stability.

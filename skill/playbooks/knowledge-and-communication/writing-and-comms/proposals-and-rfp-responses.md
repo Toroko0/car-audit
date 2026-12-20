@@ -57,7 +57,7 @@ file_types: ["*.xlsx"]
 - `rg -ni "(unlimited|ongoing support|all necessary|TBD|TODO|\[Client)" *.md *.csv 2>/dev/null || true` — catches uncapped SOW commitments, placeholders, and unreplaced client templates.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **RFP Proposal Reusing Boilerplate Ignoring Stated Constraints**: When a proposal reuses generic capability boilerplate without addressing the buyer's explicit compliance, timeline, or budget constraints, evaluators score it non-responsive; map every RFP requirement ID to an explicit response section.
 - **Enterprise RFP Response Non-Compliant Structure Disqualification**: Submitting RFP responses without explicit compliance cross-reference tables risks immediate procurement disqualification. Map proposal section numbers directly to client RFP requirement IDs in a cover matrix.
 - **RFP Responses Omitting Requirement Traceability Matrix**: Submitting a freeform narrative RFP response without a numbered compliance matrix mapped to the buyer's requirement IDs causes evaluators to score items as non-compliant. Include an explicit traceability table linking every RFP clause to its response section.

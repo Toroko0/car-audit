@@ -55,7 +55,7 @@ Run quantitative friction, step-count, and lapse-recovery checks:
 - **Checklist Collector**: Tracks 20 micro-habits in Notion while executing 2.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Two-Minute Floor Rule**: Scaling a habit down to a 2-minute entry version on chaotic days preserves neural cue-to-action wiring while preventing streak-shame collapse.
 - **One-In, One-Stabilized Pacing**: Never add a new habit stack until the previous habit executes automatically for >= 21–30 days on median days without calendar nagging.
 - **Habit Stacking Without Friction Reduction on Bad-Energy Days**: Designing daily habit routines exclusively for peak-energy mornings guarantees streak collapse during travel, illness, or stressful workweeks. Define a two-minute minimum viable fallback version of each habit and place triggers in plain sight so continuity survives low-energy days.

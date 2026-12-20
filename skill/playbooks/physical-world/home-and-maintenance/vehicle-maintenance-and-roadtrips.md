@@ -68,7 +68,7 @@ python3 -c "import glob, xml.etree.ElementTree as ET; [ET.parse(f) and print('OK
 - **Occasional / Low-Mileage Driver**: Must track tire DOT manufacture date (`6-year` replacement rule) and 12V battery float-charging (`>2 weeks` parked drains modern telematics).
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always verify the spare tire's pressure (often 60 PSI), lug-wrench fit, and locking-lug key location before every long trip—and place a visual steering-wheel reminder whenever cargo is loaded on the roof.
 - **Vehicle Roadtrip Fully Loaded Tire Pressure Under-Inflation**: Driving fully loaded roadtrip vehicles on highway trips using unladen door-jamb cold tire pressure recommendations causes excessive tire sidewall heat build-up. Adjust tire pressures for maximum gross vehicle weight rating payload.
 - **Road Trips Without Checking Spare Tire Pressure**: Starting a long road trip without checking the spare tire's inflation pressure and lug-wrench fitment leaves drivers stranded with a flat spare on the shoulder. Verify spare tire PSI, jack, and wheel-lock key before departure.

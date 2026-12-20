@@ -57,7 +57,7 @@ file_types: ["*.py", "*.ipynb", "*.r", "*.R", "*.jl", "requirements*.txt", "pypr
 - `sha256sum -c data/raw/checksums.sha256` — verifies raw dataset immutability and integrity.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Non-Deterministic GPU Kernels Breaking Reproducibility**: Fixing Python and NumPy seeds while leaving cuDNN autotuning and non-deterministic GPU atomic reductions enabled produces irreproducible training runs. Enable deterministic algorithm flags and disable cuDNN benchmark mode when exact reproducibility is required.
 - **Scientific Notebooks With Out-of-Order Hidden Cell State**: Publishing analysis findings from interactive notebooks edited non-linearly hides mutated variables and deleted cells so results fail to reproduce when run top to bottom. Enforce clean-kernel restart-and-run-all verification and extract reusable logic into tested versioned modules.

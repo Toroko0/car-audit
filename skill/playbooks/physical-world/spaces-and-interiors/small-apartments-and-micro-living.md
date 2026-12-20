@@ -63,7 +63,7 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *studio* *layout* *floorplan* *.svg 2>/dev/null |
 - **Renter Under Strict No-Drill Lease**: Relies on freestanding tension shelving, low-profile storage beds, and adhesive cable channels with zero structural wall anchors.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Never specify a transformable desk or Murphy bed that requires unplugging monitors or clearing coffee cups to convert; friction >60 seconds guarantees the mechanism stays stuck in one mode.
 - **Egress Bottleneck Flow Constriction**: Placing heavy, non-modular furniture (like large conference tables or reception desks) directly adjacent to primary fire egress routes constricts emergency evacuation flow. Fix: Maintain a strict, permanently clear 44-inch minimum circulation corridor along all primary and secondary emergency exit paths.
 - **Micro-Apartment Furnished With Oversized Sectional**: When a compact living space places deep, oversized furniture without checking 75cm walking clearances and door-swing arcs, circulation jams and rooms feel cramped; tape out furniture footprints on the floor before ordering.

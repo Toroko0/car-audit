@@ -57,7 +57,7 @@ file_types: ["*.yml", "*.yaml", "docker-compose*.yml", "*.conf", "*.nix", "*.tf"
 - `zfs status` / `nut-scanner` — verifies pool scrub health and UPS communication status on host.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Static Host IP Assigned Inside Active DHCP Pool Causes Collisions**: Configuring a static IP on a NAS or homelab server inside the router's active DHCP lease range causes intermittent IP conflicts when the router leases that same address to a new client. Reserve static IPs outside the DHCP pool or use DHCP static reservations.
 - **Avoid .local for Unicast Homelab DNS Zones**: Use a dedicated subdomain of a registered domain or `.home.arpa` (RFC 8375) for internal unicast DNS rather than `.local`, because `.local` is reserved for multicast DNS (RFC 6762) and causes resolution timeouts on macOS and Linux clients.

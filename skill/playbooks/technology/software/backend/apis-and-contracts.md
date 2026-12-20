@@ -59,7 +59,7 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.yaml",
 - `oasdiff breaking openapi/base.yaml openapi/head.yaml` (or `buf breaking`) — detects backward-incompatible API schema changes.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Conflict-Free Candidate Rule Contributions**: <Trigger + failure mechanism + concrete fix in <= 2 concise lines.>
 - **AES ECB Cipher Pattern Leakage**: Encrypting structured sensitive data using AES in Electronic Codebook (ECB) mode reveals underlying visual and structural patterns of the plaintext. Fix: Use AES in Galois/Counter Mode (AES-GCM) or Cipher Block Chaining (CBC) with a cryptographically secure random Initialization Vector (IV).
 - **API Pagination Using Offset Breaks Under Concurrent Inserts**: Implementing deep collection pagination with SQL OFFSET and LIMIT causes skipped or duplicated items whenever new records insert ahead of the reader's current page and slows linearly as offset grows. Use stable keyset cursor pagination tied to an indexed monotonic sort tuple.
@@ -72,3 +72,42 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.yaml",
 - **Array Query Parameter Parsing Mismatch**: Passing array values in REST query parameters without defining serialization styles causes client server parsing errors -> Specify explicit OpenAPI query array serialization styles like explode matrix.
 - **Cursor Decoding Exception**: Wrap base64 cursor decoding in a try-catch block and return a 400 Bad Request rather than throwing a 500 Internal Server Error.
 - **Cursor Pagination Data Leak**: Encrypt or securely sign pagination cursors to prevent clients from reverse-engineering internal database auto-increment IDs.
+- Emit standard Deprecation and Sunset HTTP headers months in advance before permanently retiring an API endpoint.
+- Use Weak ETags (`W/"..."`) if the response payload might undergo semantic-preserving transformations (like gzip compression) by intermediate proxies.
+- Passing single query string parameters without explicit type constraints in FastAPI or Pydantic coerces raw scalar strings into single-element lists without schema validation. Define explicit Query constraints or list schema validation on query parameters.
+- Computing SHA-256 hashes for GraphQL Automatic Persisted Queries without normalizing whitespace and field order causes cache misses across different client SDK builds. Canonicalize query strings before hashing APQ keys.
+- Enforce maximum query depth and complexity scoring on GraphQL endpoints to prevent nested relation DOS.
+- Query depth calculators ignoring inline fragment and fragment spread expansion allow clients to hide deeply nested queries from depth-limiting validation. Expand all fragments during AST traversal before applying depth validation limits.
+- Implement DataLoader pattern in GraphQL resolvers to batch and cache database requests for nested relational fields.
+- Sending HTTP/2 keepalive PING frames on idle gRPC connections without active streams causes servers to reject calls with ENHANCE_YOUR_CALM rate limits. Set permit_without_stream to false on client channels.
+- Outbound gRPC server calls exceeding the default 4MB payload receive limit fail with ResourceExhausted errors when batch query sizes scale. Configure explicit max_receive_message_length options on client channels.
+- Sending HTTP/2 custom gRPC metadata keys containing uppercase letters triggers HTTP/2 protocol stream RST errors because HTTP/2 header keys must be strictly ASCII lowercase. Enforce lowercase key formatting in custom gRPC metadata interceptors.
+- Ensure reverse proxies and CDNs include the API version header in the cache key (Vary) when using header-based versioning.
+- Setting additionalProperties to false in root OpenAPI request schemas rejects requests from updated clients sending new forward-compatible fields. Allow unknown properties or use versioned schema validation.
+- Unanchored complex regular expressions in JSON Schema patternProperties trigger catastrophic backtracking CPU spikes on untrusted property names. Anchor regular expressions with ^ and $ and set strict regex execution timeouts.
+- Standard JSON Schema uuid format validators rejecting uppercase hex characters fail on valid client UUIDs generated in uppercase by legacy systems. Normalize UUID string parameters to lowercase prior to validation.
+- Strictly adhere to HTTP semantics: GET requests must be read-only and never alter database state.
+- Disallow deep offset pagination (e.g., offset > 10000) and enforce keyset (cursor) pagination for massive datasets.
+- Polymorphic OpenAPI schemas using oneOf with discriminator throw unhandled deserialization errors on new API payload types if mapping lacks a fallback or default class. Define an explicit default mapping or catch unknown discriminator values gracefully.
+- Strict enum deserializers throwing exceptions on unrecognized string enum values break backwards compatibility when backend services add new enum options. Map unknown enum values to an UNKNOWN fallback state.
+- Schema deserializers confusing missing optional fields with explicit null JSON properties overwrite database values with nulls during partial updates. Use explicit tri-state wrappers in DTO mapping.
+- Enforce a hard upper bound on the `limit` or `per_page` query parameter to prevent database memory exhaustion.
+- Use cursor-based pagination (keyset) instead of offset-based pagination for large tables to prevent latency.
+- Ensure PATCH endpoints properly differentiate between null explicit values and undefined missing fields during partial updates.
+- Require an Idempotency-Key header on critical POST endpoints to safely allow clients to retry requests on network timeouts.
+- Reusing deleted tag numbers in Protobuf wire definitions silently misinterprets field values in legacy clients reading cached binary payloads. Mark deleted tags as reserved in proto definitions.
+- Use entity versioning or sequence numbers in API payloads to reject updates based on stale client state (Optimistic Concurrency).
+- Server-Sent Events HTTP streaming responses left idle allow intermediate proxies to terminate connections after 60s idle timeouts. Send periodic ping comment frames every 15s to keep connections alive.
+- Avoid unbounded retries on 504 Gateway Timeout which triggers connection pool exhaustion. Apply jittered exponential backoff and circuit breakers.
+- Always include `Vary: Authorization` or `Vary: Cookie` when caching authenticated responses at the CDN level to prevent cross-user data leakage.
+- Bound retries after 504 responses, use jittered backoff and a circuit breaker, and retry only idempotent or otherwise safe operations; unbounded retries can exhaust upstream connection pools during an outage.
+- Enforce a maximum item count for batch API arrays during schema validation; an unbounded request can trigger thousands of database operations and exhaust server resources.
+- Require clients to send the version's `ETag` in `If-Match` for concurrent `PUT` or `PATCH` updates, and reject stale writes with `412 Precondition Failed` instead of silently overwriting newer data.
+- Enforce authorization checks at the individual field resolver level, not just at the top-level query or mutation entry point.
+- Instantiate a new DataLoader instance per individual HTTP request, never globally across the server, to prevent cross-request data leakage and OOM.
+- Optimize cross-subgraph entity resolution (e.g., `__resolveReference`) by batching requests, as naive federation routing can cause massive N+1 network storms.
+- Audit the gateway query plan to ensure fields are fetched from the most optimal subgraph, avoiding bouncing back and forth between services.
+- Strictly namespace types and enums across GraphQL subgraphs to prevent schema composition failures when merging the federated supergraph.
+- Require a unique client-generated mutationId parameter on state-changing GraphQL mutations to enforce idempotency.
+- Design GraphQL mutation payloads to return a structured list of user errors rather than failing the entire request at the top level.
+

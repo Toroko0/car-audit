@@ -64,7 +64,7 @@ rg -n 'C:\\ 2>/dev/null |/Users/|/home/' assets/*.gltf assets/*.usda || true
 - **Producer / Client**: Guards render-farm cost ceilings and late-stage revision turnaround time.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always render a 1-frame-every-10th-frame ("step-10") preview pass across the full shot before launching final frames; it catches flickering GI, popping sims, and camera clipping at 10% of the cost.
 - **3D Asset Exports With Unapplied Scale Breaking Rig Deformation**: Exporting meshes with non-uniform object scale transforms into game engines or animation rigs skews bone rotations, collision shapes, and normal shading unexpectedly. Apply scale and rotation transforms to unit identity before skinning, UV unwrapping, or glTF/FBX export.
 - **3D Asset Exported With Non-Unit Scale and Offset Pivot**: When 3D models export to real-time engines with unapplied transforms or world-offset pivots, physics colliders distort and rotation animations orbit off-center; freeze scale to 1.0 and snap pivots to the base center before export.

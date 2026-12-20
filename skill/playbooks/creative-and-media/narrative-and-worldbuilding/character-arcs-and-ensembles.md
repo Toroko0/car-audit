@@ -53,7 +53,7 @@ file_types: []
 - **Ensemble Balancer**: Tracks screen-time parity and ensures sidelined characters still evolve off-page.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - When an antagonist defeats the protagonist early solely because the protagonist withheld trivial information from allies, rewrite the obstacle to stem from conflicting incentives rather than contrived silence.
 - **Character Backstory Info-Dump Stalling Opening Chapter**: Pausing an active opening scene to insert multi-page genealogies, historical timelines, or childhood summaries halts forward momentum before readers care about the protagonist. Reveal backstory gradually through present-day choices, friction, and brief sensory fragments tied to current stakes.
 - **Ensemble Cast Sharing Identical Motivations and Voices**: When ensemble characters share the same goal and speech cadence, scenes lose interpersonal friction and readers confuse speakers; assign each principal character a conflicting objective and distinct verbal rhythm.

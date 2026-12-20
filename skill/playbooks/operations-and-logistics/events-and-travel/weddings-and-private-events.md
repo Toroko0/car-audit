@@ -66,7 +66,7 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["v
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require a dedicated holding zone (covered patio, gallery, or lounge) whenever the rain plan relies on flipping the same room from ceremony to dining.
 - Put tipping envelopes, final vendor contact sheet, and marriage-license/ring responsibility on a non-host point person 48 hours prior.
 - **Private Event Timeline Missing Vendor Load-In Buffers**: When a private event schedule stacks floral, catering, and AV setup into the same single hour without staggered load-in windows, vendors block dock access and push ceremony start times late; assign staggered dock slots with 30-minute buffers.

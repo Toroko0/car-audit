@@ -71,7 +71,7 @@ for f in glob.glob('*shift*.csv')+glob.glob('*jetlag*.csv'):
 - **Light-Sensitive Apartment Sleeper**: Faces east-facing window and daytime construction noise.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Pre-Trip vs. Arrival Light Timing**: On trips >= 4 days across >= 5 time zones, shifting wake time 1 hour/day for 3 days pre-departure cuts arrival adaptation time nearly in half.
 - **Dark-Glasses Commute Shield**: For night-shift workers, wearing dark wraparound sunglasses from exit door to bedroom preserves daytime sleep continuity more reliably than evening supplements.
 - **Jet-Lag Protocol Ignoring Timed Light Exposure**: When a multi-timezone travel plan relies only on sleeping pills or melatonin without timing morning or evening bright-light avoidance, circadian phase stays unshifted; anchor light-seeking and blue-blocking windows to destination time.

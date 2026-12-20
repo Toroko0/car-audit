@@ -52,7 +52,7 @@ file_types: []
 - **Battlecard Freshness Date**: Verify every competitor comparison row carries an explicit `last_verified` date (`<= 6 months` old) so reps do not cite deprecated rival pricing or features.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Product Positioning Claiming Generic Better-Faster-Cheaper**: When product positioning relies on generic superlatives like faster and easier without anchoring against a specific status-quo alternative and buyer job, prospects cannot tell why to switch; define the exact incumbent workflow being replaced.
 - **Strategic Positioning Built Solely on Temporary Feature Parity**: Anchoring product messaging exclusively on a single novel feature that incumbents can replicate in one quarter creates fragile differentiation and forces price wars. Build durable positioning around workflow switching costs, ecosystem integrations, proprietary data loops, or trusted domain distribution.
 - **Generic Positioning Claims Failing to Differentiate**: Positioning a product with vague claims such as faster, smarter, or all-in-one without naming a specific buyer persona and displaced alternative blends into noise. Anchor positioning to one target segment, the incumbent workflow replaced, and one concrete differentiator.

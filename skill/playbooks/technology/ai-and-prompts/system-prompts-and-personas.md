@@ -56,7 +56,7 @@ file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
 - `pytest -q tests/prompts/` — runs prompt template rendering tests (including `{}` brace escaping) and injection canary checks.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Unescaped Delimiter Tags Enabling Prompt Breakout**: Wrapping untrusted user text inside XML delimiters without escaping closing tags lets attackers inject the closing tag and break out into instruction space. Escape delimiter tags in user text or isolate untrusted content in a separate user-role message.
 - **LLM System Prompt Persona Loss On Extended Multi-Turn**: Appending long user conversation turns without repeating core system persona directives causes model instruction drift. Re-inject system persona constraints into conversation history at fixed turn intervals.

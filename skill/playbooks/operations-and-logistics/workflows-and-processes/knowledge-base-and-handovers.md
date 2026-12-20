@@ -66,7 +66,7 @@ python3 -c "import glob, re, os; [print(f, m) for f in glob.glob('*.md') for m i
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Store P1 disaster-recovery runbooks in an out-of-band offline/secondary mirror so a primary SSO or workspace outage cannot lock responders out of recovery steps.
 - Every postmortem action item must either update an existing runbook with a `last_verified` timestamp or explicitly record why no doc change was needed.
 - **Handover Documents Written Without Live Verification Walkthrough**: Accepting written handover docs without having the incoming owner execute the core operational runbook end to end hides undocumented credentials, expired tokens, and stale links until the outgoing owner is unreachable. Require a shadow run by the successor before finalizing transition sign-off.

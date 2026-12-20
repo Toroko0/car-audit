@@ -63,7 +63,7 @@ python3 -c "import glob, re; [print(f, blk.splitlines()[0], len(blk.split())) fo
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - When repurposing podcast clips to 9:16, cut out cross-talk and setup context aggressively—never start a short clip mid-pronoun ("that's why it failed") without an on-screen context header.
 - **Short-Form Video Unlicensed Background Music Mute**: Publishing commercial short-form promo videos containing unlicensed background music tracks triggers automated platform mute strikes. Use royalty-free music libraries or licensed commercial audio tracks.
 - **Short-Form 9:16 Video UI Overlay Caption Occlusion**: Placing burnt-in captions or graphic elements along vertical 9:16 video bottom edges obscures text behind platform UI overlays. Keep text and essential graphics within central 9:16 UI-safe margins.

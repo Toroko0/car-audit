@@ -66,7 +66,7 @@ rg -n "(TBD|TODO|PLACEHOLDER|recirculating)" *kitchen* *layout* *floorplan* *.sv
 - **Mobility-Aid / Seated User**: Needs knee clearance under sink/prep area (`68 cm` min height), side-hinged wall oven at `75–100 cm`, and front-mounted range controls.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always specify at least a 5 cm filler strip between a full-depth refrigerator side panel and an adjacent wall so French doors can swing past 115° to release crisper drawers.
 - **Cabinet Clearance Appliance Block**: Installing standard-depth kitchen cabinets tightly around a refrigerator alcove without accounting for door swing articulation prevents the appliance from opening. Fix: Designate a minimum 2-inch hinge clearance or specify zero-clearance built-in appliances during the drafting phase.
 - **Refrigerator Door Swing vs Island Clearance**: Measure appliance clearance at full door-open swing plus hinge depth rather than closed cabinet footprint; placing a refrigerator facing a narrow island prevents crisper drawers from pulling out and blocks the prep aisle whenever the door is open.

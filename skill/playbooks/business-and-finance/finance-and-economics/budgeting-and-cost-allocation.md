@@ -72,7 +72,7 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|#VALUE!|NaN" *.csv 2>/dev/null || true
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Operating Budget Ignoring Multi-Currency FX Buffers**: When a company collects revenue in local currencies while paying cloud and payroll in USD without modeling FX volatility buffers, currency swings wipe out operating margins; stress-test budgets at 10 percent adverse FX rates.
 - **Budgeting Plans Using Static Annual Estimates Without Rolling Reforecasts**: Locking department budgets once per year without quarterly rolling reforecasts leaves leaders spending against stale assumptions after revenue growth or hiring plans shift mid-year. Pair an annual baseline target with rolling quarterly cash-burn reforecasts tied to live headcount and pipeline actuals.
 - **Cloud Budget Alerts Without Automated Spend Caps Allow Runaway Bills**: Configuring cloud billing budget alerts as email-only notifications without automated quota caps or circuit-breaker webhooks allows runaway autoscaling or leaked API keys to accrue massive charges overnight. Pair budget thresholds with hard API/instance quotas.

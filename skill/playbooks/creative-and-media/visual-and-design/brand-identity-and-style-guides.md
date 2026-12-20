@@ -65,7 +65,7 @@ rg -n 'font-family:' styles/*.css 2>/dev/null || true
 - **External Freelance Designer**: Tests whether the guide enables consistent assets in < 30 minutes without asking Slack questions.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always ship an explicit inverted (white-on-dark) SVG logo asset alongside the dark-on-light SVG; relying on CSS `filter: invert()` corrupts multi-tone brand marks.
 - **Brand Style Guide Missing Minimum Clear-Space and Contrast Rules**: Publishing brand identity kits with logos and hex palettes alone omits minimum clear-space ratios, small-size lockups, and accessible foreground-background contrast pairings. Specify exact spacing units, monochrome fallbacks, and WCAG contrast-checked combinations for web and print use.
 - **Brand Style Guide Secondary Palette WCAG Contrast Failure**: Specifying brand palette color pairings without verifying WCAG AA contrast ratios (4.5:1 for normal text) leads to non-compliant marketing sites and application UIs. Mandate minimum contrast ratio verification numbers in brand color specification tables.

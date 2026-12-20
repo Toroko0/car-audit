@@ -66,7 +66,7 @@ python3 -c "import csv, sys; rows=list(csv.DictReader(open(sys.argv[1]))); plat=
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Paid Acquisition Crediting Brand Search as Incremental Lift**: When ad reporting blends branded keyword clicks with non-brand prospecting in blended ROAS, organic demand masks unprofitable cold campaigns; separate branded vs non-branded campaigns and run geo-holdout tests.
 - **Broad-Match Search Ads Missing Negative Keyword Lists**: Running broad-match search campaigns without a maintained negative-keyword exclusion list wastes ad spend on unrelated informational, free-tier, or job-seeker queries. Audit search-term reports weekly and update negative keyword lists.
 - **Ad Algorithms Optimizing for Unqualified Free Signups**: Sending raw top-of-funnel signup events as primary conversion goals trains ad networks to acquire cheap, non-converting traffic. Fire server-side conversion events only after users hit a qualified activation or paid milestone.

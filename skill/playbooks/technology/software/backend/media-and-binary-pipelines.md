@@ -55,7 +55,7 @@ file_types: ["*.py", "*.sh", "*.go", "*.rs", "*.ts", "*.js", "*.c", "*.cpp"]
 - `ffprobe -v error -show_format -show_streams output.mp4` — verifies valid container, codec, and stream metadata on sample outputs.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Non-Integer Audio Resampling Triggers High-Frequency Aliasing Artifacts**: Audio transcoding pipelines resampling between non-integer sample rates must configure polyphase anti-aliasing low-pass filters to prevent high-frequency spectral foldover distortion in downsampled audio outputs.
 - **Bound Headless Browser Instances for Concurrent Exports**: Reuse a bounded pool of headless browser processes for concurrent PDF exports instead of spawning one per request; cap pages, set per-page timeouts, and recycle workers.
@@ -68,3 +68,35 @@ file_types: ["*.py", "*.sh", "*.go", "*.rs", "*.ts", "*.js", "*.c", "*.cpp"]
 - **FFmpeg Subprocess Stderr Pipe Deadlock**: Executing FFmpeg subprocesses without draining stderr stream buffer causes pipeline deadlocks when buffer fills -> Drain stderr asynchronously or redirect log output to temporary files.
 - **FFmpeg Temporary Scratch Directory Disk Leak**: Storing intermediate FFmpeg video transcode chunks in shared temp directories without automated cleanup in failure handlers fills disk volumes. Wrap intermediate file generation in isolated temp contexts with guaranteed deletion.
 - **FFMPEG Hang on Corrupt Video**: Wrap external media processing calls with a hard timeout and SIGKILL. Corrupt files can cause infinite hangs.
+- Releasing GStreamer pipelines without setting pipeline state to GST_STATE_NULL leaves native C memory buffers uncollected. Set pipeline state to NULL explicitly before releasing pipeline references.
+- Concatenating HLS video segments without resetting Presentation Time Stamps causes media player playback freezes across segment boundaries. Insert EXT-X-DISCONTINUITY tags in HLS playlists when PTS resets occur.
+- Stripping EXIF metadata during image resizing without auto orienting pixels causes rotated output images -> Apply auto orient transformation before stripping metadata from uploaded images.
+- Limit maximum image resolution before buffering image processing. Prevent memory exhaustion from decompression bombs.
+- Validating uploaded media files by checking filename extension or Content-Type headers allows disguised executable payloads to bypass file filters. Validate magic byte signatures against expected file format standards.
+- Encoding MP4 video files without placing the index moov atom at the start of the file forces video players to download the entire file before playback starts. Pass -movflags +faststart to FFmpeg during MP4 encoding.
+- Processing multi-page PDF documents containing recursive object references or massive stream decompression bombs hangs PDF rendering workers. Enforce maximum page limits and timeout bounds during PDF document parsing.
+- Invoking media CLI tools using shell string interpolation allows arbitrary command execution via filenames containing shell metacharacters. Pass arguments as strict string arrays to subprocess execution APIs.
+- Serving SVG files directly from the primary web domain without sanitizing inline script tags enables Cross-Site Scripting. Sanitize SVG files or serve user uploads from an isolated sandbox domain.
+- Writing intermediate binary transcode files to disk without try finally cleanup leaks disk space on worker crashes -> Scope temporary media files inside try finally blocks or auto cleaning directories.
+- Transcoding Variable Frame Rate videos without explicit timestamp synchronization drifts audio out of sync with video. Pass -vsync cfr or explicit Presentation Time Stamp filters during transcoding.
+- Processing WAV audio files exceeding 4GB without RF64 header extensions overflows 32-bit chunk size headers and corrupts audio parsers. Validate file size against RIFF header chunk size before streaming audio buffers.
+- Configure object storage lifecycle rules to automatically abort and clean up incomplete multipart uploads to save costs.
+- Set strict, short expiration times (e.g., 15 minutes) on pre-signed object storage URLs used for downloads or uploads.
+- Sanitize user-uploaded SVG content and serve it from an isolated origin or as an attachment; inline SVG scripts served from the application origin can execute with the site's privileges.
+- Resumable binary upload pipelines must calculate and verify cryptographic MD5 or SHA-256 checksums per chunk prior to assembly to prevent silent byte corruption or out-of-order slice stitching.
+- Strip EXIF and XMP metadata (specifically GPS coordinates and device serial numbers) from user-uploaded images before serving them publicly to protect users from stalking and doxing.
+- Media processing wrappers must pass command arguments as explicit vector arrays with shell execution disabled and use positional argument separators to prevent shell metacharacters in untrusted filenames from executing arbitrary host commands.
+- FFmpeg HLS and playlist stitching processing must set safe input flags and restrict allowed protocols to prevent malicious playlists from referencing sensitive local filesystem paths or internal cloud metadata service endpoints.
+- When passing user-provided HTTP Live Streaming (HLS) `.m3u8` playlists to FFmpeg, sanitize the playlist contents to strip absolute paths and directory traversal (`../`) sequences to prevent arbitrary file read attacks.
+- Video transcoding pipelines encoding H.264 YUV420p video must apply scaling filters that truncate width and height to even numbers to satisfy chroma subsampling macroblock alignment requirements.
+- Writing uploaded multipart filenames to disk or reflecting user-supplied filenames into `Content-Disposition` headers without sanitization enables `../` path traversal or header injection. Strip directory paths with `basename`, apply a strict character allowlist, or use UUID filenames.
+- Image processing pipelines must validate header dimensions (width * height) and set explicit pixel allocation limits before decoding raw bitmap frames to prevent small compressed images (decompression bombs) from exhausting host memory.
+- Media processing pipelines must explicitly strip EXIF, IPTC, and XMP metadata from uploaded user photos and videos after orienting pixels to prevent exposure of sensitive location GPS data and device fingerprints.
+- Explicitly disable the `URL` delegate and network fetching in ImageMagick's `policy.xml` when processing user-uploaded SVGs to prevent Server-Side Request Forgery (SSRF) and local file read attacks.
+- Accepting uploaded images or documents solely by filename extension or client Content-Type header allows disguised executables or malformed payloads into storage and transcoding workers. Inspect file magic bytes server-side, enforce strict size and pixel limits, and re-encode untrusted media before serving.
+- MP4 container metadata parsers must validate extended 64-bit atom header sizes against actual file bounds before allocating memory buffers to prevent integer wrapping and out-of-bounds memory reading.
+- Chaining Node.js streams with `src.pipe(transform).pipe(dest)` does not forward errors or destroy upstream streams when a downstream stream fails, leaking file descriptors. Use `stream.pipeline()` or `stream/promises.pipeline()` for automatic cleanup.
+- Document parsing pipelines extracting text or metadata from PDF files must maintain a visited set of indirect object identifiers and set strict recursion limits to prevent circular dictionary object references from hanging the parser.
+- Executing CPU-bound cryptographic operations (`bcrypt` / `argon2`) directly inside the main asyncio event loop blocks all concurrent coroutines -> Offload CPU-bound tasks to `run_in_executor`.
+- Including `Content-Type` when generating an S3 presigned `PUT` URL requires the client upload to send the exact same `Content-Type` header or S3 rejects it with `403 SignatureDoesNotMatch`. Pass the exact signed `Content-Type` from the client or omit it from the presigned signature.
+

@@ -58,7 +58,7 @@ file_types: ["*prd*", "*spec*", "*rfc*"]
 - `rg -n -i "\\b(fast|scalable|gracefully|user-friendly|appropriate|reasonable|etc\\.)\\b" docs/ 2>/dev/null || true` — flags subjective/untestable spec phrasing for refinement.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **AI Technical Spec Non-Deterministic State Handling Gap**: Authoring technical specs for LLM integrations without defining fallback behavior for API timeouts and content filter refusals leads to unhandled runtime errors. Specify concrete fallback states for all LLM failure modes.
 - **AI Feature PRDs Omitting Latency and Token Budgets**: Approving AI feature specs without explicit p95 latency targets and per-request token cost ceilings leads to unshippable multi-step agent chains. Specify hard p95 latency and unit-cost budgets alongside accuracy metrics in every AI PRD.

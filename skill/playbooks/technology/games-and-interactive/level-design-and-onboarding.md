@@ -52,7 +52,7 @@ file_types: []
 - **Time-to-first-action budget**: Count unskippable intro screens/cutscenes before player movement; flag > 90s before first interactive control.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Onboarding Tutorial Front-Loading Text Modals Over Playable Verbs**: Blocking the opening minutes of a game with sequential full-screen text popups forces players to memorize mechanics out of context and spikes early drop-off. Introduce core verbs one at a time inside safe playable rooms with clear visual affordances and immediate positive feedback.
 - **Game Tutorial Soft-Lock UI Input Freeze**: Disabling general player UI input during forced onboarding step without action completion timeout soft-locks player progress if target objective triggers fail. Add an automated fallback timer to restore UI interactivity.

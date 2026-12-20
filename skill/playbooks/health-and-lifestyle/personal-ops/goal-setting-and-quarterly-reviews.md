@@ -55,7 +55,7 @@ Run quantitative workload, lag-to-lead, and review-cadence checks:
 - **Crunch-Season Over-Committer**: Plans peak personal growth goals right on top of a Q4 product launch and holiday travel.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **10-Week Effective Quarter Rule**: Budget 12-week plans for 10 active execution weeks + 2 weeks of built-in illness/travel/buffer slack so normal life disruptions never derail the quarter.
 - **Two-Quarter Kill-or-Shrink Rule**: Any goal rolled over twice untouched is revealing a true priority or sizing mismatch—either cut its scope by 75% into a 14-day test or delete it cleanly from the list.
 - **Quarterly Plan Listing Goals Without Explicit Stop-Doing List**: When a quarterly review adds new personal projects without explicitly dropping or pausing existing commitments, bandwidth fragments across too many fronts; cap active quarterly goals at three and publish an explicit not-doing list.

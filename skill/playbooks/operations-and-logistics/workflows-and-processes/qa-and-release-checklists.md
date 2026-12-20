@@ -67,7 +67,7 @@ for s in *release*.sh *qa*.sh; do [ -f "$s" ] && bash -n "$s"; done
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Separate destructive DB cleanup (`DROP`/`ALTER`) into a `N+1` release after the previous app version is 100% drained so code rollbacks stay safe.
 - Every release checklist item over 5 minutes must specify a concrete verification artifact (log snippet, curl status, or test run URL) rather than a bare checkbox.
 - **Skipping Release Smoke Checks During Urgent Hotfixes**: Bypassing basic smoke tests and rollback verification during urgent hotfixes frequently triggers secondary production regressions. Enforce a streamlined 5-minute mandatory hotfix checklist even under incident pressure.

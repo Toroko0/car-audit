@@ -70,7 +70,7 @@ for f in glob.glob('*workout*.csv')+glob.glob('*program*.csv'):
 - **Concurrent Runner/Worker**: Works 10 hours on feet or runs 30 km/week; exposes unbudgeted axial and knee fatigue.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Fractional-Set Double Counting**: Count compound lifts as 0.5–1.0 sets for synergists (e.g., rows count 0.5 toward biceps); ignoring fractional load routinely doubles true elbow/shoulder volume.
 - **Spotter-Free Failure Mechanics**: Plans prescribing 1–3RM barbell bench or squat tests without safety-arm height checks or dumbbell/machine fallbacks create avoidable crush hazards.
 - **Standing Overhead Press Lumbar Hyperextension Flaw**: Arching the lower back excessively during heavy standing overhead presses transfers load from shoulders to lumbar vertebrae. Squeeze glutes and contract abdominals to maintain a neutral spine.

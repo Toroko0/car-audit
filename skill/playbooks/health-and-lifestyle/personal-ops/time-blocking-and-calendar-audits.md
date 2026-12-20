@@ -70,7 +70,7 @@ for f in glob.glob('*calendar*.csv')+glob.glob('*schedule*.csv'):
 - **Late-Day Hard-Stop Parent**: Keeps getting trapped in 4:30 PM meetings that run to 5:20 PM during school pickup.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Daily 20% Flex / Overflow Block**: Reserving one 60–90 minute "Catch-Up / Overflow" block every afternoon prevents morning surprises from invading evening sleep and personal commitments.
 - **Time-Block Tasks Like Flights, Not Wishes**: Every calendar block should specify the *exact concrete output* ("Draft Q3 spec sections 1–3") rather than vague labels ("Work on project"), making overrun visible within 30 minutes.
 - **Time-Blocked Calendar Packed With Zero Transition Buffers**: When a daily schedule packs deep-work blocks and meetings back-to-back with zero buffer time, a single overrun cascades across the entire day; insert 15-minute transition buffers between blocks.

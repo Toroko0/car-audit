@@ -59,7 +59,7 @@ file_types: [".github/workflows/*.yml", ".github/workflows/*.yaml", ".gitlab-ci.
 - `shellcheck scripts/*.sh` — catches unquoted variables and missing `set -euo pipefail` in deploy scripts.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Unsigned Build Artifacts**: Cryptographically sign container images and build artifacts in CI, and enforce signature verification at deployment time.
 - **Leaked Secrets in CI Cache**: Ensure that sensitive files generated during tests (like temporary keystores or `.env` files) are explicitly excluded from CI/CD caching mechanisms.
 - **CI Cache Poisoning**: Include the hash of dependency lockfiles (e.g., package-lock.json) in the CI cache key to prevent restoring incompatible packages across branches.
@@ -72,3 +72,21 @@ file_types: [".github/workflows/*.yml", ".github/workflows/*.yaml", ".gitlab-ci.
 - **Non-Backward Compatible Schema**: Separate schema additions from code deployments and defer column drops to subsequent releases to enable safe rollbacks.
 - **CI Script Injection**: Never directly interpolate untrusted context variables (like GitHub PR titles or branch names) into inline bash scripts in CI/CD pipelines.
 - **CI/CD Log Secret Leak**: Mask sensitive environment variables in CI/CD pipeline outputs and avoid printing raw configuration objects.
+- Execute a clean step (e.g., `make clean`, `npm run clean`) before building in shared CI runners to prevent stale compilation artifacts from leaking into new builds.
+- Require manual approval for CI workflows originating from public forks to prevent malicious code execution in privileged environments.
+- Separate destructive database schema changes into backward-compatible multi-phase expansions and contractions during rolling deployments to prevent zero-downtime service outages.
+- Configure automated error rate and latency regression thresholds during canary deployment promotion stages to trigger automatic rollbacks without manual intervention.
+- Configure automated error rate regression alarms to trigger automatic canary rollbacks.
+- Use multi-phase expand-contract migrations for zero-downtime database schema deployments.
+- Triggering production deployment jobs on every merge to `main` without a `concurrency` group allows a slower earlier build to finish after a newer build, silently rolling production backward. Configure a per-environment `concurrency` group without canceling in-progress deploys.
+- Require manual workflow approval for pull requests originating from forks to prevent secret exfiltration.
+- Split breaking schema or API changes into expand-and-contract phases (add new column/endpoint, deploy dual-writing code, backfill, then drop old column in a later release) rather than applying destructive migrations in the same deploy, because rolling updates run old and new code simultaneously.
+- Checking out `.sh` files on Windows with `core.autocrlf=true` embeds `\r` in the shebang (`#!/bin/sh\r`), causing Linux containers to fail with `no such file or directory`. Enforce `*.sh text eol=lf` in `.gitattributes`.
+- Running `git push --force` after rebasing a shared feature branch silently overwrites commits pushed by teammates since your last fetch. Always use `git push --force-with-lease` so Git aborts if the remote ref moved.
+- Running `git merge-base` or `git diff origin/main...HEAD` in CI when `actions/checkout` uses the default `fetch-depth: 1` fails with missing object or no-merge-base errors. Set `fetch-depth: 0` (or fetch the base branch explicitly) in checkout.
+- Cloning a repository with Git submodules without `--recurse-submodules` or `submodules: recursive` checks out only the gitlink SHA as an empty directory, causing builds to fail with missing files. Enable `submodules: recursive` in CI checkout.
+- Avoid checking out untrusted pull request code under the `pull_request_target` event trigger, as it grants workflow access to repository secrets and write tokens.
+- Unbounded pipeline job timeouts permit hung deployments to block runner queues; configure explicit maximum execution deadlines.
+- Using pull_request_target triggers in GitHub Actions workflows while checking out unverified fork code exposes repository secrets. Checkout base repository code or run untrusted PR code in isolated environments.
+- Setting `Type=forking` in a systemd service unit for a foreground process that never daemonizes causes systemd to wait until `TimeoutStartSec` expires and kill the healthy process repeatedly. Use `Type=simple` or `Type=exec` for foreground services.
+

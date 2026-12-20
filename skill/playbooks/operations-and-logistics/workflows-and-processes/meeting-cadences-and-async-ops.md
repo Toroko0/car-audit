@@ -66,7 +66,7 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*decision*.csv') 
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Add a mandatory `Escalation Trigger` to every async RFC: if unresolved disagreement exceeds 2 comment rounds or 48 hours, the DRI schedules a 15-minute decision call with named deciders only.
 - Enforce a `T-4h` agenda gate on recurring syncs: no logged decision items by `T-4h` triggers automatic cancellation.
 - **Async Operations Relying on Ephemeral Chat Threads for Decisions**: Making final policy or architecture choices inside fast-moving chat channels buries rationale beneath unrelated messages and forces new hires to re-litigate settled questions. Record every durable decision in a searchable written log linking back to the discussion thread.

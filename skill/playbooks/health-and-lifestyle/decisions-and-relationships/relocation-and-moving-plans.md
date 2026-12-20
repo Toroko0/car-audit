@@ -72,7 +72,7 @@ for f in glob.glob('*move*.csv')+glob.glob('*relocation*.csv'):
 - **Solo Remote Transplant**: Lands in a new city with zero local hobbies, coworkers, or third-place routines.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Carry-With-You Essentials Box**: Keep passports, leases, medications, irreplaceable heirlooms, laptops, and 5 days of clothes physically with the traveler—never surrender critical items to third-party freight.
 - **48-Hour Lease/Closing Overlap Minimum**: Whenever financially feasible, overlap old and new housing by 2–7 days so cleaning, inspection walkthroughs, and truck delays never collide on the sidewalk.
 - **Relocation Lease Overlap Double Rent Accumulation**: Signing new residential leases before securing early termination agreements for current housing incurs double rent expenses. Negotiate lease assignment or sub-let agreements prior to finalizing relocation start dates.

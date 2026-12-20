@@ -70,7 +70,7 @@ for f in glob.glob('*macro*.csv')+glob.glob('*nutrition*.csv'):
 - **Scale-Obsessed Tracker**: Panics at a +1.2 kg morning jump after salty sushi and slashes another 300 kcal unnecessarily.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Raw vs. Cooked Weight Drift**: Mixing raw and cooked entries for meat/rice creates 25–40% macro errors; plans must lock one convention (prefer raw/dry for prep or consistently cooked entries).
 - **Diet-Break & Refeed Gate**: Prolonged deficits (>8–12 weeks) benefit from planned 1–2 week maintenance phases rather than endlessly compounding calorie cuts into metabolic adaptation.
 - **Macronutrient Rounding Discrepancy**: Calculate daily caloric totals from raw gram macronutrients before applying rounding rules to prevent cumulative rounding discrepancies.

@@ -57,7 +57,7 @@ file_types: ["*.mdx", "*.mmd"]
 - `rg -n "TBD|TODO|post-launch|Status:|Owner:" *.md *.mdx 2>/dev/null || true` — checks RFC/ADR metadata completeness and flags deferred security/migration placeholders.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **ADR Superceded Status Dependency Link Rot**: When deprecating architecture decision records, changing an ADR's status to Superceded without updating referencing downstream ADRs leaves architectural rationale ambiguous; update all dependent ADRs with bidirectional cross-links.
 - **Architecture Decision Record Omitting Rejected Alternatives**: When an RFC or ADR documents only the chosen design without recording rejected alternatives and their tradeoffs, future teams repeatedly re-propose failed paths; add an explicit alternatives-considered section.
 - **Architecture Decision Records Missing Rejected Alternatives**: Recording only the chosen design in an Architecture Decision Record without documenting rejected alternatives and trade-offs causes future engineers to re-litigate settled choices. Include an explicit Alternatives Considered section with concrete rejection reasons.

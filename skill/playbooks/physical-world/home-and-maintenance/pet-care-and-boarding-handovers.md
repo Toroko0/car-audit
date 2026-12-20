@@ -64,6 +64,6 @@ rg -n "(TBD|TODO|PLACEHOLDER|1 scoop|\[ \])" *pet* *boarding* *handover* 2>/dev/
 - **Senior / Special-Needs Pet Owner**: Needs ramp/sling instructions, quiet low-slip rug paths, strict pill-log timestamps, and direct vet-clinic account pre-deposit.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always leave a signed veterinary emergency authorization with an explicit stabilization dollar limit and pre-check vaccine lead times (>= 14 days pre-boarding) so flights and urgent care are never blocked.
 - **Pet Boarding Facility Rabies Vaccination Expiration Rejection**: Booking pet boarding stays without verifying facility rabies and bordetella vaccination lead times results in last-minute boarding refusal. Confirm required vaccination booster timelines 14 days prior to handover.

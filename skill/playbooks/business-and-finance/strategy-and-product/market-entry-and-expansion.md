@@ -52,6 +52,6 @@ file_types: []
 - **Holiday & Procurement Calendar Alignment**: Check launch and quota-ramp dates against target-region slowdowns (e.g., August in Southern Europe, local fiscal year-end).
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **International Expansion Launches Without Local Payment Methods**: Translating a product interface for a new region while supporting only single-currency credit cards causes high checkout abandonment in markets dominated by local bank transfers or digital wallets. Enable regional payment rails, local currency display, and localized tax handling before scaling acquisition spend.
 - **Market Entry Launches Ignoring Local Regulatory Licensing**: Committing marketing spend and sales headcount to a new country before clearing regional data-residency, payments, or sector licensing requirements forces abrupt launch freezes after brand hype peaks. Gate regional GTM budgets on completed local legal readiness reviews.

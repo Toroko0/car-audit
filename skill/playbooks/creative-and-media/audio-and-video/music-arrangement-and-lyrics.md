@@ -63,7 +63,7 @@ for f in *.wav; do [ -f "$f" ] && ffprobe -v error -show_entries stream=sample_r
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - If the chorus still doesn't "hit" after turning up the faders, mute instruments in the 2 bars *before* the chorus (pre-chorus drop) rather than stacking more layers onto the chorus itself.
 - **Music Production Instrument Lead Vocal Frequency Masking**: Mixing acoustic guitars or synths sharing the 1kHz to 3kHz frequency range with lead vocals creates vocal masking. Carve a narrow EQ notch in background instrument tracks at the lead vocal core frequency.
 - **Music Arrangement Crowding 200-500Hz Low-Mid Range**: When a track stacks pads, guitars, and keys in the same 200-500Hz octave without arrangement separation, the mix sounds muddy regardless of EQ; assign each instrument a distinct register or rhythmic pocket during arrangement.

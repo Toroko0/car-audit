@@ -66,7 +66,7 @@ awk '!/^#/ && NF>0 && NF<3 {print NR ": single owner -> " $0}' CODEOWNERS
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Require an approved issue or RFC before accepting large PRs (`> 200 LOC` or new dependencies), and automate lint/test pre-checks on forks with strict read-only `GITHUB_TOKEN`.
 - Eliminate bus-factor-1 release bottlenecks by running package publishing strictly via CI OIDC/trusted publishing with `>= 2` active maintainers holding org recovery access.
 - **Open-Source Maintainer Triage Without Rotation Causes PR Backlog**: Assigning all incoming issue and PR triage to a single lead maintainer without a weekly rotation or labeled triage-SLA policy leads to silent stale backlogs and contributor drop-off. Rotate triage duty weekly and automate stale-triage reminders.

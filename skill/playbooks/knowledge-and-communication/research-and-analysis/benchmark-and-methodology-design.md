@@ -62,7 +62,7 @@ file_types: ["*.py", "*.json", "*.yaml"]
 - `pytest -q` — runs harness unit tests for answer-extraction regexes, timeout handling, and metric aggregation.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Benchmark Results Reported Without Warmup or Variance Bounds**: Publishing single-run performance benchmarks without discarding cold-start warmup iterations or reporting variance hides noisy outliers and misleads architecture choices. Run multiple steady-state trials, report median and tail percentiles alongside confidence intervals, and document exact hardware and version specs.
 - **Benchmark Report Showing Means Without Variance or Tail**: When a benchmark table reports only arithmetic means across trials without standard deviation, sample size, or p95/p99 tail percentiles, noisy outliers mask regressions; publish median, variance, and trial count alongside means.
 - **Benchmark Comparison Across Uncontrolled Environments**: When baseline and candidate benchmarks run on different hardware tiers, thermal states, or dataset versions, observed speedups reflect environment noise; pin hardware, warm-up runs, and dataset hashes.

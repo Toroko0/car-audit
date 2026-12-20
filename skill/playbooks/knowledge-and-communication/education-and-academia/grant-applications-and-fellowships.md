@@ -67,7 +67,7 @@ rg -n -i "TBD 2>/dev/null |TODO|INSERT|\[ref\]|\[letter\]|\?\?" *.tex *.md || tr
 - **Funder Program Officer**: Evaluates portfolio fit, novelty vs. incrementalism, and credible career/impact return.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Grant Specific Aims Written Only for Subfield Specialists**: Writing a grant Specific Aims page dense with niche acronyms alienates generalist study-section reviewers who hold voting weight. Frame the significance, knowledge gap, and deliverables in clear language accessible to adjacent fields.
 - **Research Grant Proposal Ambiguous Specific Aims**: Writing research grant applications with vague non-testable specific aims results in low reviewer scoring. Formulate specific aims with explicit hypothesis statements and quantitative success metrics.
 - **Grant Budgets Omitting Indirect Cost Overhead Rates**: Calculating research grant budgets exclusively from direct equipment and stipend costs overlooks mandatory institutional indirect-cost overhead, forcing mid-project scope cuts or rejected submissions. Confirm negotiated institutional overhead rates with the sponsored-programs office before locking line-item totals.

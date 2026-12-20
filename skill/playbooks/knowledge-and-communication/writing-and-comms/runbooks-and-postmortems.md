@@ -58,7 +58,7 @@ file_types: ["*.mdx", "*.yaml", "*.sh"]
 - `rg -ni "(forgot to|human error|TBD|unassigned|example-)" *.md *.sh *.yaml 2>/dev/null || true` — flags blaming language, orphan action items, and unbracketed command placeholders.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Incident Postmortem Attributing Root Cause to Human Error**: When a postmortem concludes operator mistake without identifying missing guardrails, unclear UI, or absent automation, the same failure recurs under stress; keep blame out and pair every human action with a systemic control.
 - **Outage Postmortem Individual Operator Blame Assignment**: Attributing incident root causes to individual human error masks underlying systemic process failures. Conduct blameless postmortems focusing on system safeguards, tooling gaps, and automated detection.
 - **Incident Runbooks With Unverified CLI Commands**: Leaving untested CLI flags or stale dashboard links in incident runbooks wastes critical recovery time during live outages. Validate runbook commands periodically during game days and update them alongside infrastructure changes.

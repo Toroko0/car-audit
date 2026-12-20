@@ -72,7 +72,7 @@ rg -n "(#REF!|#VALUE!|#DIV/0!|TBD|as needed)" *split* *chore* *budget* 2>/dev/nu
 - **Standard-Mismatch Partners**: Fight weekly over "messy kitchen" because "clean" was never concretely defined.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Equal Discretionary Spending Parity**: For committed joint households with unequal incomes, pooling income into shared bills/savings and allocating *equal* personal guilt-free spending allowances prevents power imbalance.
 - **Domain Ownership Over Task Splitting**: Assigning whole domains end-to-end (e.g., Partner A owns kitchen/groceries from inventory to cleanup; Partner B owns laundry/bills/cars) cuts daily coordination friction by >60%.
 - **Household Shared Expense Fixed Split Income Imbalance**: Splitting joint household living expenses 50-50 across unequal partner incomes creates financial strain on lower-earning partners. Allocate shared household bills proportionally based on net income percentages.

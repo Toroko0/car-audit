@@ -70,7 +70,7 @@ for f in glob.glob('*calendar*.csv')+glob.glob('*.csv'):
 ```
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always send a real test email to both Gmail mobile (dark mode) and Apple Mail *before* scheduling; browser "preview mode" misses Gmail CSS stripping and 102KB clipping.
 - **Newsletter Launch Without Domain Authentication or Warm-Up**: When a newsletter sends bulk campaigns from a new domain without SPF, DKIM, DMARC alignment, and gradual volume warm-up, inbox providers route issues straight to spam; configure DNS auth and ramp send volume over two weeks.
 - **Newsletter Sending Weekly Issues to Unengaged Subscribers**: When a newsletter keeps emailing subscribers who have not opened an issue in over 180 days, sender reputation decays and active readers get filtered to spam; run a sunset re-engagement sequence and prune unengaged addresses quarterly.

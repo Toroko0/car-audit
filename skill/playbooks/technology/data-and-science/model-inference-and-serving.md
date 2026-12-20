@@ -57,7 +57,7 @@ file_types: ["*.py", "*.yaml", "*.yml", "Dockerfile", "*.onnx", "*.safetensors"]
 - `hadolint Dockerfile` — checks inference container image best practices and pinned base tags.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Global Max-Length Padding Causing Inference OOM**: Padding every inference batch to the model's global maximum sequence length wastes GPU VRAM and causes out-of-memory crashes when long-tail prompts arrive. Bucket requests by sequence length and enforce a maximum total-tokens-per-batch budget.
 - **Dynamic Batching Queue Delay Spikes Inference Tail Latency**: Configuring large dynamic-batching wait windows to maximize accelerator utilization stalls individual requests during low-traffic periods and breaches tail-latency SLAs. Set a tight maximum queue delay in microseconds and dispatch partial batches when the timer expires.
@@ -70,3 +70,5 @@ file_types: ["*.py", "*.yaml", "*.yml", "Dockerfile", "*.onnx", "*.safetensors"]
 - **Unbounded LLM KV-Cache Allocation Causes Inference OOM**: Serving LLMs with `max_model_len` set to the full theoretical context without reserving KV-cache headroom allows concurrent long prompts to exhaust GPU VRAM mid-generation. Configure PagedAttention / explicit `gpu_memory_utilization` caps and `max_num_batched_tokens`.
 - **Preload Model Weights Before Passing Serving Readiness Probes**: Load model weights into memory and run a warmup inference pass before marking the serving container's readiness probe healthy, because lazy-loading on the first live request causes cold-start timeouts and cascading 503 errors during autoscaling.
 - **Direct 100% Model Swap Without Shadow or Canary Traffic**: Replacing a production ML model at 100% traffic in one step without shadow-mode scoring or a 5% canary rollout exposes all users to silent output-distribution shifts or latency regressions. Run shadow traffic first, then ramp via canary.
+- When an inference server waits for a full batch size without a max-queue-delay timeout, low-traffic periods suffer high p99 latency spikes; set both max batch size and a tight millisecond batch-wait deadline.
+

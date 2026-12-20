@@ -53,7 +53,7 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.cs", "*.rb", "
 - `pytest -q tests/security/` / `npm test` / `go test ./...` — runs SSRF-IP-block, path-traversal, and auth-boundary tests.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 
 - **Immutable `String` password exposure**: Zeroing derived keys and `ByteArray` buffers in `finally` does not clear an immutable `String` password passed by a caller; prefer `CharArray` at UI/crypto boundaries to bound heap retention.
 - **Static Hardcoded Password Salt**: Generate a unique, random salt for every individual user password hash rather than relying on a global static pepper or salt.
@@ -67,3 +67,42 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.cs", "*.rb", "
 - **Cost Analysis Bypass**: Apply query complexity cost analysis before execution, and ensure aliases cannot be used to bypass depth limits.
 - **Introspection Leak**: Disable GraphQL introspection in production environments to prevent attackers from mapping the entire API surface and internal schemas.
 - **Java Object Deserialization**: Never accept serialized Java objects (e.g., ObjectInputStream) from untrusted client requests. Mandate JSON or Protocol Buffers for data exchange.
+- Use Object.create(null) or robust deep-merge libraries when recursively merging parsed JSON payloads to prevent JavaScript prototype pollution.
+- Do not expose the exact response time or verbose error messages for outbound webhooks, which attackers use for blind internal port scanning.
+- Require IMDSv2 (metadata tokens) on cloud compute instances and block unauthenticated requests to 169.254.169.254 to mitigate SSRF credentials theft.
+- Disable following HTTP redirects entirely on outbound fetches, or re-validate the redirected URL against the SSRF IP blocklist before following it.
+- Always use safe parsing functions (e.g., yaml.safe_load in Python) when deserializing YAML from untrusted sources to prevent remote code execution.
+- Never construct shell commands using string concatenation. Use native execution APIs (e.g., execFile) that separate the executable from its arguments.
+- Sanitize incoming JSON payloads to strip unexpected NoSQL operators (e.g., $gt, $ne) before passing them to database queries.
+- Disable external entity resolution (e.g., DTDs) in all XML parsers to prevent attackers from reading arbitrary local files or SSRF.
+- Issuing authentication session cookies without `HttpOnly`, `Secure`, and `SameSite=Lax` (or `Strict`) exposes session tokens to `document.cookie` XSS theft and cross-site CSRF requests. Set all three attributes on every session cookie.
+- Never combine `Access-Control-Allow-Origin: *` with `Access-Control-Allow-Credentials: true` in API response headers, as this misconfiguration violates CORS specs and risks credential exposure.
+- Adding `'unsafe-inline'` or `*` to a Content-Security-Policy `script-src` directive allows any injected inline `<script>` or event handler to execute, defeating CSP's primary XSS mitigation. Use per-request cryptographic nonces (`'nonce-...'`) or script hashes.
+- Implementing account-deletion, unsubscribe, or approval actions as `GET` endpoints allows browser link-prefetchers, `<img>` tags, and CSRF attacks to trigger state changes silently. Require `POST`/`DELETE` with CSRF tokens for all state-changing routes.
+- Encrypt sensitive Personally Identifiable Information (PII) before persisting it to IndexedDB, as browser storage is accessible to any script running on the origin.
+- Store sensitive authentication tokens (like JWTs) in HttpOnly, Secure, SameSite cookies to protect them from XSS exfiltration, rather than in `localStorage`.
+- Be aware that `sessionStorage` is strictly scoped to a single tab. Do not use it for state that must securely sync or authenticate across multiple open tabs.
+- Always pass user-generated HTML through a strict sanitizer (like DOMPurify) before injecting it into React using dangerouslySetInnerHTML.
+- Sanitize URLs to ensure they use safe protocols (http/https) and explicitly reject `javascript:` or `data:` URIs when binding dynamic data to href attributes.
+- Treat data retrieved from `localStorage` as untrusted user input and sanitize it before rendering, as XSS vulnerabilities on any subdomain can poison the storage.
+- Always explicitly verify the `event.origin` in `window.addEventListener("message")` to prevent malicious iframes or tabs from injecting commands.
+- Querying records solely by `WHERE id = ?` on `/api/invoices/:id` without scoping to `AND tenant_id = ?` (or `user_id = ?`) allows authenticated users to enumerate and read other tenants' records (IDOR). Always enforce tenant/owner authorization in every data query.
+- Avoid deserializing untrusted byte streams using native object deserializers or pickle modules to prevent remote code execution via object injection.
+- Pin JWT verification to an explicit server-side algorithm allowlist and reject `none` or unexpected symmetric algorithms, because trusting the token header `alg` field enables algorithm-confusion attacks using a public key as an HMAC secret.
+- Calling `jwt.verify()` without an explicit `algorithms` allowlist permits `alg: none` or `HS256` key-confusion attacks where an RSA public key is used as an HMAC secret. Always pin `algorithms` to the expected asymmetric or symmetric algorithm.
+- Calling `Buffer.allocUnsafe(size)` in Node.js allocates unzeroed memory that may contain stale secrets, tokens, or PII from previous allocations. Use `Buffer.alloc(size)` for zero-filled buffers unless the entire buffer is overwritten before exposure.
+- Making PKCE `code_challenge` optional on an OAuth 2.0 public-client flow allows an attacker to intercept the authorization `code` and exchange it without a `code_verifier`. Require `S256` PKCE for all public clients and reject `plain` or missing challenges.
+- Redirecting users after login to an unvalidated `?next=` or `?redirect_uri=` query parameter allows attackers to craft trusted-domain phishing links (`https://app.example.com/login?next=https://evil.example`). Validate that redirect targets are relative paths or match an exact allowlist of origins.
+- Never pass raw HTTP request body objects directly into database update methods; explicitly whitelist allowed updatable fields to prevent Mass Assignment privilege escalation.
+- Always canonicalize and validate filename paths against an allowed storage directory before streaming files to prevent directory traversal exploits.
+- Extracting `.zip` or `.tar` archives by joining entry filenames directly to the destination directory allows `../../` entries (Zip Slip) to overwrite arbitrary files on disk. Canonicalize each resolved path and verify it starts with the target directory prefix.
+- Merging untrusted JSON objects recursively in JavaScript without rejecting `__proto__`, `constructor`, and `prototype` keys pollutes `Object.prototype` across the process. Use `Object.create(null)` maps or explicitly skip prototype keys during deep merges.
+- Passing `shell=True` to `subprocess.run()` or `Popen()` with interpolated strings allows shell metacharacters (`;`, `|`, `$()`) to execute arbitrary commands. Pass an argument list with `shell=False` (the default).
+- Passing user-supplied or CMS-sourced HTML into React's `dangerouslySetInnerHTML` without running a strict allowlist sanitizer (such as `DOMPurify.sanitize()`) executes embedded `<script>` or `onerror` payloads. Always sanitize untrusted HTML before rendering.
+- Running user-supplied strings against regular expressions with nested quantifiers (such as `(a+)+`) on a single-threaded event loop causes catastrophic backtracking and CPU hang (ReDoS). Use linear-time RE2 engines, bound input lengths, or avoid nested quantifiers.
+- Untracked data flow modifications invalidate trust boundaries; require architectural threat model diffs on every PR affecting trust domains.
+- Reflecting untrusted request Origin headers into Access-Control-Allow-Origin with Access-Control-Allow-Credentials true exposes user sessions to cross-site data theft. Validate Origin headers against a strict domain whitelist.
+- Enabling GraphQL introspection queries in production API deployments exposes internal schema types, mutations, and field deprecations to attackers. Disable introspection queries on public production GraphQL gateways.
+- Validating JWT tokens without enforcing explicit signature verification algorithms allows attackers to bypass authentication using algorithm none header values. Restrict allowed JWT verification algorithms to HMAC-SHA256 or RS256.
+- Never render unvalidated user input directly inside server-side template engines to prevent Server-Side Template Injection (SSTI) leading to remote code execution.
+

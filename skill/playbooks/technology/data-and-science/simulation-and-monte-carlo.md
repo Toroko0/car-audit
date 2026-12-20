@@ -56,7 +56,7 @@ file_types: ["*.py", "*.jl", "*.r", "*.R", "*.cpp", "*.rs"]
 - `ruff check .` / `mypy src/` — validates simulation code types and catches unused/shadowed loop variables.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - *No promoted rules yet.*
 - **Correlated Parallel Monte Carlo Streams From Shared Seeds**: Reusing identical PRNG seeds or sharing a non-isolated generator across parallel Monte Carlo workers produces correlated sample paths that underestimate variance. Spawn independent substreams per worker using SeedSequence or counter-based RNGs.
 - **Monte Carlo Simulation Missing Convergence Diagnostic Check**: Stopping a Monte Carlo simulation at an arbitrary fixed iteration count without checking standard error convergence leaves tail-percentile risk estimates unstable and noisy across runs. Track running confidence intervals on target quantiles and increase sample size until error bounds meet decision precision.

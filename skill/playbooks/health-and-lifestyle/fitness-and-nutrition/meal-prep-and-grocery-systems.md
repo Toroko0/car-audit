@@ -69,7 +69,7 @@ for f in glob.glob('*meal*.csv')+glob.glob('*grocery*.csv'):
 - **Texture/Leftover Averse Eater**: Refuses reheated soggy vegetables or Day-3 fish; requires component prep over pre-assembled boxes.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **Component Prep Over Identical Boxes**: Prepping 2 proteins, 2 starches, 2 roasted veg, and 3 distinct sauces beats 10 identical boxes—preventing palate fatigue while keeping assembly under 4 minutes.
 - **Two-Anchor Weekly Cadence**: Splitting prep into a 60-minute Sunday batch + a 30-minute Wednesday refresh keeps every cooked protein inside a safe 3–4 day fridge window.
 - **Cooked Meal Prep Slow Cooling Bacterial Contamination**: Storing large hot meal prep containers directly in refrigerators slows core cooling and permits bacterial growth. Divide cooked meals into shallow containers and cool below 40 degrees Fahrenheit within two hours.

@@ -65,7 +65,7 @@ rg -n "(TBD|TODO|PLACEHOLDER|egg-crate|2\.5 cm foam)" *studio* *acoustic* *light
 - **Bedroom / Renter Musician**: Cannot modify drywall; needs freestanding gobos, heavy moving blankets/curtains, and portable door-gap draft stoppers.
 
 ## Learned Edge Cases
-*(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Always orient a cardioid microphone so its 180° null lobe points directly at the loudest constant source (PC fans or window), not just away from the monitor.
 - **Acoustic Resonance Focal Point**: Designing circular or domed ceilings in public collaborative spaces focuses sound waves into a highly amplified acoustic 'hotspot' in the center of the room. Fix: Break up concave architectural geometry using sound-diffusing baffles or acoustic dampening panels to scatter reflected sound waves.
 - **Drop Ceiling Flanking Path Sound Leak**: Terminating high-STC rated soundproof partition walls at the plenum drop-ceiling grid rather than extending them to the concrete floor slab creates a massive acoustic flanking path. Fix: Extend sound isolation partition walls fully up to the structural deck slab and seal perimeter gaps with acoustic sealant.
@@ -78,3 +78,5 @@ rg -n "(TBD|TODO|PLACEHOLDER|egg-crate|2\.5 cm foam)" *studio* *acoustic* *light
 - **Lighting Lux Sensor Debounce**: Apply temporal moving average filters to ambient light lux sensors to avoid automated lighting flicker from passing cloud shadows.
 - **Home Recording Studio Low-Frequency Room Node Distortion**: Operating home audio recording studios without corner bass traps allows low-frequency standing wave room nodes to distort bass monitoring accuracy. Install thick porous bass traps in room tri-corners.
 - **Vertical Farming LED Spectrum Thermal Drift**: LED light fixture controllers must derate drive current based on heatsink temperature to maintain PAR spectrum stability.
+- Position matte monitors perpendicular to windows and avoid unshielded overhead fixtures directly behind the seating plane; opposing light sources cast specular glare across displays, forcing brightness higher and accelerating eye fatigue.
+
