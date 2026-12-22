@@ -84,4 +84,8 @@ file_types: [".env*", "*.tf", "*.hcl", "*.yaml", "*.yml", "package-lock.json", "
 - Provisioning cloud S3 storage buckets without enabling BlockPublicAccess settings exposes bucket objects to public web indexing. Enforce account-level BlockPublicAccess configuration on all S3 buckets.
 - Unverified package registries permit supply chain artifact tampering; require cryptographic hash locking and SLSA provenance checks.
 - Bind internal packages to an explicit registry scope or private-only index configuration rather than mixing public and private registries without scope pinning, because unscoped package names allow attackers to publish higher-versioned public packages that override internal dependencies.
+- Replacing a production API key or signing secret in place without an overlapping dual-key validity window breaks every running worker and cached client holding the previous value immediately. Issue the new key alongside the active one, roll consumers forward, then revoke the retired key.
+- Replace static shared cloud access keys in deployment pipelines with short-lived federated OIDC tokens scoped to the minimum required role. Shared long-lived credentials complicate rotation and obscure which job or branch executed sensitive actions.
+- Dumping raw request objects into exception trackers exposes Authorization headers, cookies, and API keys to broad support teams. Apply centralized denylist redaction before logs leave the process.
+- When rotating credentials by deleting the old key instantly, in-flight workers still holding cached configs fail abruptly; support overlapping dual-active keys during a brief propagation window before revoking the old secret.
 

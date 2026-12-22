@@ -94,4 +94,10 @@ file_types: ["*.py", "*.ts", "*.js", "*.sh", "*.yaml", "*.yml"]
 - Retrying failed webhook or API calls on fixed constant intervals causes synchronized retry storms across bot fleets that keep recovering upstream services overloaded. Use capped exponential backoff with full random jitter and stop retrying non-idempotent or 4xx client errors immediately.
 - Do not request privileged Gateway Intents (e.g., `GUILD_PRESENCES`, `GUILD_MEMBERS`) in bot applications unless strictly required for a specific, user-facing feature to avoid verification rejection and minimize mass data scraping risks.
 - Explicitly enforce wrapper timeouts and process lifecycle cleanup handlers when launching headless browser sessions to forcefully terminate zombie Chromium processes that hang on network stalls.
+- Retrying HTTP 429 or 503 responses immediately on fixed timers amplifies load spikes and prolongs API throttling. Honor Retry-After headers and apply exponential backoff with randomized jitter.
+- Triggering recurring sync bots blindly on short schedules lets slow runs overlap and race over the same rows or rate limits. Guard every scheduled job with an explicit non-blocking lock or concurrency cap.
+- Processing chat or platform webhook events without persisting seen event identifiers lets at-least-once retries post duplicate commands, double-award points, or trigger repeat deployments. Store processed event IDs with bounded TTL deduplication before running side effects.
+- Processing incoming chat or webhook events without recording processed event IDs causes duplicate replies or double actions when platforms retry delayed deliveries; store handled event IDs with a short TTL and skip duplicates immediately.
+- When automation bots listen to generic message events without ignoring their own bot ID, every outbound reply re-triggers the webhook in an endless loop; filter out self-authored and bot-typed events first.
+- Record processed webhook delivery IDs inside a durable store with a bounded TTL and ignore duplicates safely before executing side effects. Upstream providers deliver at-least-once webhooks and retry on slow 200 responses.
 

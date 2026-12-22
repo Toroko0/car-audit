@@ -100,4 +100,8 @@ file_types: ["*.py", "*.sh", "*.go", "*.rs", "*.ts", "*.js", "*.c", "*.cpp"]
 - Executing CPU-bound cryptographic operations (`bcrypt` / `argon2`) directly inside the main asyncio event loop blocks all concurrent coroutines -> Offload CPU-bound tasks to `run_in_executor`.
 - Including `Content-Type` when generating an S3 presigned `PUT` URL requires the client upload to send the exact same `Content-Type` header or S3 rejects it with `403 SignatureDoesNotMatch`. Pass the exact signed `Content-Type` from the client or omit it from the presigned signature.
 - Decoding untrusted compressed images strictly after checking encoded byte size lets tiny multi-gigapixel decompression bombs exhaust worker RAM and crash image-processing pods. Enforce hard decoded width, height, and total pixel limits before allocating image buffers.
+- Loading incoming user video or archive uploads wholly into process memory crashes small container replicas under concurrent large uploads. Stream chunks directly to object storage with strict size caps.
+- Accepting uploaded files based solely on filename extensions or client-supplied Content-Type headers lets malformed or spoofed binaries enter processing pipelines; inspect file magic bytes server-side and enforce maximum decoded dimensions before processing.
+- Enforce strict maximum upload byte limits, content-type sniffing, and processing timeouts before passing user media to transcoders or image decoders. Unbounded uploads enable decompression bombs and exhaust worker memory rapidly.
+- Deleting scratch video and archive files only on happy-path completion fills worker disks whenever malformed inputs fail mid-job. Wrap scratch directories in unconditional finally cleanup and disk-usage monitors.
 

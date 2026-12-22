@@ -70,3 +70,11 @@ file_types: ["build.gradle", "build.gradle.kts", "settings.gradle.kts", "gradle.
 - **PNPM Strict Hoisting**: Configure explicit hoisting settings when migrating monorepos to PNPM.
 - **Python Pip Install Hash Pinning**: Pin Python package dependencies with exact cryptographic hashes (`--hash=sha256:...`) in requirements files to prevent package tampering and supply-chain replacement during installation.
 - **Terraform State Lock Contention in CI/CD Parallel Pipeline Runs**: Running parallel Terraform apply pipelines without distributed state locking causes remote state corruption -> Configure DynamoDB state locking with S3 backend.
+- Compiling release packages against floating host compiler versions produces non-reproducible binaries that crash with ABI mismatches on older target machines; pin toolchain and libc target versions inside a reproducible build container.
+- When CI jobs fetch unchanged packages fresh on every run, builds slow down sharply and break on brief registry timeouts; cache dependencies keyed strictly on lockfile hashes.
+- Installing floating semver ranges in release builds with npm install instead of strict lockfile enforcement pulls untested transitive patches straight into production bundles. Commit lockfiles and run clean immutable installs such as npm ci inside continuous integration builds.
+- Strip embedded build timestamps, random file ordering, and host absolute paths from release packaging steps by honoring SOURCE_DATE_EPOCH. Non-deterministic builds prevent verifying that published binaries match audited source commits.
+- Running package installs without enforcing frozen lockfiles lets upstream patch releases alter builds silently between identical commits. Use deterministic lockfile-strict install commands inside CI builds.
+- Rebuilding Docker images with aggressive layer caching on OS package installation commands preserves outdated base libraries containing known vulnerabilities across releases. Periodically rebuild images without layer cache and pin base image digests updated by automated scanners.
+- Shipping compiled applications inside full SDK builder images balloons container pull times and leaves compilers and build caches inside production containers; copy only runtime artifacts into a minimal distroless or slim final stage.
+

@@ -12,3 +12,4 @@ Routes AI agent architectures, prompt engineering, tool protocols, RAG pipelines
 | RAG & Context Engineering | `playbooks/technology/ai-and-prompts/rag-and-context-engineering.md` | Chunking, hybrid retrieval, reranking, citation grounding, token packing |
 | PRDs & Technical Specs | `playbooks/technology/ai-and-prompts/prds-and-technical-specs.md` | Traceability, conflict precedence, units/defaults, acceptance criteria |
 | LLM Evals & Safety | `playbooks/technology/ai-and-prompts/llm-evals-and-safety.md` | Golden datasets, graders, regression gates, prompt injection, red-teaming |
+| **Agent Skills And Routers (Part 2)** | Additional edge cases overflowed from `agent-skills-and-routers.md`. | `playbooks/technology/ai-and-prompts/agent-skills-and-routers-part-2.md` |

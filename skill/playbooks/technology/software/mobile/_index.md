@@ -30,3 +30,6 @@ Routes audits of offline-first sync, native and cross-platform mobile architectu
 | **Android Security And Runtime Code (Part 4)** | Additional edge cases overflowed from `android-security-and-runtime-code.md`. | `playbooks/technology/software/mobile/android-security-and-runtime-code-part-4.md` |
 | **Native And Cross Platform (Part 9)** | Additional edge cases overflowed from `native-and-cross-platform.md`. | `playbooks/technology/software/mobile/native-and-cross-platform-part-9.md` |
 | **Push Notifications And Lifecycle (Part 4)** | Additional edge cases overflowed from `push-notifications-and-lifecycle.md`. | `playbooks/technology/software/mobile/push-notifications-and-lifecycle-part-4.md` |
+| **Android Media And Camera (Part 2)** | Additional edge cases overflowed from `android-media-and-camera.md`. | `playbooks/technology/software/mobile/android-media-and-camera-part-2.md` |
+| **Android Views And Drawables (Part 2)** | Additional edge cases overflowed from `android-views-and-drawables.md`. | `playbooks/technology/software/mobile/android-views-and-drawables-part-2.md` |
+| **Compose Ui And State (Part 2)** | Additional edge cases overflowed from `compose-ui-and-state.md`. | `playbooks/technology/software/mobile/compose-ui-and-state-part-2.md` |

@@ -64,4 +64,6 @@ file_types: ["*.gradle", "*.gradle.kts", "gradle.properties"]
 - **[Transitive dependency exclusion `NoClassDefFoundError`]**: - **Transitive dependency exclusion `NoClassDefFoundError`**: Blindly calling `exclude(...)` in `build.gradle.kts` strips transitive classes that 3rd-party SDKs still invoke at runtime; use `platform(...)` BOMs or `constraints { }` for version alignment instead.
 - **[WifiManager startScan]**: Deprecated and severely rate-limited on modern OS -> Use WifiNetworkSpecifier or NetworkRequest for targeted connections
 - Hardcoding sensitive API keys or signing secrets directly inside Kotlin string constants allows attackers to extract secrets via APK decompilation (jadx/apktool). Fix: Store secrets in native C/C++ libraries via NDK or inject them securely at build time via environment variables and Gradle BuildConfig.
+- Injecting current build timestamps or git hashes directly into BuildConfig fields on every task busts incremental caching and forces unnecessary full recompiles. Compute dynamic metadata only for release variants.
+- Enable non-transitive R classes and keep resource shrinking active on large multi-module Android builds to prevent duplicate symbol bloat and slow incremental compilation. Transitive R generation recompiles downstream modules needlessly.
 

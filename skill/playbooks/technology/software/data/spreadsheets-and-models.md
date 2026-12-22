@@ -67,3 +67,7 @@ file_types: ["*.xlsx", "*.xlsm", "*.csv", "*.tsv", "*.gs"]
 - **Spreadsheets Models Circular Reference Check**: Avoid unintended circular formula references in financial models to prevent calculation stoppage.
 - **Spreadsheets Models Csv Formula Sanitize**: Sanitize CSV export cell values starting with formula trigger characters to prevent CSV injection.
 - **Spreadsheets Models Vlookup Exact Match**: Set fourth argument of VLOOKUP to false for exact matching to prevent approximate matching errors.
+- Sharing operational workbooks without protecting summary formula ranges invites accidental manual overwrites that silently freeze totals forever. Lock formula cells and color-code editable input cells distinctly.
+- Burying tax rates, discount percentages, or conversion factors directly inside dozens of cell formulas makes updates error-prone and leaves stale numbers unnoticed; isolate all assumptions into one labeled input block referenced by formulas.
+- Isolate every assumption such as tax rates, discount factors, and growth percentages into one clearly colored input tab referenced by cell address. Hardcoding constants inside nested formulas hides assumptions and causes silent update errors.
+

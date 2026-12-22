@@ -84,4 +84,6 @@ file_types:
 - **[R8 Obfuscation]**: Enabling minifyEnabled true without @Keep on data classes -> Serialization libraries crash at runtime trying to parse JSON into stripped fields; use @Keep or explicit ProGuard rules for network models.
 - **[WebView `@JavascriptInterface` ProGuard erasure]**: - **WebView `@JavascriptInterface` ProGuard erasure**: R8 strips or obfuscates `@JavascriptInterface` methods in release builds if not referenced by Kotlin/Java callers, breaking JS bridges; add `-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }` to `proguard-rules.pro`.
 - R8 strips data class fields accessed only via reflection by JSON serializers, causing silent empty API responses. Fix: Apply @Keep annotation to the data class or add a -keepclassmembers rule for models.
+- Enabling R8 full mode without keep rules for reflection-parsed DTOs renames or removes fields in release builds while debug builds pass. Add targeted keep annotations and smoke-test the shrunk release binary.
+- Keep explicit R8 consumer rules on reflection-serialized DTO classes or prefer compile-time code-generated serializers, and test release-minified builds against live endpoints before rollout. Debug builds skip shrinking and mask missing keep rules completely.
 

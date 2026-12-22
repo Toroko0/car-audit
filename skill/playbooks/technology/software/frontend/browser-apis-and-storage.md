@@ -86,4 +86,6 @@ npm run build
 - Calling `URL.createObjectURL(blob)` in a SPA without calling `URL.revokeObjectURL(url)` pins the entire `Blob` or `File` in browser memory until the document unloads. Revoke the URL in the component cleanup or immediately after load/download completes.
 - When performing IndexedDB operations within a transaction, do not await non-database asynchronous tasks (like fetch or setTimeout) before completing the database requests; otherwise, the microtask queue empties and the browser auto-commits or aborts the transaction before the next database operation can be enqueued.
 - When writing large JSON objects or caching offline data to localStorage or sessionStorage, wrap the setItem call in a try-catch block; otherwise, exceeding the browser domain quota throws a QuotaExceededError that can crash the application or break the state update cycle.
+- Incrementing IndexedDB schema versions without closing stale connections in onversionchange leaves new tabs hung forever waiting for upgrade locks. Handle blocked events gracefully and notify older tabs to reload.
+- Calling localStorage setItem without catching QuotaExceededError crashes client apps in private browsing modes or when cached payloads fill browser origin limits; wrap storage writes in try-catch with graceful in-memory fallback.
 

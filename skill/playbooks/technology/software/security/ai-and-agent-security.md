@@ -88,4 +88,6 @@ file_types: ["*prompt*", "*agent*", "*mcp*", "*guardrail*", "*.rego"]
 - Allowing AI agents to render unauthenticated Markdown image tags from external untrusted content enables data exfiltration via URL query parameters. Sanitize rendered Markdown and strip external image URLs in agent responses.
 - Processing user inputs containing zero-width non-printable Unicode characters without input sanitization allows attackers to encode hidden prompt injection instructions. Strip non-printable Unicode control characters from agent inputs.
 - Always include explicit multi-tenant organization ID metadata filters in vector similarity search queries to prevent cross-tenant data leakage in shared RAG indices.
+- Sandbox automated agent execution inside restricted containers with narrow scoped credentials and explicit network egress rules rather than granting unrestricted host shell access. Prompt-injected inputs can chain arbitrary local commands silently.
+- Allowing agent file tools to open arbitrary user-influenced strings without canonical root-prefix checks exposes path-traversal reads outside the project workspace. Resolve symlinks and enforce strict root confinement.
 

@@ -105,4 +105,8 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.json", "*.yaml
 - Running BullMQ, Celery, or Sidekiq on a Redis instance configured with `appendonly no` (RDB-only or no persistence) loses all queued jobs since the last snapshot on an unexpected restart. Enable `appendonly yes` with `appendfsync everysec` on queue Redis instances.
 - Running Redis as a cache with the default `noeviction` policy causes all `SET` and `INCR` commands to fail with `OOM command not allowed` once `maxmemory` is reached. Configure `allkeys-lru` or `volatile-lru` for cache instances.
 - Indexing mixed data types (string vs integer) into unconstrained Elasticsearch fields triggers dynamic mapping conflicts -> Explicitly define field mappings in index templates.
+- When a heavily read cache key expires without jitter or single-flight coalescing, simultaneous misses overwhelm backend stores; add randomized TTL jitter and coalesce concurrent recomputations per key.
+- Normalize and allowlist cache-key query parameters before storing responses inside shared HTTP or CDN caches. Letting arbitrary tracking parameters like utm tags create distinct keys collapses cache hit ratios and enables memory bloat.
+- Protect hot expiring cache keys with request coalescing, staggered TTL jitter, or stale-while-revalidate serving. When a popular key expires cleanly under peak traffic, hundreds of concurrent misses hammer the origin database at once.
+- Allowing a high-traffic cache entry to expire abruptly without single-flight request coalescing or stale-while-revalidate serving sends every concurrent miss directly to the origin database simultaneously. Use per-key coalescing locks and jittered TTLs to prevent cache stampedes.
 

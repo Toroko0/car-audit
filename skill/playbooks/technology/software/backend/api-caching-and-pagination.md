@@ -74,4 +74,7 @@ npm test
 - Verifying only the HMAC signature of incoming webhooks without checking a signed timestamp window lets attackers replay captured valid payloads indefinitely. Include the timestamp in the signed payload and reject deliveries older than a short tolerance such as five minutes.
 - Wrap outbound webhook and event notification queue workers in a circuit breaker with exponential backoff to prevent downstream subscriber outages from causing endless retry queues and resource starvation.
 - Compute webhook HMAC signatures over the original request-body bytes before JSON parsing; parsing and re-serializing can change whitespace or key order and invalidate an otherwise correct signature.
+- Sorting keyset cursors solely by a timestamp or score drops or repeats records when ties fall across page boundaries. Include a unique primary key as the final sort tiebreaker in both ORDER BY and cursor tokens.
+- Paginating records ordered only by a non-unique created_at timestamp skips or duplicates rows whenever multiple records share identical timestamps across page boundaries; append a unique primary-key tiebreaker to every sort clause and cursor.
+- Paginating mutable feeds with LIMIT and OFFSET causes clients to skip newly inserted items or revisit shifted rows whenever rows arrive between page requests. Use deterministic cursor-based keyset pagination anchored on a unique sortable tuple such as created_at and id.
 

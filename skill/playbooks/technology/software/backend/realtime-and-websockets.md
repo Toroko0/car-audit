@@ -104,4 +104,9 @@ file_types: ["*.ts", "*.js", "*.py", "*.go", "*.rs", "*.java", "*.kt"]
 - Reusing static or low-entropy 32-bit masking keys across WebSocket client frames enables malicious reverse proxies to poison downstream cache headers via frame XOR alignment attacks. Ensure client libraries generate cryptographically secure random 4-byte mask keys for every transmitted frame.
 - Perform authentication token validation during the initial WebSocket HTTP upgrade handshake rather than waiting for an incoming message, preventing unauthenticated connection slot exhaustion.
 - Leaving WebSocket connections without periodic `ping`/`pong` heartbeats allows reverse proxies and NAT gateways to silently drop idle TCP connections without firing `close` events. Send periodic `ping` frames and close sockets that miss `pong` deadlines.
+- Relying solely on TCP close events fails to detect silent mobile or proxy drops, leaking server connection slots and stalling client UIs; send periodic ping-pong heartbeats and recycle sockets that miss consecutive pong windows.
+- Assuming quiet WebSocket connections stay healthy lets load balancers and carrier NATs close idle sockets silently without firing disconnect callbacks. Send periodic ping-pong heartbeats and reconnect with backoff on miss.
+- Apply exponential backoff with full random jitter on every WebSocket client reconnect handler rather than retrying on a fixed short interval. Server restarts trigger synchronized connection storms that overload freshly booted edge nodes.
+- Having thousands of disconnected WebSocket clients retry at identical fixed intervals creates synchronized spikes that knock recovering servers straight back down. Apply exponential backoff with random jitter.
+- When disconnected clients retry on a fixed timer after a server restart, simultaneous reconnects overwhelm the fresh node immediately; use exponential backoff with randomized jitter on client reconnect loops.
 

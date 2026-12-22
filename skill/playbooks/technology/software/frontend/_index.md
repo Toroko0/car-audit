@@ -16,3 +16,5 @@ Routes audits of web UI state management, design systems, accessibility, renderi
 | **Web Ui And State (Part 2)** | Additional edge cases overflowed from `web-ui-and-state.md`. | `playbooks/technology/software/frontend/web-ui-and-state-part-2.md` |
 | **Web Ui And State (Part 3)** | Additional edge cases overflowed from `web-ui-and-state.md`. | `playbooks/technology/software/frontend/web-ui-and-state-part-3.md` |
 | **Performance And Rendering (Part 3)** | Additional edge cases overflowed from `performance-and-rendering.md`. | `playbooks/technology/software/frontend/performance-and-rendering-part-3.md` |
+| **Browser Apis And Storage (Part 2)** | Additional edge cases overflowed from `browser-apis-and-storage.md`. | `playbooks/technology/software/frontend/browser-apis-and-storage-part-2.md` |
+| **Css Layout And Animations (Part 2)** | Additional edge cases overflowed from `css-layout-and-animations.md`. | `playbooks/technology/software/frontend/css-layout-and-animations-part-2.md` |
