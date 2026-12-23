@@ -58,7 +58,6 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Fixed-Token Chunking Splitting Tables and Code Blocks**: Splitting documents at rigid fixed-token boundaries slices through Markdown tables and code blocks, separating table rows from their column headers. Use structure-aware chunkers that preserve intact tables, headings, and fenced code blocks.
 - **RAG Vector Chunk Boundary Token Splitting Loss**: Chunking documents for RAG vector embeddings using hard character limits without token-aware sliding window overlap cuts semantic sentences across boundaries. Implement token-based chunking with sliding window overlap.
 - **Uncalibrated Similarity Thresholds Across Embedding Models**: Reusing a fixed similarity score threshold after switching embedding models or adding a cross-encoder reranker drops relevant context or admits noise because score distributions differ across models. Calibrate thresholds per model on an evaluation set or use relative top-k cutoffs.
@@ -87,3 +86,5 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 - Relying strictly on dense vector similarity search misses exact error codes, SKUs, and acronyms that carry little semantic neighborhood closeness. Combine lexical BM25 keyword search with vector embeddings using reciprocal rank fusion for hybrid retrieval.
 - Writing embeddings from a new model release into an existing index populated by an older model breaks vector space alignment and degrades retrieval relevance sharply. Rebuild into a versioned collection and swap atomically.
 
+- Set an explicit `rank_window_size` larger than final `size` (for example 50-100) on Reciprocal Rank Fusion retrievers and tune `rank_constant` deliberately; defaulting `rank_window_size` to `size` drops documents ranked just outside the top `size` in one leg before fusion.
+- Sizing retrieval chunks by UTF-16 code units instead of UTF-8 bytes or token counts overflows downstream embedding limits on multilingual text. Measure chunk size with a UTF-8 encoder and split on sentence boundaries.

@@ -79,3 +79,4 @@ file_types: ["*.mdx", "*.yaml", "*.sh"]
 - Name a concrete fallback escalation channel and owning team directly below each high-risk remediation command inside incident runbooks. Dead-end instructions leave tired on-call engineers stuck during unfamiliar failures.
 - Embedding brittle URLs or deleted CLI flags inside alert runbooks turns three-in-the-morning incident triage into a scavenger hunt for working diagnostics. Validate runbook commands and dashboard links during quarterly game-day drills and keep one plain-text query fallback inside the doc.
 
+- Replace vague postmortem follow-ups ("be more careful", "improve testing") with specific systemic fixes, each assigned to one named owner with a concrete due date; keep root-cause analysis blameless by examining system gaps rather than individuals.

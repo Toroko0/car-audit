@@ -97,3 +97,4 @@ for p in glob.glob('*.xlsx'):
 - Moving features straight to Done upon release without verifying real usage masks unloved complexity that slows future development. Attach a target adoption check thirty days post-launch.
 - When custom requests from one assertive customer hijack sprint capacity, general product cohesion erodes into brittle special cases; weigh feature demand by count of affected accounts and strategic fit.
 
+- Score roadmap initiatives with measured Reach over a fixed window, Impact on a discrete scale, Confidence capped by evidence quality (not intuition), and cross-functional Effort in person-months; explicitly override rankings only for hard dependencies or compliance obligations.

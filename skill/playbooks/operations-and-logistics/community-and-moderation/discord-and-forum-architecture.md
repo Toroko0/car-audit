@@ -89,3 +89,4 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); bad=[c["name"] for 
 - Cap pinned messages inside active channels at three to five current items and unpin expired notices during weekly hygiene sweeps. Overstuffed pin lists hide onboarding guides beneath obsolete event links.
 - Configuring anti-raid verification and slowmode only after an attack begins leaves active channels flooded while admins search settings. Document and pre-test a one-step lockdown preset before launch.
 
+- Audit channel permission overwrites knowing that combined role allows always override combined role denies (and member allows override both); use a single authoritative base deny on `@everyone` and grant access cleanly rather than stacking conflicting role denies.

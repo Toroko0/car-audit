@@ -111,3 +111,4 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*sop*.csv') + glo
 - Drafting standard operating procedures solely from an expert's memory omits tacit clicks, permissions, and edge-case warnings that trip up first-time followers; validate every new SOP by watching an unfamiliar teammate execute it end to end.
 - Relying on veteran authors to proof their own SOPs overlooks hidden tribal knowledge and skipped permission steps. Have a fresh operator execute the written SOP verbatim before marking it final.
 
+- Enforce the single-Accountable rule on every SOP step and approval gate in a RACI matrix (multiple Responsible contributors allowed, zero or multiple Accountable owners forbidden) so final sign-off authority never stalls.

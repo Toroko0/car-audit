@@ -97,3 +97,4 @@ for f in glob.glob('*move*.csv')+glob.glob('*relocation*.csv'):
 - Signing a long-term lease after touring a neighborhood only on quiet weekend afternoons hides brutal weekday rush-hour traffic, school-zone bottlenecks, and transit crowding. Test actual morning and evening commute routes during peak weekday hours before locking relocation housing.
 - Handing back rental keys without documenting clean rooms, meter readings, and prior wear leaves security deposits exposed to disputed repair charges. Shoot timestamped walkthrough photos before exiting.
 
+- Look up every interstate mover's USDOT number in the federal FMCSA database before paying a deposit, confirming active "Authorized for Hire" household-goods status, exact legal name match, and whether the firm is a carrier or a broker.

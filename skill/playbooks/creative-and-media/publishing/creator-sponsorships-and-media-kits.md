@@ -98,3 +98,4 @@ for f in glob.glob('*.csv'):
 - When sponsorship agreements omit an end date on paid ad whitelisting or likeness rights, brands run sponsored clips indefinitely for a one-time fee; cap usage windows at 30 to 90 days with explicit renewal rates.
 - When accepting vague category-exclusivity language in a one-off sponsorship, creators accidentally lock out adjacent non-competing sponsors; list exact named direct competitors and cap the window to the campaign period.
 
+- Disclose paid, gifted, or affiliated material connections using plain terms (`#Ad`, `Sponsored`, `Paid Partnership`) placed visibly before any "more" truncation and both spoken and overlaid in video; burying vague tags like `#sp` or `#collab` fails clear-and-conspicuous compliance.

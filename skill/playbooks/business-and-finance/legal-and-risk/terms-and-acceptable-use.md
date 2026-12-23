@@ -76,3 +76,4 @@ rg -ni "governing law|limitation of liability|12 months|30 days|immediate suspen
 - When modifying acceptable-use or pricing terms without notifying existing customers, surprise changes erode trust and weaken enforceability; date every revision, summarize material deltas, and email users ahead of the effective date.
 - Allowing user uploads without a published notice-and-takedown contact and repeat-infringer workflow exposes platforms to avoidable legal liability. Publish clear takedown intake instructions and SLA tracking.
 
+- When an acceptable use policy specifies only a monthly request quota without a per-second burst ceiling, legitimate batch clients trip automated abuse suspension during peak traffic. Pair every aggregate quota with explicit burst rate windows and a grace warning before account termination.

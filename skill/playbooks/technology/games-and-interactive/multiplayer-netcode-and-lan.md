@@ -57,7 +57,6 @@ file_types: ["*.cs", "*.cpp", "*.h", "*.rs", "*.go"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Unthrottled Game Netcode Sending Full World State Per Tick**: Broadcasting every entity's complete transform and state on every server simulation tick exhausts client downstream bandwidth in crowded scenes and triggers packet fragmentation. Use delta compression against the last acknowledged snapshot combined with spatial interest culling per client.
 - **Unbounded Snapshot Jitter Buffer Inflates Input Delay**: Allowing a client snapshot interpolation jitter buffer to grow without a hard ceiling after transient packet bursts leaves players stuck with permanent multi-hundred-millisecond visual delay even after the network recovers. Cap buffer depth and gradually shrink excess ticks back toward target latency.
 - **LAN Lobby Discovery Failing Without Direct IP Join**: Relying exclusively on UDP broadcast packets for LAN game discovery fails across segmented Wi-Fi guest networks, VLANs, and virtual LAN tunnels. Always include a manual direct IP-and-port join option alongside automatic broadcast discovery.
@@ -82,3 +81,4 @@ file_types: ["*.cs", "*.cpp", "*.h", "*.rs", "*.go"]
 - Validate movement deltas, teleport limits, and stamina budgets authoritatively on the game server rather than accepting client-reported coordinates verbatim. Unchecked client positions enable instant speed-hacks and out-of-bounds clipping.
 - Letting rollback buffers rewind dozens of frames without a hard cap spikes frame time and ruins match playability during packet bursts. Cap max rollback frames and degrade cleanly to input delay or disconnect notice.
 
+- When using fixed-timestep physics interpolation to eliminate high-refresh jitter, keep movement updates inside the physics tick and call `reset_physics_interpolation()` immediately after teleports, respawns, or snap corrections so entities do not streak across the screen between old and new transforms.

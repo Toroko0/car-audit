@@ -89,3 +89,4 @@ rg -n -i "TBD 2>/dev/null |TODO|INSERT|\[ref\]|\[letter\]|\?\?" *.tex *.md || tr
 - Submitting modern research proposals without naming storage formats, retention duration, and public repository targets triggers compliance holds. Draft the data management plan alongside study methods upfront.
 - Submitting multi-year research proposals purely on theoretical promise leaves reviewers unable to judge whether the experimental protocol actually works. Include small-scale pilot evidence or power calculations demonstrating feasibility and explicit fallback plans for high-risk aims.
 
+- Keep the Specific Aims page strictly within its 1-page limit and use modular $25,000 increments when annual direct costs are $250,000 or less (excluding consortium F&A from the cap); format or page-limit overruns cause automatic administrative withdrawal before peer review.

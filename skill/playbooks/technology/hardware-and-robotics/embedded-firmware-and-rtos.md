@@ -58,7 +58,6 @@ file_types: ["*.c", "*.h", "*.cpp", "*.hpp", "*.rs", "*.S", "CMakeLists.txt", "M
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Disabled Brown-Out Detector Corrupts MCU Flash on Battery Sag**: Disabling the microcontroller's hardware Brown-Out Detector (`BOD`) to save microamps allows the CPU to execute erratic instructions and corrupt internal flash/EEPROM when battery voltage sags below spec. Enable `BOD` above the minimum flash-write voltage.
 - **Floating CMOS GPIO Input Triggers Spurious Interrupts and Current Draw**: Leaving unused or open-drain MCU GPIO inputs floating without an internal or external pull-up/pull-down resistor allows electromagnetic noise to toggle the input buffer, causing spurious interrupts and excess sleep-mode current. Configure explicit pulls or analog-input mode on unused pins.
 - **Dynamic malloc/free in Long-Running Firmware Causes Heap Fragmentation**: Repeatedly calling `malloc()` and `free()` for variable-sized packets inside a 24/7 embedded MCU without an MMU fragments the heap until allocations fail despite plenty of total free RAM. Use fixed-size static memory pools (`osPool` / `k_mem_slab`) instead.
@@ -104,3 +103,4 @@ file_types: ["*.c", "*.h", "*.cpp", "*.hpp", "*.rs", "*.S", "CMakeLists.txt", "M
 - Starting a short watchdog timeout prior to variable-length flash recovery or wireless pairing triggers continuous cold-boot reset loops. Feed during boot phases or arm tight timeouts after init completes.
 - Kicking the hardware watchdog timer inside a periodic ISR masks deadlocked main application loops because interrupts continue firing even when worker threads hang; feed the watchdog only after all critical tasks report fresh heartbeat flags.
 
+- Ensure every Cortex-M interrupt calling a `FromISR` API has a hardware priority numerically greater than or equal to `configMAX_SYSCALL_INTERRUPT_PRIORITY`, and never set that macro to `0`; higher-urgency interrupts bypass `BASEPRI` masking and can corrupt kernel state.

@@ -82,3 +82,4 @@ rg -ni 'TBD 2>/dev/null |MISSING|UNCONFIRMED' call-sheet.md shot-list.csv || tru
 - Trusting the camera rear LCD brightness alone during bright outdoor shoots masks blown-out specular highlights that cannot be recovered even in RAW files; enable histogram and zebra warnings on set to protect highlight detail.
 - Shooting multi-SKU product catalogs with auto white balance introduces visible color shifts between consecutive frames that break grid cohesion. Lock manual Kelvin balance using a gray card reference frame.
 
+- When shooting rapid continuous bursts of high-megapixel RAW files onto slow memory cards, the camera buffer fills and locks the shutter mid-moment during peak action. Size card write speeds above peak burst bitrate and test a five-second continuous burst before talent arrives.

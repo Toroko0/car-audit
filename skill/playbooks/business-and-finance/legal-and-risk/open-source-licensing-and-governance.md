@@ -87,3 +87,4 @@ npx --yes license-checker --summary 2>/dev/null || python3 -c "import json, glob
 - Auditing only top-level package licenses misses copyleft obligations introduced by transitive dependencies in lockfiles; run automated SBOM license scanning against the full resolved dependency tree before shipping proprietary artifacts.
 - Copying third-party source folders directly into internal repos strips package metadata so vulnerability scanners stop flagging known CVEs. Track vendored origin versions explicitly in a dependency register.
 
+- Flag any modified AGPL-3.0 component exposed to remote users over a network; unlike standard GPL, Section 13 requires prominently offering the Corresponding Source free of charge to remote network users even without binary distribution.

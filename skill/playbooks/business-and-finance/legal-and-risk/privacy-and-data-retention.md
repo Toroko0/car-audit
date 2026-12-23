@@ -88,3 +88,4 @@ rg -ni "retention|ttl_days|purge|indefinite|forever" --glob "*.{json,yaml,md}" .
 - Back every written data retention schedule with an automated scheduled purge job, dry-run audit log, and failure alert. Unenforced policy documents create silent compliance liability as expired personal records accumulate forever.
 - Publishing formal privacy retention schedules while relying on manual database cleanup leaves expired personal logs accumulating indefinitely in violation of stated policy commitments. Automate lifecycle expiry policies and monitor purge-job completion metrics continuously.
 
+- When fulfilling a right-to-erasure request, delete data from primary stores and also trigger notifications to downstream recipients and processors (Article 19) and, for publicly disclosed data, other controllers holding links or copies (Article 17(2)).

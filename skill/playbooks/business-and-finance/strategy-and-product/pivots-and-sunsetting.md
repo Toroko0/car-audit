@@ -78,3 +78,4 @@ file_types: []
 - When sunset announcements state only an end-of-life date without a step-by-step migration path, loyal accounts vent frustration publicly; pair every deprecation notice with a concise transition guide and export tool.
 - Shutting down an underperforming product line solely from declining charts without interviewing remaining loyal users discards sharp insights into what kept them paying and where replacement alternatives win. Conduct brief structured exit calls during sunset notices to guide migration messaging and future product bets.
 
+- Publish a clear deprecation notice at least 12 months before sunsetting generally available functionality or making backwards-incompatible changes, documenting explicit exceptions (legal, security, pre-GA) and a migration path to a replacement.

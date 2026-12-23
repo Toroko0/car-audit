@@ -96,3 +96,4 @@ rg -n 'font-family:' styles/*.css 2>/dev/null || true
 - Publishing brand hex swatches without pre-approved foreground-background contrast pairs forces designers to improvise low-contrast buttons and badges. Document verified accessible pairs inside the style guide.
 - Specifying a custom display typeface without pairing a metric-compatible system fallback stack causes jarring layout reflow whenever corporate firewalls block external font downloads. Document explicit web-safe fallback families matched by x-height and weight in brand specifications.
 
+- Verify foreground-background color pairings meet at least 4.5:1 luminance contrast for normal text and 3:1 for large text (18 pt regular or 14 pt bold), exempting only pure decoration, inactive controls, and logotypes; decorative pastel pairings fail readability on production UI and collateral.

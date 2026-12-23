@@ -97,3 +97,5 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|#VALUE!|NaN" *.csv 2>/dev/null || true
 - Estimating cloud infrastructure budgets solely from instance and storage pricing overlooks silent cross-availability-zone and NAT gateway data transfer charges that scale steeply with chatty services. Include network egress tags and transfer-cost line items in every service budget review.
 - Negotiate explicit percentage caps on annual renewal price increases inside multi-year vendor agreements before signing initial terms. Uncapped auto-renewals allow vendors to step up critical infrastructure spend steeply once switching costs lock in.
 
+- Tracking departmental spend solely against directly tagged line items hides shared platform and security overhead that scales with usage. Assign an explicit cost-allocation rule for shared pools before locking annual budgets.
+- Tracking capital equipment solely on accrual depreciation schedules hides immediate cash outflows in operating budgets. Maintain separate cash-basis outlay lines alongside accrual depreciation views for capital purchases.

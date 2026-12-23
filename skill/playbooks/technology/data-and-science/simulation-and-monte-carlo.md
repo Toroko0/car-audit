@@ -57,7 +57,6 @@ file_types: ["*.py", "*.jl", "*.r", "*.R", "*.cpp", "*.rs"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Correlated Parallel Monte Carlo Streams From Shared Seeds**: Reusing identical PRNG seeds or sharing a non-isolated generator across parallel Monte Carlo workers produces correlated sample paths that underestimate variance. Spawn independent substreams per worker using SeedSequence or counter-based RNGs.
 - **Monte Carlo Simulation Missing Convergence Diagnostic Check**: Stopping a Monte Carlo simulation at an arbitrary fixed iteration count without checking standard error convergence leaves tail-percentile risk estimates unstable and noisy across runs. Track running confidence intervals on target quantiles and increase sample size until error bounds meet decision precision.
 - **Monte Carlo Simulation Sampling Correlated Inputs Independently**: When a risk simulation samples correlated variables like regional demand and freight costs as independent distributions, tail-risk percentiles are severely underestimated; model empirical covariance or copula dependencies.
@@ -79,3 +78,4 @@ file_types: ["*.py", "*.jl", "*.r", "*.R", "*.cpp", "*.rs"]
 - Reading p99 tail bounds from small iteration counts creates unstable estimates driven by one lucky or unlucky draw. Size replication counts using bootstrap confidence intervals on the target percentile.
 - Truncating extreme demand or latency inputs inside stress simulations suppresses realistic black-swan cascades and yields overly optimistic reserve targets. Include heavy-tailed scenarios informed by historical extremes.
 
+- Derive independent worker RNG streams via `SeedSequence(root).spawn(n)` or `rng.spawn(n)` passed to `default_rng` instead of ad-hoc offsets like `root + worker_id`; hash-based spawning prevents correlated or overlapping parallel streams while keeping runs reproducible.

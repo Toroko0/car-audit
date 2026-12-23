@@ -96,3 +96,4 @@ gh api repos/<owner>/<repo>/branches/main/protection --jq '{enforce_admins: .enf
 - Integrating new analytics or hosting vendors in production without updating the public subprocessor registry violates notice clauses in customer DPAs; require legal registry sign-off and advance notice before routing personal data to a new vendor.
 - Failing to subscribe to upstream vendor sub-processor change feeds leaves enterprise customers unnotified when new regional processors begin handling regulated data, breaching customer DPA obligations. Track vendor change feeds centrally and trigger internal review prior to effective dates.
 
+- Trigger supervisory-authority breach notification workflows within 72 hours of awareness using phased updates when details are incomplete, and record every personal data breach (including non-notifiable ones) in an internal audit log with facts, effects, and remediation.

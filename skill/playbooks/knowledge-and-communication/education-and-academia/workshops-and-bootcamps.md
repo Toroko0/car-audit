@@ -83,3 +83,4 @@ jupyter nbconvert --to notebook --execute --inplace labs/*.ipynb
 - Running hands-on coding workshops without pre-tagged checkpoint git branches leaves slow setups or typo bugs permanently behind the instructor and stalls class pacing. Create a numbered branch per exercise milestone so attendees can sync cleanly at any break.
 - Mailing software install checklists the evening before a morning workshop gives learners zero time to fix corporate firewall or OS issues. Send pre-work links a week ahead with a brief verification command.
 
+- When an entire cohort runs lab exercises simultaneously through a shared classroom API key, per-minute rate limits block later participants mid-exercise. Issue isolated per-attendee sandbox keys or request a temporary quota bump with a local mock fallback before class starts.

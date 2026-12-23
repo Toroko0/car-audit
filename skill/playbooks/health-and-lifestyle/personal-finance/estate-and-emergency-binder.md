@@ -100,3 +100,4 @@ for f in glob.glob('*estate*.csv')+glob.glob('*beneficiar*.csv'):
 - When account beneficiary designations are not reviewed after major life changes, direct forms supersede general will instructions; audit retirement and insurance beneficiaries once per year inside the emergency binder checklist.
 - Updating a last will after marriage, divorce, or childbirth without updating retirement, bank, and life-insurance beneficiary designations leaves assets routed directly to outdated names because beneficiary forms supersede wills. Audit all transfer-on-death and beneficiary designations annually and after every major life event.
 
+- Review primary and contingent beneficiary forms on every retirement account and insurance policy after major life events; named beneficiary contracts pass outside probate and override conflicting instructions in a will.

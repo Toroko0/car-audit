@@ -75,3 +75,4 @@ file_types: ["*.mdx"]
 - Proposing ambitious regulatory or organizational policies without quantifying operational staffing, tooling, and compliance transition costs leaves decision makers unable to approve budgets. Pair every recommendation with realistic implementation cost ranges, phasing milestones, and clear ownership assignments.
 - Include a concise stakeholder matrix mapping who bears implementation costs, who captures benefits, and who holds veto authority inside policy proposals. Unmapped incentives stall adoption after executive approval.
 
+- When a regulatory threshold applies a full compliance burden at a sharp headcount or revenue cutoff, organizations stall growth or split entities just below the boundary. Model marginal phase-in bands and audit predicted entity counts on both sides of every cutoff.

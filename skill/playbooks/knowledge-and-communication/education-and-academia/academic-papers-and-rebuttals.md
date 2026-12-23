@@ -107,3 +107,4 @@ python3 -c "import re,glob; cites=set(k for f in glob.glob('*.tex') for m in re.
 - When author responses paraphrase reviewer critiques loosely in long essays, reviewers lose track of whether their specific issue was resolved; quote each concern verbatim and pair it with an exact revision reference.
 - Color-highlight or list exact revised section and line numbers alongside each reviewer comment inside resubmission response letters. Making editors hunt through unchanged pages slows acceptance decisions.
 
+- Report systematic review screening counts across Identification, Screening, Eligibility, and Included stages using a reconciled flow diagram and list explicit exclusion reasons for full-text reports; missing attrition counts fail reproducibility and peer-review checks.

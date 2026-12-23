@@ -84,3 +84,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 - Scheduling continuous group noise with no designated silent lounge drains introverted contributors and lowers participation in final strategy rounds. Reserve one quiet room for solo recharge breaks.
 - Sending mixed groups into unstructured brainstorming rooms with no designated timekeeper or note-taker allows the loudest participant to steer the entire session while quieter specialists stay silent. Assign one neutral facilitator per table with timed silent-brainstorming rounds before open discussion.
 
+- When too many small breakout tables are packed into a single open hall, ambient cross-talk forces teams to shout and collapses discussion quality past roughly twenty attendees. Book separate acoustically isolated rooms or cap concurrent groups per floorplate before confirming the venue.

@@ -102,3 +102,4 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|NaN" *.csv *.md 2>/dev/null || true
 - Reporting only blended customer acquisition cost across organic and paid channels hides unprofitable ad campaigns behind free word-of-mouth signups; compute paid-only CAC and payback separately by channel cohort.
 - Computing monthly churn using total accounts including locked annual contracts masks rapid early attrition among monthly subscribers. Report monthly-billed and annual-renewal retention separately.
 
+- Multiply average recurring revenue per account by actual gross margin (subtracting hosting, inference, support, and payment fees) before dividing by churn rate when computing LTV; top-line revenue LTV overstates payback and encourages unsustainable acquisition spend.

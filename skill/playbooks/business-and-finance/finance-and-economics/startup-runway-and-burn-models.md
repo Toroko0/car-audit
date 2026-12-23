@@ -94,3 +94,5 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|#VALUE!|NaN" *.csv 2>/dev/null || true
 - Waiting until cash drops under three months of remaining runway to open fundraising conversations forces steep down-rounds under time pressure; start financing processes with at least nine months of runway buffered.
 - Parking entire venture raises inside one operating checking account concentrates uninsured counterparty risk and sacrifices low-risk treasury yield that extends runway. Separate operating cash from laddered treasury reserves.
 
+- Amortizing corporate income taxes evenly across monthly burn masks lump-sum quarterly installment outflows that can breach minimum cash covenants. Schedule tax payments explicitly on statutory due dates inside the cash forecast.
+- Projecting startup runway using base salaries alone understates cash burn by employer payroll tax and benefit burdens. Apply a fully loaded multiplier covering mandatory employer contributions to every planned hire.

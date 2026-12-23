@@ -105,3 +105,4 @@ for f in glob.glob('*tax*.csv')+glob.glob('*cashflow*.csv'):
 - Respond to out-of-scope client requests with a polite written change quote specifying added cost and timeline impact before starting extra work. Informal favors erode effective hourly rates and delay billed milestones.
 - Reserving only federal estimated taxes overlooks state, local, or municipal gross-receipts filings due on separate calendars. Track federal and local tax buckets and deadlines separately.
 
+- Reserve quarterly estimated taxes to cover the smaller of 90 percent of current-year tax or 100 percent of prior-year tax, raising the prior-year threshold to 110 percent when prior-year AGI exceeded $150,000 ($75,000 married filing separately).

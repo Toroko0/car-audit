@@ -97,3 +97,4 @@ for f in glob.glob('*workout*.csv')+glob.glob('*program*.csv'):
 - Selecting workout weights purely by daily feel hides gradual drift and prevents applying systematic progressive overload over months. Log working sets, loads, and reps in a training journal and advance load or volume incrementally once target rep ranges are achieved cleanly.
 - Standardize controlled tempo and repeatable full range of motion before adding load to key lifts. Half-repping heavier plates disguises actual regression and shifts stress onto joints instead of target muscles.
 
+- Schedule at least 48 hours of recovery between heavy resistance sessions targeting the same muscle group while aiming for 2 to 3 sessions per group weekly via non-consecutive full-body or alternating split days; back-to-back high-effort overlap blunts recovery and adaptation.

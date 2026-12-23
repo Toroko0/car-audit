@@ -98,3 +98,4 @@ file_types: [".github/workflows/*.yml", ".github/workflows/*.yaml", ".gitlab-ci.
 - Pin third-party CI workflow actions and build plugins to immutable full commit SHAs rather than mutable major-version tags like v3. Mutable tags can be force-pushed upstream, introducing unreviewed code directly into deployment pipelines with repository secrets.
 - Dropping or renaming a database column in the exact same release as the application code using it prevents safe instant rollback if bugs force reverting to the previous container image. Apply expand-and-contract schema phases keeping old columns readable across at least one full release cycle.
 
+- Reference third-party workflow actions by immutable 40-character commit SHA (with the human tag in a comment) and set default `permissions: { contents: read }`, elevating write scopes only on jobs that require them.

@@ -78,3 +78,5 @@ rg -n "(TBD|TODO|PLACEHOLDER|1 scoop|\[ \])" *pet* *boarding* *handover* 2>/dev/
 - Leaving a pet with sitters without written feeding portions, current vaccination certificates, regular vet contact details, and pre-authorized emergency spending limits stalls urgent clinic treatment. Leave a single printed care sheet plus signed emergency care authorization on the kitchen counter before travel.
 - Include pet microchip numbers, current vaccine certificates, and a local backup neighbor contact on every boarding or pet-sitter sheet alongside feeding instructions. Missing IDs delay reunification during escapes or storm evacuations.
 
+- When an intake form leaves food instructions blank, facilities default to house kibble and trigger abrupt gastrointestinal upset during a stressful stay. Pack pre-portioned sealed meals for the full stay plus two buffer days and explicitly prohibit house-food substitution.
+- When transcribing veterinary dosages between kilograms and pounds, a factor-of-2.2 unit error triggers acute toxicity or underdosing. Record both the metric weight with date and the exact milliliter or tablet dose per interval on the handover sheet.

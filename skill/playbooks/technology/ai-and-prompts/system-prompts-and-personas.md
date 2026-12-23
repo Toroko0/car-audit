@@ -57,7 +57,6 @@ file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Unescaped Delimiter Tags Enabling Prompt Breakout**: Wrapping untrusted user text inside XML delimiters without escaping closing tags lets attackers inject the closing tag and break out into instruction space. Escape delimiter tags in user text or isolate untrusted content in a separate user-role message.
 - **LLM System Prompt Persona Loss On Extended Multi-Turn**: Appending long user conversation turns without repeating core system persona directives causes model instruction drift. Re-inject system persona constraints into conversation history at fixed turn intervals.
 - **Prompt Injection Escaping**: Injecting untrusted user input directly into a prompt template without delimiters allows attackers to override system personas. Fix: Enclose all user inputs within strict xml tags and instruct the model to ignore commands inside them.
@@ -79,3 +78,4 @@ file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
 - Concatenating organization policy, persona tone, and task rules without explicit precedence headers lets later style instructions silently override earlier constraints; declare a numbered priority hierarchy and put non-negotiable rules last.
 - Keep privileged policy instructions strictly inside the system role message and wrap untrusted user or retrieved inputs inside explicit delimiter tags. Concatenating external documents straight into the system prompt lets malicious text override persona rules.
 
+- Wrapping untrusted user input in static XML or markdown fences lets crafted input inject the closing delimiter and escape into system instructions. Use separate API message roles and escape or randomize boundary delimiters.

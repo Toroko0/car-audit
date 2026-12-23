@@ -59,7 +59,6 @@ file_types: ["*prd*", "*spec*", "*rfc*"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **AI Technical Spec Non-Deterministic State Handling Gap**: Authoring technical specs for LLM integrations without defining fallback behavior for API timeouts and content filter refusals leads to unhandled runtime errors. Specify concrete fallback states for all LLM failure modes.
 - **AI Feature PRDs Omitting Latency and Token Budgets**: Approving AI feature specs without explicit p95 latency targets and per-request token cost ceilings leads to unshippable multi-step agent chains. Specify hard p95 latency and unit-cost budgets alongside accuracy metrics in every AI PRD.
 - **Spec Inconsistent RFC 2119 Requirement Keywords**: Mixing casual lowercase modal verbs with uppercase RFC 2119 keywords (`MUST`, `SHOULD`, `MAY`) without a conformance clause leaves mandatory versus optional behavior ambiguous; declare RFC 2119 usage explicitly and reserve uppercase keywords strictly for normative requirements.
@@ -76,3 +75,4 @@ file_types: ["*prd*", "*spec*", "*rfc*"]
 - Writing AI feature PRDs solely around desired capabilities without listing explicit non-goals invites silent scope expansion into fragile unvalidated edge cases; include a short non-goals section defining what v1 intentionally excludes.
 - Injecting per-request timestamps or session IDs at the start of system prompts defeats prefix prompt caching and multiplies input token costs. Keep static instructions first and append dynamic context at the end.
 
+- Mixing lowercase and uppercase normative words like must or should makes requirements ambiguous for implementers and automated evaluators. Cite RFC 8174 boilerplate so only all-capitals keywords carry normative weight.

@@ -85,3 +85,4 @@ afterwriting --source script.fountain --pdf /tmp/script-check.pdf
 - Beginning scenes with routine arrivals and small talk stalls pacing before the active turn appears. Enter scenes as late as possible right before friction escalates and exit promptly after the beat lands.
 - Jumping between consecutive scenes with mismatched DAY and NIGHT sluglines breaks scheduling breakdowns and confuses lighting departments; verify every scene header against the timeline before locking shooting scripts.
 
+- Prefix non-standard Fountain scene headings (without `INT`/`EXT`) with `.`, mixed-case character names with `@`, and non-`TO:` transitions with `>` surrounded by required blank lines so plain-text screenplays render cleanly during export.

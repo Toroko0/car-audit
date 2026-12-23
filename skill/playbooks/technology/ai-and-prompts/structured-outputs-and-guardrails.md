@@ -59,7 +59,6 @@ file_types: ["*.js", "*.json", "*.schema.json"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Structured Output Additional Properties Schema Leak**: Defining JSON schema for LLM structured output response format without additionalProperties false allows model to inject arbitrary unvalidated fields. Explicitly set additionalProperties false in root schema definitions.
 - **JSON Schema additionalProperties Ignored in Strict Mode**: Explicitly set "additionalProperties": false in JSON Schema to prevent the LLM from hallucinating extra fields in structured outputs.
 - **Missing JSON Schema Descriptions Cause Field Hallucination**: Include detailed description fields for every property in the JSON schema to guide the LLM's mapping logic.
@@ -83,3 +82,5 @@ file_types: ["*.js", "*.json", "*.schema.json"]
 - Re-sending malformed JSON outputs back to the model in unbounded self-repair loops burns API budget whenever schemas are underspecified. Cap repair attempts at two retries before returning explicit errors.
 - Renaming required structured JSON output fields without versioning the contract silently breaks consumers running older parser code. Keep additive backward-compatible fields or version schema identifiers explicitly.
 
+- When `strict: true` JSON Schema decoding is enabled, set `additionalProperties: false` on every object, list every property in `required` (using nullable unions for optional fields), and explicitly branch on `refusal` before parsing output JSON.
+- Returning 64-bit integer identifiers or high-precision amounts as raw JSON numbers causes silent rounding past 2^53 minus 1 in JavaScript consumers. Serialize identifiers and exact decimals as JSON strings in structured output schemas.

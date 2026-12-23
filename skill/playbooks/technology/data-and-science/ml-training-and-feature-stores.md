@@ -58,7 +58,6 @@ file_types: ["*.py", "*.ipynb", "*.sql", "*.yaml", "*.yml"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Accuracy Paradox on Severely Imbalanced Datasets**: Evaluating a binary classifier on a 99-to-1 imbalanced dataset using overall accuracy rewards a degenerate model that always predicts the negative class. Use precision-recall AUC or precision at fixed recall thresholds for imbalanced classification.
 - **Fitting Preprocessing Scalers Before Train-Test Split**: Fitting normalization scalers or missing-value imputers on the full dataset before splitting leaks test distribution statistics into training and inflates validation scores. Fit all preprocessing transformers strictly on the training fold and transform held-out splits.
 - **Feature Store Training-Serving Skew From Dual Transform Code**: Computing model features in offline SQL notebooks for training and re-implementing them separately in online application code introduces silent numerical drift in null handling, bucketing, and time zones. Define feature transformations once in a shared pipeline or managed feature store reused by both training and serving.
@@ -93,3 +92,4 @@ file_types: ["*.py", "*.ipynb", "*.sql", "*.yaml", "*.yml"]
 - Computing batch training features in SQL while re-implementing online features in streaming application code causes subtle null-handling or timezone drift that ruins live model accuracy. Share a single declarative feature definition or materialize both paths from one unified feature store.
 - Writing feature scaling logic twice across Python training scripts and serving APIs introduces subtle rounding and null-handling drift. Share one versioned transform artifact between offline training and online inference.
 
+- Split train and test data before fitting scalers, imputers, or feature selectors, and wrap them with the estimator inside a `Pipeline`; fitting preprocessing on the full dataset leaks test distribution statistics and inflates evaluation metrics.

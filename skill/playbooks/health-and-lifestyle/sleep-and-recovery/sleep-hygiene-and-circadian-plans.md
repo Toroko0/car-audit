@@ -92,3 +92,4 @@ Run quantitative window, half-life, and schedule-drift checks across a 7-day cyc
 - Leaving bedroom heaters high overnight opposes the body's normal core temperature drop and fragments deep sleep stages. Set sleeping rooms cool and breathable relative to daytime living spaces.
 - Keep weekend wake times within roughly one hour of weekday wake times and recover acute sleep debt with brief early-afternoon naps instead. Sleeping three hours late on weekends shifts the circadian clock eastward and causes harsh Monday fatigue.
 
+- Budget at least 7 hours of actual sleep opportunity every night for adults aged 18-60 and hold bedtime and wake times consistent across weekdays and weekends; large weekend shifts compound circadian misalignment and chronic sleep debt.

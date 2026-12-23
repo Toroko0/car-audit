@@ -87,3 +87,6 @@ for p in glob.glob('*.xlsx'):
 - Present transparent monthly cohort retention curves beside headline growth slides inside investor fundraising decks. Hiding softening retention invites sharper valuation discounts once data-room diligence uncovers it anyway.
 - Presenting ambitious five-year revenue projections without linking growth to hiring, conversion, and churn assumptions undermines credibility in partner meetings. Include a clean driver tab tying every target to unit inputs.
 
+- Delaying Form D submission until an entire round closes misses the federal 15-day window starting from the first irrevocable investor commitment. Track the first sale date separately from final closing and trigger filing immediately.
+- Publishing fundraising terms or deck links publicly breaks private offering exemptions that prohibit general solicitation. Restrict data room access to authenticated prospective investors and track every distribution channel.
+- When new employee option grants are approved by the board before updating the shared diligence cap table, investors price dilution on stale share counts and trigger last-minute term sheet revisions. Reconcile the cap table against board minutes immediately after every equity grant event.

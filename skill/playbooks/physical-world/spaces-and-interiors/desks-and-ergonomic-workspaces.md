@@ -94,3 +94,4 @@ rg -n "(TBD|TODO|PLACEHOLDER|space heater)" *desk* *ergonomic* *layout* *.svg 2>
 - Position the top edge of primary monitors roughly at or slightly below seated eye level and about an arm's length away. Low laptop screens force sustained downward neck flexion that causes chronic upper-back strain.
 - Tidying sit-stand desk cables tightly at seated elevation creates tension that rips HDMI and USB-C plugs sideways at full standing height. Measure and route cord loops at maximum standing desk extension first.
 
+- Mount the primary monitor directly ahead at 20 to 40 inches viewing distance with the top line of the screen at or slightly below horizontal eye level (center 15 to 20 degrees downward); elevated or shallow setups force sustained neck extension and eye strain.

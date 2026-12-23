@@ -94,3 +94,5 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|NaN" *.csv 2>/dev/null || true
 - Pair raw share counts in candidate equity offers with percentage ownership of fully diluted shares, latest preferred share price, and vesting acceleration terms. Bare share numbers are meaningless without denominator context.
 - When offer summaries highlight share counts without explaining vesting cliffs and post-termination exercise deadlines, departing employees lose vested equity unexpectedly; summarize key grant dates plainly inside onboarding docs.
 
+- Modeling employee option exercise costs using strike price alone ignores the alternative minimum tax spread on incentive stock options. Warn holders before large exercises so they estimate potential tax liability in advance.
+- Failing to file a Section 83b election within 30 calendar days of an unvested stock grant locks recipients into taxing future appreciation as ordinary income on each vesting date. Trigger automated filing reminders immediately on grant execution.

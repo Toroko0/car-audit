@@ -109,3 +109,4 @@ file_types: ["Dockerfile", "Dockerfile.*", "docker-compose*.yml", "*.yaml", "*.y
 - When multi-replica services omit a PodDisruptionBudget, voluntary node drains during cluster upgrades can terminate all healthy pods at once; define minAvailable or maxUnavailable on every critical deployment.
 - Add a preStop sleep hook shorter than terminationGracePeriodSeconds on Kubernetes web services so pods stop accepting new traffic and finish in-flight requests before receiving SIGTERM. Immediate shutdown races with endpoint removal across kube-proxy and ingress controllers, causing transient 502 errors during rolling deploys.
 
+- Size `terminationGracePeriodSeconds` strictly greater than the `preStop` hook duration plus worst-case `SIGTERM` drain time; Kubernetes counts `preStop` against the same grace period before sending `SIGKILL`.

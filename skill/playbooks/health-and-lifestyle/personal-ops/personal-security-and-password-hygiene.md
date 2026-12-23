@@ -81,3 +81,4 @@ Run quantitative blast-radius, single-point-of-failure, and lockout drills:
 - Saving two-factor backup recovery codes exclusively inside the encrypted password vault they protect leaves you permanently locked out if master credentials or authenticator devices are lost simultaneously. Print one offline paper copy stored securely in a locked home safe separate from daily carry devices.
 - Relying strictly on SMS text-message codes for banking or primary email logins leaves accounts exposed to social-engineered SIM-swap attacks targeting telecom support. Upgrade critical accounts to hardware security keys, passkeys, or authenticator apps and place a carrier port-out lock on mobile lines.
 
+- Protect email, banking, and password-manager accounts with FIDO2/WebAuthn hardware keys or passkeys instead of SMS or voice one-time codes; domain-bound cryptography stops adversary-in-the-middle phishing and eliminates SIM-swap takeover risk.

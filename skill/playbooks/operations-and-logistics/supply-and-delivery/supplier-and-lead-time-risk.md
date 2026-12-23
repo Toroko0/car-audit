@@ -84,3 +84,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 - Compute inventory reorder points using both demand variance and supplier lead-time standard deviation rather than average lead times alone. Relying on mean shipping duration leaves fulfillment exposed to stockouts whenever port or carrier delays spike.
 - Relying on one sole supplier for a long-lead component turns any factory shutdown or customs delay into a total line stoppage. Pre-qualify a secondary supplier with active periodic test orders and hold safety stock sized to the longer alternate lead time.
 
+- Evaluate criticality, market alternatives, and sub-tier dependencies for every single-source supplier, documenting mitigation plans (secondary sourcing, buffer stock, or contractual controls) before concentration risk causes a disruption.

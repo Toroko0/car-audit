@@ -84,3 +84,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["v
 - Track every deposit, balance milestone, gratuity envelope, and signed vendor receipt inside one shared ledger rather than loose chat threads. Unlogged cash handoffs create day-of billing disputes with exhausted coordinators.
 - Booking photography, catering, or venue rentals without explicitly confirming overtime hourly rates and breakdown buffer times triggers steep surprise invoices when speeches run long; lock written overtime clauses and pad teardown windows by one hour.
 
+- When final RSVPs plus vendors and infants push headcount over the posted fire-marshal occupancy limit, the venue can legally halt entry or shut down the reception. Cap the invitation list below maximum seated occupancy minus total working staff and verify exit aisle widths before locking floorplans.

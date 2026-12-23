@@ -88,3 +88,4 @@ rg -ni "TBD|TODO|ship |launch |placeholder" *okr* *kpi* *commission* *incentive*
 - Drafting quarterly goals without a scheduled week-six check-in lets blocked initiatives drift silently until end-of-quarter postmortems. Review confidence scores midway to reallocate help before deadlines hit.
 - Coupling annual cash bonuses linearly to OKR completion percentages encourages low-risk sandbagged goals that halt stretch innovation. Decouple OKR scoring from compensation formulas.
 
+- Grade aspirational OKRs on a 0.0 to 1.0 scale where 0.6 to 0.7 indicates healthy stretch, and keep OKR scores decoupled from direct compensation or promotion ratings; tying pay to OKRs induces sandbagging and penalizes ambitious targets.

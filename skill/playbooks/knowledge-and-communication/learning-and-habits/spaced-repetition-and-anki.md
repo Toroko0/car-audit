@@ -100,3 +100,4 @@ python3 -c "new_cards=12; budget_min=20; est_min=new_cards*10*10/60; print(f'Est
 - Phrase spaced-repetition prompts positively asking what is true rather than which item is false or an exception. Negative wording confuses memory cues and reinforces incorrect facts during fast daily reviews.
 - Include one brief real-world usage sentence or mini-example inside vocabulary and concept flashcards rather than isolated word pairs alone. Context anchors recall nuance and prevents awkward literal translation errors.
 
+- Keep automatic leech suspension enabled (default 8 lapses) and periodically triage `tag:leech is:suspended` cards by rewriting, splitting, or deleting them; repeatedly reviewing unedited leeches wastes disproportionate daily study time without improving recall.

@@ -89,3 +89,4 @@ python3 -c "import yaml,pathlib,re; errs=[str(p) for p in pathlib.Path('.').rglo
 - Dumping raw web clips directly into a permanent knowledge vault without a triage step buries usable evergreen notes under unread clutter. Separate inbox captures from distilled linked notes and prune monthly.
 - Filing permanent notes strictly inside flat folders without adding outbound links to a map of content leaves insights isolated and forgotten. Link every new evergreen note to at least one existing concept index.
 
+- Store internal knowledge-base links as relative standard Markdown links with `.md` extensions (`[Title](../folder/note.md)`) instead of shortest-path wikilinks when notes may move to Git hosts or other editors; wikilinks and shortest-path resolution break outside the original app.

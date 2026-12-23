@@ -76,3 +76,4 @@ Run quantitative dosing, timing, and real-world friction checks:
 - Learning breathing or down-regulation exercises for the first time in the middle of an acute stress spike rarely works smoothly; rehearse a brief two-minute daily baseline drill during calm periods so it becomes automatic under load.
 - Trying to force calm thoughts cognitively during acute stress spikes often backfires while rapid shallow chest breathing keeps heart rate elevated. Extend exhalations longer than inhalations such as physiological sighs for two minutes to engage parasympathetic braking directly.
 
+- When anxious beginners force long breath holds inside box-breathing protocols, rising carbon dioxide triggers air hunger and rebounds heart rate higher instead of calming it. Shorten holds or remove them in favor of gentle longer exhales during high arousal.

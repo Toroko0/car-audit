@@ -87,3 +87,6 @@ file_types: ["*ledger*", "*invoice*", "*tax*", "*reconcil*", "*payout*", "*kyc*"
 - When sales tax or VAT deposits pool inside the primary operating account, cash-on-hand dashboards overstate spendable runway; sweep collected indirect taxes into a segregated tax reserve account monthly.
 - When selling digital or physical goods across multiple regions without automated threshold tracking, crossing revenue or transaction counts creates back-tax exposure; monitor trailing 12-month sales per jurisdiction with alerts at 75 percent of the statutory threshold.
 
+- Record upfront annual subscription prepayments as deferred revenue (contract liability) and recognize them ratably as performance obligations are satisfied; do not recognize non-refundable setup fees on day one unless they represent a distinct standalone obligation.
+- Monitoring individual cash transactions instead of aggregated daily customer totals misses reportable sums split across multiple transfers. Aggregate cash activity per customer across all channels within each business day.
+- Checking foreign bank balances individually against the 10,000 dollar threshold misses the mandatory aggregate rule across all accounts. Sum the peak intraday balances of every foreign account across the calendar year.
