@@ -77,4 +77,5 @@ file_types: ["*.go", "*.rs", "*.cs", "*.cpp"]
 - Applying fixed rating deltas to newly created accounts traps high-skill newcomers in beginner lobbies for too many matches; use uncertainty-weighted calibration deltas that start wide and decay as match confidence converges.
 - Widening matchmaking MMR bands indefinitely during off-peak hours creates unfun mismatched lobbies that accelerate churn. Cap max skill gap and offer transparent wait estimates or casual fill options.
 - Expanding skill-rating search bands infinitely after a few seconds of waiting delivers fast queue pops at the cost of wildly lopsided matches that discourage new players from requeuing. Cap maximum rating disparity strictly for beginner brackets and backfill gracefully or show clear estimated wait ranges.
-
+- Pairing mouse-and-keyboard players with controller players by default in precision-heavy competitive queues creates systemic fairness complaints and queue churn. Default ranked matchmaking to input-based pools while keeping full crossplay opt-in for mixed parties.
+- When matchmaking clamps extreme losing streaks at a hard zero or minimum rating floor, new and struggling players collapse into a single bucket regardless of actual skill gap. Keep an unclamped internal rating value for pairing while clamping only the displayed tier badge.

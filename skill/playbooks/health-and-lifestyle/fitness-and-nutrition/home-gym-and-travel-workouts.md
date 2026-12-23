@@ -91,4 +91,4 @@ rg -n "(TBD|TODO|PLACEHOLDER|barbell|cable machine)" *workout* *travel* 2>/dev/n
 - Writing travel training blocks around racks and heavy cables stalls consistency whenever hotel gyms lack machines. Pre-map bodyweight and band equivalents for every primary movement pattern.
 - Attempting maximal intensity lifts straight off red-eye flights magnifies form breakdown and connective-tissue strain under acute sleep deficit. Swap day-one travel workouts to light movement and mobility.
 - Scale bodyweight exercises using slower eccentrics, pauses, or single-limb progressions when heavy weights are unavailable on trips. Repeating effortless high-rep sets maintains habit only without challenging strength stimulus.
-
+- Scheduling maximum-effort intervals immediately after crossing six or more time zones spikes perceived exertion and injury risk due to circadian sleep debt. Cap travel workouts to zone-two aerobic or submaximal mobility sessions for the first 48 hours.

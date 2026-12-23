@@ -86,4 +86,4 @@ file_types:
 - R8 strips data class fields accessed only via reflection by JSON serializers, causing silent empty API responses. Fix: Apply @Keep annotation to the data class or add a -keepclassmembers rule for models.
 - Enabling R8 full mode without keep rules for reflection-parsed DTOs renames or removes fields in release builds while debug builds pass. Add targeted keep annotations and smoke-test the shrunk release binary.
 - Keep explicit R8 consumer rules on reflection-serialized DTO classes or prefer compile-time code-generated serializers, and test release-minified builds against live endpoints before rollout. Debug builds skip shrinking and mask missing keep rules completely.
-
+- Applying broad package-wide keep rules prevents R8 from shrinking unused transitive dependencies, pushing legacy single-DEX or tight main-DEX builds over the 65536 method reference boundary and breaking app startup. Scope keep rules strictly to annotated entrypoints and inspect method counts in the generated mapping report.

@@ -89,4 +89,4 @@ python3 -c "import glob, re; [print(f, blk.splitlines()[0], len(blk.split())) fo
 - Opening vertical social clips on static talking-head shots with slow pacing lets viewers swipe past before audio context registers. Combine an immediate visual anchor, crisp text hook, and clear premise inside the opening seconds.
 - Cut introductory throat-clearing greetings and start straight on the core tension, result, or visual surprise in frame one. Generic welcome lines trigger instant scroll-away on fast vertical feeds.
 - Keep burned-in captions, product callouts, and key subjects inside safe center margins clear of right-side icon columns and bottom caption drawers on vertical video apps. Placing text near edges gets obscured on real phones.
-
+- Exporting voiceover tracks above minus one decibel true peak triggers aggressive platform limiter distortion and pumping on mobile speakers. Normalize short-form masters to minus fourteen LUFS integrated with a hard ceiling at minus one dBTP.

@@ -82,4 +82,4 @@ Run quantitative friction, bypass, and time-reclamation checks:
 - Replace phone alarms with a simple standalone bedside clock and charge mobile devices across the room or outside the bedroom overnight. Physical arm's-reach proximity triggers reflex scrolling upon waking.
 - Keeping a phone within arm's reach of the bed pairs instant wakeful stimulation with bright screen light right during nighttime awakenings, delaying sleep onset for hours. Charge phones outside the bedroom and use a dedicated analog alarm clock on the nightstand instead.
 - When finishing intense work tasks directly before lying down, elevated alertness carries into bed and delays sleep onset; create a 30-minute screen-free transition ritual with dim light before lights out.
-
+- Fixed local-clock bedtime lockouts misalign after travel or daylight saving shifts, allowing full-brightness feeds during peak sleep hours. Anchor screen curfews to a rolling timezone-aware schedule that resets automatically on clock changes and verify the next transition edge.

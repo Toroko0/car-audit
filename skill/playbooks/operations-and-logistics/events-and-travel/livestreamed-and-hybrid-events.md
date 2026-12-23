@@ -90,3 +90,5 @@ rg -n "DTSTART.*(TZID=|Z$)" *.ics 2>/dev/null || true
 - Streaming a flagship hybrid event over a single shared venue Wi-Fi connection risks total broadcast dropout during attendee surges; provision a dedicated wired Ethernet drop backed by bonded cellular failover.
 
 - Configure identical resolution, bitrate, codec, and keyframe interval across primary and backup ingest URLs, and route them over separate network uplinks; mismatched backup parameters or shared ISPs defeat automatic live-stream failover.
+- Streaming platforms that default new broadcasts to public or notify subscribers immediately broadcast sound checks, internal Q&A, and slides. Create separate staging keys with explicit unlisted visibility and verify privacy state before going live.
+- When a primary video encoder pushes peak bitrate plus backup audio streams near the asymmetric upload ceiling of a venue line, packet queuing causes silent frame drops and viewer stalls. Cap total encoder egress below sixty percent of measured sustained uplink during rehearsal.

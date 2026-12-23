@@ -83,4 +83,4 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*calibration*.csv
 - Share written next-level scope expectations six months ahead of promotion review cycles and track concrete evidence continuously in 1-on-1 docs. Surfacing unwritten bars during committee week breeds frustration and attrition.
 - Address performance gaps promptly inside regular 1-on-1 check-ins so formal annual reviews never contain first-time negative surprises. Delaying hard coaching until review season erodes psychological safety and leaves zero time to improve.
 - Encourage continuous lightweight impact notes throughout the review cycle rather than drafting annual evaluations from memory alone. Recency bias systematically over-weights the final month of work while overlooking major achievements delivered earlier in the year.
-
+- Applying rigid bell-curve percentage quotas to teams smaller than roughly fifteen people forces managers to downgrade strong performers just to satisfy arbitrary bucket counts. Pool calibration across larger peer cohorts or evaluate small teams strictly against published rubric criteria.

@@ -90,3 +90,5 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); bad=[c["name"] for 
 - Configuring anti-raid verification and slowmode only after an attack begins leaves active channels flooded while admins search settings. Document and pre-test a one-step lockdown preset before launch.
 
 - Audit channel permission overwrites knowing that combined role allows always override combined role denies (and member allows override both); use a single authoritative base deny on `@everyone` and grant access cleanly rather than stacking conflicting role denies.
+- Leaving external hyperlink and attachment permissions enabled for newly joined trust-level-zero accounts allows automated spam bots to flood public threads immediately after signup. Gate outbound URLs, file uploads, and mass-mention permissions behind a basic read-time or approval threshold.
+- Setting aggressive 24-hour thread auto-archive timers hides unresolved bug reports that await maintainer reproduction over weekends; configure forum-style tag states with 7-day archive defaults and only close threads once marked resolved.

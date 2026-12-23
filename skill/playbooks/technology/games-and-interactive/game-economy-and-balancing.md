@@ -78,4 +78,4 @@ file_types: ["*.json", "*.xlsx"]
 - Allowing free player-to-player currency transfers without transaction taxes or new-account cooldowns lets automated bot farms launder exploited gold across fresh accounts; add transfer velocity limits and auction-house sinks.
 - Simulate vendor buy-sell loops and crafting conversion ratios automatically before releasing seasonal items or discounts. Unchecked price deltas let players print unlimited currency through repeatable buy-craft-sell arbitrage.
 - Relying on pure independent random rolls for rare progression drops leaves an unlucky tail of players stuck repeating content far past expected attempt counts. Add deterministic pity counters or pseudo-random distribution escalation so rare rewards stay bounded and predictable.
-
+- Storing high-inflation virtual currency in signed 32-bit integers causes balances exceeding 2.14 billion to wrap negative or fail transactions. Use 64-bit integers with explicit upper cap checks and atomic balance clamping before crediting rewards.

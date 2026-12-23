@@ -96,3 +96,5 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|NaN" *.csv 2>/dev/null || true
 
 - Modeling employee option exercise costs using strike price alone ignores the alternative minimum tax spread on incentive stock options. Warn holders before large exercises so they estimate potential tax liability in advance.
 - Failing to file a Section 83b election within 30 calendar days of an unvested stock grant locks recipients into taxing future appreciation as ordinary income on each vesting date. Trigger automated filing reminders immediately on grant execution.
+- Issuing standard domestic stock option grants to employees in foreign jurisdictions can trigger immediate ordinary-income tax on grant or vesting. Require jurisdiction-specific equity sub-plans and tax counsel review before signing offer letters.
+- Allowing extended unpaid leaves to run without pausing equity vesting schedules causes cap table software to overstate vested shares at termination. Trigger a cap table vesting hold on HR leave-status changes and reconcile vested counts before issuing separation documents.

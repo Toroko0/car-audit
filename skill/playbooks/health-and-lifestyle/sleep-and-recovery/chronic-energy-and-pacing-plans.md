@@ -94,4 +94,7 @@ for f in glob.glob('*pacing*.csv')+glob.glob('*energy*.csv'):
 - When spending the first hours awake inside dim curtains, circadian rhythms drift later and evening alertness stays elevated; step into natural daylight for ten minutes shortly after waking.
 - When blinding overhead LEDs flip on during late-night routines, intense light signals daytime alertness and delays sleep; place warm low-level nightlights along bedroom and bathroom paths instead.
 - When sleeping near busy intersections or loud hallways, abrupt noise spikes fragment deep sleep repeatedly; use gentle continuous white or pink noise to mask sharp volume jumps smoothly.
-
+- Fixed resting heart-rate ceilings drift upward during hot weather or mild dehydration, making the same low exertion trigger sudden threshold alerts and premature shutdowns or masked strain. Pair heart-rate caps with perceived exertion logs and adjust daily activity limits during thermal or fluid stress.
+- Leaving default hourly push reminders enabled in pacing trackers interrupts restorative rest and drains scarce cognitive energy through alert fatigue. Disable repeating notifications by default and consolidate symptom logging into two calm scheduled check-in windows.
+- Comparing symptom flares across days after shifting wake times or routine demands hides whether fatigue stems from exertion or timing drift. Tag every routine-change day separately and hold baseline activity caps steady until a full stable cycle passes.
+- An energy-envelope budget calibrated in mild spring weather triggers unexpected crashes during summer heatwaves because thermoregulation quietly consumes baseline capacity. Reduce planned physical exertion bands automatically whenever indoor or outdoor heat indexes spike.

@@ -89,3 +89,5 @@ python3 -c "import csv, sys; rows=list(csv.DictReader(open(sys.argv[1]))); plat=
 - When broad-match search campaigns launch without negative keyword lists, budget drains quickly on irrelevant terms like careers, free templates, or login help; audit search-term reports daily during week one and block non-buyer intent.
 
 - Do not allocate paid budgets solely from last-click attribution, which assigns 100 percent credit to the final brand or retargeting touchpoint; use data-driven or incrementality holdout comparisons so discovery channels are not defunded.
+- Joining ad spend aggregated in one account timezone against revenue timestamps stored in UTC creates artificial daily spikes and drops around midnight and daylight-saving transitions. Normalize both cost and conversion logs to UTC before computing daily payback ratios.
+- Defaulting search or social ad sets to include low-quality third-party display networks siphons budget into accidental clicks and bot traffic. Explicitly disable off-property expansion placements during launch and only re-enable them after verifying downstream revenue quality.

@@ -83,4 +83,4 @@ rg -ni "TBD|TODO|everyone|shared|unassigned|orphan" *org* *topology* *ownership*
 - Before announcing a team reorganization, map shared services, on-call rotations, and API ownership handoffs in writing between outgoing and incoming leads. Restructuring reporting lines without explicit boundary ownership creates orphaned alerts and dropped deliverables.
 - When restructuring shifts reporting lines without formally handing off legacy backlogs, staff juggle competing requests from prior and current managers; publish a dated ownership cutoff and route legacy asks through the new lead.
 - Dividing one tech lead formally fifty-fifty across unrelated squads guarantees delayed reviews and split accountability during deadline clashes. Assign single-threaded ownership wherever stakes are high.
-
+- Reorganizing collaborating engineering and review teams across regions with zero shared working hours turns quick clarifications into multi-day cycle delays. Verify at least two hours of overlapping synchronous time between interdependent squads before finalizing reporting boundaries.
