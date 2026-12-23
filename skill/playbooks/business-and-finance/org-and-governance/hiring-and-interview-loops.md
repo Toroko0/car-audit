@@ -92,3 +92,4 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*scorecard*.csv')
 - Running multi-stage interviews without assigning distinct rubric competencies to each panelist wastes candidate time on repetitive background recaps. Map one unique signal focus to every interviewer slot.
 - Require structured interview scorecards with defined rubric anchors and submit written feedback independently before debrief discussions. Unstructured panels anchor on the loudest interviewer and drift toward vague culture-fit judgments rather than role-relevant competencies.
 
+- Require identical vetted questions, independent written behavioral evidence notes, and calibrated competency rubrics across all candidates for a role; unstructured interviews amplify confirmation bias and yield inconsistent hiring decisions.

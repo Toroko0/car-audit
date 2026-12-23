@@ -105,3 +105,4 @@ for f in glob.glob('*gobag*.csv')+glob.glob('*emergency*.csv'):
 - When replacing batteries on ceiling alarms without checking the manufacture date stamped on the back, expired sensors fail to detect smoke reliably; replace entire smoke alarm units every ten years.
 - When household members do not know which valve shuts off main water or gas, active leaks cause compounding damage before help arrives; attach bold high-visibility tags and walk every adult through shutoff locations once a year.
 
+- Store at least 1 gallon of potable water per person per day for at least 3 days (scaling toward 2 weeks for shelter-in-place) to cover both drinking and sanitation, adding extra allowance for pets, illness, or hot climates.

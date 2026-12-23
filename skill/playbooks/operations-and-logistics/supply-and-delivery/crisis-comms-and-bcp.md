@@ -95,3 +95,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["r
 - Holding status page updates until root cause is proven amplifies panic and floods support queues during protracted incidents. Post brief predictable interval updates stating active checks and next update time.
 - Hosting public incident status pages on the exact same cloud cluster and DNS provider as production hides outage notices right when customers check most. Host status pages on an independent external provider.
 
+- Derive system recovery time objectives (RTO) and recovery point objectives (RPO) directly from a Business Impact Analysis of operational and financial outage losses over time, and verify that backup frequency and restore drills actually meet those targets.

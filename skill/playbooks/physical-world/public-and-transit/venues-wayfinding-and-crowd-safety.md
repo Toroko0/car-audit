@@ -97,3 +97,4 @@ for f in glob.glob('*venue*.csv')+glob.glob('*egress*.csv'):
 - Placing directional signage exclusively at chest or eye level makes arrows invisible once standing crowds fill corridors. Pair eye-level markers with high-contrast illuminated overhead signs.
 - Hanging temporary event banners or sponsor drapes along sightlines obscures illuminated emergency exit signs during crowded evacuations; inspect exit-sign visibility from every primary aisle after rigging decor and before opening doors.
 
+- Keep every exit route free of permanent or temporary storage, maintain at least 28 inches clear width at all points (scaling wider for occupant load), and ensure exit doors open from the inside without keys, tools, or special knowledge per 29 CFR 1910.36 and 1910.37.

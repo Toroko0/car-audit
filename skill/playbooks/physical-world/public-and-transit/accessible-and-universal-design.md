@@ -99,3 +99,4 @@ rg -n "(TBD|TODO|PLACEHOLDER|knob|1:4|1:6)" *layout* *accessibility* *plan* *.sv
 - Publishing step-free transit directions without checking live elevator-outage alerts strands wheelchair users and stroller riders mid-journey; verify station lift status ahead of departure and note the nearest alternate accessible stop.
 - Route temporary event power and audio cables inside beveled ADA-rated low-profile ramps or overhead drops rather than loose gaffer tape across main corridors. Exposed cords snag wheels, canes, and strollers.
 
+- Design accessible ramp runs at a maximum 1:12 running slope (1:48 max cross slope), 36-inch minimum clear width measured between handrails, 30-inch max rise per run, and 60-inch level landings at turns and ends per ADA Section 405.

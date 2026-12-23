@@ -98,3 +98,4 @@ for f in glob.glob('*solar*.csv')+glob.glob('*load*.csv'):
 - House lithium backup batteries inside temperature-moderated insulated spaces because charging LFP cells below freezing causes permanent internal plating damage. Unheated garages require low-temp cutoff BMS guards or self-heating packs.
 - Assuming grid-tied rooftop solar panels automatically power home outlets during neighborhood blackouts leaves households completely dark because safety anti-islanding shuts inverters down; add a dedicated battery backup transfer switch if outage backup is needed.
 
+- Operate portable generators strictly outdoors at least 20 feet from doors, windows, and vents (never inside garages, basements, or sheds even with doors open) and pair them with battery-backed carbon monoxide detectors inside living areas.

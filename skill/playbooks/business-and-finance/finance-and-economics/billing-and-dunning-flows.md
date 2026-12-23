@@ -90,3 +90,5 @@ python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('*bil
 - Schedule smart failed-invoice retries aligned around local business hours and mid-month or first-of-month payroll windows rather than clustered midnight sweeps. Timed retries recover substantially more insufficient-funds soft declines.
 - Retrying failed subscription charges on fixed intervals without enabling automatic network card-account updater causes avoidable involuntary churn on reissued cards; integrate card updater tokens and send pre-expiry notices before the renewal cycle.
 
+- Map subscription `past_due` status to a time-bounded grace period while Smart Retries run, and transition exhausted retries to `unpaid` (leaving future invoices in draft) or `canceled` to revoke product access rather than serving unpaid accounts indefinitely.
+- Granting irreversible high-value credits immediately on ACH initiation exposes billing flows to later insufficient-funds returns. Place payouts or irreversible entitlements on hold until the bank return window clears.

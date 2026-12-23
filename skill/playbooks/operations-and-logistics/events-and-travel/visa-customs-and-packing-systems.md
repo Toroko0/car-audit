@@ -87,3 +87,4 @@ python3 -c 'import csv,datetime as dt,sys; r=list(csv.DictReader(open(sys.argv[1
 - Verify both physical plug-adapter type and 100-to-240V dual-voltage ratings on every travel charger and appliance before international trips. Plugging a single-voltage hair tool or legacy adapter into 230V mains damages devices and trips hotel breakers.
 - Relying on one single bank card during international travel leaves travelers stuck at hotels or transit kiosks whenever automated fraud filters freeze the card abroad. Carry at least two independent payment cards stored separately plus a small local-currency cash reserve.
 
+- Verify at least 6 months of passport validity beyond return dates and 2 to 4 completely blank visa pages (excluding endorsement pages) for every destination and transit stop; airlines deny boarding at departure gates when entry rules fail.

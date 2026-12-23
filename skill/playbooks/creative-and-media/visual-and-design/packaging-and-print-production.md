@@ -88,3 +88,4 @@ pdfimages -list print-ready.pdf
 - Sending neon electric blues or greens exported in sRGB straight to offset presses results in noticeably muddier desaturated prints once converted to CMYK ink gamuts. Author print deliverables directly in CMYK profiles and request press proofs or Pantone spot-color checks before full runs.
 - Print one actual-size paper mockup and fold or inspect viewing distance before ordering bulk packaging, posters, or signage. Digital zoom conceals tiny illegible legal text, cramped barcodes, and awkward crease intersections.
 
+- Set document bleed (`0.125 in` or `3 mm` standard), drag edge-touching fills and images all the way to the bleed line, and check `Use Document Bleed Settings` with crop marks during print PDF export; stopping artwork at the trim edge leaves white hairline borders after cutting.

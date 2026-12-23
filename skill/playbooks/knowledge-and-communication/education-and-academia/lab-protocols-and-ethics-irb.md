@@ -92,3 +92,4 @@ python3 -c "import re; t=open('consent.md').read(); s=max(1,len(re.findall(r'[.!
 - Storing chemical or biosafety shutdown steps exclusively inside a thick shelf manual ensures stressed researchers improvise steps during late-night spills or power flickers. Post concise laminated emergency eyewash, spill-kit, and shutoff flowcharts directly at bench eye level.
 - Launching participant recruitment with an arbitrary headcount instead of an a-priori power calculation risks inconclusive findings that fail reproducibility standards. Estimate required sample size before IRB submission.
 
+- Begin human-subjects consent forms with a concise, plain-language key information summary (voluntary participation, purpose, duration, key risks, benefits, alternatives) and exclude any exculpatory language that waives legal rights or releases negligence liability.

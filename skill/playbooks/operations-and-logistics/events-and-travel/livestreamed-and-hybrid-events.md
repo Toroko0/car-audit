@@ -89,3 +89,4 @@ rg -n "DTSTART.*(TZID=|Z$)" *.ics 2>/dev/null || true
 - Hold a ten-minute technical green-room check verifying remote speaker headset audio, camera framing, and lighting 24 hours ahead of hybrid events. Discovering Bluetooth mic dropouts live ruins key presentations for online audiences.
 - Streaming a flagship hybrid event over a single shared venue Wi-Fi connection risks total broadcast dropout during attendee surges; provision a dedicated wired Ethernet drop backed by bonded cellular failover.
 
+- Configure identical resolution, bitrate, codec, and keyframe interval across primary and backup ingest URLs, and route them over separate network uplinks; mismatched backup parameters or shared ISPs defeat automatic live-stream failover.

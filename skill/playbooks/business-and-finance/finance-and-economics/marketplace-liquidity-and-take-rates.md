@@ -89,3 +89,5 @@ for p in glob.glob('*.xlsx'):
 - Measuring take rate strictly on list commissions ignores subsidized buyer discounts, chargebacks, and payment fees that shrink net revenue. Track net take rate after contra-revenue incentives.
 - Raising seller commission rates sharply without strengthening buyer-protection or repeat-matching value pushes high-volume participants to transact off-platform; benchmark take rate against platform disintermediation value and retain sticky post-payment perks.
 
+- Reporting net payouts after take-rate fees instead of gross reportable payment transactions understates seller tax forms and triggers reconciliation notices. Store gross payment volume separately from platform fees and refunds.
+- Allowing sellers to receive payouts without collecting a verified taxpayer identification number forces mandatory backup withholding on future settlements. Collect and validate tax forms before releasing funds above reporting thresholds.

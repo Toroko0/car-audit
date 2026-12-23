@@ -105,3 +105,4 @@ for f in glob.glob('*offer*.csv')+glob.glob('*comp*.csv'):
 - Counting discretionary signing bonuses, remote-work flexibility, or accelerated review timelines promised verbally during calls leaves candidates unprotected once hiring managers change. Request every material negotiated term inside the signed offer letter before resigning.
 - Accepting lump-sum signing or relocation stipends without reading multi-year repayment strings leaves hires owing gross pre-tax funds after early exits. Verify prorated clawback timelines before signing.
 
+- File any eligible Section 83(b) election (IRS Form 15620) strictly within 30 days of unvested equity transfer and send a copy to the employer; missing the window is non-extendable and filing is generally irrevocable.

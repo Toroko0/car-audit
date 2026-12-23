@@ -97,3 +97,4 @@ for f in *.xliff; do [ -f "$f" ] && xmllint --noout "$f"; done
 - Shipping decorative English fonts onto translated sites without verifying accented or non-Latin glyph coverage mixes ugly fallback strokes inside headlines. Test full character sets before locking typography.
 - Sending strings to multiple translators without a locked term glossary yields inconsistent names for core concepts across chapters and UI screens. Maintain a shared do-not-translate and preferred-term glossary in every handoff.
 
+- Format count-dependent strings with ICU MessageFormat plural rules supporting all six CLDR categories (`zero`, `one`, `two`, `few`, `many`, `other`) and always include the mandatory `other` branch; binary `n == 1` conditionals produce ungrammatical output in Arabic, Polish, Russian, and other locales.

@@ -82,3 +82,4 @@ python3 -c "import csv, re, sys; norm=lambda e: re.sub(r'\+[^@]+','',e.lower().s
 - Auto-populating referral SMS or email boxes with buzzword-heavy ad slogans discourages users from sending links to real friends. Write short natural first-person drafts users can edit effortlessly.
 - Paying cash credits immediately upon raw account signup invites disposable email bots and self-referral rings that drain growth budgets without retaining real users. Gate referral payouts behind meaningful downstream activation milestones such as verified billing or sustained core usage.
 
+- Tie referral reward issuance to settled billing events (not raw signups) and enforce a 30-60 day pending hold past standard refund and dispute windows; instant signup rewards invite self-referral farming and chargeback abuse.

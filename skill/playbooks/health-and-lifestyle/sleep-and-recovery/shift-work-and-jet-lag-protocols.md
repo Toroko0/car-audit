@@ -102,3 +102,4 @@ for f in glob.glob('*shift*.csv')+glob.glob('*jetlag*.csv'):
 - Flipping rapidly between daytime awake hours on days off and overnight shift hours destroys circadian entrainment and compounds chronic fatigue. Maintain a consistent four-hour overlapping anchor sleep block across both workdays and off-days, paired with blackout curtains and blue-light blockers.
 - Shifting wake times sharply later on Saturday and Sunday acts like flying across three time zones every week and blunts Monday alertness. Keep weekend wake times within one hour of weekday anchors.
 
+- Sequence rotating shifts clockwise (day to evening to night) rather than backward, provide at least 11 hours off between consecutive shifts, and schedule at least 2 consecutive recovery days after demanding night blocks; backward rotation fights the body's natural phase delay.

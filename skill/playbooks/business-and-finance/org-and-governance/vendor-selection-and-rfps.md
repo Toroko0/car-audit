@@ -79,3 +79,4 @@ rg -ni "TBD|TODO|placeholder|estimated" *rfp* *vendor* *tco* *scoring* *.md *.cs
 - Comparing enterprise RFPs solely on year-one license fees ignores onboarding services, annual seat-tier escalators, SSO add-on fees, and migration exit costs. Model three-year total cost of ownership including exit portability clauses before awarding vendor contracts.
 - Signing multi-year SaaS contracts based purely on scripted vendor demos hides export limits, latency, and permission gaps that appear immediately on real datasets. Run a brief time-boxed pilot with real workflows first.
 
+- Include contractual exit clauses guaranteeing a 60 to 180 day read-only transition window, machine-readable export of records plus configurations and audit logs, and capped migration rates; basic CSV export buttons omit critical operational metadata and create lock-in.

@@ -81,3 +81,4 @@ rg -n 'TODO 2>/dev/null |TBD|\[\[|\]\]|\{\{' chapters/ || true
 - Closing episodic webnovel installments purely with tidy resolved summaries removes the forward pull that motivates readers to click straight into the next release. End episodes on an unresolved question, fresh complication, or emotional reveal tied directly to the main arc.
 - Publishing every serial chapter the hour it finishes leaves zero safety margin for illness, travel, or writer's block, breaking reader release habits when hiatuses hit abruptly. Maintain a rolling backlog buffer of five to ten completed edited chapters ahead of live publication.
 
+- When serialized episodes double or halve average chapter length mid-arc without reader notice, pacing breaks and mobile binge-reading retention drops sharply. Hold installments within a narrow target band and split oversized climax chapters into clean two-part beats.

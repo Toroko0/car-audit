@@ -53,7 +53,6 @@ file_types: []
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Onboarding Tutorial Front-Loading Text Modals Over Playable Verbs**: Blocking the opening minutes of a game with sequential full-screen text popups forces players to memorize mechanics out of context and spikes early drop-off. Introduce core verbs one at a time inside safe playable rooms with clear visual affordances and immediate positive feedback.
 - **Game Tutorial Soft-Lock UI Input Freeze**: Disabling general player UI input during forced onboarding step without action completion timeout soft-locks player progress if target objective triggers fail. Add an automated fallback timer to restore UI interactivity.
 - **Modal Tutorial Walls Blocking First-Minute Play**: Presenting consecutive modal text popups before allowing player movement causes steep first-minute drop-off. Introduce core mechanics incrementally through safe, interactive micro-challenges in the opening level.
@@ -74,3 +73,4 @@ file_types: []
 - Teach core controls through safe, interactive play spaces with contextual signifiers rather than sequential blocking modal dialogs. Multi-screen text overlays at launch cause players to skip instructions without retaining mechanics and abandon early sessions.
 - Letting players spend or drop a mandatory onboarding item prior to the trigger gate permanently blocks tutorial progression. Respawn required items automatically or add a safe stage reset prompt.
 
+- Never convey team affiliation, hazard state, or objective status with color alone; pair every color cue with a secondary channel such as distinct shape, pattern, icon, text label, or audio cue, and preserve minimum luminance contrast (4.5:1 standard UI, 3:1 large elements).

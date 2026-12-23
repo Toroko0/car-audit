@@ -87,3 +87,4 @@ file_types: ["*.json", "*.yaml"]
 - Asking participants to rate two independent attributes in a single question corrupts response validity because respondents may agree with only one half. Split every compound prompt into separate single-concept items.
 - Packing long grids of repetitive matrix ratings into customer surveys triggers early exits and careless identical middle-column clicks. Trim optional items to stay comfortably under five minutes.
 
+- Order survey items from general to specific, remove double-barreled phrasing, and use balanced mutually exclusive response scales validated with a pilot pretest; earlier specific prompts prime later attitudes and skew results even with random sampling.

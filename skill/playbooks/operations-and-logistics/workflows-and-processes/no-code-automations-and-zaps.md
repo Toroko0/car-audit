@@ -90,3 +90,4 @@ rg -ni "continue_on_error|ignore_errors|staging|sandbox|TODO|TBD|@gmail\.com" *z
 - Letting low-code integrations swallow HTTP 4xx or 5xx responses without dead-letter queues or retry alerts lets broken checkout webhooks silently drop paid customer orders. Enable dead-letter retry queues paired with immediate Slack or email failure notifications on consecutive errors.
 - Connecting critical operational zaps through individual employee logins breaks business workflows immediately upon offboarding password rotation. Build shared automations under team service accounts with co-admins.
 
+- Guard mutating webhook retries with idempotency keys and handle caller error responses via explicit error outputs inside the main workflow; global error workflows run as separate executions and cannot reply to the original webhook stream.

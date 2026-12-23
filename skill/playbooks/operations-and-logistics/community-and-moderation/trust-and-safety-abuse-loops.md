@@ -86,3 +86,4 @@ rg -n "NFKC|unicodedata\.normalize" *automod* *rules* *.py *.js *.ts 2>/dev/null
 - Routing benign spam alongside imminent harm or impersonation reports in one flat queue buries urgent incidents during traffic spikes. Segment intake into severity tiers with explicit response SLAs.
 - Throttling suspected spam bursts silently without routing repeat offenders to human review lets coordinated accounts probe exact thresholds and evade blocks; pair automated rate limits with anomaly alerts and progressive cooldowns.
 
+- Combine server verification gates (email/age/10-minute wait) with AutoMod mention/spam block rules and rehearsed emergency actions to pause invites and non-friend DMs during sudden join spikes; relying on a single static gate lets coordinated raids bypass onboarding.

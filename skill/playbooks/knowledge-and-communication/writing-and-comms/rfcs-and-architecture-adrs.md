@@ -77,3 +77,4 @@ file_types: ["*.mdx", "*.mmd"]
 - Publishing engineering design RFCs without a dedicated non-goals section invites endless review threads asking the proposal to solve adjacent unrelated systems, stalling approval cycles. List explicit out-of-scope boundaries directly beneath the problem statement.
 - Include a concrete incremental migration plan, coexistence period, and rollback trigger inside every RFC proposing a replacement system. Green-field end-state diagrams conceal the real multi-quarter cost of migrating live traffic safely.
 
+- Never rewrite the context or decision body of an accepted Architecture Decision Record; create a new ADR for changed decisions and update only the old record's status header to `Superseded by ADR-XXXX` with bi-directional links.

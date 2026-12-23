@@ -91,3 +91,4 @@ for f in *.wav; do [ -f "$f" ] && ffmpeg -nostats -i "$f" -af astats=metadata=1:
 - Importing variable-frame-rate screen captures directly into non-linear editors causes gradual audio-video drift after long cuts; transcode source captures to constant frame rate before timeline assembly and final mix.
 - Normalize final dialogue and program masters to the target platform loudness specification (such as -14 LUFS for web video or -16 LUFS for stereo podcasts) with true-peak limiting below -1 dBTP. Mixing purely by ear causes sudden volume jumps between episodes and ads.
 
+- Measure integrated loudness with an ITU-R BS.1770 / EBU R 128 meter targeting -23 LUFS (±1 LU for live) and cap true peak at -1 dBTP using oversampled metering; sample-peak meters miss inter-sample peaks that clip during lossy encoding or playback conversion.

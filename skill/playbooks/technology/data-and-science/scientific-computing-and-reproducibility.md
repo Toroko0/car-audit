@@ -58,7 +58,6 @@ file_types: ["*.py", "*.ipynb", "*.r", "*.R", "*.jl", "requirements*.txt", "pypr
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Non-Deterministic GPU Kernels Breaking Reproducibility**: Fixing Python and NumPy seeds while leaving cuDNN autotuning and non-deterministic GPU atomic reductions enabled produces irreproducible training runs. Enable deterministic algorithm flags and disable cuDNN benchmark mode when exact reproducibility is required.
 - **Scientific Notebooks With Out-of-Order Hidden Cell State**: Publishing analysis findings from interactive notebooks edited non-linearly hides mutated variables and deleted cells so results fail to reproduce when run top to bottom. Enforce clean-kernel restart-and-run-all verification and extract reusable logic into tested versioned modules.
 - **Single Global RNG Seed Fails Across Parallel Workers**: Setting only a single global random seed does not guarantee reproducible outputs across multithreaded workers or asynchronous numeric kernels with variable scheduling order. Spawn independent per-worker seed sequences from a root seed and enable deterministic execution flags for audit runs.
@@ -79,3 +78,4 @@ file_types: ["*.py", "*.ipynb", "*.r", "*.R", "*.jl", "requirements*.txt", "pypr
 - Using exact float equality checks across ARM and x86 runners turns harmless rounding differences into spurious reproducibility failures. Assert numerical agreement using explicit relative and absolute tolerances.
 - Cleaning or normalizing measurements directly back into the original raw data file destroys provenance and prevents re-running updated preprocessing pipelines without re-acquiring source data. Keep raw inputs read-only and emit transformed outputs into separate versioned directories.
 
+- Set `CUBLAS_WORKSPACE_CONFIG` (`:4096:8` or `:16:8`) in the process environment before importing or initializing CUDA alongside `torch.use_deterministic_algorithms(True)`; enabling determinism alone throws runtime errors on cuBLAS operations.

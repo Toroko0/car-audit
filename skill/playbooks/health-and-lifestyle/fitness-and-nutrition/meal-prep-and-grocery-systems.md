@@ -94,3 +94,4 @@ for f in glob.glob('*meal*.csv')+glob.glob('*grocery*.csv'):
 - Preparing a single rigid recipe for every lunch and dinner all week triggers palate fatigue by midweek and leads to discarded food and unplanned takeout orders. Prep modular proteins, grains, and vegetables separately so quick sauces and seasonings create varied meals without extra cooking time.
 - Packing identical low-carb lunches for both sedentary desk days and intense long-run training days leaves athletes under-fueled during recovery windows; pair base protein preps with scalable carb sides matched to daily workload.
 
+- Cool cooked batch-prep meals in shallow containers and refrigerate at 40 F or below within 2 hours (1 hour above 90 F ambient), then consume or freeze within 3 to 4 days; sitting in the 40-140 F danger zone accelerates rapid bacterial growth.

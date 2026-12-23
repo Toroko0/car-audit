@@ -57,7 +57,6 @@ file_types: ["*.c", "*.cpp", "*.rs", "*.json", "*.bin"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Hardcoded Leaf TLS Pinning Bricking IoT Fleet**: Hardcoding a short-lived leaf or intermediate TLS certificate in embedded flash without an OTA trust-store update path severs cloud connectivity upon certificate rotation. Pin a long-lived root CA bundle and include trust-store updates in OTA payloads.
 - **Cellular IoT PSM Deep Sleep Drops Server-Initiated Downlinks**: Enabling LTE-M/NB-IoT Power Saving Mode (PSM) with multi-hour sleep intervals makes devices unreachable for server-initiated commands until their next uplink wake-up. Queue downlink commands in the broker/shadow and deliver them on the device's next check-in window.
 - **IoT Devices Sharing Static Default Factory Credentials**: Shipping connected hardware fleets with one shared hardcoded password or symmetric key lets compromise of a single unit expose every deployed device over the network. Provision unique per-device certificates during manufacturing and rotate credentials via authenticated OTA channels.
@@ -85,3 +84,4 @@ file_types: ["*.c", "*.cpp", "*.rs", "*.json", "*.bin"]
 - For remote IoT deployments, use dual-bank A-B firmware partitions with a bootloader trial-boot counter and automatic rollback. In-place single-slot flashing leaves devices unrecoverable if power drops or a corrupt image boots without verifying network connectivity.
 - Use collision-resistant SHA-256 digests paired with asymmetric digital signatures when authenticating OTA firmware images inside embedded bootloaders. Legacy checksums like CRC32 or MD5 detect accidental corruption only—not tampering.
 
+- With bootloader application rollback enabled, run boot self-tests whenever the running partition state is `ESP_OTA_IMG_PENDING_VERIFY` and call `esp_ota_mark_app_valid_cancel_rollback()` only after critical checks pass; omitting confirmation causes silent rollback on the next reboot or power loss.

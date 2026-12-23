@@ -92,3 +92,4 @@ file_types: ["*.py", "*.json", "*.yaml"]
 - Recording benchmark timings from the very first un-warmed run without separating startup and steady-state phases conflates OS page-cache fills and JIT compilation with runtime performance. Execute explicit warmup iterations and report cold-start and steady-state percentiles separately.
 - Measuring latency strictly after repeated warmup loops reports best-case resident-memory speeds while ignoring first-request TLS handshakes, disk reads, and JIT compilation spikes seen in production. Report cold-start and steady-state warm distributions separately with exact warmup counts disclosed.
 
+- Hold model architecture, dataset, preprocessing, and minimum accuracy targets constant against a documented reference baseline when comparing throughput or latency; optimizing speed below target quality invalidates benchmark parity.

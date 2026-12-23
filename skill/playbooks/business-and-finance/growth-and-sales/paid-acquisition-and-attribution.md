@@ -88,3 +88,4 @@ python3 -c "import csv, sys; rows=list(csv.DictReader(open(sys.argv[1]))); plat=
 - Summing conversion counts reported independently by each ad platform double-counts multi-touch buyers and overstates ROAS. Reconcile platform claims against one deduplicated source-of-truth checkout ledger.
 - When broad-match search campaigns launch without negative keyword lists, budget drains quickly on irrelevant terms like careers, free templates, or login help; audit search-term reports daily during week one and block non-buyer intent.
 
+- Do not allocate paid budgets solely from last-click attribution, which assigns 100 percent credit to the final brand or retargeting touchpoint; use data-driven or incrementality holdout comparisons so discovery channels are not defunded.

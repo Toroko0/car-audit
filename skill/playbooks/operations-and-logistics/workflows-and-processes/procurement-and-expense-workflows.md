@@ -84,3 +84,4 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*renewal*.csv') +
 - Aggregate cumulative vendor spend over rolling 12-month periods when enforcing procurement approval tiers rather than checking single invoice amounts alone. Split invoices bypass security and budget controls silently.
 - Enforcing executive spend sign-offs solely per individual invoice lets buyers break large purchases into multiple smaller bills just below approval thresholds, bypassing budget governance. Aggregate cumulative vendor spend per period before evaluating approval tiers.
 
+- Match supplier invoices against both the approved purchase order (price and terms) and the goods receipt (quantity delivered) before payment approval, routing variances outside tolerance limits to exception review.

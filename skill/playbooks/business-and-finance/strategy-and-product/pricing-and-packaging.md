@@ -108,3 +108,4 @@ for p in glob.glob('*.xlsx'):
 - Differentiating paid tiers only by arbitrary minor limits that buyers rarely hit keeps paying accounts anchored on the entry plan and stalls expansion revenue. Gate higher tiers on distinct organizational capabilities such as SSO, audit logs, or shared governance.
 - Using steep flat tier jumps without overage warnings causes loyal customers crossing a usage line by one unit to see doubled invoices. Smooth step bands and send proactive alerts at 80 percent usage.
 
+- Choose a value metric that scales with realized customer value (seats for collaborative tools, consumption for throughput tools), and use hybrid base-plus-usage packaging when pure usage pricing creates unpredictable revenue or customer bill shock.

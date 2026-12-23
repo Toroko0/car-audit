@@ -82,3 +82,4 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *layout* *floorplan* *kitchen* *.svg 2>/dev/null 
 - Grouping drink stations, POS terminals, and hot-food pickup in one narrow corridor causes server collisions and cold dishes during dinner rush. Separate beverage, payment, and plating flow paths.
 - Firing appetizers, grill entrees, and salads immediately upon ticket print leaves hot plates sitting cold under heat lamps waiting on slow-cooked items for the same table. Sequence station fire times by longest cook duration so every dish hits the pass simultaneously fresh.
 
+- When peak delivery receiving props a walk-in cooler door open beyond a few minutes, ambient kitchen heat pushes perishable stock into the bacterial danger zone silently. Install self-closers, strip curtains, and audible door-ajar alarms set below the food-safety threshold.

@@ -90,3 +90,4 @@ file_types: ["*.yml", "*.yaml", "*.json", "*.promql", "*.tf", "*.go"]
 - When every downstream service pages independently on the same upstream failure, alert storms obscure the primary incident; route pages on user-facing SLO symptoms and group or inhibit derivative alerts.
 - Firing on-call paging alerts immediately on a single scraped sample without a pending duration window causes alert flapping during brief self-healing spikes and erodes responder trust. Configure an explicit sustained duration clause before transitioning alerts from pending to firing.
 
+- Never attach unbounded values such as user IDs, email addresses, request IDs, or raw unnormalized URL paths as time-series metric labels; emit those fields in structured logs or traces so the metric store index does not exhaust memory.

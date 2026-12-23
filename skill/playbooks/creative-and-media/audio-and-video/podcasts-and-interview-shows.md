@@ -106,3 +106,4 @@ rg -n "(TBD 2>/dev/null |TODO|PLACEHOLDER)" *.md || true
 - Level individual speaker tracks independently before final stereo loudness normalization so quiet guests match host volume effortlessly. Unbalanced tracks force listeners to adjust car or headphone volume continuously.
 - Capturing only a compressed VoIP conference call recording turns momentary packet loss or robotic dropouts into permanent audio glitches across an entire interview. Record double-ender uncompressed local WAV files on every participant machine and sync via clap clapperboard or timecode.
 
+- Serve podcast cover art as opaque RGB JPG or PNG between 1400x1400 and 3000x3000 px (no CMYK or alpha transparency) on hosts that allow HTTP `HEAD` and byte-range requests; directory validators reject non-compliant assets and streaming clients stall without byte-range support.

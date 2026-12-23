@@ -91,3 +91,4 @@ python3 -c "import csv, re, sys; rows=list(csv.DictReader(open(sys.argv[1]))); b
 - When outbound campaigns send to unverified prospect lists, elevated bounce rates trigger spam filters across the whole domain; validate addresses beforehand and send cold sequences from a dedicated secondary domain.
 - Configure SPF, DKIM, and DMARC alignment on a dedicated secondary sending domain and ramp volume gradually over several weeks before launching outbound sequences. Sending large cold campaigns from a new or primary corporate domain lands messages in spam and degrades transactional email reputation.
 
+- Authenticate outbound domains with SPF, DKIM, and aligned DMARC, keep spam complaints below 0.1 percent, and include `List-Unsubscribe` plus `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers on marketing mail; missing headers trigger bulk rejection or spam-folder placement.

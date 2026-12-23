@@ -71,3 +71,6 @@ file_types: ["*.xlsx", "*.xlsm", "*.csv", "*.tsv", "*.gs"]
 - Burying tax rates, discount percentages, or conversion factors directly inside dozens of cell formulas makes updates error-prone and leaves stale numbers unnoticed; isolate all assumptions into one labeled input block referenced by formulas.
 - Isolate every assumption such as tax rates, discount factors, and growth percentages into one clearly colored input tab referenced by cell address. Hardcoding constants inside nested formulas hides assumptions and causes silent update errors.
 
+- When importing numeric IDs or account numbers longer than 15 digits as numbers, floating-point precision truncates trailing digits to zeros and merges distinct rows. Force text column formatting during import and quote identifier fields before opening CSV exports.
+- When imported numeric columns default to text strings, aggregate functions like SUM silently skip those cells without raising an error and understate totals. Run an ISNUMBER validation check column and coerce imported fields explicitly before summarizing.
+- When a heavy model is left in manual calculation mode and exported to CSV or PDF after updating inputs, downstream tabs write stale cached values with zero warning. Force a full workbook recalculation and stamp a calculated-at timestamp cell checked before every export.

@@ -95,3 +95,4 @@ rg -n "SLA|hours|minutes|recus|appeal" *escalation* *runbook* *.md 2>/dev/null |
 - Leaving the same volunteer moderators handling high-conflict abuse queues nonstop without scheduled rotation breaks drives sudden burnout and departures; cap consecutive shift lengths and rotate high-stress queues regularly.
 - Letting volunteer moderators hand out warnings or mutes privately with no shared audit log invites conflicting judgments across shifts and accusations of bias. Log every enforcement action, cited rule clause, and warning duration in a private moderator-only ledger reviewed weekly.
 
+- Pair codes of conduct with a documented progressive ladder (Correction, Warning, Temporary Ban, Permanent Ban) specifying explicit no-contact expectations with involved parties and enforcers so edge disputes remain consistent and defensible.

@@ -76,3 +76,4 @@ Run quantitative adherence, loading, and symptom-response checks:
 - Logging high weekly running mileage inside a single pair of flattened shoes past five hundred to eight hundred kilometers amplifies impact shock directly into knees and shins. Track cumulative mileage per pair and retire worn midsoles promptly before peak race weeks begin.
 - Holding long passive static stretches on un-warmed muscles immediately prior to maximal strength or sprint efforts transiently reduces neural stiffness and peak force. Warm up with light aerobic elevation and dynamic range-of-motion drills, saving long static holds for post-workout cooldowns.
 
+- When weekly training volume or plyometric contacts jump sharply above the four-week rolling baseline, tendon collagen turnover lags behind mechanical load and triggers delayed flare-ups. Cap week-to-week load increases to gradual increments and log 24-hour morning stiffness before progressing.

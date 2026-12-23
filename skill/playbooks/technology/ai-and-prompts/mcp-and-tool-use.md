@@ -61,7 +61,6 @@ file_types: ["*.js", "*.go", "*.json"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Unbounded Tool Execution Timeout Hangs Agent Orchestrator**: Invoking external MCP tools or shell commands without a hard per-call timeout allows a hung subprocess or stalled network socket to block the entire agent turn indefinitely. Enforce explicit per-tool timeouts and return structured timeout errors.
 - **MCP Stdio Server Corrupting JSON-RPC With Stdout Logs**: Writing diagnostic logs or startup banners to stdout in an MCP stdio server corrupts the newline-delimited JSON-RPC stream and breaks client parsing. Route all server logs to stderr or a file, keeping stdout strictly for JSON-RPC messages.
 - **MCP Tool Call Request ID Collision**: Generating non-unique string or integer tool call IDs across concurrent MCP JSON-RPC requests causes tool response routing collisions. Use UUIDs or monotonically increasing atomic counters for jsonrpc request IDs.
@@ -95,3 +94,4 @@ file_types: ["*.js", "*.go", "*.json"]
 - Returning only the first page of a large query inside an MCP tool response with no total-count metadata or truncation flag causes agents to assume the partial list is exhaustive. Include explicit truncated boolean flags, total counts, and next-cursor tokens in every bounded list response.
 - Concatenating LLM-supplied tool parameters directly into shell command strings lets indirect prompt injection execute arbitrary commands. Pass typed argument arrays without shell invocation and validate allowed patterns.
 
+- Return tool execution failures (invalid arguments, upstream failures, domain rejections) with `isError: true` and human-readable `content` instead of JSON-RPC protocol errors so agents can self-correct; exempt `isError: true` payloads from `outputSchema` validation.

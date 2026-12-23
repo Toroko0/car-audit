@@ -94,3 +94,4 @@ rg -n '\{\{.*\}\} 2>/dev/null |<<set |VAR ' src/ || true
 - Surface essential plot clues or puzzle solutions across at least two distinct reachable paths so players never dead-lock silently after missing one optional branch. Single-point clues frustrate players exploring alternate choices.
 - Starting a new playthrough without wiping persistent story state flags allows late-game knowledge or relationships from a previous run to leak into fresh chapters. Centralize full state reset at new-game initialization.
 
+- Include a sticky fallback choice (`+ -> fallback_knot`) on every looping dialogue or hub node built from once-only (`*`) choices; exhausting all conditional or once-only options without a fallback halts execution with an out-of-content soft-lock.
