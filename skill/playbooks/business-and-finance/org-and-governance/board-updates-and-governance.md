@@ -83,4 +83,4 @@ python3 -c "import glob, re, os; [print(f, m) for f in glob.glob('*.md') for m i
 - Presenting only curated highlights in board packets while deferring bad news until final quarterly close removes time for directors to help unblock risks; include a standing red-yellow-green risk section with concrete mitigation owners every update.
 - Swapping out struggling metrics for favorable new proxy charts between quarterly board decks erodes director trust immediately and obscures longitudinal performance. Keep a locked core KPI scorecard table visible across every consecutive update alongside commentary.
 - Record key open risks and minority objections neutrally inside board and governance decision logs alongside final votes. Erasing documented dissent hides warning signals when assumptions fail later.
-
+- Reporting months of cash runway strictly against zero cash ignores minimum-cash loan covenants that trigger default months earlier. Display both gross cash runway and covenant-adjusted runway side by side in every board financial slide.

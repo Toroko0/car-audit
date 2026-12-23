@@ -98,3 +98,4 @@ for p in glob.glob('*.xlsx'):
 - When custom requests from one assertive customer hijack sprint capacity, general product cohesion erodes into brittle special cases; weigh feature demand by count of affected accounts and strategic fit.
 
 - Score roadmap initiatives with measured Reach over a fixed window, Impact on a discrete scale, Confidence capped by evidence quality (not intuition), and cross-functional Effort in person-months; explicitly override rankings only for hard dependencies or compliance obligations.
+- Dividing cost of delay by near-zero job size estimates lets trivial tweaks jump ahead of foundational bets. Enforce a minimum effort floor and bucket tiny tasks into a separate fast-track quota before ranking roadmap items.

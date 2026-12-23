@@ -91,3 +91,5 @@ rg -ni "continue_on_error|ignore_errors|staging|sandbox|TODO|TBD|@gmail\.com" *z
 - Connecting critical operational zaps through individual employee logins breaks business workflows immediately upon offboarding password rotation. Build shared automations under team service accounts with co-admins.
 
 - Guard mutating webhook retries with idempotency keys and handle caller error responses via explicit error outputs inside the main workflow; global error workflows run as separate executions and cannot reply to the original webhook stream.
+- Passing unformatted date strings without explicit timezone offsets lets workflow engines silently interpret triggers in account-default zones, shifting scheduled alerts and billing cutoffs by hours. Normalize all timestamps to ISO 8601 UTC inside the first transform step and format only at final display.
+- No-code automation platforms enforce strict payload size and step-timeout caps that drop trailing records when an upstream batch grows unexpectedly large. Split batch processing into paginated chunks with explicit item-count reconciliation after every run.

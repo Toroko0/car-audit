@@ -97,4 +97,4 @@ for f in glob.glob('*calendar*.csv')+glob.glob('*schedule*.csv'):
 - Cramming eight vague multi-hour items onto a daily calendar assuming each takes thirty minutes triggers constant rescheduling and end-of-day fatigue. Pad every blocked task by roughly thirty percent over initial intuition and cap daily committed deep-work targets at three priorities.
 - Scheduling deep-work blocks directly adjacent to meetings with zero transition margin guarantees that one late call cascades and cancels the rest of the day's focus plan. Insert 15-minute catch-up buffers between blocks and reserve one weekly flex window for spillover tasks.
 - Treating a cleared email inbox as the day's win crowds out demanding strategic projects with other people's minor requests. Protect the first focus block before opening messages.
-
+- Late-evening time blocks that cross midnight get clipped or double-counted by weekly calendar audit exports that filter strictly on start date. Keep recurring blocks bounded within a single calendar day or split overnight coverage into two explicit day-scoped segments.

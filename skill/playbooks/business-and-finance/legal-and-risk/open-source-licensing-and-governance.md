@@ -88,3 +88,5 @@ npx --yes license-checker --summary 2>/dev/null || python3 -c "import json, glob
 - Copying third-party source folders directly into internal repos strips package metadata so vulnerability scanners stop flagging known CVEs. Track vendored origin versions explicitly in a dependency register.
 
 - Flag any modified AGPL-3.0 component exposed to remote users over a network; unlike standard GPL, Section 13 requires prominently offering the Corresponding Source free of charge to remote network users even without binary distribution.
+- When automated SBOM generators hit default maximum depth or node-count caps on large dependency trees, deep transitive packages are silently omitted from license audits. Set explicit failure gates on truncation warnings and generate per-service bills of materials.
+- Copying small utility modules into a repository without preserving original license headers lets automated scanners treat them as proprietary defaults and omit them from outbound notices. Retain original SPDX identifiers in every vendored file and track provenance in a central manifest.

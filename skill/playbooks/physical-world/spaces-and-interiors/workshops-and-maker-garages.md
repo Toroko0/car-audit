@@ -95,3 +95,5 @@ for f in glob.glob('*workshop*.csv')+glob.glob('*garage*.csv'):
 - Stretching temporary power cords across primary shop walkways creates serious snag and trip hazards near active saws and benches. Route overhead drops or low-profile floor cord covers outside walking lanes.
 
 - Store no more than 60 gallons of Category 1, 2, or 3 flammable liquids (120 gallons Category 4) in a single fire-rated cabinet featuring a 2-inch spill sill, three-point latch, and conspicuous "Flammable - Keep Fire Away" labeling per 29 CFR 1910.106(d)(3).
+- Parking metal grinders or welding benches within a few feet of flammable solvent cabinets allows stray sparks to ignite escaping vapors during door openings; maintain dedicated ignition-free clearance zones and keep flammable containers sealed inside listed metal cabinets.
+- Tossing linseed oil or solvent-soaked finishing rags into a standard plastic trash bin traps exothermic oxidation heat inside crumpled fabric and can ignite unattended overnight. Lay oily rags flat on non-combustible metal to dry completely or store them inside a lidded metal oily-waste can.

@@ -79,3 +79,4 @@ file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
 - Keep privileged policy instructions strictly inside the system role message and wrap untrusted user or retrieved inputs inside explicit delimiter tags. Concatenating external documents straight into the system prompt lets malicious text override persona rules.
 
 - Wrapping untrusted user input in static XML or markdown fences lets crafted input inject the closing delimiter and escape into system instructions. Use separate API message roles and escape or randomize boundary delimiters.
+- Omitting explicit currency, date format, and timezone defaults in system prompts causes assistants to assume North American formats silently for international users. State ISO currency codes, ISO 8601 dates, and explicit timezone rules in the base prompt.

@@ -79,3 +79,4 @@ file_types: ["*.py", "*.jl", "*.r", "*.R", "*.cpp", "*.rs"]
 - Truncating extreme demand or latency inputs inside stress simulations suppresses realistic black-swan cascades and yields overly optimistic reserve targets. Include heavy-tailed scenarios informed by historical extremes.
 
 - Derive independent worker RNG streams via `SeedSequence(root).spawn(n)` or `rng.spawn(n)` passed to `default_rng` instead of ad-hoc offsets like `root + worker_id`; hash-based spawning prevents correlated or overlapping parallel streams while keeping runs reproducible.
+- Computing sample variance as mean of squares minus square of mean suffers catastrophic cancellation when trial values share a large offset. Use Welford online variance accumulation to preserve precision across large sample counts.

@@ -99,3 +99,5 @@ for f in glob.glob('*solar*.csv')+glob.glob('*load*.csv'):
 - Assuming grid-tied rooftop solar panels automatically power home outlets during neighborhood blackouts leaves households completely dark because safety anti-islanding shuts inverters down; add a dedicated battery backup transfer switch if outage backup is needed.
 
 - Operate portable generators strictly outdoors at least 20 feet from doors, windows, and vents (never inside garages, basements, or sheds even with doors open) and pair them with battery-backed carbon monoxide detectors inside living areas.
+- Installing standard AC-rated or low-interrupt breakers on lithium battery banks lets short-circuit fault currents weld contacts shut and start an electrical fire; size a DC-rated high-interrupt fuse as close as possible to the positive battery terminal.
+- Factory-default inverter settings may ship at the wrong regional AC frequency, causing motors and transformers to overheat during backup operation. Verify output voltage and frequency configuration against site standards before energizing loads.

@@ -93,4 +93,4 @@ for p in glob.glob('*.md'):
 - Launching a new product aimed at every company size and industry blurs landing page copy and lengthens sales cycles. Narrow initial GTM messaging to one concrete buyer segment with urgent acute pain.
 - When an early launch markets simultaneously to individual hobbyists and enterprise procurement teams, messaging and pricing confuse both; pick one primary beachhead segment until repeatability is proven.
 - Launching a new product with split messaging aimed equally at individual hobbyists and regulated enterprises leaves neither segment clearly served and confuses sales qualification. Commit the initial go-to-market wedge to one focused ideal customer profile before expanding.
-
+- Pricing plans that double monthly charges the instant an account crosses a single seat or usage threshold penalize expanding customers and drive sudden cancellations. Smooth tier transitions with marginal overage pricing and send proactive alerts at eighty percent of capacity.

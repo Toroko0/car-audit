@@ -88,4 +88,5 @@ rg -n "(TBD|TODO|PLACEHOLDER)" *floorplan* *layout* *.svg 2>/dev/null || true
 - When home entrances omit a dedicated landing spot for keys, bags, and wet shoes, clutter spreads straight across dining tables and floors; add one compact hook strip, shoe tray, and key bowl inside arm's reach of the door.
 - When living spaces rely solely on one bright central ceiling fixture, flat glare kills warmth and casts unflattering shadows; layer at least two eye-level lamps with warm bulbs to soften corners and support evening wind-down.
 - When an area rug sits completely inside a seating ring without touching furniture legs, the room feels disconnected and stools rock awkwardly; size rugs so at least the front legs of sofas and chairs rest solidly on the surface.
-
+- Placing tall cabinets or storage beds flush against interior walls with default zero-gap spacing seals off undercut door airflow and central return grilles, starving room ventilation. Keep a dedicated air-gap clearance around vents and maintain an unobstructed transfer path to hallway returns.
+- Designing interior corridor turns strictly around bare shoulder width leaves zero room to pivot laundry baskets, strollers, or assistive gear around ninety-degree bends. Preserve full turning clearance at every hallway intersection and stair landing when placing side tables or shelving.

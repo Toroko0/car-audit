@@ -82,4 +82,5 @@ python3 -c "import glob, csv; [print(f, i, r) for f in glob.glob('*onboarding*.c
 - Evaluating thirty-day onboarding solely on completed reading videos and attended meetings delays hands-on learning and masks environment friction. Define concrete starter shipping milestones scaled progressively across weeks one through four.
 - Hold a structured 30-day two-way check-in asking new hires what felt confusing, missing, or broken in docs while memories remain fresh. Fresh eyes spot onboarding gaps invisible to tenured teammates.
 - Define progressive 30-60-90-day ramp milestones pairing learning goals with realistic rising output expectations for new hires. Holding month-one starters to veteran throughput discourages thorough system understanding and spikes early attrition.
-
+- Onboarding large hiring cohorts in the same week without capping mentee-to-reviewer ratios creates review queues and stalls early deliverable feedback past day thirty. Cap concurrent new hires per senior mentor and stagger start dates or rotate code-review capacity explicitly.
+- Provisioning new hires by copying an existing teammate's account silently inherits accumulated legacy roles, admin rights, and sensitive group memberships. Assign access strictly from least-privilege role templates reviewed before start date and require explicit approval for elevated permissions.

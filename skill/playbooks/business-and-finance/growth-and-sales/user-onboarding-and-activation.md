@@ -85,4 +85,5 @@ rg -n "track\(|analytics\.track|onboarding_step" --glob "*.{tsx,jsx,ts,js}" . 2>
 - Greeting new trial users with an empty analytics grid forces them to imagine value before seeing how the tool works. Seed one realistic removable sample project or interactive demo template at signup.
 - Locking new users inside a mandatory multi-step tooltip walkthrough blocks exploration and triggers immediate skips without retention benefit; keep tours optional and celebrate the first completed real workflow action instead.
 - Blocking first login behind lengthy sequential tooltip overlays prompts immediate dismissal before users retain button locations. Replace linear tours with short contextual prompts triggered on first feature visit.
-
+- Enabling daily promotional newsletters by default alongside transactional onboarding alerts overwhelms new signups and drives spam reports that hurt deliverability. Separate essential product alerts from marketing emails and default promotional sequences to explicit opt-in.
+- Allowing new workspace admins to invite an entire department during first-run setup without surfacing the free-tier seat cap stalls activation when the eleventh invite fails silently; display live remaining seat capacity inside the invite modal and offer a graceful downgrade or queue.

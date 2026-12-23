@@ -86,4 +86,5 @@ rg -n '!\[\]\(' *.md *.mdx 2>/dev/null || true
 - Publishing evergreen engineering guides without periodic link checks lets renamed upstream docs leave readers stranded on 404 pages. Schedule automated broken-link scans in CI or quarterly editorial sweeps.
 - Publishing developer tutorial snippets without stating tested library and runtime versions causes broken imports after minor upstream releases. Pin exact tested versions and link a runnable repo tag.
 - Publishing developer tutorial snippets copied from scratch notes without executing them against a clean pinned runtime ships broken imports and deprecated flags. Run tutorial code blocks inside automated checks or record exact tested runtime versions at the top of each post.
-
+- Quickstart guides that omit explicit authentication or least-privilege flags leave readers deploying world-readable demo endpoints that get copied straight into production. Include restrictive default access settings in every starter snippet and call out any temporary relaxation visibly.
+- Multi-column benchmark comparison tables render past narrow mobile viewport widths and push page layouts horizontally off screen, breaking navigation and reading flow. Wrap data tables inside horizontally scrollable containers with sticky row-label columns and verify rendering at 320px CSS width.
