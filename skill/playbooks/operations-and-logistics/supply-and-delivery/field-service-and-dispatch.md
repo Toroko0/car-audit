@@ -92,3 +92,4 @@ python3 -c 'import csv,sys; from collections import defaultdict; r=list(csv.Dict
 - Sending crews to commercial sites without gate codes, parking clearance, or contact names wastes billed arrival time outside locked doors. Require verified site access details before dispatching jobs.
 - When field technicians close repair orders with a bare checkbox only, later warranty claims or damage disputes lack objective evidence; require one clear post-work photo attached before ticket closure.
 
+- Routing an afternoon emergency ticket without accounting for return drive time and maximum daily driving hours pushes technicians past legal fatigue limits and triggers costly after-hours overtime. Enforce a hard shift-cutoff buffer matching worst-case return travel before auto-assigning same-day field work.

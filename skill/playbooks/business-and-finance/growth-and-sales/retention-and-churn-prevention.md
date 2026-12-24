@@ -87,3 +87,4 @@ python3 -c "import csv, sys; rows=list(csv.DictReader(open(sys.argv[1]))); bad=[
 - When free trials convert silently into paid charges without an advance reminder email, surprised customers file disputes and churn loudly; send a clear notice 48 to 72 hours prior with an easy cancel link.
 - Limit win-back promotional discounts strictly to returning accounts inactive past a meaningful cooling window and focus messaging on newly shipped product fixes first. Instant heavy discounts after canceling train savvy buyers to churn periodically for coupons.
 
+- When involuntary payment failure cuts off active subscribers on the exact billing timestamp with zero grace window, solvable card expirations become preventable churn; pair smart retry schedules with a short read-only grace period and clear card-update prompts.

@@ -92,3 +92,4 @@ python3 -c "import glob, re, os; [print(f, m) for f in glob.glob('*.md') for m i
 - Title internal runbooks and help docs using everyday terms employees actually search—not strictly internal product codenames. Jargon-heavy titles hide working answers and drive redundant chat pings.
 - Publishing operational runbooks and wiki guides without an owner and scheduled review date fills internal search with obsolete steps that mislead new staff; stamp every article with a last-verified date and expire unreviewed pages annually.
 
+- Pasting large diagnostic logs or screenshots directly into shift handover tickets silently hits platform character or attachment caps and drops trailing error context. Store bulky artifacts in a durable ticket-linked repository and include only the summary, root timestamp, and direct artifact identifier in the handover note.

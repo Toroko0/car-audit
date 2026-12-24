@@ -80,3 +80,4 @@ file_types: ["*.py", "*.jl", "*.r", "*.R", "*.cpp", "*.rs"]
 
 - Derive independent worker RNG streams via `SeedSequence(root).spawn(n)` or `rng.spawn(n)` passed to `default_rng` instead of ad-hoc offsets like `root + worker_id`; hash-based spawning prevents correlated or overlapping parallel streams while keeping runs reproducible.
 - Computing sample variance as mean of squares minus square of mean suffers catastrophic cancellation when trial values share a large offset. Use Welford online variance accumulation to preserve precision across large sample counts.
+- When multiplying hundreds of raw likelihood ratios in floating point, product weights underflow to zero and silently collapse effective sample size to a single draw; accumulate log weights and apply a log-sum-exp shift before normalizing probabilities.

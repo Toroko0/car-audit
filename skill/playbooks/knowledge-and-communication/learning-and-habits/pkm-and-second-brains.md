@@ -90,3 +90,4 @@ python3 -c "import yaml,pathlib,re; errs=[str(p) for p in pathlib.Path('.').rglo
 - Filing permanent notes strictly inside flat folders without adding outbound links to a map of content leaves insights isolated and forgotten. Link every new evergreen note to at least one existing concept index.
 
 - Store internal knowledge-base links as relative standard Markdown links with `.md` extensions (`[Title](../folder/note.md)`) instead of shortest-path wikilinks when notes may move to Git hosts or other editors; wikilinks and shortest-path resolution break outside the original app.
+- When large PDFs, videos, and uncompressed screenshots are dropped directly into a synced note vault, mobile sync clients stall or hit storage quotas silently. Keep a strict per-file size limit for vault attachments and link external reference binaries from dedicated archival storage instead.

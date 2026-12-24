@@ -82,3 +82,4 @@ file_types: ["*.sql", "*.prisma", "*.py", "*.sh", "*.yaml", "*.yml"]
 - When running a schema validation or migration rehearsal on production with default lock timeouts, blocking DDL can queue behind long reads and stall writes; run rehearsals on a restored clone or enforce strict lock_timeout and statement_timeout guards.
 - Executing ALTER TABLE migrations without setting a lock timeout stalls incoming reads and writes behind any long-running transaction. Set a short lock_timeout and retry safely on timeout.
 
+- Setting automated backup retention to seven days causes silent logical corruption discovered two weeks later to overwrite every clean recovery point. Configure tiered retention with at least 30 days of daily immutable snapshots plus monthly archives sized beyond the worst-case detection lag.

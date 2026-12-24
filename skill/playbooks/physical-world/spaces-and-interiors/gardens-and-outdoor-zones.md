@@ -88,3 +88,4 @@ rg -n "(TBD|TODO|PLACEHOLDER|0% slope)" *garden* *irrigation* *layout* *.svg 2>/
 - Check mature height, root spread, and full canopy diameter before planting saplings near foundations, sidewalks, or sunny vegetable beds. Compact nursery pots conceal future structural root heave and deep shade.
 - When planting saplings close to walls, eaves, or walkways based on pot size alone, mature trunks and roots later heave paving and scrape siding; measure spacing from the species expected mature canopy radius.
 
+- When garden bed mulch or regrading brings damp soil close to exterior receptacle boxes or low-voltage junction seals, standing splash water breaches weatherproof covers and trips protection circuits; keep finished grade well below electrical enclosures and maintain clear drainage away from patio wiring.

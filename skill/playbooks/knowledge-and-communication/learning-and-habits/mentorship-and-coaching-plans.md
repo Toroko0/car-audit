@@ -90,3 +90,4 @@ markdownlint *.md
 - When mentorship programs pair people without a concrete outcome and timebox, sessions drift into unstructured small talk; define one measurable goal for a 90-day cycle and review progress at midpoint.
 - Wrapping mentorship meetings purely in reflective advice without naming one small concrete experiment leaves progress frozen between calls. Commit to one testable action before logging off.
 
+- When mentorship programs assign more than three active mentees to a single mentor without workload caps, preparation drops and sessions degrade into superficial check-ins. Enforce a hard cap of two active mentees per mentor per cycle and waitlist overflow until the next cohort intake.

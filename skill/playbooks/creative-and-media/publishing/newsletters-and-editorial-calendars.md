@@ -98,3 +98,4 @@ for f in glob.glob('*calendar*.csv')+glob.glob('*.csv'):
 - Run a polite re-engagement check for subscribers with zero opens over ninety to one hundred eighty days and sunset unresponsive addresses automatically. Keeping dead accounts inflates bills and drags down overall inbox deliverability.
 - Keep at least two polished evergreen issues banked inside the draft queue to cover illness, travel, or breaking disruptions without breaking publishing cadence. Zero-buffer calendars force rushed low-quality sends.
 
+- When editorial teams write long descriptive subject lines that push the core promise past character 50, mobile inbox views clip the takeaway and suppress open rates. Front-load the concrete topic within the first 40 characters and verify mobile preview truncation before scheduling each send.

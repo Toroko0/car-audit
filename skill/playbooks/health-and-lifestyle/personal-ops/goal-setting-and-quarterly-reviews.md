@@ -84,3 +84,5 @@ Run quantitative workload, lag-to-lead, and review-cadence checks:
 - Editing one live goal note in place each quarter wipes out evidence of recurring over-scoping and missed estimates. Archive dated quarterly snapshots before opening the next planning cycle.
 - Setting more than three major personal objectives in one quarter fragments focus and converts reviews into guilt checklists. Cap active quarterly goals at two to three with explicit deferred items.
 
+- Assuming a full twelve productive weeks during quarters containing public holidays or scheduled travel silently shrinks available execution time and guarantees late-quarter burnout. Subtract all known leave and holiday days before sizing quarterly milestone commitments.
+- When quarterly planning templates automatically carry unfinished goals into the next cycle, stale priorities accumulate and crowd out higher-value work. Default every incomplete goal to archived at quarter close and require explicit re-nomination against the current WIP cap to reactivate it.

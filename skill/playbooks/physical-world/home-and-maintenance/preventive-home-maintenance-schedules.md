@@ -98,3 +98,4 @@ for f in glob.glob('*maintenance*.csv')+glob.glob('*schedule*.csv'):
 - Ignoring sacrificial anode rod inspection and annual sediment flushing in tank water heaters accelerates interior rust and premature tank leaks; schedule yearly drain flushes and inspect anode rods every three years.
 - Letting a tank water heater run untouched for a decade allows the sacrificial magnesium anode rod to dissolve completely, exposing bare steel tank walls to rapid rust and sudden basement flooding. Inspect the anode rod every three to five years and flush sediment annually from the drain valve.
 
+- Leaving a tank water heater temperature-and-pressure relief valve untested past its five-year service interval lets mineral buildup seize the mechanism before an overpressure event. Test the lever annually with a catch bucket and schedule full valve replacement every five years or whenever weeping occurs.

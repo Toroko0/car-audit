@@ -91,3 +91,5 @@ rg -n "(TBD|TODO|PLACEHOLDER|15A)" *layout* *classroom* *av* *.svg 2>/dev/null |
 - Equip multipurpose training rooms with lightweight wheeled folding tables instead of heavy fixed rows so facilitators switch smoothly between lecture and small-group workshops. Rigid layouts eat transition time and block peer collaboration.
 - Booking theater-style seating for hands-on laptop or workbook trainings leaves participants cramped without flat typing surfaces. Reserve classroom tables for any interactive session over sixty minutes.
 
+- Sizing training-room airflow for floor area instead of peak seated headcount lets carbon dioxide spike rapidly during full-capacity afternoon blocks, eroding attendee alertness. Verify mechanical fresh-air exchange rates against maximum occupancy and schedule periodic hall refresh breaks.
+- When room specifications omit acoustic absorption targets, hard floors and bare walls default to high reverberation that degrades speech intelligibility in back rows. Specify minimum sound-absorption targets for ceiling panels and wall baffles during room fit-out rather than after complaints.

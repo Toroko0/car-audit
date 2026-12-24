@@ -81,3 +81,4 @@ file_types: []
 - Springing a surprise betrayal or secret identity in the final act with zero subtle prior clues invalidates reader trust instead of delivering satisfying shock. Plant at least three fair, ambiguous clues earlier in the draft so the twist feels surprising yet inevitable on re-reading.
 - When a late reversal lacks subtle earlier clues, audiences feel cheated instead of surprised; plant at least two fair-play details early that read innocently on first pass and click into place on reveal.
 
+- Advancing parallel subplots independently without tracking cumulative days and travel speeds causes characters to cross huge distances overnight or arrive weeks early for synchronized climactic beats. Maintain a simple calendar grid mapping every scene day and travel leg before drafting revision passes.

@@ -97,3 +97,4 @@ for f in glob.glob('*inventory*.csv')+glob.glob('*moving*.csv'):
 - Packing dense books, tools, or dishes inside extra-large cartons overwhelms cardboard seams and risks lifting injuries on stairways. Pack heavy items strictly in small book boxes and put linens in large ones.
 - Labeling packed cartons only with generic contents rather than target room names forces movers to pile everything in the entryway. Print bold destination-room tags on at least two sides of every box.
 
+- Assuming standard hallway and elevator widths accommodate sofas, mattresses, or tall wardrobes causes moves to stall at the loading dock under hourly crew billing. Measure the narrowest doorway, turn radius, and freight elevator cab height diagonally before booking movers and confirm disassembly plans.

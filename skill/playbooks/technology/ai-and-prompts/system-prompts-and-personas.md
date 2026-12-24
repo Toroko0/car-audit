@@ -80,3 +80,4 @@ file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
 
 - Wrapping untrusted user input in static XML or markdown fences lets crafted input inject the closing delimiter and escape into system instructions. Use separate API message roles and escape or randomize boundary delimiters.
 - Omitting explicit currency, date format, and timezone defaults in system prompts causes assistants to assume North American formats silently for international users. State ISO currency codes, ISO 8601 dates, and explicit timezone rules in the base prompt.
+- Accumulating edge-case prose inside a system prompt leaves less usable context window for long user documents and silently truncates recent turns. Enforce a fixed token cap on system instructions and move rare reference rules into on-demand retrieval.
