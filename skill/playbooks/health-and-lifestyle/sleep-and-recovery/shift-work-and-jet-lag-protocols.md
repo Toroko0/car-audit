@@ -103,3 +103,4 @@ for f in glob.glob('*shift*.csv')+glob.glob('*jetlag*.csv'):
 - Shifting wake times sharply later on Saturday and Sunday acts like flying across three time zones every week and blunts Monday alertness. Keep weekend wake times within one hour of weekday anchors.
 
 - Sequence rotating shifts clockwise (day to evening to night) rather than backward, provide at least 11 hours off between consecutive shifts, and schedule at least 2 consecutive recovery days after demanding night blocks; backward rotation fights the body's natural phase delay.
+- Eating full heavy meals at departure-zone night times after crossing six or more timezones prolongs digestive jet lag. Shift meal windows toward local daylight cues on arrival day and keep overnight intake light.

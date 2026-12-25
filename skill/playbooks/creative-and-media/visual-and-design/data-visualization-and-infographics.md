@@ -98,4 +98,5 @@ rg -L '<title>' charts/*.svg 2>/dev/null || true
 - Anchor every infographic around one dominant focal metric and at most three supporting callouts with generous whitespace. Equal-sized grids of ten competing numbers turn visual summaries into unreadable posters.
 - When a pie chart displays more than five slices or near-equal angles, readers cannot judge rankings accurately; switch to a sorted horizontal bar chart with direct value labels.
 - Cramming more than five categories into a pie or donut chart forces readers to hunt legend colors and obscures exact rank order. Switch to a sorted horizontal bar chart with direct value labels.
-
+- Charting presets that enable spline interpolation or rolling averages by default conceal sharp operational spikes and dips. Plot raw discrete observations with straight segments and label any smoothing overlay explicitly.
+- Auto-generating decimal chart ticks from binary floats creates labels like 0.30000000000000004 or duplicate rounded values that mislead readers on narrow scales. Format axis ticks with fixed decimal precision matched to metric significance and verify step uniqueness.

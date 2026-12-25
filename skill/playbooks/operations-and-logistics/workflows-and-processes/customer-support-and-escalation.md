@@ -95,4 +95,4 @@ python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('*sup
 - When ticket SLA timers do not pause in waiting-for-customer states, slow customer replies create false breaches and pressure agents to close early; configure explicit pause rules for external wait states.
 - When support tiers reassign tickets without logging diagnostic findings and a clear next question, issues bounce back and forth while SLA clocks expire; require a concise handover summary before every transfer.
 - When ticket systems allow unrestricted free-text tagging, similar issues fragment across synonyms like bug, defect, and error and skew monthly analytics; lock tags to a curated dropdown reviewed quarterly.
-
+- When a regional outage triggers thousands of inbound tickets simultaneously, dispatching individual automated replies without rate throttling exhausts outbound mail quotas and delays urgent security notices. Route mass incidents to a single consolidated status banner and pause non-critical automated ticket acknowledgments.

@@ -99,3 +99,4 @@ rg -n "TBD|TODO|#REF!|#DIV/0!|#VALUE!|NaN" *.csv 2>/dev/null || true
 
 - Tracking departmental spend solely against directly tagged line items hides shared platform and security overhead that scales with usage. Assign an explicit cost-allocation rule for shared pools before locking annual budgets.
 - Tracking capital equipment solely on accrual depreciation schedules hides immediate cash outflows in operating budgets. Maintain separate cash-basis outlay lines alongside accrual depreciation views for capital purchases.
+- Modeling variable unit cost linearly across a vendor contract misses minimum-commit penalties that jump effective cost per unit when usage dips just below the tier floor. Stress-test budgets at 70 percent volume to expose step-function penalty cliffs.

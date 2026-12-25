@@ -80,4 +80,6 @@ file_types: []
 - Practicing comprehension strictly with slow textbook audio leaves learners lost when native speakers link words at conversational speed; blend graded podcasts and short natural-speed clips with transcript review weekly.
 - When learners rely solely on passive listening and flashcards, recognition grows while speaking and writing stay blocked; schedule short daily output drills such as summarizing audio aloud or writing brief journals.
 - When learners postpone speaking until grammar rules feel flawless, active recall stays frozen for months; start brief low-stakes voice practice early and correct recurring mistakes after the conversation ends.
-
+- When a language study system resumes after a multi-day break with no backlog cap or interval freeze, hundreds of overdue reviews arrive at once and cause learner burnout or queue abandonment. Enable a vacation pause or cap daily overdue reviews while gradually restoring normal spacing intervals.
+- When learners review vocabulary using text-only cards without native audio, they silently map unfamiliar spelling to native-language phonetics and miss spoken words in conversation. Attach verified audio clips to every new card and shadow the pronunciation aloud during review.
+- Setting a rigid low daily review cap during a week off pushes overdue vocabulary past optimal recall intervals while displaying a completed streak. Temporarily pause new cards and clear overdue reviews in capped batches ordered by shortest stability.

@@ -91,3 +91,6 @@ markdownlint *.md
 - Wrapping mentorship meetings purely in reflective advice without naming one small concrete experiment leaves progress frozen between calls. Commit to one testable action before logging off.
 
 - When mentorship programs assign more than three active mentees to a single mentor without workload caps, preparation drops and sessions degrade into superficial check-ins. Enforce a hard cap of two active mentees per mentor per cycle and waitlist overflow until the next cohort intake.
+- When a coaching cadence pauses for weeks due to travel or project spikes without capturing a written handoff snapshot, the next session burns time reconstructing prior decisions. End every session with a dated three-line summary covering open commitments, blockers, and the exact rollback point if a goal shifts.
+- When program coordinators pair remote mentors and mentees solely by skill tags without checking timezone overlap, recurring cancellations stall the engagement within weeks. Require at least two shared core working hours per week before confirming any remote match.
+- Assigning more than four active mentees to a single senior mentor pushes session prep past weekly capacity and degrades actionable critique into surface check-ins. Enforce a hard mentee-per-mentor cap and stagger onboarding cohorts quarterly.

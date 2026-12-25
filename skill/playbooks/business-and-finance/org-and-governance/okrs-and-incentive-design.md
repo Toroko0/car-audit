@@ -89,3 +89,5 @@ rg -ni "TBD|TODO|ship |launch |placeholder" *okr* *kpi* *commission* *incentive*
 - Coupling annual cash bonuses linearly to OKR completion percentages encourages low-risk sandbagged goals that halt stretch innovation. Decouple OKR scoring from compensation formulas.
 
 - Grade aspirational OKRs on a 0.0 to 1.0 scale where 0.6 to 0.7 indicates healthy stretch, and keep OKR scores decoupled from direct compensation or promotion ratings; tying pay to OKRs induces sandbagging and penalizes ambitious targets.
+- When quarterly tracking templates default key result starting values to zero rather than the measured pre-quarter baseline, metrics that begin high appear near target immediately and mask stagnation. Record an explicit baseline snapshot before scoring opens and compute progress strictly against the delta.
+- Tying variable compensation to an all-or-nothing threshold on quarterly key results encourages teams to set conservative targets and defer deals across quarter boundaries. Separate aspirational objectives from compensation formulas and use smooth linear payout curves where incentives apply.

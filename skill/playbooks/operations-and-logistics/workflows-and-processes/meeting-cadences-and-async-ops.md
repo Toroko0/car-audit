@@ -94,4 +94,4 @@ python3 -c "import glob, csv; [print(f, i) for f in glob.glob('*decision*.csv') 
 - Holding standing weekly meetings with no pre-filled agenda or explicit decision items consumes team focus hours reading updates aloud that belong in async notes. Require written pre-read bullets ahead of time and cancel any recurring instance with zero open discussion or decision items.
 - Running weekly status syncs automatically even when no decision agenda is posted erodes focus time across the team. Require a populated agenda 24 hours ahead or auto-cancel to async notes.
 - Starting recurring team syncs with no pre-assigned scribe leaves key tradeoffs unrecorded whenever discussion turns lively. Rotate a named note-taker slot visibly on the recurring agenda header.
-
+- When optional attendees accumulate on a standing weekly sync until membership exceeds ten participants, discussions stall and turn into passive broadcasting. Cap decision-making syncs at a small core roster and publish concise written notes to broader stakeholders asynchronously.

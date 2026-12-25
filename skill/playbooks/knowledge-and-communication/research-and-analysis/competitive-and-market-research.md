@@ -84,4 +84,5 @@ file_types: ["*.xlsx", "*.yaml", "*.json"]
 - Claiming a startup only needs one percent of a giant global industry total ignores real buyer eligibility, pricing ceilings, and channel reach. Build bottom-up market sizing from verified target-account counts multiplied by realistic annual contract values and achievable conversion rates.
 - Gathering market demand estimates exclusively from social media followers or online tech forums over-represents early adopters while missing mainstream buyers with opposite price and usability priorities. Stratify outreach across representative target channels.
 - When interview prompts suggest the desired answer, polite participants confirm features they will never actually buy; ask neutral past-behavior questions grounded in what users already did recently.
-
+- Comparing only public list prices masks default annual discounts, bundled credits, and negotiated enterprise tiers. Normalize competitor pricing across identical billing terms, seat counts, and add-on requirements.
+- Scaling a general consumer panel to a narrow enterprise buyer persona silently hits a quota cliff where bots and non-buyers fill remaining responses. Enforce role-verification screening questions, cap completion rates, and cross-check findings with direct customer interviews.

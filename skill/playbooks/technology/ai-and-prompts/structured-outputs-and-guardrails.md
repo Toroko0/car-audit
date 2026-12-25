@@ -84,3 +84,5 @@ file_types: ["*.js", "*.json", "*.schema.json"]
 
 - When `strict: true` JSON Schema decoding is enabled, set `additionalProperties: false` on every object, list every property in `required` (using nullable unions for optional fields), and explicitly branch on `refusal` before parsing output JSON.
 - Returning 64-bit integer identifiers or high-precision amounts as raw JSON numbers causes silent rounding past 2^53 minus 1 in JavaScript consumers. Serialize identifiers and exact decimals as JSON strings in structured output schemas.
+- Permissive validator defaults coerce numeric strings or null flags into zero and false without raising an error. Enable strict schema validation with explicit rejection and bounded retry on type mismatches.
+- Passing an unconstrained enum with over twenty fine-grained labels triggers near-synonym misrouting and silent tail-class abandonment. Group choices into a two-stage coarse category then sub-category schema capped at ten items per level and log fallback rates.

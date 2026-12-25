@@ -91,4 +91,4 @@ python3 -c "import glob, os; [print(f, os.path.getsize(f)) for f in glob.glob('*
 - When a tall hero banner or oversized headline pushes the primary button below the viewport on small phones, mobile visitors bounce before acting; verify the value proposition and CTA are visible above the fold at 360x640.
 - Routing specific search ad keywords to a broad brand homepage drops conversion because visitors cannot confirm the promised solution immediately. Match above-the-fold headline copy directly to the ad offer.
 - Leaving basic questions on annual cancellation, prorated upgrades, and invoicing unanswered below tier cards slows self-serve checkout conversion. Add concise plain-language billing FAQs directly beneath pricing tables.
-
+- When a lead-capture funnel sizes its hero container for desktop heights without testing 360-pixel-wide viewports or zoomed text, the primary submit button drops below the fold and conversion collapses. Test every landing page at minimum mobile viewport sizes and 200 percent zoom to verify the primary action stays visible.

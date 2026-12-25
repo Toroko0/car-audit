@@ -92,4 +92,5 @@ for f in *.wav; do [ -f "$f" ] && ffprobe -v error -show_entries stream=sample_r
 - Layering bright chords and busy synth leads directly across the vocal presence band muddies intelligibility even at loud fader levels. Carve arrangement space or subtle EQ pockets around lead vocals.
 - When mixing exclusively in wide stereo headphones, phase conflicts disappear quietly until played on single-speaker phones or club rigs; toggle mono fold-down periodically to verify core instruments hold volume.
 - Packing too many syllables into every musical bar leaves zero breathing space for phrasing and makes chorus hooks harder to remember on first listen. Trim filler modifiers, leave rhythmic rests before key phrases, and test singability aloud over a bare metronome before recording.
-
+- When audio project templates ship with a bus limiter pinned at zero decibels true peak, streaming codec re-encoding introduces audible distortion on loud percussive hits. Leave at least one decibel of true-peak headroom on the final mix bus before export.
+- Adding a late-song half-step or whole-step modulation without testing the highest chorus note pushes lead vocalists past their comfortable tessitura cliff. Verify peak notes in rehearsal with the actual performer before locking the final arrangement key.

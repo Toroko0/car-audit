@@ -96,3 +96,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x fo
 - When booking self-transfer legs on separate airline tickets, budget at least four hours of buffer plus overnight contingencies if clearing customs or re-checking bags. Separate tickets forfeit automatic rebooking protection if the inbound leg is delayed.
 
 - On EU-originating or EU-carrier arriving flights, log actual arrival time against the 3-hour compensation threshold (250 to 600 EUR by distance) and the 5-hour refund threshold, and retain receipts for meals and hotel care; operating carriers remain liable unless extraordinary circumstances apply.
+- Booking an international itinerary with a short regional feeder flight exposes cabin bags that pass main-carrier size rules to strict lower weight limits, forcing unplanned gate checks and lost transit items. Pack medications and adapters in a personal under-seat item.

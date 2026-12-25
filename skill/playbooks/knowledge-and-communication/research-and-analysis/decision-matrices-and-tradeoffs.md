@@ -83,4 +83,5 @@ file_types: ["*.xlsx"]
 - Summing unweighted rubric scores across many nice-to-have features lets a weak option outscore a stronger one on cosmetic checkboxes while failing a hard security or budget constraint. Separate mandatory pass-fail gates from weighted scoring criteria and run sensitivity checks on the top weights.
 - Assign explicit normalized weights to evaluation criteria and run a quick sensitivity check before ranking options in a decision matrix. Summing raw unweighted scores lets minor nice-to-have perks outweigh deal-breaking cost or reliability constraints.
 - Filter out options failing mandatory pass-fail legal, security, or budget constraints before running weighted matrix scoring. Averaging scores hides fatal disqualifiers behind shiny extra features.
-
+- Leaving every evaluation criterion at an equal default weight lets minor conveniences outvote mission-critical constraints. Assign explicit relative weights and run a sensitivity check before locking the final ranking.
+- Stuffing more than seven weighted criteria into a decision matrix collapses individual weights toward flat noise where nothing can swing the outcome. Consolidate related attributes into five to seven orthogonal dimensions and re-normalize weights to sum to one hundred percent.

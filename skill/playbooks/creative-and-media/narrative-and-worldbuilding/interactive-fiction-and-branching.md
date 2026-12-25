@@ -95,3 +95,5 @@ rg -n '\{\{.*\}\} 2>/dev/null |<<set |VAR ' src/ || true
 - Starting a new playthrough without wiping persistent story state flags allows late-game knowledge or relationships from a previous run to leak into fresh chapters. Centralize full state reset at new-game initialization.
 
 - Include a sticky fallback choice (`+ -> fallback_knot`) on every looping dialogue or hub node built from once-only (`*`) choices; exhausting all conditional or once-only options without a fallback halts execution with an out-of-content soft-lock.
+- Using a single rotating auto-save slot as the default persistence behavior erases prior decision forks after a fatal ending, forcing readers to replay from the opening chapter. Keep immutable named chapter checkpoints separate from the live auto-save slot.
+- When an interactive narrative releases new chapters that rename internal choice flags without a save-file version number, existing readers hit dead ends or broken endings upon resuming mid-story. Version every save schema and map deprecated flags to safe defaults during chapter load.

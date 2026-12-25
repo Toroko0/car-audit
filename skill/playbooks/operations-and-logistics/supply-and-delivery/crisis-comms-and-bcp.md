@@ -96,3 +96,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["r
 - Hosting public incident status pages on the exact same cloud cluster and DNS provider as production hides outage notices right when customers check most. Host status pages on an independent external provider.
 
 - Derive system recovery time objectives (RTO) and recovery point objectives (RPO) directly from a Business Impact Analysis of operational and financial outage losses over time, and verify that backup frequency and restore drills actually meet those targets.
+- When a continuity plan sends simultaneous outage notifications to all customers and staff through a single unthrottled SMS or email gateway, burst limits queue critical internal responders behind bulk updates. Tier notifications so on-call responders receive priority alerts on an isolated channel first.

@@ -87,4 +87,4 @@ Run quantitative 24-hour conservation, transition-drag, and disruption checks:
 - Scan the next fourteen days of calendar events, travel legs, and key deliverables during every Friday weekly review. Planning only one week ahead misses prep deadlines for flights, gifts, or multi-day projects.
 - Letting quick capture notes pile across phone memos, sticky notes, and chats scatters commitments and causes forgotten errands; empty all capture inboxes into one trusted task list during a fifteen-minute weekly review.
 - Close every workday with a five-minute shutdown checklist capturing open loops and selecting tomorrow's first task before stepping away. Ending without closure keeps work threads looping mentally through the evening.
-
+- Letting low-priority chores creep thirty minutes past a planned shutdown hour compounds into chronic sleep debt by midweek when wake times stay fixed. Set a hard non-negotiable wind-down alarm and push unfinished tasks straight to the next day triage list.

@@ -87,4 +87,5 @@ Run quantitative clarity, pushback, and follow-through stress tests:
 - Raising sensitive interpersonal boundaries over rushed text messages strips vocal tone and invites defensive escalation; schedule a calm in-person or voice conversation and state one concrete request without stacked grievances.
 - Raise recurring interpersonal friction early using one specific recent observation and its concrete impact rather than saving grievances until frustration boils over. Broad generalizations like always or never immediately trigger defensiveness.
 - Arguing sensitive disagreements through asynchronous text strips facial cues and vocal warmth, turning minor misunderstandings into entrenched standoffs. Move tense exchanges to a calm live voice or in-person talk.
-
+- Assuming a quiet listener agrees with a proposed boundary hides unresolved resentment until the next conflict. End high-stakes discussions with an explicit verbal check asking what part still feels unworkable.
+- Raising a sensitive personal boundary inside a group thread with more than two people triggers public defensiveness and bystander pile-ons. Move the discussion to a calm one-on-one channel once tension rises and state expectations plainly.

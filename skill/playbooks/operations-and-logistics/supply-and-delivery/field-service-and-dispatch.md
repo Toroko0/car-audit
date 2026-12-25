@@ -93,3 +93,6 @@ python3 -c 'import csv,sys; from collections import defaultdict; r=list(csv.Dict
 - When field technicians close repair orders with a bare checkbox only, later warranty claims or damage disputes lack objective evidence; require one clear post-work photo attached before ticket closure.
 
 - Routing an afternoon emergency ticket without accounting for return drive time and maximum daily driving hours pushes technicians past legal fatigue limits and triggers costly after-hours overtime. Enforce a hard shift-cutoff buffer matching worst-case return travel before auto-assigning same-day field work.
+- Batch inventory updates submitted at end of shift let dispatch assign jobs to trucks already missing parts. Require technicians to confirm consumed spares immediately upon job closeout before taking the next ticket.
+- Promising an unbuffered two-hour dispatch window by default causes cascading SLA misses whenever the first morning repair runs over. Set arrival windows using historical p90 job duration plus travel buffer and auto-notify customers before the slot slips.
+- Scheduling a final repair ticket near shift end without accounting for depot return travel breaches daily driver hours and forces incomplete jobs or overtime penalties. Reserve return-trip duration plus a buffer inside the maximum allowable shift window before auto-assigning.

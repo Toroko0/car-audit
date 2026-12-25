@@ -99,3 +99,6 @@ for p in glob.glob('*.xlsx'):
 
 - Score roadmap initiatives with measured Reach over a fixed window, Impact on a discrete scale, Confidence capped by evidence quality (not intuition), and cross-functional Effort in person-months; explicitly override rankings only for hard dependencies or compliance obligations.
 - Dividing cost of delay by near-zero job size estimates lets trivial tweaks jump ahead of foundational bets. Enforce a minimum effort floor and bucket tiny tasks into a separate fast-track quota before ranking roadmap items.
+- Pulling a flagship initiative from a quarterly roadmap without notifying sales enablement, docs, and billing teams leaves orphaned launch assets and stale customer commitments. Run a cross-functional rollback checklist whenever a committed item is deferred.
+- When teams rank backlog items during weekly triage without aging or impact thresholds, the most recent customer escalation silently displaces higher-value multi-quarter initiatives. Score every incoming item against fixed quarterly outcome criteria and require explicit trade-off sign-off before swapping committed work.
+- Targeting major product rollouts right before holiday or fiscal quarter-end change freezes eliminates safe rollback windows when post-launch defects appear. Schedule staged rollouts with at least one full buffer week before any freeze deadline.

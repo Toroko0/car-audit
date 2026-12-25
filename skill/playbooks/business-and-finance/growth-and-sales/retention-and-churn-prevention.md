@@ -88,3 +88,5 @@ python3 -c "import csv, sys; rows=list(csv.DictReader(open(sys.argv[1]))); bad=[
 - Limit win-back promotional discounts strictly to returning accounts inactive past a meaningful cooling window and focus messaging on newly shipped product fixes first. Instant heavy discounts after canceling train savvy buyers to churn periodically for coupons.
 
 - When involuntary payment failure cuts off active subscribers on the exact billing timestamp with zero grace window, solvable card expirations become preventable churn; pair smart retry schedules with a short read-only grace period and clear card-update prompts.
+- When automated failed-payment notices default to a no-reply sender, customers who hit billing questions cannot respond and churn involuntarily despite wanting to stay subscribed. Route payment-recovery notices through a monitored support inbox and include a direct billing update link.
+- Evaluating annual renewal deadlines in local server time rather than coordinated universal time cuts off customers up to twenty-four hours before their stated expiration date. Store renewal timestamps in UTC with an explicit grace window covering all global timezone offsets.

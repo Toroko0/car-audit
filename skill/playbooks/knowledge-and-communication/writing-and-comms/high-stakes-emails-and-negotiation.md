@@ -82,4 +82,5 @@ file_types: ["*.txt", "*.eml"]
 - Offering pricing discounts or extended scope in writing without tying the concession explicitly to a reciprocal commitment and expiration date sets a permanently lowered baseline for future rounds. Pair every give with a concrete get and clear acceptance window.
 - When commercial proposals bury scope limits or pricing assumptions in bottom footnotes, late discovery feels deceptive and stalls sign-off; surface the top two assumptions plainly in the main email body.
 - When time-critical approvals use vague subjects like Quick follow-up, messages blend into routine updates and miss deadlines; put the exact topic, required action, and due date straight into the subject line.
-
+- When a team discusses concession limits inside an existing external email thread instead of a separate internal message, a single default reply-all leaks confidential fallback terms to the counterparty. Fork internal strategy into a fresh thread with no external recipients before replying.
+- Continuing internal concession debates on a thread once external stakeholders exceed three recipients risks leaking BATNA limits via an accidental reply-all. Start a separate clean internal thread with external addresses stripped before discussing fallback positions.

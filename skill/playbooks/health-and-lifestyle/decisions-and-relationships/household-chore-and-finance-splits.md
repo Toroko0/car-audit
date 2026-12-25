@@ -104,4 +104,4 @@ rg -n "(#REF!|#VALUE!|#DIV/0!|TBD|as needed)" *split* *chore* *budget* 2>/dev/nu
 - Pick one predictable monthly settlement date to zero out shared household balances rather than letting uneven tabs accumulate indefinitely. Growing unpaid balances quietly heighten tension over small purchases.
 - Funding joint bill accounts down to the exact budgeted dollar invites bounced autopays during seasonal utility swings. Maintain a modest standing buffer inside shared checking above fixed monthly totals.
 - Leaving recurring household expenses and chores to unspoken assumptions breeds quiet resentment whenever income or schedules shift; write down explicit split rules and revisit them during a brief monthly check-in.
-
+- Splitting only recurring monthly bills overlooks large annual insurance, tax, and maintenance charges that strain one partner account. Convert irregular yearly costs into monthly reserve transfers into a shared sinking fund.
