@@ -47,7 +47,7 @@ rg -n 'C:\\ 2>/dev/null |/Users/|/home/' assets/*.gltf assets/*.usda || true
 | :--- | :--- | :--- |
 | Unbounded Render Settings | High bounce GI + 4K volumetrics on deadline eve | 45-min/frame render misses client delivery by days |
 | Scale & Axis Mismatch | Assets modeled in cm imported into meter engine | Characters spawn 100x giant or rotated 90 degrees |
-| Hardcoded Absolute Texture Paths | `C:\Users\Artist\Desktop\wood.png` in scene file | Farm nodes or teammates render pink missing-texture errors |
+| Hardcoded Absolute Texture Paths | `C:\path\to\project\Desktop\wood.png` in scene file | Farm nodes or teammates render pink missing-texture errors |
 | High-Poly Unbaked Game Asset | 400k-tri sculpt exported raw to WebGL/mobile | Viewport drops to 4 FPS; mobile browser crashes |
 | Bake-Free Motion Comp | Beauty pass rendered flat without Cryptomatte/AOVs | Tiny color tweak forces full 12-hour 3D re-render |
 | Dirty Rig / Unfrozen Transforms | Non-zero scale/rotation left on mesh roots | Skinning explodes or animation retargeting breaks |

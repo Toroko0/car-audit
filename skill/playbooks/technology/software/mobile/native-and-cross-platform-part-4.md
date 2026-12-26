@@ -2,8 +2,8 @@
 id: technology/software/mobile/native-and-cross-platform-part-4
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-4", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [ios, android, react-native, flutter, permissions]
+file_types: ["*.kt", "*.java", "*.swift", "*.m", "*.mm", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Native And Cross Platform (Part 4)
 
@@ -35,19 +35,19 @@ file_types: ["*.kt", "*.java", "*.xml"]
 ```
 
 ## Learned Edge Cases
-- **[Compose `testTag` UIAutomator invisibility]**: - **Compose `testTag` UIAutomator invisibility**: Applying `Modifier.testTag(...)` without `Modifier.semantics { testTagsAsResourceId = true }` on the root `ComposeView`/`Scaffold` hides test tags from UIAutomator, Appium, and Maestro; enable `testTagsAsResourceId = true`.
+- **Compose `testTag` UIAutomator invisibility**: Applying `Modifier.testTag(...)` without `Modifier.semantics { testTagsAsResourceId = true }` on the root `ComposeView`/`Scaffold` hides test tags from UIAutomator, Appium, and Maestro; enable `testTagsAsResourceId = true`.
 
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **[Compose testTag Invisible to UI Automator Without testTagsAsResourceId]**: Applying `Modifier.testTag()` in Jetpack Compose does not expose resource IDs to external black-box tools like UI Automator or Appium (`By.res(...)`) unless `testTagsAsResourceId = true` is set -> Set `Modifier.semantics { testTagsAsResourceId = true }` on a root-level container (`Scaffold` or `Surface`) so all nested `testTag`s map to `By.res(packageName, tag)`.
 - Always pair `maxLines` on Compose `Text(...)` with `overflow = TextOverflow.Ellipsis` when truncation should be indicated to the user.
-- **[Compose `TextField` asynchronous mutation conflict]**: - **Compose `TextField` asynchronous mutation conflict**: Overwriting active `TextField` state from background Flow/WebSocket emissions while the user is typing reverts keystrokes; keep active input in local UI state and sync on focus loss or submit.
-- **[Compose `TextField` cursor jump trap]**: - **Compose `TextField` cursor jump trap**: Filtering or formatting a plain `String` inside `onValueChange` loses cursor position and jumps the cursor to the end on every keystroke; use `TextFieldValue` and preserve `TextRange` selection.
+- **Compose `TextField` asynchronous mutation conflict**: Overwriting active `TextField` state from background Flow/WebSocket emissions while the user is typing reverts keystrokes; keep active input in local UI state and sync on focus loss or submit.
+- **Compose `TextField` cursor jump trap**: Filtering or formatting a plain `String` inside `onValueChange` loses cursor position and jumps the cursor to the end on every keystroke; use `TextFieldValue` and preserve `TextRange` selection.
 - **[Compose TextField Cursor State Reset]**: Passing a raw `String` to `TextField` while updating it asynchronously can cause cursor jumping or state reset -> Use `TextFieldValue` to explicitly manage the selection/cursor state along with the text content.
 - Set `singleLine = true` (rather than only `maxLines = 1`) on Compose `TextField` / `BasicTextField` when single-line input is required.
 - Clamp `TextFieldValue.selection` to `0..newText.length` whenever shortening or filtering `TextFieldValue.text` inside `onValueChange`.
 - Preserve `TextFieldValue.composition` (and `selection`) when updating `TextFieldValue` state in Compose instead of reconstructing `TextFieldValue(text = ...)` with default `composition = null`.
-- **[Compose touch target shrinkage]**: - **Compose touch target shrinkage**: Chaining `Modifier.clickable` before `Modifier.padding` binds the hit area only to the inner content, shrinking targets below the 48dp accessibility minimum; apply `padding` before `clickable` so padding expands the touch target.
-- **[Compose `ViewModel` method reference instability]**: - **Compose `ViewModel` method reference instability**: Passing `viewModel::onAction` or lambdas capturing unstable types into child composables bypasses donut-hole skipping and triggers redundant recompositions; wrap in `remember { { viewModel.onAction() } }` or mark state `@Immutable`/`@Stable`.
+- **Compose touch target shrinkage**: Chaining `Modifier.clickable` before `Modifier.padding` binds the hit area only to the inner content, shrinking targets below the 48dp accessibility minimum; apply `padding` before `clickable` so padding expands the touch target.
+- **Compose `ViewModel` method reference instability**: Passing `viewModel::onAction` or lambdas capturing unstable types into child composables bypasses donut-hole skipping and triggers redundant recompositions; wrap in `remember { { viewModel.onAction() } }` or mark state `@Immutable`/`@Stable`.
 - Ensure custom `OffsetMapping.originalToTransformed(offset)` returns a value in `0..transformedText.length` and `transformedToOriginal(offset)` returns a value in `0..originalText.length` for every input offset, including `0` and `text.length`.
 - Do not use `Modifier.weight()` on children of a `Column` with `Modifier.verticalScroll(...)` (or `Row` with `horizontalScroll(...)`); use fixed/intrinsic sizing or `LazyColumn` instead.
 - **[Compose WindowInsets.ime.getBottom(density) Composition-Phase Recomposition]**: Reading `WindowInsets.ime.getBottom(LocalDensity.current)` directly in the composition body forces full recomposition on every frame of the keyboard animation -> Prefer `Modifier.imePadding()` (which defers reads to layout), or wrap `WindowInsets.ime.getBottom(density) > 0` in `remember { derivedStateOf { ... } }`.
@@ -59,7 +59,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[ContentProvider getType]**: Returning null breaks strict intent resolution -> Return a valid MIME type or '*/*' if unknown
 - **[ContentProviderClient Missing close or release Leak]**: Acquiring a `ContentProviderClient` via `contentResolver.acquireContentProviderClient()` without calling `close()` (API 24+) or `release()` (API < 24) in a `finally` / `use {}` block leaks the binder reference and keeps the remote provider process alive -> Always wrap `ContentProviderClient` in `try { ... } finally { client.close() }` (or `release()` on API < 24).
 - Passing a pre-cancelled CancellationSignal to ContentResolver query throws OperationCanceledException at invocation time. Catch OperationCanceledException when performing async background content queries.
-- **[Coroutine sibling cancellation cascade]**: - **Coroutine sibling cancellation cascade**: Launching parallel child coroutines inside `CoroutineScope(Job())` or `coroutineScope { }` causes one failed child to cancel all siblings; use `SupervisorJob()` or `supervisorScope { }` to isolate sibling failures.
+- **Coroutine sibling cancellation cascade**: Launching parallel child coroutines inside `CoroutineScope(Job())` or `coroutineScope { }` causes one failed child to cancel all siblings; use `SupervisorJob()` or `supervisorScope { }` to isolate sibling failures.
 - **[CustomTabsClient Missing unbindService Leak]**: Calling `CustomTabsClient.bindCustomTabsService()` in `onStart()`/`onCreate()` without calling `context.unbindService(connection)` in `onStop()`/`onDestroy()` leaks the `CustomTabsServiceConnection` -> Pair every `bindCustomTabsService()` with `unbindService()` on lifecycle teardown, and check `CustomTabsClient.getPackageName()` before binding so devices without a Custom Tabs provider do not fail.
 - **[DownloadManager URI]**: Only HTTP/HTTPS schemas are supported -> Reject data:// or file:// URIs before enqueueing
 - Using DownloadManager Request setDestinationInExternalPublicDir on API 29+ without scoped storage compliance throws IllegalArgumentException. Use setDestinationInExternalFilesDir or MediaStore downloads URI instead.
@@ -80,11 +80,11 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[InstallReferrerClient Missing endConnection Leak]**: Calling `InstallReferrerClient.startConnection()` without calling `endConnection()` after reading `installReferrer` or on `onInstallReferrerServiceDisconnected()` leaks the bound Play Store AIDL service connection -> Call `referrerClient.endConnection()` in `finally` / after `getInstallReferrer()` succeeds, and guard against calling `getInstallReferrer()` before `InstallReferrerResponse.OK`.
 - **[Intent Chooser Title]**: Title parameter is ignored on Android 10+ -> Pass EXTRA_TITLE as a string extra on the intent itself
 - **[Intent `selector` Bypass Filter]**: Validating only `intent.action` and `intent.data` misses malicious payloads hidden in `intent.selector` -> Reject or sanitize `intent.selector` identically to the root `Intent` before processing.
-- **[IPv6-only cellular network IPv4 blackhole]**: - **IPv6-only cellular network IPv4 blackhole**: Hardcoding IPv4 literals (e.g., `8.8.8.8`) for pings or backend calls bypasses carrier DNS64/NAT64 on IPv6-only cellular networks and fails with `ENETUNREACH`; always use FQDNs.
-- **[`kotlinx.serialization` unknown key production crash]**: - **`kotlinx.serialization` unknown key production crash**: Using default `Json { }` (`ignoreUnknownKeys = false`) crashes Android/KMP clients with `UnknownFieldException` whenever a backend adds a new JSON field; configure `Json { ignoreUnknownKeys = true; coerceInputValues = true }`.
+- **IPv6-only cellular network IPv4 blackhole**: Hardcoding IPv4 literals (e.g., `8.8.8.8`) for pings or backend calls bypasses carrier DNS64/NAT64 on IPv6-only cellular networks and fails with `ENETUNREACH`; always use FQDNs.
+- **`kotlinx.serialization` unknown key production crash**: Using default `Json { }` (`ignoreUnknownKeys = false`) crashes Android/KMP clients with `UnknownFieldException` whenever a backend adds a new JSON field; configure `Json { ignoreUnknownKeys = true; coerceInputValues = true }`.
 - **[LauncherApps Callback Leak on Teardown]**: Registering a `LauncherApps.Callback` via `launcherApps.registerCallback()` without calling `unregisterCallback()` on teardown leaks `Activity`/`Service` references and binder callbacks -> Pair `registerCallback()` with `launcherApps.unregisterCallback(callback)` in `onDestroy()`/`onStop()`.
-- **[Lint `abortOnError = false` ship-blocker]**: - **Lint `abortOnError = false` ship-blocker**: Setting `lint { abortOnError = false }` or `checkReleaseBuilds = false` silently ships `MissingPermission`, `NewApi`, and `ExportedReceiver` bugs; use `lint { baseline = file("lint-baseline.xml") }` instead.
+- **Lint `abortOnError = false` ship-blocker**: Setting `lint { abortOnError = false }` or `checkReleaseBuilds = false` silently ships `MissingPermission`, `NewApi`, and `ExportedReceiver` bugs; use `lint { baseline = file("lint-baseline.xml") }` instead.
 - **[postValue Loss]**: Rapid postValue calls drop intermediate states -> Use SingleLiveEvent/Channels for events, or switch to main dispatcher and use setValue
-- **[Local AAR transitive dependency blackhole]**: - **Local AAR transitive dependency blackhole**: Including a local `.aar` via `implementation(files("libs/sdk.aar"))` omits its `.pom` transitive dependencies and causes runtime `NoClassDefFoundError`; declare all required transitive dependencies explicitly or host in a Maven repo.
+- **Local AAR transitive dependency blackhole**: Including a local `.aar` via `implementation(files("libs/sdk.aar"))` omits its `.pom` transitive dependencies and causes runtime `NoClassDefFoundError`; declare all required transitive dependencies explicitly or host in a Maven repo.
 - **[GPS_PROVIDER Disabled]**: Requesting updates from disabled provider fails silently -> Check isProviderEnabled() and prompt user to enable location
 

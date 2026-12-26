@@ -71,9 +71,13 @@ const MANDATORY_LEAF_HEADINGS = [
 
 const SECRET_PATTERNS = [
   { name: "GitHub classic PAT", regex: /ghp_[A-Za-z0-9]{20,}/g },
+  { name: "GitHub OAuth token", regex: /gho_[A-Za-z0-9]{20,}/g },
   { name: "GitHub fine-grained PAT", regex: /github_pat_[A-Za-z0-9_]{20,}/g },
   { name: "API secret key (sk-)", regex: /sk-[A-Za-z0-9_-]{20,}/g },
   { name: "AWS access key", regex: /AKIA[0-9A-Z]{16}/g },
+  { name: "Google API key", regex: /AIza[0-9A-Za-z_-]{35}/g },
+  { name: "Slack token", regex: /xox[baprs]-[0-9A-Za-z-]{10,}/g },
+  { name: "npm token", regex: /npm_[A-Za-z0-9]{20,}/g },
   { name: "Private key block", regex: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
   { name: "Bearer token", regex: /Bearer [A-Za-z0-9._-]{20,}/g }
 ];
@@ -209,7 +213,8 @@ function parseArgs(argv) {
     "--cwd",
     "--input",
     "--out",
-    "--max-leaves"
+    "--max-leaves",
+    "--workspace"
   ]);
   const boolFlags = new Set([
     "--all",
@@ -770,17 +775,22 @@ function checkSourceContextPrivacy(sourceCtx, label) {
     }
   }
 
-  const parenMatch = sourceCtx.match(/\(([A-Z][a-z][A-Za-z0-9_-]{1,})\)/);
-  if (parenMatch && !ALLOWED_SOURCE_CONTEXT_PAREN.has(parenMatch[1])) {
+  const parenMatch = sourceCtx.match(/\(([A-Z][^)]{1,})\)/);
+  if (parenMatch && !ALLOWED_SOURCE_CONTEXT_PAREN.has(parenMatch[1].trim())) {
     errors.push(
-      `${label}: Source Context '${sourceCtx}' appears to contain a non-generic project name '(${parenMatch[1]})'`
+      `${label}: Source Context '${sourceCtx}' appears to contain a non-generic project name '(${parenMatch[1].trim()})'`
     );
-  } else if (
-    /\b[a-z0-9-]+\.(?:com|io|org|net|dev|ai|app)\b/i.test(sourceCtx) &&
+  }
+  if (
+    /\b[a-z0-9-]+\.(?:com|io|org|net|dev|ai|app|co|xyz|internal|local|corp|lan)\b/i.test(sourceCtx) &&
     !/\bexample\.com\b/i.test(sourceCtx)
   ) {
     errors.push(`${label}: Source Context '${sourceCtx}' contains a non-generic domain`);
-  } else if (
+  }
+  if (/\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(sourceCtx)) {
+    errors.push(`${label}: Source Context '${sourceCtx}' contains an IPv4 address`);
+  }
+  if (
     /\b[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\b/.test(sourceCtx) &&
     !/^(?:iOS|Android|Web|CI|CD|UI|UX|API|CLI)\//i.test(sourceCtx)
   ) {
@@ -793,6 +803,8 @@ function checkCandidateSourceContexts(content) {
   const errors = [];
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   let sourceColIdx = -1;
+  let sawTableHeader = false;
+  let sawCandidateRow = false;
 
   for (const line of lines) {
     const trimmed = line.trim();
@@ -801,16 +813,22 @@ function checkCandidateSourceContexts(content) {
     if (cells.length === 0) continue;
 
     if (sourceColIdx === -1) {
+      if (/^ID$/i.test(cells[0] || "")) sawTableHeader = true;
       const idx = cells.findIndex((c) => /^source context$/i.test(c));
       if (idx !== -1) sourceColIdx = idx;
       continue;
     }
 
-    if (cells.every((c) => /^-+$/.test(c))) continue;
+    if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
     if (!/^CR-\d+$/i.test(cells[0] || "")) continue;
+    sawCandidateRow = true;
 
     const sourceCtx = cells[sourceColIdx] || "";
     errors.push(...checkSourceContextPrivacy(sourceCtx, `evolution/candidate-rules.md (${cells[0]})`));
+  }
+
+  if ((sawTableHeader || sawCandidateRow) && sourceColIdx === -1) {
+    errors.push("evolution/candidate-rules.md: missing required 'Source Context' table column");
   }
   return errors;
 }
@@ -1004,6 +1022,19 @@ function cmdLint(flags) {
     if (srcLine) {
       errors.push(...checkSourceContextPrivacy(srcLine[1].trim(), candDropIn.rel));
     }
+    const bodyWithoutTarget = content
+      .split("\n")
+      .filter((line) => !/^\s*(?:[-*]\s*)?\*{0,2}Target\*{0,2}:\s*/i.test(line))
+      .join("\n");
+    if (
+      /\b[a-z0-9-]+\.(?:com|io|org|net|dev|ai|app|co|xyz|internal|local|corp|lan)\b/i.test(bodyWithoutTarget) &&
+      !/\bexample\.com\b/i.test(bodyWithoutTarget)
+    ) {
+      errors.push(`${candDropIn.rel}: candidate body contains a non-generic domain`);
+    }
+    if (/\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(bodyWithoutTarget)) {
+      errors.push(`${candDropIn.rel}: candidate body contains an IPv4 address`);
+    }
   }
 
   const seenLeafIds = new Map();
@@ -1116,6 +1147,8 @@ function cmdLint(flags) {
             errors.push(
               `${file.rel}: frontmatter 'tags' must have exactly 5 tags (found ${Array.isArray(fm.tags) ? fm.tags.length : 0})`
             );
+          } else if (new Set(fm.tags.map((t) => String(t).trim().toLowerCase())).size !== 5) {
+            errors.push(`${file.rel}: frontmatter 'tags' must contain 5 unique tags`);
           }
           if (!Array.isArray(fm.file_types)) {
             errors.push(`${file.rel}: frontmatter missing 'file_types' array (use [] if none)`);
@@ -1140,6 +1173,16 @@ function cmdLint(flags) {
         const learnedBullets = countBulletsInSection(content, /^##\s+Learned Edge Cases\b/);
         if (learnedBullets > 50) {
           errors.push(`${file.rel}: ## Learned Edge Cases has ${learnedBullets} bullets (cap <= 50)`);
+        }
+
+        if (/Improper handling of .* configuration without defensive exception handling/i.test(normalized)) {
+          errors.push(`${file.rel}: synthetic boilerplate rule detected`);
+        }
+        if (/^\s*-\s+\*\*\[?[^\]\n]+\]?\*\*:\s*-\s+\*\*/m.test(normalized)) {
+          errors.push(`${file.rel}: malformed double-prefix bullet detected`);
+        }
+        if (learnedBullets > 1 && /\*No promoted rules yet\.\*/i.test(normalized)) {
+          errors.push(`${file.rel}: stale '*No promoted rules yet.*' placeholder coexists with real rules`);
         }
 
         errors.push(...checkLeafDomainLeakage(file.rel, normalized));
@@ -1305,7 +1348,14 @@ function cmdRoute(args, flags) {
   const skillDir = resolveSkillDir(flags);
   const catalog = loadTreeOrBuild(skillDir);
   const pillarFilter = flags.pillar ? flags.pillar.toLowerCase().trim() : null;
-  const maxLeaves = flags["max-leaves"] ? Math.max(1, Number(flags["max-leaves"]) || 25) : 25;
+  let maxLeaves = 25;
+  if (flags["max-leaves"] !== undefined) {
+    const rawMax = String(flags["max-leaves"]).trim();
+    if (!/^\d+$/.test(rawMax) || Number(rawMax) < 1) {
+      throw new Error(`Invalid --max-leaves value: '${rawMax}'. Expected a positive integer.`);
+    }
+    maxLeaves = Number(rawMax);
+  }
 
   const routed = routeArtifacts({
     catalog,
@@ -1408,6 +1458,31 @@ function cmdDiff(flags) {
   console.log("\nTip: run `car-audit diff --prompt` for a ready-to-audit markdown bundle or `--json` for structured output.");
 }
 
+const MAX_SARIF_STDIN_BYTES = 16 * 1024 * 1024;
+
+function readStdinBounded(maxBytes) {
+  const chunks = [];
+  let total = 0;
+  const buf = Buffer.allocUnsafe(64 * 1024);
+  while (true) {
+    let bytesRead = 0;
+    try {
+      bytesRead = fs.readSync(0, buf, 0, buf.length, null);
+    } catch (err) {
+      if (err && err.code === "EAGAIN") continue;
+      if (err && err.code === "EOF") break;
+      throw err;
+    }
+    if (bytesRead === 0) break;
+    total += bytesRead;
+    if (total > maxBytes) {
+      throw new Error(`SARIF stdin input exceeds maximum allowed size (${maxBytes} bytes).`);
+    }
+    chunks.push(Buffer.from(buf.subarray(0, bytesRead)));
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 function cmdSarif(args, flags) {
   const inputFile = flags.input || args[0] || null;
   let rawJson = "";
@@ -1416,12 +1491,16 @@ function cmdSarif(args, flags) {
     if (!fs.existsSync(absInput)) {
       throw new Error(`Input file not found: ${absInput}`);
     }
+    const stat = fs.statSync(absInput);
+    if (stat.size > MAX_SARIF_STDIN_BYTES) {
+      throw new Error(`SARIF input file exceeds maximum allowed size (${MAX_SARIF_STDIN_BYTES} bytes).`);
+    }
     rawJson = fs.readFileSync(absInput, "utf8");
   } else {
     if (process.stdin.isTTY) {
       throw new Error("Provide a CAR Audit report JSON file (`car-audit sarif <report.json>`) or pipe JSON via stdin.");
     }
-    rawJson = fs.readFileSync(0, "utf8");
+    rawJson = readStdinBounded(MAX_SARIF_STDIN_BYTES);
   }
 
   let reportObj;
@@ -1443,7 +1522,8 @@ function cmdSarif(args, flags) {
 
 function cmdMcp(flags) {
   const skillDir = resolveSkillDir(flags);
-  startMcpServer(skillDir);
+  const allowedCwd = flags.workspace ? path.resolve(flags.workspace) : process.cwd();
+  startMcpServer(skillDir, process.stdin, process.stdout, { allowedCwd });
 }
 
 function cmdTree(flags) {
@@ -1852,8 +1932,8 @@ Usage:
   car-audit update [--target <claude|cursor|gemini|codex|antigravity|all>] [--dir <workspace>] [--pillars <csv> | --all]
   car-audit diff [--base <ref>] [--staged] [--prompt] [--json] [--pillar <name>] [--cwd <dir>] [--skill-dir <path>]
   car-audit sarif [<report.json>] [--input <report.json>] [--out <file.sarif>]
-  car-audit mcp [--skill-dir <path>]
-  car-audit route <file> [query...] [--pillar <name>] [--json] [--skill-dir <path>]
+  car-audit mcp [--skill-dir <path>] [--workspace <dir>]
+  car-audit route <file> [query...] [--pillar <name>] [--max-leaves <n>] [--json] [--skill-dir <path>]
   car-audit search <query> [--file <path>] [--pillar <name>] [--json] [--skill-dir <path>]
   car-audit tree [--pillar <name>] [--skill-dir <path>]
   car-audit index [--skill-dir <path>] [--check]

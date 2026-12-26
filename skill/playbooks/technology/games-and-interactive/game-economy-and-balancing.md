@@ -57,7 +57,6 @@ file_types: ["*.json", "*.xlsx"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Uncapped Currency Faucets Without Matching Sinks**: Adding repeatable soft-currency rewards without proportional sinks or daily decay causes exponential balance accumulation among veteran players and devalues marketplace pricing for newcomers. Track net currency velocity per cohort and pair every new faucet with an intentional recurring sink.
 - **Client-Side Economy Timers Allowing System Clock Manipulation**: Gating daily rewards, energy refills, or idle crafting timers against the player's local device clock lets users advance system dates to bypass cooldowns and duplicate premium payouts. Authoritatively compute all reward cooldowns and claim timestamps on a synchronized game server clock.
 - **Game Economy IAP Receipt Replay Double-Claim**: Validating app store purchase receipts on game client without server-side transaction ID deduplication enables duplicate currency grants. Store consumed transaction IDs in relational database with unique constraint.

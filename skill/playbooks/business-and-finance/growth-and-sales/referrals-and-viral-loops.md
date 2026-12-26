@@ -47,7 +47,7 @@ file_types: ["*.json", "*.tsx", "*referral*"]
 ## Line-Level & Implementation Checks
 - **Reward Trigger Gate**: Inspect referral reward logic to verify payouts trigger on `invoice.paid` / `activated_user` events, never on raw `user.created` or unverified email signup.
 - **K-Factor Formula Bounds**: Check spreadsheet/model cells for `K = invites_per_user * conversion_rate`; flag any forecast where `K >= 1.0` without historical cohort backing.
-- **Self-Referral & Email-Alias Deduplication**: Verify code/rules normalize `+alias` emails (`a+1@domain.com`), block same-domain B2B teammate invites from referral bounties, and cap rewards per referrer.
+- **Self-Referral & Email-Alias Deduplication**: Verify code/rules normalize `+alias` emails (`a+1@example.com`), block same-domain B2B teammate invites from referral bounties, and cap rewards per referrer.
 - **Pre-Filled Share Copy & Disclosure**: Review exact share copy strings for spammy claims, missing FTC/affiliate disclosure (`"referral link"` / `"credit"`), or embarrassing tone.
 - **Cross-Device Attribution Persistence**: Verify referral codes/cookies persist across OAuth redirects and `localStorage`/server-side session storage (`>= 30 days` TTL).
 - **Unit Economics Ceiling**: Check `reward_referrer + reward_referee + ops_cost < target_CAC * gross_margin` in pricing/promo config.

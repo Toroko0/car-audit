@@ -58,7 +58,6 @@ file_types: ["*.py", "*.r", "*.R", "*.sql", "*.ipynb"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Unfiltered Bot Traffic Dilutes A/B Experiment Conversion Rates**: Including automated crawlers, uptime monitors, and headless scrapers in A/B experiment denominators dilutes true user conversion rates and triggers false SRM alerts. Filter known bot user-agents and require a human-interaction or JS-beacon signal before bucketing.
 - **Reusing Experiment Salt Causes Carryover Bias Between Sequential Tests**: Hashing users into A/B buckets with the same static `experiment_salt` across sequential tests assigns the exact same users to treatment every time, compounding carryover bias. Generate a fresh unique `experiment_id` salt per experiment.
 - **Randomizing by Pageview Instead of User Violates Independence**: Bucketing an A/B test at the `pageview_id` or `session_id` level while computing standard errors per event violates independence and underestimates variance, inflating false positives. Bucket by `user_id` (or cluster-robust standard errors) for user-facing changes.

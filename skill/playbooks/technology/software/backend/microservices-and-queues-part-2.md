@@ -2,8 +2,8 @@
 id: technology/software/backend/microservices-and-queues-part-2
 pillar: technology
 subdomain: backend
-tags: ["backend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [queues, kafka, idempotency, sagas, backpressure]
+file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.proto"]
 ---
 # Domain Playbook: Microservices And Queues (Part 2)
 

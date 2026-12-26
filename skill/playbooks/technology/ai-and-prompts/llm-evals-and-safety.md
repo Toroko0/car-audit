@@ -59,7 +59,6 @@ file_types: ["*.js", "*.jsonl", "*.yaml", "*.yml"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **LLM Eval Dataset Contamination Test Set Leakage**: Including evaluation test benchmark prompts in model fine-tuning dataset causes artificial high eval accuracy scores. Hash and filter eval dataset prompts against training corpora before model evaluation.
 - **Same-Family LLM Judge Self-Preference Bias**: Using the same model family as both generator and automated judge introduces self-preference bias that rewards stylistic similarity over correctness. Cross-evaluate using an independent model family and calibrate against a human-labeled golden set.
 - **Pairwise LLM Judge Position Bias**: Evaluating two model outputs in a single fixed A-B order with an LLM judge introduces position bias that skews win rates toward the first or second slot. Run each pair in both orders and count only position-consistent wins, treating flipped outcomes as ties.

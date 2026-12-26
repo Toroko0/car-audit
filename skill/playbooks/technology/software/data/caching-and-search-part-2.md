@@ -2,8 +2,8 @@
 id: technology/software/data/caching-and-search-part-2
 pillar: technology
 subdomain: data
-tags: ["data", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [redis, caching, elasticsearch, search, invalidation]
+file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.json", "*.yaml"]
 ---
 # Domain Playbook: Caching And Search (Part 2)
 

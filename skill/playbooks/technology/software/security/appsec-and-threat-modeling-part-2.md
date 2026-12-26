@@ -2,8 +2,8 @@
 id: technology/software/security/appsec-and-threat-modeling-part-2
 pillar: technology
 subdomain: security
-tags: ["security", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [appsec, threat-modeling, owasp, ssrf, injection]
+file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.cs", "*.rb", "*.php"]
 ---
 # Domain Playbook: Appsec And Threat Modeling (Part 2)
 

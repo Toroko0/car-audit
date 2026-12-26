@@ -2,8 +2,8 @@
 id: technology/software/mobile/android-security-and-runtime-code-part-4
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-4", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [android, security, dynamic-code, chaquopy, sandbox]
+file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.whl"]
 ---
 # Domain Playbook: Android Security And Runtime Code (Part 4)
 
@@ -38,13 +38,13 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[WebView `HttpAuthHandler` Global Credential Cache]**: Calling `handler.proceed(user, pass)` in `onReceivedHttpAuthRequest()` caches credentials globally in Chromium even after app logout -> Call `WebViewDatabase.getInstance(context).clearHttpAuthUsernamePassword()` on logout.
 
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **[WebView interceptor strict MIME mismatch]**: - **WebView interceptor strict MIME mismatch**: Returning `WebResourceResponse("text/plain", ...)` for `.js`/`.css` files in `shouldInterceptRequest()` causes Chromium to block ES6 modules with `ERR_ABORTED`; resolve MIME types dynamically via `MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)`.
+- **WebView interceptor strict MIME mismatch**: Returning `WebResourceResponse("text/plain", ...)` for `.js`/`.css` files in `shouldInterceptRequest()` causes Chromium to block ES6 modules with `ERR_ABORTED`; resolve MIME types dynamically via `MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)`.
 - Keep `webSettings.javaScriptCanOpenWindowsAutomatically = false` on `WebView` unless unprompted `window.open()` popups are explicitly required.
 - Use `webView.loadDataWithBaseURL()` instead of `webView.loadData()` when loading inline HTML strings that may contain `#`, `%`, or relative resources.
 - **[WebView `MediaPlaybackRequiresUserGesture` Autoplay Spam]**: Setting `webSettings.mediaPlaybackRequiresUserGesture = false` on untrusted web content lets third-party pages and ads autoplay loud audio/video without user interaction -> Keep `mediaPlaybackRequiresUserGesture = true`.
 - **[WebView Mixed Content Active Script Injection]**: Setting `MIXED_CONTENT_ALWAYS_ALLOW` lets MitM attackers inject HTTP scripts into HTTPS pages -> Enforce `WebSettings.MIXED_CONTENT_NEVER_ALLOW`.
 - **[WebView Mixed Content Policy Bypass]**: Setting WebSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW) prevents HTTP subresources on HTTPS pages from loading. However, if a custom WebViewClient.shouldInterceptRequest() manually fetches resources and returns WebResourceResponse without enforcing HTTPS, the OS-level mixed content protection is bypassed -> Enforce HTTPS checks within shouldInterceptRequest before making manual network calls, regardless of WebSettings.
-- **[WebView off-screen rendering CPU drain]**: - **WebView off-screen rendering CPU drain**: Leaving an active `WebView` at `View.GONE` or detached keeps 60fps rendering and JS loops running invisibly; call `webView.onPause()` when hidden/detached and `webView.onResume()` when visible.
+- **WebView off-screen rendering CPU drain**: Leaving an active `WebView` at `View.GONE` or detached keeps 60fps rendering and JS loops running invisibly; call `webView.onPause()` when hidden/detached and `webView.onResume()` when visible.
 - **[WebView `onPermissionRequest` Blind Auto-Grant]**: Calling `request.grant(request.resources)` unconditionally in `WebChromeClient.onPermissionRequest()` lets third-party iframes/ads hijack camera, mic, or geolocation -> Validate `request.origin` against an allowlist and require explicit native user consent.
 - Override `WebViewClient.onReceivedHttpAuthRequest()` to prompt or supply credentials via `handler.proceed(user, pass)` when hosting pages that use HTTP Basic or Digest authentication.
 - **[WebView Renderer Process Crash Terminating Host App Without onRenderProcessGone]**: Failing to override `WebViewClient.onRenderProcessGone()` (API 26+) causes any WebView renderer crash or system OOM kill to terminate the entire host app, while reusing the crashed `WebView` instance afterward fails -> Override `onRenderProcessGone()`, remove and call `view.destroy()` on the dead `WebView`, recreate a fresh `WebView` (or defer until `onResume` if backgrounded), and return `true`.
@@ -57,10 +57,10 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[WebView `ServiceWorker` Network Interception Bypass]**: Implementing `WebViewClient.shouldInterceptRequest()` without `ServiceWorkerController.setServiceWorkerClient(...)` misses PWA/Service Worker traffic -> Configure `ServiceWorkerController` to intercept and authenticate Service Worker requests.
 - **[WebView `setAllowContentAccess` Internal Provider Hijack]**: Leaving `setAllowContentAccess(true)` (default) on untrusted `WebView`s lets web scripts probe `content://` providers -> Explicitly set `webSettings.setAllowContentAccess(false)` unless `content://` rendering is strictly required.
 - **[WebView `setAllowUniversalAccessFromFileURLs` Data Theft]**: Enabling `setAllowUniversalAccessFromFileURLs(true)` lets `file://` JavaScript bypass Same-Origin Policy on older Android versions and exfiltrate private sandbox files -> Keep universal file access disabled and serve local assets via `WebViewAssetLoader`.
-- **[WebView `setDatabaseEnabled` / `setPluginState` deprecation void]**: - **WebView `setDatabaseEnabled` / `setPluginState` deprecation void**: Relying on `setDatabaseEnabled(true)` (WebSQL) or `setPluginState(ON)` silently fails in modern Chromium WebViews; use `setDomStorageEnabled(true)` (LocalStorage/IndexedDB) and HTML5 `<video>`.
+- **WebView `setDatabaseEnabled` / `setPluginState` deprecation void**: Relying on `setDatabaseEnabled(true)` (WebSQL) or `setPluginState(ON)` silently fails in modern Chromium WebViews; use `setDomStorageEnabled(true)` (LocalStorage/IndexedDB) and HTML5 `<video>`.
 - Use `shouldInterceptRequest()` or `WebSettings.setBlockNetworkLoads(true)` instead of `webView.setNetworkAvailable(false)` when enforcing offline network isolation in `WebView`.
 - **[WebView `setSavePassword` Plaintext Leak]**: Calling deprecated `webSettings.setSavePassword(true)` stores credentials in an unencrypted SQLite DB on older APIs -> Never enable `setSavePassword(true)`; rely on Android Autofill instead.
-- **[WebView `setSupportZoom` Layout Scale Break]**: - **WebView `setSupportZoom` Layout Scale Break**: Calling `webSettings.setSupportZoom(false)` causes WebView to ignore `<meta name="viewport">` and render mobile pages at desktop width (980px) -> Keep `setSupportZoom(true)` and disable pinch UI via `builtInZoomControls = false` instead.
+- **WebView `setSupportZoom` Layout Scale Break**: Calling `webSettings.setSupportZoom(false)` causes WebView to ignore `<meta name="viewport">` and render mobile pages at desktop width (980px) -> Keep `setSupportZoom(true)` and disable pinch UI via `builtInZoomControls = false` instead.
 - Never call methods on the `WebView` instance inside `WebViewClient.shouldInterceptRequest(WebView, WebResourceRequest)`; read only from the `WebResourceRequest` parameter or thread-safe state.
 - **[WebView `shouldInterceptRequest` CORS Strip Vulnerability]**: Returning a custom `WebResourceResponse` from `shouldInterceptRequest()` without `Access-Control-Allow-Origin` breaks `fetch()` calls, while setting `*` on authenticated responses leaks data -> Set `Access-Control-Allow-Origin` explicitly to the trusted origin.
 - **[shouldOverrideUrlLoading]**: Returning false on redirects breaks OAuth flows -> Return true if URL is handled externally by Intent

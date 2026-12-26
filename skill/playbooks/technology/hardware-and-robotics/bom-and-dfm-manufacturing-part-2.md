@@ -2,8 +2,8 @@
 id: technology/hardware-and-robotics/bom-and-dfm-manufacturing-part-2
 pillar: technology
 subdomain: hardware-and-robotics
-tags: ["hardware-and-robotics", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [bom, dfm, dfa, manufacturing, supply-chain]
+file_types: ["*.xlsx", "*bom*", "*.gerber", "*.gbr", "*.step", "*.stp"]
 ---
 # Domain Playbook: Bom And Dfm Manufacturing (Part 2)
 

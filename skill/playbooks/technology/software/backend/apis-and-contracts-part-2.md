@@ -2,8 +2,8 @@
 id: technology/software/backend/apis-and-contracts-part-2
 pillar: technology
 subdomain: backend
-tags: ["backend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [rest-api, openapi, idempotency, versioning, webhooks]
+file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rs", "*.yaml", "*.yml", "*.proto", "*.graphql"]
 ---
 # Domain Playbook: Apis And Contracts (Part 2)
 

@@ -2,8 +2,8 @@
 id: technology/software/data/databases-and-schemas-part-2
 pillar: technology
 subdomain: data
-tags: ["data", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [sql, indexing, transactions, locking, schema-design]
+file_types: ["*.sql", "*.prisma", "*.py", "*.ts", "*.go", "*.java", "*.kt"]
 ---
 # Domain Playbook: Databases And Schemas (Part 2)
 

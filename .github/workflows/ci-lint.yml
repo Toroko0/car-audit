@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - "feat/**"
   pull_request:
 
 concurrency:
@@ -13,7 +12,6 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   validate:
@@ -27,12 +25,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -42,17 +40,28 @@ jobs:
         run: |
           node <<'EOF'
           const fs = require("fs");
+          const path = require("path");
           const { spawnSync } = require("child_process");
 
           const explorerSyntaxScript = [
             'const fs = require("fs");',
             'const vm = require("vm");',
             'const html = fs.readFileSync("docs/index.html", "utf8");',
-            'const m = html.match(/<script>([\\s\\S]*?)<\\/script>/);',
-            'if (!m) throw new Error("No inline <script> found in docs/index.html");',
-            'new vm.Script(m[1], { filename: "docs/index.html" });',
-            'console.log("docs/index.html inline script syntax OK");'
+            'const matches = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];',
+            'const inlineScripts = matches.filter((m) => !/\\bsrc\\s*=/i.test(m[0].slice(0, m[0].indexOf(">"))));',
+            'if (inlineScripts.length === 0) throw new Error("No inline <script> found in docs/index.html");',
+            'inlineScripts.forEach((m, i) => new vm.Script(m[1], { filename: `docs/index.html#script-${i + 1}` }));',
+            'console.log(`docs/index.html inline script syntax OK (${inlineScripts.length} script block(s))`);'
           ].join(" ");
+
+          function makeFence(text) {
+            let maxTicks = 2;
+            const matches = String(text).match(/`+/g) || [];
+            for (const m of matches) {
+              if (m.length > maxTicks) maxTicks = m.length;
+            }
+            return "`".repeat(maxTicks + 1);
+          }
 
           const checks = [
             { name: "Skill Lint", cmd: "node", args: ["cli/bin/car-audit.js", "lint"] },
@@ -81,10 +90,12 @@ jobs:
             const truncated = combined.length > 6000
               ? combined.slice(0, 6000) + "\n... (output truncated)"
               : (combined || "(no output)");
+            const safeBody = truncated.replaceAll("<!-- car-audit-ci-summary -->", "[ci-summary-marker]");
+            const fence = makeFence(safeBody);
 
             if (!ok || check.name === "Atlas Status") {
               logs.push(
-                `<details${ok ? "" : " open"}>\n<summary><strong>${check.name}</strong> — exit code ${code}</summary>\n\n\`\`\`text\n${truncated}\n\`\`\`\n</details>`
+                `<details${ok ? "" : " open"}>\n<summary><strong>${check.name}</strong> — exit code ${code}</summary>\n\n${fence}text\n${safeBody}\n${fence}\n</details>`
               );
             }
             console.log(`=== ${check.name} (exit ${code}) ===\n${combined}\n`);
@@ -101,7 +112,8 @@ jobs:
             ...logs
           ].join("\n");
 
-          fs.writeFileSync("ci-comment.md", body, "utf8");
+          const outPath = path.join(process.env.RUNNER_TEMP || "/tmp", "ci-comment.md");
+          fs.writeFileSync(outPath, body, "utf8");
           if (process.env.GITHUB_STEP_SUMMARY) {
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, body + "\n", "utf8");
           }
@@ -110,16 +122,49 @@ jobs:
           }
           EOF
 
-      - name: Post or update PR summary comment
-        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false && matrix.node-version == 20
+      - name: Upload PR summary comment artifact
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo != null && github.event.pull_request.head.repo.fork == false && matrix.node-version == 20
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-comment-md
+          path: ${{ runner.temp }}/ci-comment.md
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Enforce CI gate
+        if: steps.checks.outputs.failed == 'true'
+        shell: bash
+        run: |
+          echo "One or more Car-Audit CI checks failed. See table and logs above."
+          exit 1
+
+  comment:
+    name: Post PR summary comment
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo != null && github.event.pull_request.head.repo.fork == false
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download PR summary comment artifact
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: ci-comment-md
+          path: ${{ runner.temp }}
+
+      - name: Post or update PR summary comment
+        continue-on-error: true
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const fs = require("fs");
+            const path = require("path");
             const marker = "<!-- car-audit-ci-summary -->";
-            const body = fs.existsSync("ci-comment.md")
-              ? fs.readFileSync("ci-comment.md", "utf8")
+            const commentPath = path.join(process.env.RUNNER_TEMP || "/tmp", "ci-comment.md");
+            const body = fs.existsSync(commentPath)
+              ? fs.readFileSync(commentPath, "utf8")
               : `${marker}\n### Car-Audit CI Quality Gate\nNo check report generated.`;
 
             const { owner, repo } = context.repo;
@@ -151,10 +196,3 @@ jobs:
                 body
               });
             }
-
-      - name: Enforce CI gate
-        if: steps.checks.outputs.failed == 'true'
-        shell: bash
-        run: |
-          echo "One or more Car-Audit CI checks failed. See table and logs above."
-          exit 1

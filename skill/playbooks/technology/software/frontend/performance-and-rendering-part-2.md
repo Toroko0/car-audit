@@ -2,8 +2,8 @@
 id: technology/software/frontend/performance-and-rendering-part-2
 pillar: technology
 subdomain: frontend
-tags: ["frontend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [web-vitals, ssr, bundle-size, rendering, memory-leaks]
+file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.html", "*.css", "*.vue", "*.svelte"]
 ---
 # Domain Playbook: Performance And Rendering (Part 2)
 

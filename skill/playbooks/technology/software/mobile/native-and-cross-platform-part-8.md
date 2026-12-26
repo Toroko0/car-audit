@@ -2,8 +2,8 @@
 id: technology/software/mobile/native-and-cross-platform-part-8
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-8", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [ios, android, react-native, flutter, permissions]
+file_types: ["*.kt", "*.java", "*.swift", "*.m", "*.mm", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Native And Cross Platform (Part 8)
 
@@ -48,7 +48,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[startTransition Duration]**: Duration is in milliseconds, not frames -> Use realistic ms values (e.g. 250) instead of small ints
 - **[beginDelayedTransition RecyclerView]**: Calling on RecyclerView causes layout loops -> Exclude RecyclerView from delayed transitions
 - **[recycle Leak]**: Failing to recycle TypedArray leaks memory -> Always call recycle() in a finally block after obtainStyledAttributes
-- **[UI test CI animation flakiness]**: - **UI test CI animation flakiness**: Running Espresso or `ComposeTestRule` tests on CI emulators with system animations enabled causes non-deterministic coordinate/state flakes; disable `window_animation_scale`, `transition_animation_scale`, and `animator_duration_scale` (`0`) via `adb` before tests.
+- **UI test CI animation flakiness**: Running Espresso or `ComposeTestRule` tests on CI emulators with system animations enabled causes non-deterministic coordinate/state flakes; disable `window_animation_scale`, `transition_animation_scale`, and `animator_duration_scale` (`0`) via `adb` before tests.
 - **[Base64 Newlines]**: Default encode adds newlines -> Use Base64.NO_WRAP when embedding in JSON or HTTP headers
 - **[create Fallback]**: VectorDrawable crashes on pre-API 21 -> Use VectorDrawableCompat.create() for backward compatibility
 - **[VelocityTracker Pool Leak and Missing computeCurrentVelocity]**: Calling `VelocityTracker.obtain()` without `recycle()` on `ACTION_UP`/`ACTION_CANCEL` leaks pooled `VelocityTracker` instances, and reading `getXVelocity()`/`getYVelocity()` without first calling `computeCurrentVelocity(1000, maxVelocity)` returns stale or zero velocity -> Call `computeCurrentVelocity()` before reading velocities and always `recycle()` and null out the tracker on `ACTION_UP` and `ACTION_CANCEL`.

@@ -2,7 +2,7 @@
 id: technology/software/mobile/android-views-and-drawables-part-2
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-2", "overflow"]
+tags: ["android", "views", "recyclerview", "canvas", "drawables"]
 file_types: ["*.kt", "*.java", "*.xml"]
 ---
 # Domain Playbook: Android Views And Drawables (Part 2)

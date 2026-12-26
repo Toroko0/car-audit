@@ -58,7 +58,6 @@ file_types: ["*.sql", "*.dbt", "*.lkml", "*.yml", "*.yaml", "*.py"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Aggregate Numerators and Denominators Before Dividing in BI**: Compute ratio metrics as `SUM(numerator) / SUM(denominator)` across the selected grain rather than averaging pre-aggregated daily or segment ratios, because averaging ratios weights low-volume buckets equally with high-volume ones and misstates overall KPIs.
 - **BI Dashboard Ratio Metrics Sum Percentages Instead of Re-Aggregating**: Pre-computing conversion rates or averages in a materialized table and averaging those percentages across dashboard filters produces Simpson's-paradox errors. Store raw numerator and denominator counts and compute `SUM(num) / SUM(den)` at query time.
 - **Summing Pre-Aggregated Daily COUNT(DISTINCT) Overcounts Users**: Storing daily `COUNT(DISTINCT user_id)` in a rollup table and summing those daily counts to compute weekly or monthly active users double-counts returning users. Store HyperLogLog (`HLL`) sketches or query distinct IDs at the target granularity.

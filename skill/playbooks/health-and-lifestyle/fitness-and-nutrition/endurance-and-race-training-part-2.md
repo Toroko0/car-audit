@@ -2,8 +2,8 @@
 id: health-and-lifestyle/fitness-and-nutrition/endurance-and-race-training-part-2
 pillar: health-and-lifestyle
 subdomain: fitness-and-nutrition
-tags: ["fitness-and-nutrition", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.md"]
+tags: [endurance, marathon, pacing, taper, fueling]
+file_types: ["*.fit", "*.gpx", "*.tcx", "*.csv", "*training*", "*plan*"]
 ---
 # Domain Playbook: Endurance And Race Training (Part 2)
 

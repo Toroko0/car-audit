@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form to contribute a new leaf playbook (`<= 180` lines) with the standard 7–8 section dual-granularity structure.
+        Use this form to contribute a new leaf playbook (`<= 250` lines) with the standard 7–8 section dual-granularity structure.
   - type: dropdown
     id: pillar
     attributes:
@@ -55,8 +55,9 @@ body:
   - type: textarea
     id: content
     attributes:
-      label: 7–8 Section Leaf Playbook Content (<= 180 lines)
-      description: Include YAML frontmatter (`id`, `pillar`, `subdomain`, `tags`, `file_types`), `# Domain Playbook: <Title>`, `*Covers: ...*`, and `## Map`, `## Simulate`, `## Typical Failures` table, `## Line-Level & Implementation Checks`, `## Verification Commands` (mandatory when `file_types` is non-empty), `## Edge Cases`, `## Personas`, `## Learned Edge Cases`.
+      label: 7–8 Section Leaf Playbook Content (<= 250 lines)
+      description: >-
+        Include YAML frontmatter (`id`, `pillar`, `subdomain`, `tags`, `file_types`), `# Domain Playbook: <Title>`, `*Covers: ...*`, and `## Map`, `## Simulate`, `## Typical Failures` table, `## Line-Level & Implementation Checks`, `## Verification Commands` (mandatory when `file_types` is non-empty), `## Edge Cases`, `## Personas`, `## Learned Edge Cases`.
       value: |
         ---
         id: <pillar>/<subdomain>/<slug>
@@ -79,7 +80,7 @@ body:
         ## Edge Cases
         ## Personas
         ## Learned Edge Cases
-        *(Cap: <= 12 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+        *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidates/`.)*
     validations:
       required: true
   - type: checkboxes

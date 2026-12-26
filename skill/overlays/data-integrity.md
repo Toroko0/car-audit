@@ -11,4 +11,5 @@
 3. **Atomicity & Partial Rollbacks:** Verify multi-table mutations (balance debit + ledger entry + outbox record) execute within one ACID transaction or idempotent saga with compensating rollback on mid-step failure.
 4. **Float Money & Rounding Drift:** Reject IEEE-754 floats (`float`/`double`/JSON decimal `49.95`) for currency, taxes, or split allocations; require integer minor units (`amount_cents`) or fixed-point decimals with remainder rules.
 5. **Destructive Cascades & Breaking Schema Edits:** Audit `ON DELETE CASCADE`, unscoped bulk `UPDATE`/`DELETE`, and in-place field replacements (e.g., replacing `amount_cents` with `amount`) that corrupt active readers or backups.
-6. **Verify:** Replay an identical mutation concurrently and inject a mid-flight failure after step 1; confirm single execution, conserved ledger totals, and zero orphan rows (`INFERRED`/`OBSERVED`).
+6. **Clock/DST & Dual-Write Drift:** Use monotonic clocks for durations/lock leases (never wall-clock across DST/NTP jumps) and enforce transactional outbox or explicit invalidation when dual-writing DB + cache/search/queue.
+7. **Verify:** Replay an identical mutation concurrently and inject a mid-flight failure after step 1; confirm single execution, conserved ledger totals, and zero orphan rows (`INFERRED`/`OBSERVED`).

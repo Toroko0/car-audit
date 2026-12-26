@@ -426,22 +426,23 @@ function scoreLeafQueryTerms(leaf, terms) {
   for (const rawTerm of terms || []) {
     const t = String(rawTerm || "").trim().toLowerCase();
     if (!t) continue;
+    const matcher = compileKeywordMatcher(t);
     if (idLower === t || idLower.endsWith("/" + t)) score += 10;
-    else if (idLower.includes(t)) score += 4;
+    else if (matcher && matcher.test(idLower)) score += 4;
 
-    if (titleLower.includes(t)) score += 5;
+    if (matcher && matcher.test(titleLower)) score += 5;
     if (
       tagsLower.some(
         (tag) =>
           tag === t ||
-          tag.includes(t) ||
-          (t.length >= 5 && tag.length >= 4 && t.includes(tag))
+          (matcher && matcher.test(tag)) ||
+          (t.length >= 5 && tag.length >= 4 && compileKeywordMatcher(tag)?.test(t))
       )
     ) {
       score += 4;
     }
-    if (fileTypesLower.some((ft) => ft === t || ft.includes(t))) score += 4;
-    if (coversLower.includes(t)) score += 2;
+    if (fileTypesLower.some((ft) => ft === t || (matcher && matcher.test(ft)))) score += 4;
+    if (matcher && matcher.test(coversLower)) score += 2;
   }
   return score;
 }
@@ -664,24 +665,72 @@ function tokenizeQuery(text) {
     .filter((t) => t.length >= 2 && !QUERY_STOP_WORDS.has(t));
 }
 
+function compareLeafPaths(a, b) {
+  const aBase = String(a || "").replace(/-part-\d+\.md$/, ".md");
+  const bBase = String(b || "").replace(/-part-\d+\.md$/, ".md");
+  if (aBase !== bBase) return asciiCompare(aBase, bBase);
+  const aMatch = String(a || "").match(/-part-(\d+)\.md$/);
+  const bMatch = String(b || "").match(/-part-(\d+)\.md$/);
+  const aPart = aMatch ? Number(aMatch[1]) : 0;
+  const bPart = bMatch ? Number(bMatch[1]) : 0;
+  if (aPart !== bPart) return aPart - bPart;
+  return asciiCompare(a, b);
+}
+
+function compileHintMatcher(term) {
+  const clean = String(term || "").trim().toLowerCase();
+  if (!clean) return null;
+  const parts = clean.split(/\s+/).map(escapeRegex).join("\\s+");
+  const startsWord = /^[a-z0-9]/.test(clean);
+  const endsWord = /[a-z0-9]$/.test(clean);
+  const prefix = startsWord ? "(?:^|[^a-z0-9])" : "";
+  const plural = endsWord && !clean.endsWith("s") ? "s?" : "";
+  const suffix = endsWord ? "(?:$|[^a-z0-9])" : "";
+  return new RegExp(`${prefix}${parts}${plural}${suffix}`, "i");
+}
+
 function scoreContentHints(leaf, contentLower) {
   if (!contentLower) return 0;
   let score = 0;
+  const headingsLower = contentLower
+    .split("\n")
+    .filter((l) => /^#{1,6}\s+/.test(l))
+    .join("\n");
   const slug = String(leaf.id || "").split("/").pop() || "";
-  for (const rawTok of slug.split("-")) {
+  for (const rawTok of slug.replace(/-part-\d+$/, "").split("-")) {
     const tok = rawTok.toLowerCase();
-    if (tok.length >= 4 && !QUERY_STOP_WORDS.has(tok) && contentLower.includes(tok)) {
-      score += 2;
+    if (tok.length >= 4 && !QUERY_STOP_WORDS.has(tok)) {
+      const matcher = compileHintMatcher(tok);
+      if (matcher && matcher.test(contentLower)) {
+        score += 2;
+        if (headingsLower && matcher.test(headingsLower)) {
+          score += 2;
+        }
+      }
     }
   }
   for (const tag of leaf.tags || []) {
     const phrase = String(tag).toLowerCase().replace(/-/g, " ");
     const hyphen = String(tag).toLowerCase();
-    if (phrase.length >= 3 && (contentLower.includes(phrase) || contentLower.includes(hyphen))) {
-      score += 3;
+    if (phrase.length >= 3) {
+      const phraseMatcher = compileHintMatcher(phrase);
+      const hyphenMatcher = hyphen !== phrase ? compileHintMatcher(hyphen) : null;
+      const hitBody =
+        (phraseMatcher && phraseMatcher.test(contentLower)) ||
+        (hyphenMatcher && hyphenMatcher.test(contentLower));
+      if (hitBody) {
+        score += 3;
+        if (
+          headingsLower &&
+          ((phraseMatcher && phraseMatcher.test(headingsLower)) ||
+            (hyphenMatcher && hyphenMatcher.test(headingsLower)))
+        ) {
+          score += 2;
+        }
+      }
     }
   }
-  return Math.min(score, 12);
+  return Math.min(score, 24);
 }
 
 function routeArtifacts({
@@ -731,10 +780,8 @@ function routeArtifacts({
     const totalFileScore =
       matchedFileCount > 0 ? fileScore + Math.min(6, (matchedFileCount - 1) * 2) : 0;
 
-    const queryScore =
-      queryTerms.length > 0 ? scoreLeafQueryTerms(leaf, queryTerms) : 0;
-    const pathTokenScore =
-      pathTokens.length > 0 ? scoreLeafQueryTerms(leaf, pathTokens) : 0;
+    const termScore =
+      combinedTerms.length > 0 ? scoreLeafQueryTerms(leaf, combinedTerms) : 0;
     const hintScore = contentLower ? scoreContentHints(leaf, contentLower) : 0;
 
     // If only files were provided (no query, no contentHints), avoid accidental random token matches
@@ -743,13 +790,15 @@ function routeArtifacts({
       queryTerms.length === 0 &&
       !contentLower &&
       matchedFileCount === 0 &&
-      pathTokenScore < 8
+      termScore < 8
     ) {
       continue;
     }
 
-    const totalScore = totalFileScore + queryScore + pathTokenScore + hintScore;
+    const totalScore = totalFileScore + termScore + hintScore;
     if (totalScore <= 0) continue;
+    // Avoid weak incidental single-token hits when no file pattern matched
+    if (matchedFileCount === 0 && totalScore < 6) continue;
 
     matches.push({
       score: totalScore,
@@ -758,16 +807,25 @@ function routeArtifacts({
     });
   }
 
-  matches.sort((a, b) => b.score - a.score || asciiCompare(a.leaf.path, b.leaf.path));
+  matches.sort((a, b) => b.score - a.score || compareLeafPaths(a.leaf.path, b.leaf.path));
+
+  const seenFamilies = new Set();
+  const dedupedMatches = [];
+  for (const m of matches) {
+    const familyKey = String(m.leaf.id || "").replace(/-part-\d+$/, "");
+    if (seenFamilies.has(familyKey)) continue;
+    seenFamilies.add(familyKey);
+    dedupedMatches.push(m);
+  }
 
   const leafLimit =
     maxLeaves === Infinity
-      ? matches.length
+      ? dedupedMatches.length
       : Number.isInteger(maxLeaves) && maxLeaves >= 0
         ? maxLeaves
         : 3;
 
-  const leaves = matches.slice(0, leafLimit).map((m) => ({
+  const leaves = dedupedMatches.slice(0, leafLimit).map((m) => ({
     ...m.leaf,
     score: m.score,
     matched_file_types: m.matchedPatterns
@@ -778,7 +836,7 @@ function routeArtifacts({
 
   return {
     leaves,
-    totalMatches: matches.length,
+    totalMatches: dedupedMatches.length,
     overlays,
     fallback: "playbooks/_first-principles-fallback.md",
     usedFallback: leaves.length === 0

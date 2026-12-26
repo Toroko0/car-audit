@@ -1,0 +1,9 @@
+# Require maintainer review for high-impact governance, CLI, evaluation, and CI paths.
+/.github/ @Toroko0
+/cli/ @Toroko0
+/evals/ @Toroko0
+/skill/SKILL.md @Toroko0
+/skill/modes/ @Toroko0
+/skill/core/ @Toroko0
+/skill/evolution/promotion-policy.md @Toroko0
+/SECURITY.md @Toroko0

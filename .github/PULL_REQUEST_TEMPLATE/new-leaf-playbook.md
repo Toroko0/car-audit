@@ -7,7 +7,7 @@
 ## Checklist
 
 - [ ] Valid YAML frontmatter (`id`, `pillar`, `subdomain`, `tags` with 5 lowercase tags, `file_types` array or `[]`)
-- [ ] Leaf file is `<= 180` lines and includes `# Domain Playbook: <Title>`, `*Covers: ...*`, and all mandatory H2 headings (`## Map`, `## Simulate`, `## Typical Failures`, `## Line-Level & Implementation Checks`, `## Verification Commands` when `file_types` is non-empty, `## Edge Cases`, `## Personas`, `## Learned Edge Cases`)
+- [ ] Leaf file is `<= 250` lines and includes `# Domain Playbook: <Title>`, `*Covers: ...*`, and all mandatory H2 headings (`## Map`, `## Simulate`, `## Typical Failures`, `## Line-Level & Implementation Checks`, `## Verification Commands` when `file_types` is non-empty, `## Edge Cases`, `## Personas`, `## Learned Edge Cases`)
 - [ ] Quantitative checks / verification recipes included in `## Simulate` and 5–8 rows in `## Typical Failures`
 - [ ] Leaf is registered in its parent `_index.md` router (`<= 60` lines, no `## Learned Edge Cases`)
 - [ ] Regenerated `skill/tree.json`, `skill/routing-map.json`, `docs/tree.json`, and `llms.txt` via `node cli/bin/car-audit.js index`

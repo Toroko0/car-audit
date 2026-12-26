@@ -2,8 +2,8 @@
 id: technology/software/mobile/android-media-and-camera-part-2
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: ["android", "media3", "camerax", "audio", "codec"]
+file_types: ["*.kt", "*.java"]
 ---
 # Domain Playbook: Android Media And Camera (Part 2)
 
