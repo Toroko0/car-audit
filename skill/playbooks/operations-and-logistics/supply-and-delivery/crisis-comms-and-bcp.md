@@ -24,15 +24,15 @@ file_types: ["*bcp*", "*runbook*", "*crisis*"]
 - **Tabletop Exercise Injection:** Run a 60-minute tabletop injecting 3 simultaneous surprises (key IC unreachable on flight, conflicting customer rumor on social media, secondary generator failure); verify backup delegates activate smoothly.
 
 ## Typical Failures
-| Anti-Pattern | Symptom / Trigger | Failure Mode |
-| :--- | :--- | :--- |
-| BCP hosted inside primary SSO | Plan lives only in corporate Notion/Drive behind Okta | SSO outage or ransomware locks team out of their own recovery instructions |
-| Fictionally short RTO targets | Executive slide says "RTO: 15 min"; backups take 6 hours | Crisis team misses commitments and loses stakeholder trust immediately |
-| Unapproved premature comms | Ops or CEO tweets "No data affected" at hour 1 | Forensics later reveals breach; public contradiction triggers regulatory/PR disaster |
-| Stale emergency phone tree | 40% of listed numbers belong to ex-employees or old roles | Critical midnight escalation loops through disconnected voicemails |
-| Untested manual fallback | Plan says "Switch to manual paper intake" with zero forms | Staff have no offline forms, pricing tables, or post-outage reconciliation IDs |
-| Single-person IC + Comms overload | Engineering lead fixes outage while fielding CEO and press texts | Both remediation speed and external communication quality collapse |
-| Paper-only "done" BCP | Plan written once 3 years ago for SOC 2 audit checkbox | Contacts, vendors, and architectures are obsolete; useless in real crisis |
+|Anti-Pattern|Symptom / Trigger|Failure Mode|
+|:---|:---|:---|
+|BCP hosted inside primary SSO|Plan lives only in corporate Notion/Drive behind Okta|SSO outage or ransomware locks team out of their own recovery instructions|
+|Fictionally short RTO targets|Executive slide says "RTO: 15 min"; backups take 6 hours|Crisis team misses commitments and loses stakeholder trust immediately|
+|Unapproved premature comms|Ops or CEO tweets "No data affected" at hour 1|Forensics later reveals breach; public contradiction triggers regulatory/PR disaster|
+|Stale emergency phone tree|40% of listed numbers belong to ex-employees or old roles|Critical midnight escalation loops through disconnected voicemails|
+|Untested manual fallback|Plan says "Switch to manual paper intake" with zero forms|Staff have no offline forms, pricing tables, or post-outage reconciliation IDs|
+|Single-person IC + Comms overload|Engineering lead fixes outage while fielding CEO and press texts|Both remediation speed and external communication quality collapse|
+|Paper-only "done" BCP|Plan written once 3 years ago for SOC 2 audit checkbox|Contacts, vendors, and architectures are obsolete; useless in real crisis|
 
 ## Edge Cases
 - **Silent status-page contradiction:** Automated status page remains green while 60% of customers cannot log in via a regional ISP or third-party auth bug.
@@ -64,36 +64,9 @@ rg -ni "TBD|TODO|no data (affected|compromised)|zero impact|notion\.so|okta" *bc
 # Verify emergency contact CSV has zero blank phone numbers or single-owner roles
 python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["role"] for x in r if not x.get("phone") or not x.get("backup_name")]; print("Incomplete BCP contacts:", bad)' <target_file>
 ```
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- Maintain an out-of-band crisis kit (encrypted offline PDF + secondary non-SSO chat/bridge + verified phone roster) tested quarterly so an identity-provider outage never blocks recovery.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Never publish "zero customer impact / no data compromised" assertions in early holding statements; state confirmed scope, active mitigations, and exact next update time (`T+2h`).
-- **Business Continuity Plan Hosted Only Inside Primary SaaS**: Storing incident runbooks, emergency contact trees, and failover checklists exclusively inside the same cloud identity provider or wiki that goes down during a major outage blocks responders from coordinating recovery. Maintain encrypted offline or out-of-band copies updated on a quarterly drill schedule.
-- **Crisis Comms Templates Drafted Only After Incident Starts**: Writing customer outage notices from scratch under peak incident pressure introduces contradictory ETAs, overly defensive phrasing, and legal review bottlenecks that delay transparency. Maintain pre-approved holding-statement templates for initial acknowledgment, periodic updates, and post-incident closure ready to fill immediately.
-- **Business Continuity Plan Stored Only on Corporate Intranet**: When an incident escalation tree and vendor contact list live solely on corporate SSO wikis, an identity-provider outage locks responders out of recovery contacts; mirror out-of-band contact rosters offline and in external vaults.
-- **BCP Runbooks Hosted Inside Primary Outage Domain**: Hosting business continuity plans and incident contact trees solely inside the primary SSO or chat workspace makes recovery instructions inaccessible during an identity or SaaS outage. Maintain an out-of-band offline copy and secondary alert channel.
-- Running continuity drills with the primary incident commander and sole infrastructure lead participating masks hidden single-person knowledge bottlenecks until a real emergency hits during their vacation. Run drills with primary owners intentionally benched so backups execute recovery steps directly.
-- When emergency contact trees live in infrequently updated spreadsheets, departed managers and changed phone numbers break crisis escalation; run quarterly tabletop pings verifying every primary and backup number.
-- Maintain an out-of-band, offline-accessible emergency contact roster reviewed quarterly so responders can coordinate if primary chat or SSO systems go down. Storing crisis phone numbers solely inside the corporate intranet fails during identity-provider outages.
-- Drafting annual business continuity plans without actually dialing emergency contact numbers leaves departed employees, disconnected phones, and wrong roles buried in the tree during real crises. Run lightweight semi-annual calldown drills to verify every contact entry.
-- Keeping emergency vendor phone numbers and executive escalation trees strictly inside an internal intranet wiki makes them completely unreachable during the exact DNS or identity-provider outages when teams need them most. Mirror critical emergency contacts to an offline encrypted backup and out-of-band mobile channel.
-- Treating a static continuity document as operational readiness misses broken backup links, outdated vendor contacts, and unpracticed handoffs. Run a timed tabletop or live failover exercise at least annually.
-- Name both a primary incident commander and an explicit backup deputy on every crisis playbook so recovery leadership never stalls if the primary owner is unreachable. Single-name plans freeze early during critical minutes.
-- Leaving disaster-recovery runbooks untested on paper hides expired credentials, missing permissions, and broken backup scripts until an actual outage strikes; run one scheduled live tabletop or failover drill each year.
-- When external status pages depend on the same database, login provider, or hosting region as the core product, major outages silence customer updates too; host status communications on an independent provider with separate DNS.
-- Execute at least one live technical failover or communication-tree ping test annually rather than relying strictly on slide-based tabletop walkthroughs. Unverified assumptions fail immediately when backup phone bridges or DNS records turn stale.
-- When out-of-band emergency alert lists sit untested all year, outdated mobile numbers fail quietly during real outages; send a brief annual confirmation ping requiring one-tap acknowledgment from every responder.
-- When incident bridges allow unlimited non-assigned observers to unmute and ask updates, responders lose focus during critical triage; restrict voice bridge access to active owners and route observers to a read-only status channel.
-- When continuity documents sit unread after authoring, broken backup links and missing access rights remain invisible until an emergency; run a brief annual tabletop simulation using only the documented steps.
-- Keeping emergency phone trees and escalation steps only inside the primary corporate workspace makes them unreachable during identity or SaaS outages. Maintain an out-of-band offline copy accessible to on-call leads.
-- Publishing outage status pages and internal incident playbooks solely inside the same cloud region or workspace experiencing the outage blinds responders and customers during failures. Host status communication and emergency contact trees on an independent out-of-band provider.
 - Hosting status pages and emergency alert tooling inside the same cloud region or DNS provider as production makes customer communication go dark during regional outages; run crisis communications on an independent provider and region.
-- Prepare plain-language pre-approved templates for initial outage acknowledgment, periodic status updates, and resolution notices before incidents strike. Writing sensitive public notes from scratch under pressure delays updates for worried customers.
-- Waiting until an active incident is completely resolved before writing customer communications leaves users refreshing status pages in silence and flooding support channels. Pre-author approved holding templates for acknowledging impact, update cadence, and workarounds before incidents occur.
-- Letting multiple executives or engineers publish ad-hoc updates on social feeds during an active incident generates contradictory timelines and confusion; route all external updates through one designated communications lead.
-- Holding status page updates until root cause is proven amplifies panic and floods support queues during protracted incidents. Post brief predictable interval updates stating active checks and next update time.
-- Hosting public incident status pages on the exact same cloud cluster and DNS provider as production hides outage notices right when customers check most. Host status pages on an independent external provider.
-
 - Derive system recovery time objectives (RTO) and recovery point objectives (RPO) directly from a Business Impact Analysis of operational and financial outage losses over time, and verify that backup frequency and restore drills actually meet those targets.
-- When a continuity plan sends simultaneous outage notifications to all customers and staff through a single unthrottled SMS or email gateway, burst limits queue critical internal responders behind bulk updates. Tier notifications so on-call responders receive priority alerts on an isolated channel first.
+- Execute at least one live technical failover or communication-tree ping test annually rather than relying strictly on slide-based tabletop walkthroughs. Unverified assumptions fail immediately when backup phone bridges or DNS records turn stale.

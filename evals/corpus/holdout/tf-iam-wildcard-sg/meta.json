@@ -1,0 +1,15 @@
+{
+  "id": "tf-iam-wildcard-sg",
+  "language": "terraform",
+  "category": "security",
+  "files": [
+    "infra/modules/api_role/main.tf"
+  ],
+  "loc_buggy": 17,
+  "loc_clean": 17,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "tf_sg_holdout_88"
+  ]
+}

@@ -13,11 +13,10 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   validate:
-    name: Lint, Index Parity, Evals & Tests (Node ${{ matrix.node-version }})
+    name: Lint, Index Parity, Evals, Packaging & Tests (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -42,31 +41,62 @@ jobs:
         run: |
           node <<'EOF'
           const fs = require("fs");
+          const os = require("os");
+          const path = require("path");
           const { spawnSync } = require("child_process");
 
           const explorerSyntaxScript = [
             'const fs = require("fs");',
             'const vm = require("vm");',
+            'const syncPath = "docs/router-sync.js";',
+            'if (fs.existsSync(syncPath)) { new vm.Script(fs.readFileSync(syncPath, "utf8"), { filename: syncPath }); }',
             'const html = fs.readFileSync("docs/index.html", "utf8");',
-            'const m = html.match(/<script>([\\s\\S]*?)<\\/script>/);',
-            'if (!m) throw new Error("No inline <script> found in docs/index.html");',
-            'new vm.Script(m[1], { filename: "docs/index.html" });',
-            'console.log("docs/index.html inline script syntax OK");'
+            'const scripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];',
+            'if (!scripts.length) throw new Error("No inline <script> found in docs/index.html");',
+            'for (const [i, m] of scripts.entries()) { new vm.Script(m[1], { filename: `docs/index.html#${i}` }); }',
+            'console.log("docs/index.html + router-sync.js syntax OK");'
+          ].join(" ");
+
+          const packCheckScript = [
+            'const { execFileSync } = require("child_process");',
+            'const raw = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { encoding: "utf8" }));',
+            'const info = Array.isArray(raw) ? raw[0] : raw[Object.keys(raw)[0]];',
+            'const maxBytes = 2 * 1024 * 1024;',
+            'if (!info || info.size > maxBytes) throw new Error(`Tarball ${info && info.size}B exceeds ${maxBytes}B budget`);',
+            'const badFiles = (info.files || []).filter(f => /^skill\\/evolution\\/candidates\\/(?!README\\.md$).+\\.md$/i.test(f.path));',
+            'if (badFiles.length) throw new Error(`Pending candidates leaked into tarball: ${badFiles.length}`);',
+            'console.log(`npm pack OK: ${info.size}B compressed, ${info.unpackedSize}B unpacked, ${info.files.length} files`);'
+          ].join(" ");
+
+          const sarifSmokeScript = [
+            'const { findingsToSarif, validateSarif } = require("./cli/lib/diff-sarif");',
+            'const s = findingsToSarif({ findings: [{ id: "C1", category: "CRITICAL", target: "Smoke", file: "src/app.ts", line: 1, evidence_quote: "x", guard_search_proof: "checked" }] });',
+            'const v = validateSarif(s);',
+            'if (!v.valid) throw new Error(v.errors.join("; "));',
+            'if (s.runs[0].results[0].level !== "error") throw new Error("CRITICAL level regression");',
+            'console.log("SARIF v2.1.0 validation smoke OK");'
           ].join(" ");
 
           const checks = [
-            { name: "Skill Lint", cmd: "node", args: ["cli/bin/car-audit.js", "lint"] },
+            { name: "Skill Lint & Parity", cmd: "node", args: ["cli/bin/car-audit.js", "lint"] },
             { name: "Index Parity (--check)", cmd: "node", args: ["cli/bin/car-audit.js", "index", "--check"] },
             { name: "Unit Tests (npm test)", cmd: "npm", args: ["test"] },
             { name: "Eval Fixtures Validation", cmd: "node", args: ["evals/validate-fixtures.mjs"] },
-            { name: "Routing Recall@K Eval", cmd: "node", args: ["evals/test-routing.mjs"] },
-            { name: "Explorer Script Syntax", cmd: "node", args: ["-e", explorerSyntaxScript], displayCmd: "node -e \"new vm.Script(...)\" (docs/index.html)" },
+            { name: "Routing Recall Eval", cmd: "node", args: ["evals/test-routing.mjs"] },
+            { name: "SARIF v2.1.0 Smoke & Schema", cmd: "node", args: ["-e", sarifSmokeScript], displayCmd: "node -e \"validateSarif(...)\"" },
+            { name: "Explorer & Router Sync Syntax", cmd: "node", args: ["-e", explorerSyntaxScript], displayCmd: "node -e \"new vm.Script(...)\" (docs/)" },
+            { name: "npm Pack Size & Hygiene", cmd: "node", args: ["-e", packCheckScript], displayCmd: "npm pack --dry-run --json (<=2MB)" },
             { name: "Atlas Status", cmd: "node", args: ["cli/bin/car-audit.js", "status"] }
           ];
+
+          if (fs.existsSync("evals/check-leakage.mjs")) {
+            checks.push({ name: "Eval Leakage Check", cmd: "node", args: ["evals/check-leakage.mjs"] });
+          }
 
           let anyFailed = false;
           const rows = [];
           const logs = [];
+          const escFence = (s) => String(s || "").replace(/```/g, "`\u200b``");
 
           for (const check of checks) {
             const fullCmd = check.displayCmd || `${check.cmd} ${check.args.join(" ")}`;
@@ -84,7 +114,7 @@ jobs:
 
             if (!ok || check.name === "Atlas Status") {
               logs.push(
-                `<details${ok ? "" : " open"}>\n<summary><strong>${check.name}</strong> — exit code ${code}</summary>\n\n\`\`\`text\n${truncated}\n\`\`\`\n</details>`
+                `<details${ok ? "" : " open"}>\n<summary><strong>${check.name}</strong> — exit code ${code}</summary>\n\n\`\`\`text\n${escFence(truncated)}\n\`\`\`\n</details>`
               );
             }
             console.log(`=== ${check.name} (exit ${code}) ===\n${combined}\n`);
@@ -101,18 +131,48 @@ jobs:
             ...logs
           ].join("\n");
 
-          fs.writeFileSync("ci-comment.md", body, "utf8");
+          const commentPath = path.join(os.tmpdir(), "ci-comment.md");
+          fs.writeFileSync(commentPath, body, "utf8");
           if (process.env.GITHUB_STEP_SUMMARY) {
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, body + "\n", "utf8");
           }
           if (process.env.GITHUB_OUTPUT) {
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `failed=${anyFailed}\n`, "utf8");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `comment_path=${commentPath}\n`, "utf8");
           }
           EOF
 
-      - name: Post or update PR summary comment
+      - name: Upload CI summary artifact (Node 20 PRs)
         if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false && matrix.node-version == 20
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-comment
+          path: ${{ steps.checks.outputs.comment_path }}
+          retention-days: 1
+
+      - name: Enforce CI gate
+        if: steps.checks.outputs.failed == 'true'
+        shell: bash
+        run: |
+          echo "One or more Car-Audit CI checks failed. See table and logs above."
+          exit 1
+
+  pr-comment:
+    name: Post PR Summary Comment
+    needs: validate
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Download CI summary artifact
+        uses: actions/download-artifact@v4
         continue-on-error: true
+        with:
+          name: ci-comment
+
+      - name: Post or update PR summary comment
         uses: actions/github-script@v7
         with:
           script: |
@@ -151,10 +211,3 @@ jobs:
                 body
               });
             }
-
-      - name: Enforce CI gate
-        if: steps.checks.outputs.failed == 'true'
-        shell: bash
-        run: |
-          echo "One or more Car-Audit CI checks failed. See table and logs above."
-          exit 1

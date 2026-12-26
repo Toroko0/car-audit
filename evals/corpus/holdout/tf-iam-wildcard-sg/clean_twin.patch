@@ -1,0 +1,23 @@
+diff --git a/infra/modules/api_role/main.tf b/infra/modules/api_role/main.tf
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/infra/modules/api_role/main.tf
+@@ -0,0 +1,17 @@
++resource "aws_iam_policy" "api_exec" {
++  name = "api-exec"
++  policy = jsonencode({
++    Statement = [{
++      Effect   = "Allow"
++      Action   = ["s3:GetObject"]
++      Resource = ["arn:aws:s3:::prod-assets-bucket/*"]
++    }]
++  })
++}
++resource "aws_security_group_rule" "https_lb" {
++  type        = "ingress"
++  from_port   = 443
++  to_port     = 443
++  protocol    = "tcp"
++  cidr_blocks = ["10.20.0.0/16"]
++}

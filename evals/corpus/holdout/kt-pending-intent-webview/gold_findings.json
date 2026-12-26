@@ -1,0 +1,18 @@
+{
+  "id": "kt-pending-intent-webview",
+  "findings": [
+    {
+      "file": "android/app/src/main/java/ui/PortalWebActivity.kt",
+      "line": 3,
+      "bug_class": "android_mutable_pending_intent_webview",
+      "severity": "critical",
+      "rule_hints": [
+        "pendingintent",
+        "flag_mutable",
+        "webview",
+        "javascriptinterface"
+      ],
+      "description": "Creates mutable PendingIntent and exposes addJavascriptInterface with JavaScript enabled in WebView."
+    }
+  ]
+}

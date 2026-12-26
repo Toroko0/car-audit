@@ -1,0 +1,18 @@
+{
+  "id": "ts-webhook-replay",
+  "findings": [
+    {
+      "file": "src/webhooks/billingEvent.ts",
+      "line": 4,
+      "bug_class": "webhook_signature_missing",
+      "severity": "critical",
+      "rule_hints": [
+        "security",
+        "webhook",
+        "hmac",
+        "replay"
+      ],
+      "description": "Authenticates inbound webhook via spoofable User-Agent substring instead of constant-time HMAC signature over raw body with timestamp replay window."
+    }
+  ]
+}

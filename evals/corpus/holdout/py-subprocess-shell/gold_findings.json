@@ -1,0 +1,18 @@
+{
+  "id": "py-subprocess-shell",
+  "findings": [
+    {
+      "file": "services/export/pdf_render.py",
+      "line": 5,
+      "bug_class": "command_injection",
+      "severity": "critical",
+      "rule_hints": [
+        "shell=true",
+        "subprocess",
+        "command injection",
+        "path traversal"
+      ],
+      "description": "Passes formatted untrusted strings to subprocess.run with shell=True and unvalidated output path."
+    }
+  ]
+}

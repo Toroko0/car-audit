@@ -1,0 +1,12 @@
+diff --git a/src/settlement/splitPayout.ts b/src/settlement/splitPayout.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/settlement/splitPayout.ts
+@@ -0,0 +1,6 @@
++export function splitPayout(grossTotal: number, feeRate: number, recipients: number) {
++  const fee = parseFloat((grossTotal * feeRate).toFixed(2));
++  const net = grossTotal - fee;
++  const share = net / recipients;
++  return Array.from({ length: recipients }, () => share);
++}

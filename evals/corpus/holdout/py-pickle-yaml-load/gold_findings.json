@@ -1,0 +1,18 @@
+{
+  "id": "py-pickle-yaml-load",
+  "findings": [
+    {
+      "file": "services/config/loader.py",
+      "line": 5,
+      "bug_class": "unsafe_deserialization",
+      "severity": "critical",
+      "rule_hints": [
+        "yaml.load",
+        "pickle",
+        "deserialization",
+        "rce"
+      ],
+      "description": "Uses unsafe yaml.load() without SafeLoader and pickle.loads() on untrusted bytes, enabling arbitrary code execution."
+    }
+  ]
+}

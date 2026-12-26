@@ -1,7 +1,7 @@
 {
   "name": "car-audit",
-  "version": "3.1.0",
-  "description": "Zero-dependency CLI for installing, linting, indexing, and searching the CAR Audit 7-Pillar Universal Life & Systems Atlas.",
+  "version": "4.0.0",
+  "description": "Zero-dependency CLI for installing, linting, indexing, pre-scanning, verifying, and searching the CAR Audit 7-Pillar Universal Life & Systems Atlas.",
   "bin": {
     "car-audit": "./bin/car-audit.js"
   },
@@ -22,7 +22,10 @@
     "status": "node ./bin/car-audit.js status",
     "diff": "node ./bin/car-audit.js diff",
     "sarif": "node ./bin/car-audit.js sarif",
-    "mcp": "node ./bin/car-audit.js mcp"
+    "mcp": "node ./bin/car-audit.js mcp",
+    "rules": "node ./bin/car-audit.js rules",
+    "prescan": "node ./bin/car-audit.js prescan",
+    "verify-report": "node ./bin/car-audit.js verify-report"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -33,7 +36,9 @@
     "critique",
     "playbooks",
     "ai-skills",
-    "llm"
+    "llm",
+    "mcp",
+    "sarif"
   ],
   "license": "MIT"
 }

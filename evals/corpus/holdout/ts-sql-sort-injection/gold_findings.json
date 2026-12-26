@@ -1,0 +1,18 @@
+{
+  "id": "ts-sql-sort-injection",
+  "findings": [
+    {
+      "file": "src/repos/ledgerQuery.ts",
+      "line": 5,
+      "bug_class": "sql_injection",
+      "severity": "critical",
+      "rule_hints": [
+        "sqli",
+        "order by",
+        "interpolation",
+        "allowlist"
+      ],
+      "description": "Interpolates untrusted sort column, direction, and unbounded limit directly into raw SQL string."
+    }
+  ]
+}

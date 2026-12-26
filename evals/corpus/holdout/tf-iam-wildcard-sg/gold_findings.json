@@ -1,0 +1,18 @@
+{
+  "id": "tf-iam-wildcard-sg",
+  "findings": [
+    {
+      "file": "infra/modules/api_role/main.tf",
+      "line": 6,
+      "bug_class": "iam_wildcard_open_ssh",
+      "severity": "critical",
+      "rule_hints": [
+        "iam",
+        "wildcard",
+        "0.0.0.0/0",
+        "ssh"
+      ],
+      "description": "Grants wildcard IAM Action/Resource (*) and exposes SSH port 22 to 0.0.0.0/0."
+    }
+  ]
+}

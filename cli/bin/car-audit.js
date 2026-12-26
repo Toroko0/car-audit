@@ -16,8 +16,23 @@ const {
   detectOverlays,
   routeArtifacts
 } = require("../lib/router");
-const { analyzeGitDiff, findingsToSarif } = require("../lib/diff-sarif");
+const {
+  analyzeGitDiff,
+  findingsToSarif,
+  validateSarif,
+  loadRulesIndex
+} = require("../lib/diff-sarif");
+const { verifyReport } = require("../lib/report-verifier");
 const { startMcpServer } = require("../lib/mcp-server");
+
+function loadOptionalLib(relPath) {
+  try {
+    return require(relPath);
+  } catch (err) {
+    if (err && err.code === "MODULE_NOT_FOUND") return null;
+    throw err;
+  }
+}
 
 const REPO = "Toroko0/car-audit";
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main/skill`;
@@ -59,6 +74,13 @@ const LINE_CAPS = {
   "catalogs/stress-scenarios.md": 160
 };
 
+const LEAF_MAX_LINES = 180;
+const LEAF_MAX_BYTES = 8192;
+const LEAF_MAX_LEARNED_BULLETS = 12;
+const LEAF_MAX_LINE_CHARS = 400;
+const MAX_STDIN_BYTES = 16 * 1024 * 1024;
+const CONTROL_CHAR_REGEX = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
+
 const MANDATORY_LEAF_HEADINGS = [
   "## Map",
   "## Simulate",
@@ -72,10 +94,22 @@ const MANDATORY_LEAF_HEADINGS = [
 const SECRET_PATTERNS = [
   { name: "GitHub classic PAT", regex: /ghp_[A-Za-z0-9]{20,}/g },
   { name: "GitHub fine-grained PAT", regex: /github_pat_[A-Za-z0-9_]{20,}/g },
+  { name: "GitLab PAT", regex: /glpat-[A-Za-z0-9_-]{20,}/g },
   { name: "API secret key (sk-)", regex: /sk-[A-Za-z0-9_-]{20,}/g },
+  { name: "Stripe live key", regex: /(?:sk|rk)_live_[A-Za-z0-9]{16,}/g },
+  { name: "Slack token", regex: /xox[baprs]-[A-Za-z0-9-]{10,}/g },
+  { name: "Google API key", regex: /AIza[0-9A-Za-z_-]{35}/g },
   { name: "AWS access key", regex: /AKIA[0-9A-Z]{16}/g },
   { name: "Private key block", regex: /-----BEGIN [A-Z ]*PRIVATE KEY-----/g },
   { name: "Bearer token", regex: /Bearer [A-Za-z0-9._-]{20,}/g }
+];
+
+const MUTATING_COMMAND_PATTERNS = [
+  { name: "destructive rm -rf", regex: /\brm\s+-rf\b/i },
+  { name: "piped remote script", regex: /\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:sh|bash|zsh)\b/i },
+  { name: "destructive SQL DROP TABLE", regex: /\bDROP\s+TABLE\b/i },
+  { name: "terraform apply/destroy", regex: /\bterraform\s+(?:apply|destroy)\b/i },
+  { name: "sudo execution", regex: /\bsudo\s+\S+/i }
 ];
 
 const URL_REGEX = /https?:\/\/[^\]\s)>"'`]+/gi;
@@ -119,6 +153,14 @@ const INFRA_FORBIDDEN_TOKENS = [
   "RemoteViews"
 ];
 
+const NON_TECH_FORBIDDEN_CODE_TOKENS = [
+  "concurrency races",
+  "thread affinity",
+  "SELECT ... FOR UPDATE",
+  "kubernetes pod",
+  "npm test"
+];
+
 function countLines(text) {
   const normalized = text.replace(/\r\n/g, "\n");
   const trimmed = normalized.endsWith("\n") ? normalized.slice(0, -1) : normalized;
@@ -131,6 +173,51 @@ function stripQuotes(val) {
     return s.slice(1, -1);
   }
   return s;
+}
+
+function splitInlineArray(inner) {
+  const items = [];
+  let cur = "";
+  let quote = null;
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i];
+    if (quote) {
+      if (ch === "\\" && i + 1 < inner.length) {
+        cur += inner[++i];
+      } else if (ch === quote) {
+        quote = null;
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === ",") {
+      const cleaned = stripQuotes(cur);
+      if (cleaned) items.push(cleaned);
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  const tail = stripQuotes(cur);
+  if (tail) items.push(tail);
+  return items;
+}
+
+function stripInlineComment(val) {
+  let quote = null;
+  for (let i = 0; i < val.length; i++) {
+    const ch = val[i];
+    if (quote) {
+      if (ch === "\\" && i + 1 < val.length) i++;
+      else if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === "#" && (i === 0 || /\s/.test(val[i - 1]))) {
+      return val.slice(0, i).trim();
+    }
+  }
+  return val.trim();
 }
 
 function parseFrontmatter(content) {
@@ -156,7 +243,7 @@ function parseFrontmatter(content) {
     if (!trimmed || trimmed.startsWith("#")) continue;
 
     if (currentArrayKey && /^-\s+/.test(trimmed)) {
-      data[currentArrayKey].push(stripQuotes(trimmed.replace(/^-\s+/, "")));
+      data[currentArrayKey].push(stripQuotes(stripInlineComment(trimmed.replace(/^-\s+/, ""))));
       continue;
     }
     currentArrayKey = null;
@@ -164,16 +251,14 @@ function parseFrontmatter(content) {
     const colonIdx = rawLine.indexOf(":");
     if (colonIdx === -1) continue;
     const key = rawLine.slice(0, colonIdx).trim();
-    const val = rawLine.slice(colonIdx + 1).trim();
+    const val = stripInlineComment(rawLine.slice(colonIdx + 1));
 
     if (val === "") {
       data[key] = [];
       currentArrayKey = key;
     } else if (val.startsWith("[") && val.endsWith("]")) {
       const inner = val.slice(1, -1).trim();
-      data[key] = inner
-        ? inner.split(",").map((item) => stripQuotes(item)).filter(Boolean)
-        : [];
+      data[key] = inner ? splitInlineArray(inner) : [];
     } else {
       data[key] = stripQuotes(val);
     }
@@ -197,6 +282,15 @@ function walkFiles(dirAbs, baseAbs = dirAbs, out = []) {
   return out;
 }
 
+function parsePositiveIntFlag(raw, flagName) {
+  if (raw === undefined || raw === null || raw === "") return null;
+  const num = Number(raw);
+  if (!Number.isInteger(num) || num < 1) {
+    throw new Error(`Invalid --${flagName} value '${raw}': expected a positive integer.`);
+  }
+  return num;
+}
+
 function parseArgs(argv) {
   const valueFlags = new Set([
     "--target",
@@ -206,10 +300,16 @@ function parseArgs(argv) {
     "--pillar",
     "--file",
     "--base",
+    "--base-dir",
     "--cwd",
     "--input",
     "--out",
-    "--max-leaves"
+    "--query",
+    "--diff",
+    "--max-leaves",
+    "--max-overlays",
+    "--max-rules",
+    "--max-tokens"
   ]);
   const boolFlags = new Set([
     "--all",
@@ -218,6 +318,8 @@ function parseArgs(argv) {
     "--force",
     "--check",
     "--json",
+    "--rules-slice",
+    "--require-file-match",
     "--help",
     "-h",
     "--version",
@@ -225,10 +327,15 @@ function parseArgs(argv) {
   ]);
   const flags = {};
   const positionals = [];
+  let endOfFlags = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg.startsWith("-")) {
+    if (!endOfFlags && arg === "--") {
+      endOfFlags = true;
+      continue;
+    }
+    if (!endOfFlags && arg.startsWith("-")) {
       const eqIdx = arg.indexOf("=");
       if (eqIdx !== -1) {
         const key = arg.slice(0, eqIdx);
@@ -517,6 +624,32 @@ function buildIndexData(skillDir) {
   const routingTechJson = JSON.stringify(routingTechObj) + "\n";
   const llmsTxt = llmsLines.join("\n").replace(/\n+$/, "\n");
 
+  const ruleCompiler = loadOptionalLib("../lib/rule-compiler");
+  let rulesObj = null;
+  let rulesJson = null;
+  if (ruleCompiler && typeof ruleCompiler.compileRules === "function") {
+    rulesObj = ruleCompiler.compileRules(treeObj, skillDir);
+    rulesJson = JSON.stringify(rulesObj) + "\n";
+  }
+
+  const syncedOverlays = OVERLAY_SPECS.map((spec) => ({
+    id: spec.id,
+    path: spec.path,
+    title: spec.title,
+    filePatterns: spec.filePatterns || [],
+    weightedKeywords: Array.isArray(spec.weightedKeywords)
+      ? spec.weightedKeywords.map((k) => ({ term: k.term, weight: k.weight }))
+      : Array.isArray(spec._matchers)
+        ? spec._matchers.map((m) => ({ term: m.term, weight: m.weight }))
+        : (spec.keywords || []).map((t) => ({ term: t, weight: 2 }))
+  }));
+  const routerSyncJs = [
+    "// Auto-generated by `car-audit index` from cli/lib/router.js — DO NOT EDIT MANUALLY.",
+    `window.CAR_AUDIT_VERSION = ${JSON.stringify(PKG_VERSION)};`,
+    `window.CAR_AUDIT_OVERLAYS = ${JSON.stringify(syncedOverlays, null, 2)};`,
+    ""
+  ].join("\n");
+
   return {
     treeObj,
     treeJson,
@@ -524,7 +657,10 @@ function buildIndexData(skillDir) {
     routingMapJson,
     routingTechObj,
     routingTechJson,
-    llmsTxt
+    llmsTxt,
+    rulesObj,
+    rulesJson,
+    routerSyncJs
   };
 }
 
@@ -576,9 +712,11 @@ function cmdIndex(flags) {
   const treePath = path.join(skillDir, "tree.json");
   const routingMapPath = path.join(skillDir, "routing-map.json");
   const routingTechPath = path.join(skillDir, "routing-tech.json");
+  const rulesPath = path.join(skillDir, "rules.json");
   const llmsPath = path.join(rootDir, "llms.txt");
   const docsDir = path.join(rootDir, "docs");
   const docsTreePath = path.join(docsDir, "tree.json");
+  const docsRouterSyncPath = path.join(docsDir, "router-sync.js");
   const {
     treeObj,
     treeJson,
@@ -586,7 +724,10 @@ function cmdIndex(flags) {
     routingMapJson,
     routingTechObj,
     routingTechJson,
-    llmsTxt
+    llmsTxt,
+    rulesObj,
+    rulesJson,
+    routerSyncJs
   } = buildIndexData(skillDir);
 
   if (flags.check) {
@@ -633,6 +774,17 @@ function cmdIndex(flags) {
       }
     }
 
+    if (rulesObj && rulesJson !== null && fs.existsSync(rulesPath)) {
+      try {
+        const parsedRules = JSON.parse(fs.readFileSync(rulesPath, "utf8"));
+        if (JSON.stringify(canonicalize(parsedRules)) !== JSON.stringify(canonicalize(rulesObj))) {
+          errors.push("skill/rules.json is out of sync with live playbooks / rules-catalog.json.");
+        }
+      } catch (err) {
+        errors.push(`Invalid JSON in skill/rules.json: ${err.message}`);
+      }
+    }
+
     if (fs.existsSync(docsDir)) {
       if (!fs.existsSync(docsTreePath)) {
         errors.push(`Missing ${toPosix(path.relative(REPO_ROOT, docsTreePath) || docsTreePath)}`);
@@ -647,6 +799,15 @@ function cmdIndex(flags) {
           }
         } catch (err) {
           errors.push(`Invalid JSON in docs/tree.json: ${err.message}`);
+        }
+      }
+
+      if (!fs.existsSync(docsRouterSyncPath)) {
+        errors.push(`Missing ${toPosix(path.relative(REPO_ROOT, docsRouterSyncPath) || docsRouterSyncPath)}`);
+      } else {
+        const actualSync = fs.readFileSync(docsRouterSyncPath, "utf8").replace(/\r\n/g, "\n");
+        if (actualSync !== routerSyncJs) {
+          errors.push("docs/router-sync.js is out of sync with cli/lib/router.js.");
         }
       }
     }
@@ -676,8 +837,9 @@ function cmdIndex(flags) {
       for (const e of errors) console.error(e);
       process.exit(1);
     }
+    const rulesNote = rulesObj ? `, ${rulesObj.totalRules} rules` : "";
     console.log(
-      `PASS index --check: ${treeObj.counts.pillars} pillars, ${treeObj.counts.subdomains} subdomains, ${treeObj.counts.routers} routers, ${treeObj.counts.leaves} leaves match.`
+      `PASS index --check: ${treeObj.counts.pillars} pillars, ${treeObj.counts.subdomains} subdomains, ${treeObj.counts.routers} routers, ${treeObj.counts.leaves} leaves${rulesNote} match.`
     );
     return;
   }
@@ -685,15 +847,19 @@ function cmdIndex(flags) {
   fs.writeFileSync(treePath, treeJson, "utf8");
   fs.writeFileSync(routingMapPath, routingMapJson, "utf8");
   fs.writeFileSync(routingTechPath, routingTechJson, "utf8");
+  if (rulesJson !== null) {
+    fs.writeFileSync(rulesPath, rulesJson, "utf8");
+  }
   fs.writeFileSync(llmsPath, llmsTxt, "utf8");
   if (fs.existsSync(docsDir)) {
     fs.writeFileSync(docsTreePath, treeJson, "utf8");
+    fs.writeFileSync(docsRouterSyncPath, routerSyncJs, "utf8");
   }
+  const outputs = [treePath, routingMapPath, routingTechPath, ...(rulesJson !== null ? [rulesPath] : []), llmsPath];
+  if (fs.existsSync(docsDir)) outputs.push(docsTreePath, docsRouterSyncPath);
+  console.log(`Generated ${outputs.join(", ")}`);
   console.log(
-    `Generated ${treePath}, ${routingMapPath}, ${routingTechPath}, ${llmsPath}${fs.existsSync(docsDir) ? `, and ${docsTreePath}` : ""}`
-  );
-  console.log(
-    `Counts: ${treeObj.counts.pillars} pillars, ${treeObj.counts.subdomains} subdomains, ${treeObj.counts.routers} routers, ${treeObj.counts.leaves} leaves`
+    `Counts: ${treeObj.counts.pillars} pillars, ${treeObj.counts.subdomains} subdomains, ${treeObj.counts.routers} routers, ${treeObj.counts.leaves} leaves${rulesObj ? `, ${rulesObj.totalRules} compiled rules` : ""}`
   );
 }
 
@@ -869,11 +1035,46 @@ function checkLeafDomainLeakage(relPath, content) {
       }
     }
   }
+
+  if (isNonTechPillar) {
+    const lower = content.toLowerCase();
+    for (const token of NON_TECH_FORBIDDEN_CODE_TOKENS) {
+      if (lower.includes(token.toLowerCase())) {
+        errors.push(`${relPath}: domain leakage — forbidden software token '${token}' in non-tech pillar '${pillar}'`);
+      }
+    }
+  }
   return errors;
 }
 
-function checkLeafNearDuplicates(relPath, content) {
+function extractSectionText(content, headingRegex) {
+  const lines = content.replace(/\r\n/g, "\n").split("\n");
+  let inSection = false;
+  const collected = [];
+  for (const line of lines) {
+    if (/^##\s+/.test(line)) {
+      if (inSection) break;
+      if (headingRegex.test(line)) inSection = true;
+      continue;
+    }
+    if (inSection) collected.push(line);
+  }
+  return collected.join("\n");
+}
+
+function checkVerificationCommandsSafety(relPath, content) {
   const errors = [];
+  const sec = extractSectionText(content, /^##\s+Verification Commands\s*$/);
+  if (!sec) return errors;
+  for (const { name, regex } of MUTATING_COMMAND_PATTERNS) {
+    if (regex.test(sec)) {
+      errors.push(`${relPath}: ## Verification Commands contains potentially mutating/unsafe command (${name})`);
+    }
+  }
+  return errors;
+}
+
+function extractLeafRuleHeaders(content) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
   let section = "";
   const typicalTitles = [];
@@ -893,9 +1094,15 @@ function checkLeafNearDuplicates(relPath, content) {
       const text = line.replace(/^\s*[-*]\s+/, "").trim();
       const boldMatch = text.match(/^\*\*(.+?)\*\*/);
       const header = boldMatch ? boldMatch[1] : text.split(":")[0];
-      learnedBullets.push({ raw: header.trim(), tokens: tokenizeRuleWords(header) });
+      learnedBullets.push({ raw: header.trim(), full: text, tokens: tokenizeRuleWords(header) });
     }
   }
+  return { typicalTitles, learnedBullets };
+}
+
+function checkLeafNearDuplicates(relPath, content) {
+  const errors = [];
+  const { typicalTitles, learnedBullets } = extractLeafRuleHeaders(content);
 
   for (let i = 0; i < learnedBullets.length; i++) {
     const cur = learnedBullets[i];
@@ -923,6 +1130,70 @@ function checkLeafNearDuplicates(relPath, content) {
     }
   }
 
+  return errors;
+}
+
+function checkRepoParity(skillDir) {
+  const errors = [];
+  const rootDir = path.dirname(skillDir);
+  const rootPkgPath = path.join(rootDir, "package.json");
+  const cliPkgPath = path.join(rootDir, "cli", "package.json");
+  if (fs.existsSync(rootPkgPath) && fs.existsSync(cliPkgPath)) {
+    try {
+      const rootPkg = JSON.parse(fs.readFileSync(rootPkgPath, "utf8"));
+      const cliPkg = JSON.parse(fs.readFileSync(cliPkgPath, "utf8"));
+      if (rootPkg.version !== cliPkg.version) {
+        errors.push(`package.json (${rootPkg.version}) and cli/package.json (${cliPkg.version}) version mismatch`);
+      }
+    } catch (err) {
+      errors.push(`Failed to parse package.json parity: ${err.message}`);
+    }
+  }
+
+  const docsRouterSyncPath = path.join(rootDir, "docs", "router-sync.js");
+  if (fs.existsSync(docsRouterSyncPath)) {
+    const syncContent = fs.readFileSync(docsRouterSyncPath, "utf8");
+    const m = syncContent.match(/window\.CAR_AUDIT_OVERLAYS\s*=\s*(\[[\s\S]*\]);/);
+    if (!m) {
+      errors.push("docs/router-sync.js missing window.CAR_AUDIT_OVERLAYS definition");
+    } else {
+      try {
+        const synced = JSON.parse(m[1]);
+        const expectedIds = OVERLAY_SPECS.map((o) => o.id).join(",");
+        const actualIds = synced.map((o) => o.id).join(",");
+        if (expectedIds !== actualIds) {
+          errors.push(`docs/router-sync.js overlay IDs (${actualIds}) diverge from cli/lib/router.js (${expectedIds})`);
+        }
+      } catch (err) {
+        errors.push(`docs/router-sync.js invalid JSON payload: ${err.message}`);
+      }
+    }
+  }
+
+  const readmePath = path.join(rootDir, "README.md");
+  const treePath = path.join(skillDir, "tree.json");
+  if (fs.existsSync(readmePath) && fs.existsSync(treePath)) {
+    try {
+      const readme = fs.readFileSync(readmePath, "utf8");
+      const tree = JSON.parse(fs.readFileSync(treePath, "utf8"));
+      const totalLeaves = tree && tree.counts ? tree.counts.leaves : null;
+      const staleClaims = [];
+      if (totalLeaves !== null && /\b232\b/.test(readme) && totalLeaves !== 232) {
+        staleClaims.push(`stale leaf count '232' (actual ${totalLeaves})`);
+      }
+      if (/<11KB/i.test(readme)) {
+        const techPath = path.join(skillDir, "routing-tech.json");
+        if (fs.existsSync(techPath) && fs.statSync(techPath).size > 11 * 1024) {
+          staleClaims.push(`stale '<11KB' routing-tech.json claim (actual ${fs.statSync(techPath).size}B)`);
+        }
+      }
+      for (const claim of staleClaims) {
+        errors.push(`README.md: ${claim}`);
+      }
+    } catch (_) {
+      // ignore parse errors caught by index --check
+    }
+  }
   return errors;
 }
 
@@ -994,8 +1265,17 @@ function cmdLint(flags) {
       path.posix.basename(f.rel).toLowerCase() !== "readme.md"
   )) {
     const content = fs.readFileSync(candDropIn.abs, "utf8").replace(/\r\n/g, "\n");
-    if (!/^\s*(?:[-*]\s*)?\*{0,2}Target\*{0,2}:\s*\S+/im.test(content)) {
+    const targetMatch = content.match(/^\s*(?:[-*]\s*)?\*{0,2}Target\*{0,2}:\s*(.+)$/im);
+    if (!targetMatch || !targetMatch[1].trim()) {
       errors.push(`${candDropIn.rel}: missing required 'Target:' line`);
+    } else {
+      const rawTarget = targetMatch[1].trim().replace(/^`|`$/g, "").replace(/^skill\//, "");
+      const normTarget = rawTarget.startsWith("playbooks/") || rawTarget.startsWith("overlays/")
+        ? rawTarget
+        : `playbooks/${rawTarget}`;
+      if (!fileSet.has(normTarget)) {
+        errors.push(`${candDropIn.rel}: Target path does not exist: \`${rawTarget}\``);
+      }
     }
     if (!/^\s*(?:[-*]\s*)?\*{0,2}Rule\*{0,2}:\s*\S+/im.test(content)) {
       errors.push(`${candDropIn.rel}: missing required 'Rule:' line`);
@@ -1007,6 +1287,8 @@ function cmdLint(flags) {
   }
 
   const seenLeafIds = new Map();
+  const globalLearnedHeaders = new Map();
+  const slopTemplateCounts = new Map();
   const playbooksAbs = path.join(skillDir, "playbooks");
   if (!fs.existsSync(playbooksAbs)) {
     errors.push("Missing playbooks/ directory");
@@ -1048,6 +1330,7 @@ function cmdLint(flags) {
 
     for (const file of mdFiles.filter((f) => f.rel.startsWith("playbooks/"))) {
       const content = fs.readFileSync(file.abs, "utf8");
+      const bytes = Buffer.byteLength(content, "utf8");
       const lines = countLines(content);
       const base = path.posix.basename(file.rel);
 
@@ -1066,23 +1349,38 @@ function cmdLint(flags) {
           }
         }
       } else if (file.rel === fallbackRel) {
-        if (lines > 250) {
-          errors.push(`${file.rel}: ${lines} lines exceeds cap <= 250`);
+        if (lines > LEAF_MAX_LINES) {
+          errors.push(`${file.rel}: ${lines} lines exceeds cap <= ${LEAF_MAX_LINES}`);
+        }
+        if (bytes > LEAF_MAX_BYTES) {
+          errors.push(`${file.rel}: ${bytes} bytes exceeds cap <= ${LEAF_MAX_BYTES}`);
         }
         if (!/^##\s+Learned Edge Cases\b/m.test(content.replace(/\r\n/g, "\n"))) {
           errors.push(`${file.rel}: missing '## Learned Edge Cases'`);
         } else {
           const bullets = countBulletsInSection(content, /^##\s+Learned Edge Cases\b/);
-          if (bullets > 50) {
-            errors.push(`${file.rel}: ## Learned Edge Cases has ${bullets} bullets (cap <= 50)`);
+          if (bullets > LEAF_MAX_LEARNED_BULLETS) {
+            errors.push(`${file.rel}: ## Learned Edge Cases has ${bullets} bullets (cap <= ${LEAF_MAX_LEARNED_BULLETS})`);
           }
         }
       } else {
-        if (lines > 250) {
-          errors.push(`${file.rel}: ${lines} lines exceeds leaf cap <= 250`);
+        // Ban -part-N.md overflow shards
+        if (/-part-\d+\.md$/i.test(base)) {
+          errors.push(`${file.rel}: overflow shard '-part-N.md' is banned in v4.0.0; move long-tail rules to skill/rules-catalog.json`);
         }
-        const parsed = parseFrontmatter(content);
+        if (lines > LEAF_MAX_LINES) {
+          errors.push(`${file.rel}: ${lines} lines exceeds leaf cap <= ${LEAF_MAX_LINES}`);
+        }
+        if (bytes > LEAF_MAX_BYTES) {
+          errors.push(`${file.rel}: ${bytes} bytes exceeds leaf cap <= ${LEAF_MAX_BYTES}`);
+        }
         const normalized = content.replace(/\r\n/g, "\n");
+        const maxLineLen = normalized.split("\n").reduce((max, l) => Math.max(max, l.length), 0);
+        if (maxLineLen > LEAF_MAX_LINE_CHARS) {
+          errors.push(`${file.rel}: max line length ${maxLineLen} exceeds cap <= ${LEAF_MAX_LINE_CHARS} chars`);
+        }
+
+        const parsed = parseFrontmatter(content);
         if (!parsed.ok) {
           errors.push(`${file.rel}: ${parsed.error}`);
         } else {
@@ -1116,6 +1414,8 @@ function cmdLint(flags) {
             errors.push(
               `${file.rel}: frontmatter 'tags' must have exactly 5 tags (found ${Array.isArray(fm.tags) ? fm.tags.length : 0})`
             );
+          } else if (new Set(fm.tags.map((t) => String(t).toLowerCase())).size !== fm.tags.length) {
+            errors.push(`${file.rel}: frontmatter 'tags' contains duplicates`);
           }
           if (!Array.isArray(fm.file_types)) {
             errors.push(`${file.rel}: frontmatter missing 'file_types' array (use [] if none)`);
@@ -1138,12 +1438,42 @@ function cmdLint(flags) {
           }
         }
         const learnedBullets = countBulletsInSection(content, /^##\s+Learned Edge Cases\b/);
-        if (learnedBullets > 50) {
-          errors.push(`${file.rel}: ## Learned Edge Cases has ${learnedBullets} bullets (cap <= 50)`);
+        if (learnedBullets > LEAF_MAX_LEARNED_BULLETS) {
+          errors.push(`${file.rel}: ## Learned Edge Cases has ${learnedBullets} bullets (cap <= ${LEAF_MAX_LEARNED_BULLETS})`);
+        }
+
+        // Track cross-leaf exact duplicate headers & repeated slop templates
+        const { learnedBullets: parsedLearned } = extractLeafRuleHeaders(normalized);
+        for (const b of parsedLearned) {
+          const key = b.raw.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+          if (key.split(" ").length >= 4) {
+            if (globalLearnedHeaders.has(key)) {
+              errors.push(
+                `${file.rel}: cross-leaf duplicate rule header '${b.raw}' (also in ${globalLearnedHeaders.get(key)})`
+              );
+            } else {
+              globalLearnedHeaders.set(key, file.rel);
+            }
+          }
+          const slopSig = b.full.toLowerCase().replace(/`[^`]+`/g, "`X`").replace(/\s+/g, " ").trim();
+          if (slopSig.length >= 40) {
+            const list = slopTemplateCounts.get(slopSig) || [];
+            list.push(file.rel);
+            slopTemplateCounts.set(slopSig, list);
+          }
         }
 
         errors.push(...checkLeafDomainLeakage(file.rel, normalized));
         errors.push(...checkLeafNearDuplicates(file.rel, normalized));
+        errors.push(...checkVerificationCommandsSafety(file.rel, normalized));
+      }
+    }
+
+    for (const [sig, files] of slopTemplateCounts.entries()) {
+      if (files.length >= 3) {
+        errors.push(
+          `Repeated template/slop rule detected ${files.length}x across [${files.slice(0, 3).join(", ")}]: "${sig.slice(0, 80)}..."`
+        );
       }
     }
   }
@@ -1153,6 +1483,10 @@ function cmdLint(flags) {
 
   for (const file of mdFiles) {
     const content = fs.readFileSync(file.abs, "utf8");
+
+    if (CONTROL_CHAR_REGEX.test(content)) {
+      errors.push(`${file.rel}: contains illegal control character (possible corruption e.g. \\x07 BEL)`);
+    }
 
     if (file.rel !== "evolution/changelog.md") {
       let refMatch;
@@ -1181,6 +1515,10 @@ function cmdLint(flags) {
         errors.push(`${file.rel}: non-allowlisted URL: ${url}`);
       }
     }
+  }
+
+  if (path.resolve(skillDir) === path.resolve(DEFAULT_SKILL_DIR)) {
+    errors.push(...checkRepoParity(skillDir));
   }
 
   if (errors.length > 0) {
@@ -1293,28 +1631,54 @@ function cmdSearch(args, flags) {
   }
 }
 
+function readStdinBounded(maxBytes = MAX_STDIN_BYTES) {
+  const chunks = [];
+  let total = 0;
+  const buf = Buffer.alloc(65536);
+  while (true) {
+    let bytesRead;
+    try {
+      bytesRead = fs.readSync(0, buf, 0, buf.length, null);
+    } catch (err) {
+      if (err && err.code === "EAGAIN") continue;
+      throw err;
+    }
+    if (bytesRead === 0) break;
+    total += bytesRead;
+    if (total > maxBytes) {
+      throw new Error(`stdin input exceeds maximum allowed size (${maxBytes} bytes).`);
+    }
+    chunks.push(Buffer.from(buf.subarray(0, bytesRead)));
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 function cmdRoute(args, flags) {
   const targetFile = flags.file ? flags.file.trim() : (args[0] || "").trim();
   const queryString = (flags.file ? args : args.slice(1)).join(" ").trim();
 
   if (!targetFile) {
-    console.error("Usage: car-audit route <file> [query...] [--pillar <name>] [--json] [--skill-dir <path>]");
+    console.error("Usage: car-audit route <file> [query...] [--pillar <name>] [--max-leaves <n>] [--max-overlays <n>] [--require-file-match] [--json] [--skill-dir <path>]");
     process.exit(1);
   }
 
   const skillDir = resolveSkillDir(flags);
   const catalog = loadTreeOrBuild(skillDir);
   const pillarFilter = flags.pillar ? flags.pillar.toLowerCase().trim() : null;
-  const maxLeaves = flags["max-leaves"] ? Math.max(1, Number(flags["max-leaves"]) || 25) : 25;
+  const maxLeaves = parsePositiveIntFlag(flags["max-leaves"], "max-leaves") || 25;
+  const maxOverlays = flags["max-overlays"] !== undefined
+    ? (flags["max-overlays"] === "0" ? 0 : parsePositiveIntFlag(flags["max-overlays"], "max-overlays"))
+    : 4;
 
   const routed = routeArtifacts({
     catalog,
+    index: catalog,
     files: [targetFile],
     query: queryString,
     pillar: pillarFilter,
     maxLeaves,
-    maxOverlays: 2,
-    requireFileMatch: true
+    maxOverlays,
+    requireFileMatch: Boolean(flags["require-file-match"])
   });
 
   if (flags.json) {
@@ -1323,6 +1687,8 @@ function cmdRoute(args, flags) {
         {
           file: targetFile,
           fallback: routed.fallback,
+          usedFallback: Boolean(routed.usedFallback),
+          confidence: routed.confidence || null,
           overlays: routed.overlays,
           matches: routed.leaves
         },
@@ -1333,14 +1699,15 @@ function cmdRoute(args, flags) {
     return;
   }
 
-  if (routed.leaves.length === 0) {
-    console.log(`No playbooks matched file "${targetFile}"${pillarFilter ? ` in pillar "${pillarFilter}"` : ""}.`);
+  if (routed.leaves.length === 0 || routed.usedFallback) {
+    console.log(`No strong playbook match for "${targetFile}"${pillarFilter ? ` in pillar "${pillarFilter}"` : ""}.`);
     console.log(`Fallback: ${routed.fallback}`);
   } else {
     console.log(`Routed "${targetFile}" to ${routed.totalMatches} playbook(s):\n`);
     for (const leaf of routed.leaves) {
       console.log(`- [${leaf.id}] ${leaf.title}`);
-      console.log(`  path: ${leaf.path} | matched: ${leaf.matched_file_types.join(", ")}`);
+      const matchedList = (leaf.matched_file_types || []).join(", ");
+      console.log(`  path: ${leaf.path}${matchedList ? ` | matched: ${matchedList}` : ""}`);
       if (leaf.covers) console.log(`  covers: ${leaf.covers}`);
     }
     if (routed.totalMatches > maxLeaves) {
@@ -1351,19 +1718,29 @@ function cmdRoute(args, flags) {
   if (routed.overlays.length > 0) {
     console.log(`\nAuto-attached Risk Overlays (${routed.overlays.length}):`);
     for (const ov of routed.overlays) {
-      console.log(`- [${ov.id}] ${ov.path} (signals: ${ov.matchedSignals.join(", ")})`);
+      console.log(`- [${ov.id}] ${ov.path} (signals: ${(ov.matchedSignals || []).join(", ")})`);
     }
   }
 }
 
 function cmdDiff(flags) {
   const skillDir = resolveSkillDir(flags);
+  const maxOverlays = flags["max-overlays"] !== undefined
+    ? (flags["max-overlays"] === "0" ? 0 : parsePositiveIntFlag(flags["max-overlays"], "max-overlays"))
+    : 4;
+  const maxRules = parsePositiveIntFlag(flags["max-rules"], "max-rules") || 25;
+  const maxTokens = parsePositiveIntFlag(flags["max-tokens"], "max-tokens") || 2500;
+
   const result = analyzeGitDiff({
     cwd: flags.cwd || process.cwd(),
     base: flags.base || null,
     staged: Boolean(flags.staged),
     skillDir,
-    pillar: flags.pillar || null
+    pillar: flags.pillar || null,
+    maxOverlays,
+    useRulesSlice: Boolean(flags["rules-slice"]),
+    maxRules,
+    maxTokens
   });
 
   if (flags.json) {
@@ -1387,6 +1764,18 @@ function cmdDiff(flags) {
   if (result.files.length > 25) {
     console.log(`  ... and ${result.files.length - 25} more`);
   }
+  if (result.deletedFiles && result.deletedFiles.length > 0) {
+    console.log(`Deleted files (${result.deletedFiles.length}): ${result.deletedFiles.slice(0, 10).join(", ")}`);
+  }
+  if (result.skippedFiles && result.skippedFiles.length > 0) {
+    console.log(`Skipped lockfiles/generated (${result.skippedFiles.length}): ${result.skippedFiles.slice(0, 10).join(", ")}`);
+  }
+  if (result.prescanFindings && result.prescanFindings.length > 0) {
+    console.log(`\nDeterministic Pre-Scan Anchors (${result.prescanFindings.length}):`);
+    for (const pf of result.prescanFindings.slice(0, 15)) {
+      console.log(`  - [${pf.ruleId}] (${pf.severity}) ${pf.file || "(diff)"}${pf.line ? `:${pf.line}` : ""} — ${pf.message}`);
+    }
+  }
 
   console.log(`\nMatched leaves (${result.leaves.length}):`);
   if (result.leaves.length === 0) {
@@ -1402,10 +1791,120 @@ function cmdDiff(flags) {
     console.log("  (none)");
   } else {
     for (const o of result.overlays) {
-      console.log(`  - [${o.id}] ${o.path} (signals: ${o.matchedSignals.join(", ")})`);
+      console.log(`  - [${o.id}] ${o.path} (signals: ${(o.matchedSignals || []).join(", ")})`);
     }
   }
-  console.log("\nTip: run `car-audit diff --prompt` for a ready-to-audit markdown bundle or `--json` for structured output.");
+  console.log("\nTip: run `car-audit diff --prompt --rules-slice` for a compact token-budgeted audit bundle or `--json` for structured output.");
+}
+
+function cmdRules(args, flags) {
+  const skillDir = resolveSkillDir(flags);
+  const compiler = loadOptionalLib("../lib/rule-compiler");
+  if (!compiler || typeof compiler.queryRules !== "function") {
+    throw new Error("rule-compiler module is not available.");
+  }
+  let rulesIndex = loadRulesIndex(skillDir);
+  if (!rulesIndex) {
+    rulesIndex = compiler.compileRules(loadTreeOrBuild(skillDir), skillDir);
+  }
+  const query = flags.query || args.join(" ").trim();
+  const files = flags.file ? [flags.file] : [];
+  const maxRules = parsePositiveIntFlag(flags["max-rules"], "max-rules") || 25;
+  const maxTokens = parsePositiveIntFlag(flags["max-tokens"], "max-tokens") || 2500;
+  let diffText = "";
+  if (flags.diff) {
+    diffText = fs.readFileSync(path.resolve(flags.diff), "utf8");
+  }
+  const sliced = compiler.queryRules(rulesIndex, {
+    files,
+    query,
+    diff: diffText,
+    maxRules,
+    maxTokens
+  });
+  if (flags.json) {
+    console.log(JSON.stringify(sliced, null, 2));
+    return;
+  }
+  console.log(`Matched ${sliced.rules.length} / ${sliced.totalMatched} rules (~${sliced.approxTokens} / ${sliced.budgetTokens} tokens):\n`);
+  for (const r of sliced.rules) {
+    console.log(`- [${r.id}] (${r.severity || "high"}, ${r.leafId}) ${r.title || ""}`);
+    console.log(`  ${r.text}`);
+    if (r.fix) console.log(`  Fix: ${r.fix}`);
+  }
+}
+
+function cmdPrescan(flags) {
+  const prescan = loadOptionalLib("../lib/prescan");
+  if (!prescan) {
+    throw new Error("prescan module is not available.");
+  }
+  const skillDir = resolveSkillDir(flags);
+  let findings = [];
+  if (flags.diff) {
+    const diffText = fs.readFileSync(path.resolve(flags.diff), "utf8");
+    findings = prescan.prescanDiff(diffText);
+  } else {
+    const diffRes = analyzeGitDiff({
+      cwd: flags.cwd || process.cwd(),
+      base: flags.base || null,
+      staged: Boolean(flags.staged),
+      skillDir
+    });
+    findings = diffRes.prescanFindings || [];
+  }
+  if (flags.json) {
+    console.log(JSON.stringify({ count: findings.length, findings }, null, 2));
+    return;
+  }
+  if (findings.length === 0) {
+    console.log("PASS prescan: 0 deterministic OBSERVED findings.");
+    return;
+  }
+  console.log(`Pre-scan found ${findings.length} OBSERVED finding(s):\n`);
+  for (const f of findings) {
+    console.log(`- [${f.ruleId}] (${f.category}/${f.severity}) ${f.file || "(diff)"}${f.line ? `:${f.line}` : ""}`);
+    console.log(`  ${f.message}`);
+    if (f.fix) console.log(`  Fix: ${f.fix}`);
+  }
+}
+
+function cmdVerifyReport(args, flags) {
+  const inputFile = flags.input || args[0] || null;
+  let rawJson = "";
+  if (inputFile) {
+    const absInput = path.resolve(inputFile);
+    if (!fs.existsSync(absInput)) {
+      throw new Error(`Input file not found: ${absInput}`);
+    }
+    rawJson = fs.readFileSync(absInput, "utf8");
+  } else {
+    if (process.stdin.isTTY) {
+      throw new Error("Provide a CAR Audit report JSON file (`car-audit verify-report <report.json>`) or pipe JSON via stdin.");
+    }
+    rawJson = readStdinBounded();
+  }
+
+  let reportObj;
+  try {
+    reportObj = JSON.parse(rawJson);
+  } catch (err) {
+    throw new Error(`Invalid JSON input for verify-report: ${err.message}`);
+  }
+
+  const diffText = flags.diff ? fs.readFileSync(path.resolve(flags.diff), "utf8") : undefined;
+  const baseDir = flags["base-dir"] ? path.resolve(flags["base-dir"]) : undefined;
+  const result = verifyReport(reportObj, { diffText, baseDir });
+
+  if (flags.json) {
+    console.log(JSON.stringify(result, null, 2));
+  } else {
+    console.log(`Verify Report: ${result.valid ? "PASS" : "FAIL"} | Verdict: ${result.verdict}`);
+    console.log(`Summary: ${result.summary.verified}/${result.summary.total} verified (${result.summary.critical} C, ${result.summary.assumption} A, ${result.summary.refinement} R; ${result.summary.rejected} rejected)`);
+    for (const w of result.warnings) console.log(`  WARN: ${w}`);
+    for (const e of result.errors) console.error(`  ERROR: ${e}`);
+  }
+  if (!result.valid) process.exit(1);
 }
 
 function cmdSarif(args, flags) {
@@ -1421,7 +1920,7 @@ function cmdSarif(args, flags) {
     if (process.stdin.isTTY) {
       throw new Error("Provide a CAR Audit report JSON file (`car-audit sarif <report.json>`) or pipe JSON via stdin.");
     }
-    rawJson = fs.readFileSync(0, "utf8");
+    rawJson = readStdinBounded();
   }
 
   let reportObj;
@@ -1432,10 +1931,16 @@ function cmdSarif(args, flags) {
   }
 
   const sarif = findingsToSarif(reportObj, PKG_VERSION);
+  const check = validateSarif(sarif);
+  if (!check.valid) {
+    throw new Error(`Generated SARIF failed validation: ${check.errors.join("; ")}`);
+  }
   const sarifJson = JSON.stringify(sarif, null, 2) + "\n";
   if (flags.out) {
-    fs.writeFileSync(path.resolve(flags.out), sarifJson, "utf8");
-    console.log(`Wrote SARIF v2.1.0 report to ${path.resolve(flags.out)}`);
+    const outPath = path.resolve(flags.out);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, sarifJson, "utf8");
+    console.log(`Wrote SARIF v2.1.0 report to ${outPath}`);
   } else {
     process.stdout.write(sarifJson);
   }
@@ -1448,7 +1953,7 @@ function cmdMcp(flags) {
 
 function cmdTree(flags) {
   const skillDir = resolveSkillDir(flags);
-  const tree = buildIndexData(skillDir).treeObj;
+  const tree = loadTreeOrBuild(skillDir);
   const pillarFilter = flags.pillar ? flags.pillar.toLowerCase().trim() : null;
   const pillars = pillarFilter
     ? (tree.pillars || []).filter((p) => p.id.toLowerCase() === pillarFilter)
@@ -1480,28 +1985,49 @@ function cmdTree(flags) {
 
 function cmdStatus(flags) {
   const skillDir = resolveSkillDir(flags);
+  const rootDir = path.dirname(skillDir);
   const tree = buildIndexData(skillDir).treeObj;
   const skillMdPath = path.join(skillDir, "SKILL.md");
   const skillLines = fs.existsSync(skillMdPath) ? countLines(fs.readFileSync(skillMdPath, "utf8")) : 0;
   const candPath = path.join(skillDir, "evolution", "candidate-rules.md");
   const candCount = fs.existsSync(candPath) ? countCandidateEntries(fs.readFileSync(candPath, "utf8")) : 0;
+  const candDir = path.join(skillDir, "evolution", "candidates");
+  const candDropIns = fs.existsSync(candDir)
+    ? fs.readdirSync(candDir).filter((f) => f.endsWith(".md") && f.toLowerCase() !== "readme.md").length
+    : 0;
 
   const treeJsonPath = path.join(skillDir, "tree.json");
   const routingMapPath = path.join(skillDir, "routing-map.json");
   const routingTechPath = path.join(skillDir, "routing-tech.json");
-  const llmsPath = path.join(path.dirname(skillDir), "llms.txt");
-  const treeJsonState = fs.existsSync(treeJsonPath) ? "present" : "missing";
-  const routingMapState = fs.existsSync(routingMapPath) ? "present" : "missing";
-  const routingTechState = fs.existsSync(routingTechPath) ? "present" : "missing";
-  const llmsState = fs.existsSync(llmsPath) ? "present" : "missing";
+  const rulesJsonPath = path.join(skillDir, "rules.json");
+  const llmsPath = path.join(rootDir, "llms.txt");
+  const docsTreePath = path.join(rootDir, "docs", "tree.json");
+  const docsRouterSyncPath = path.join(rootDir, "docs", "router-sync.js");
+
+  const label = (p) => (fs.existsSync(p) ? "present" : "missing");
+  const rulesIdx = loadRulesIndex(skillDir);
+  const rulesCount = rulesIdx ? (rulesIdx.totalRules || (rulesIdx.rules ? rulesIdx.rules.length : 0)) : 0;
   const overlays = listOverlayIds(skillDir);
+
+  let staleNote = "";
+  if (fs.existsSync(treeJsonPath)) {
+    try {
+      const diskTree = JSON.parse(fs.readFileSync(treeJsonPath, "utf8"));
+      if (diskTree && diskTree.counts && diskTree.counts.leaves !== tree.counts.leaves) {
+        staleNote = ` [STALE: disk=${diskTree.counts.leaves}, live=${tree.counts.leaves}]`;
+      }
+    } catch (_) {
+      staleNote = " [INVALID JSON]";
+    }
+  }
 
   console.log(`CAR Audit v${PKG_VERSION} — Atlas Status`);
   console.log(`Skill dir: ${skillDir}`);
   console.log(`SKILL.md: ${skillLines} / ${LINE_CAPS["SKILL.md"]} lines`);
-  console.log(`Candidate rules: ${candCount} / 30 entries`);
+  console.log(`Candidate rules: ${candCount} / 30 entries | Drop-in files: ${candDropIns}`);
+  console.log(`Compiled rules: ${rulesCount} (${label(rulesJsonPath)})`);
   console.log(
-    `Indexes: skill/tree.json (${treeJsonState}), skill/routing-map.json (${routingMapState}), skill/routing-tech.json (${routingTechState}), llms.txt (${llmsState})`
+    `Indexes: tree.json (${label(treeJsonPath)}${staleNote}), routing-map.json (${label(routingMapPath)}), routing-tech.json (${label(routingTechPath)}), rules.json (${label(rulesJsonPath)}), llms.txt (${label(llmsPath)}), docs/tree.json (${label(docsTreePath)}), docs/router-sync.js (${label(docsRouterSyncPath)})`
   );
   console.log(`Overlays (${overlays.length}): ${overlays.map((o) => `overlays/${o}.md`).join(", ")}`);
   console.log(
@@ -1626,6 +2152,23 @@ function filterRoutingMapForPillars(routingMapObj, selectedPillars) {
   };
 }
 
+function swapDirSafely(srcStage, destDir) {
+  const backupDir = `${destDir}.bak-${process.pid}-${Date.now()}`;
+  const hadExisting = fs.existsSync(destDir);
+  if (hadExisting) {
+    fs.renameSync(destDir, backupDir);
+  }
+  try {
+    fs.renameSync(srcStage, destDir);
+    if (hadExisting) fs.rmSync(backupDir, { recursive: true, force: true });
+  } catch (err) {
+    if (hadExisting && fs.existsSync(backupDir) && !fs.existsSync(destDir)) {
+      fs.renameSync(backupDir, destDir);
+    }
+    throw err;
+  }
+}
+
 function installSkillFiles(skillDir, destDir, selectedPillars, isUpdate) {
   fs.mkdirSync(destDir, { recursive: true });
   const skillSrc = path.join(skillDir, "SKILL.md");
@@ -1655,6 +2198,13 @@ function installSkillFiles(skillDir, destDir, selectedPillars, isUpdate) {
     }
   }
 
+  for (const extraJson of ["rules.json", "rules-catalog.json"]) {
+    const src = path.join(skillDir, extraJson);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(destDir, extraJson));
+    }
+  }
+
   const routingTechSrc = path.join(skillDir, "routing-tech.json");
   const routingTechDest = path.join(destDir, "routing-tech.json");
   const includesTech = !selectedPillars || selectedPillars.includes("technology");
@@ -1667,10 +2217,15 @@ function installSkillFiles(skillDir, destDir, selectedPillars, isUpdate) {
   for (const dirName of ["core", "modes", "catalogs", "examples", "overlays"]) {
     const src = path.join(skillDir, dirName);
     const dest = path.join(destDir, dirName);
-    if (dirName === "overlays" && isUpdate && fs.existsSync(dest)) {
-      fs.rmSync(dest, { recursive: true, force: true });
+    if (!fs.existsSync(src)) continue;
+    if (dirName === "overlays" && isUpdate) {
+      const stage = `${dest}.stage-${process.pid}`;
+      fs.rmSync(stage, { recursive: true, force: true });
+      copyDir(src, stage, false);
+      swapDirSafely(stage, dest);
+    } else {
+      copyDir(src, dest, false);
     }
-    if (fs.existsSync(src)) copyDir(src, dest, false);
   }
 
   const evoSrc = path.join(skillDir, "evolution");
@@ -1680,27 +2235,27 @@ function installSkillFiles(skillDir, destDir, selectedPillars, isUpdate) {
 
   const pbSrc = path.join(skillDir, "playbooks");
   const pbDest = path.join(destDir, "playbooks");
-  if (fs.existsSync(pbDest)) {
-    fs.rmSync(pbDest, { recursive: true, force: true });
-  }
-  fs.mkdirSync(pbDest, { recursive: true });
+  const pbStage = `${pbDest}.stage-${process.pid}`;
+  fs.rmSync(pbStage, { recursive: true, force: true });
+  fs.mkdirSync(pbStage, { recursive: true });
 
   const fallbackSrc = path.join(pbSrc, "_first-principles-fallback.md");
   if (fs.existsSync(fallbackSrc)) {
-    fs.copyFileSync(fallbackSrc, path.join(pbDest, "_first-principles-fallback.md"));
+    fs.copyFileSync(fallbackSrc, path.join(pbStage, "_first-principles-fallback.md"));
   }
 
   if (selectedPillars) {
     for (const p of selectedPillars) {
-      copyDir(path.join(pbSrc, p), path.join(pbDest, p), false);
+      copyDir(path.join(pbSrc, p), path.join(pbStage, p), false);
     }
   } else {
     for (const entry of fs.readdirSync(pbSrc, { withFileTypes: true })) {
       if (entry.isDirectory()) {
-        copyDir(path.join(pbSrc, entry.name), path.join(pbDest, entry.name), false);
+        copyDir(path.join(pbSrc, entry.name), path.join(pbStage, entry.name), false);
       }
     }
   }
+  swapDirSafely(pbStage, pbDest);
 }
 
 function detectTargets(workspaceDir) {
@@ -1801,9 +2356,7 @@ function cmdInitOrUpdate(isUpdate, flags) {
 
   const explicitPillars = flags.pillars
     ? parseSelectedPillars(flags.pillars, skillDir)
-    : flags.all
-      ? null
-      : null;
+    : null;
 
   // Pre-flight check before writing to any target
   for (const target of targets) {
@@ -1850,10 +2403,13 @@ function printHelp() {
 Usage:
   car-audit init [--target <claude|cursor|gemini|codex|antigravity|all>] [--dir <workspace>] [--pillars <csv> | --all] [--force]
   car-audit update [--target <claude|cursor|gemini|codex|antigravity|all>] [--dir <workspace>] [--pillars <csv> | --all]
-  car-audit diff [--base <ref>] [--staged] [--prompt] [--json] [--pillar <name>] [--cwd <dir>] [--skill-dir <path>]
+  car-audit diff [--base <ref>] [--staged] [--prompt] [--rules-slice] [--json] [--pillar <name>] [--cwd <dir>] [--skill-dir <path>]
+  car-audit rules [<query...>] [--file <path>] [--diff <patch>] [--max-rules <n>] [--max-tokens <n>] [--json] [--skill-dir <path>]
+  car-audit prescan [--base <ref>] [--staged] [--diff <patch>] [--cwd <dir>] [--json] [--skill-dir <path>]
+  car-audit verify-report [<report.json>] [--input <report.json>] [--diff <patch>] [--base-dir <dir>] [--json]
   car-audit sarif [<report.json>] [--input <report.json>] [--out <file.sarif>]
   car-audit mcp [--skill-dir <path>]
-  car-audit route <file> [query...] [--pillar <name>] [--json] [--skill-dir <path>]
+  car-audit route <file> [query...] [--pillar <name>] [--max-leaves <n>] [--max-overlays <n>] [--require-file-match] [--json] [--skill-dir <path>]
   car-audit search <query> [--file <path>] [--pillar <name>] [--json] [--skill-dir <path>]
   car-audit tree [--pillar <name>] [--skill-dir <path>]
   car-audit index [--skill-dir <path>] [--check]
@@ -1882,6 +2438,15 @@ function main() {
         break;
       case "diff":
         cmdDiff(flags);
+        break;
+      case "rules":
+        cmdRules(args, flags);
+        break;
+      case "prescan":
+        cmdPrescan(flags);
+        break;
+      case "verify-report":
+        cmdVerifyReport(args, flags);
         break;
       case "sarif":
         cmdSarif(args, flags);
@@ -1927,8 +2492,13 @@ module.exports = {
   PKG_VERSION,
   URL_REGEX,
   SECRET_PATTERNS,
+  MUTATING_COMMAND_PATTERNS,
   TARGET_PATHS,
   OVERLAY_SPECS,
+  LEAF_MAX_LINES,
+  LEAF_MAX_BYTES,
+  LEAF_MAX_LEARNED_BULLETS,
+  LEAF_MAX_LINE_CHARS,
   toPosix,
   parseArgs,
   parseFrontmatter,

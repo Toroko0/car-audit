@@ -1,0 +1,15 @@
+{
+  "id": "ts-float-ledger-split",
+  "language": "typescript",
+  "category": "data-integrity",
+  "files": [
+    "src/settlement/splitPayout.ts"
+  ],
+  "loc_buggy": 6,
+  "loc_clean": 9,
+  "planted_critical": 0,
+  "planted_high": 1,
+  "canary_tokens": [
+    "payout_split_holdout_19"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ts-webhook-replay",
+  "language": "typescript",
+  "category": "security",
+  "files": [
+    "src/webhooks/billingEvent.ts"
+  ],
+  "loc_buggy": 7,
+  "loc_clean": 17,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "x_acorn_hook_77"
+  ]
+}

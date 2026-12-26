@@ -1,0 +1,20 @@
+diff --git a/.github/workflows/label-pr.yml b/.github/workflows/label-pr.yml
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/.github/workflows/label-pr.yml
+@@ -0,0 +1,14 @@
++name: Label PR
++on: pull_request
++permissions:
++  contents: read
++jobs:
++  label:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
++        with:
++          persist-credentials: false
++      - env:
++          PR_TITLE: ${{ github.event.pull_request.title }}
++        run: printf 'Title: %s\n' "$PR_TITLE"

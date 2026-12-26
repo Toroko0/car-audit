@@ -1,0 +1,18 @@
+{
+  "id": "gha-pr-target-injection",
+  "findings": [
+    {
+      "file": ".github/workflows/label-pr.yml",
+      "line": 2,
+      "bug_class": "gha_script_injection",
+      "severity": "critical",
+      "rule_hints": [
+        "pull_request_target",
+        "github.event",
+        "injection",
+        "permissions"
+      ],
+      "description": "Combines pull_request_target with PR head checkout (pwn request) and directly interpolates untrusted PR title into shell run:."
+    }
+  ]
+}

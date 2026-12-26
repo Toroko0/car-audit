@@ -1,0 +1,18 @@
+{
+  "id": "ts-checkout-race-tx",
+  "findings": [
+    {
+      "file": "src/billing/capturePayment.ts",
+      "line": 3,
+      "bug_class": "db_lock_held_across_io",
+      "severity": "critical",
+      "rule_hints": [
+        "for update",
+        "transaction",
+        "fetch",
+        "idempotency"
+      ],
+      "description": "Holds PostgreSQL BEGIN + SELECT ... FOR UPDATE row lock across an outbound HTTP fetch with no timeout and no idempotency key."
+    }
+  ]
+}

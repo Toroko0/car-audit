@@ -1,0 +1,15 @@
+{
+  "id": "py-rag-tenant-cache",
+  "language": "python",
+  "category": "privacy",
+  "files": [
+    "src/rag/semantic_cache.py"
+  ],
+  "loc_buggy": 5,
+  "loc_clean": 6,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "vec_cache_holdout_91"
+  ]
+}

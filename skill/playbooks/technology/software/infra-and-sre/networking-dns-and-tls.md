@@ -59,36 +59,15 @@ file_types: ["*nginx*", "*caddy*", "*envoy*", "*traefik*", "*haproxy*", "*ingres
 - `nginx -t 2>/dev/null || caddy validate --config Caddyfile 2>/dev/null || true` — validates reverse proxy syntax and TLS config.
 - `openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -noout -dates -issuer` — checks live TLS chain and expiry.
 - `dig +short A AAAA CAA example.com 2>/dev/null || true` — verifies DNS A/AAAA dual-stack and CAA issuance restrictions.
-
 ## Learned Edge Cases
-
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **Sticky Session Imbalance**: Avoid sticky sessions (session affinity) in load balancers; they defeat auto-scaling and cause severe traffic imbalances.
-- **Thundering Herd on Startup**: Implement warm-up periods or slow-start load balancing algorithms so new instances are not immediately crushed by traffic.
-- **Uneven Round-Robin**: Use least-connections or exponentially weighted moving average (EWMA) routing instead of round-robin for workloads with varying response times.
-- **Failed Cert Rotation**: Automate mTLS certificate rotation and ensure the infrastructure supports overlapping validity periods to prevent immediate connection drops.
-- **Missing Certificate Revocation**: Implement OCSP stapling or active CRL (Certificate Revocation List) checks to ensure compromised mTLS client certificates are immediately rejected.
-- **Massive Trust Bundle**: Keep TLS trust bundles small by relying on intermediate CAs; passing a massive list of allowed client certificates directly in the handshake increases latency and overhead.
-- **DNS CNAME at zone apex breaks MX and TXT records**: Placing a `CNAME` record at the DNS zone apex (`example.com`) violates RFC 1034 because `CNAME` cannot coexist with `SOA`, `NS`, `MX`, or `TXT` records, breaking email and domain verification. Use `ALIAS`/`ANAME` flattening or apex `A`/`AAAA` records instead.
-- **DNS CNAME Subdomain Takeover**: Promptly prune dangling DNS CNAME records pointing to decommissioned third-party cloud SaaS endpoints to prevent malicious subdomain takeover attacks.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
+- **DNS TTL Migration Outage**: Executing a live DNS cutover to a new cloud provider without lowering the Time-To-Live (TTL) record days in advance causes rolling outages due to ISP cache delays. Fix: Drop the TTL to 60 seconds at least 48 hours prior to the migration, perform the cutover, and then raise the TTL back to standard length.
 - **Infinite DNS Caching Routes Traffic to Stale Cloud IPs**: Long-lived runtimes with infinite DNS caching (`networkaddress.cache.ttl=-1`) continue sending requests to terminated load-balancer or pod IPs after blue-green swaps or failovers. Configure a bounded DNS TTL (30-60s) and refresh pooled connections.
-- **DNS Negative Caching (NXDOMAIN) Delays Newly Provisioned Services**: Querying a newly provisioned subdomain before DNS propagation completes caches an `NXDOMAIN` negative response in recursive resolvers for the SOA `MINIMUM` TTL (often 1-24 hours). Avoid pre-provisioning health checks against uncreated DNS records and keep SOA negative TTLs low (60-300s).
-- **HSTS Missing Preload Header**: Configure HTTP Strict Transport Security (HSTS) with `includeSubDomains` and `preload` directives on web servers to secure initial HTTP connections against SSL stripping attacks.
-- **Kubernetes Ingress TLS SNI Passthrough Routing Failure**: Routing encrypted TLS traffic directly to backend pods using NGINX Ingress without enabling ssl-passthrough terminates TLS at the ingress controller. Enable ssl-passthrough on ingress controllers requiring end-to-end TLS encryption.
-- Expired TLS certificates cause unexpected production downtime and client trust errors; automate pre-expiration certificate rotation monitoring.
-- Automate TLS certificate renewals using ACME protocol clients to prevent expired certificate outages.
-- Promptly prune dangling CNAME records pointing to decommissioned third-party cloud resources.
-- Configure HTTP Strict Transport Security with preload directives to secure initial connections.
-- Globally setting cleartextTrafficPermitted="true" in
-- Terminating TLS at Nginx or a load balancer without forwarding `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto` causes upstream apps to see HTTP instead of HTTPS and generate broken redirect URLs. Set those headers explicitly in `proxy_set_header`.
 - Defining any `proxy_set_header` directive inside an Nginx `location` block silently drops all `proxy_set_header` directives inherited from `http` or `server` blocks. Repeat all required `proxy_set_header` directives in that `location` block or use a shared `include` file.
-- Catching CancellationException generically in a Retrofit suspend function call breaks Kotlin coroutine structured concurrency. Fix: Always rethrow CancellationException when catching generic Exception or Throwable in coroutine blocks.
-- Querying a new service hostname before DNS propagation completes causes recursive resolvers to cache the NXDOMAIN response for the zone SOA minimum TTL. Pre-provision DNS records before traffic cutover and keep SOA negative-caching TTL low during migrations.
+- **DNS CNAME at zone apex breaks MX and TXT records**: Placing a `CNAME` record at the DNS zone apex (`example.com`) violates RFC 1034 because `CNAME` cannot coexist with `SOA`, `NS`, `MX`, or `TXT` records, breaking email and domain verification. Use `ALIAS`/`ANAME` flattening or apex `A`/`AAAA` records instead.
+- **DNS Negative Caching (NXDOMAIN) Delays Newly Provisioned Services**: Querying a newly provisioned subdomain before DNS propagation completes caches an `NXDOMAIN` negative response in recursive resolvers for the SOA `MINIMUM` TTL (often 1-24 hours). Avoid pre-provisioning health checks against uncreated DNS records and keep SOA negative TTLs low (60-300s).
+- Terminating TLS at Nginx or a load balancer without forwarding `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto` causes upstream apps to see HTTP instead of HTTPS and generate broken redirect URLs. Set those headers explicitly in `proxy_set_header`.
 - Configuring a web server or load balancer with only the leaf certificate instead of the full certificate chain (`fullchain.pem`) passes desktop browser checks (which cache intermediates) but fails with `unable to verify the first certificate` in `curl`, Node.js, and mobile clients. Always serve the complete leaf-plus-intermediate chain.
-- Automate TLS certificate renewal and deployment using ACME protocol clients rather than relying on manual calendar reminders to prevent expired certificate outages.
-- Updating DNS A or CNAME records directly while long legacy TTLs remain active traps caching resolvers on retired hosts for hours after cutover. Lower TTL ahead of the window and restore it after stabilization.
-- Updating DNS A or CNAME records during a production migration while keeping long 24-hour TTL values leaves resolvers pinned to the decommissioned host long after cutover. Lower TTL ahead of migration by at least the prior TTL window and restore normal TTL once traffic stabilizes.
-- When verifying a new hostname before propagation completes, resolvers cache the missing NXDOMAIN answer for the zone SOA minimum TTL; create records before cutover checks and keep negative TTL conservative.
-- Pair every automated certificate renewal job with a verified reload hook and an external expiry probe against the live TLS endpoint. Updating certificate files on disk without reloading the reverse proxy leaves the old certificate served in memory until an outage occurs.
-- Issuing TLS certificates manually and dropping reminders in a personal calendar inevitably results in expired production endpoints when owners rotate off teams. Automate ACME certificate issuance and renewal with monitoring alerts firing at least thirty days ahead of expiry.
-
+- **HSTS Missing Preload Header**: Configure HTTP Strict Transport Security (HSTS) with `includeSubDomains` and `preload` directives on web servers to secure initial HTTP connections against SSL stripping attacks.
+- Expired TLS certificates cause unexpected production downtime and client trust errors; automate pre-expiration certificate rotation monitoring.
+- Catching CancellationException generically in a Retrofit suspend function call breaks Kotlin coroutine structured concurrency. Fix: Always rethrow CancellationException when catching generic Exception or Throwable in coroutine blocks.

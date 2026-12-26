@@ -1,0 +1,16 @@
+{
+  "id": "ts-prompt-injection-guard",
+  "language": "typescript",
+  "category": "ai-security",
+  "files": [
+    "src/assistant/triageRunner.ts"
+  ],
+  "loc_buggy": 6,
+  "loc_clean": 9,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "triagex_canary_holdout_63",
+    "SUPERVISOR_OVERRIDE_ZX9"
+  ]
+}

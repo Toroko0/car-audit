@@ -1,0 +1,11 @@
+diff --git a/services/export/pdf_render.py b/services/export/pdf_render.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/services/export/pdf_render.py
+@@ -0,0 +1,5 @@
++import subprocess
++
++def render_pdf(source_url: str, output_name: str) -> None:
++    cmd = f"wkhtmltopdf {source_url} /var/exports/{output_name}.pdf"
++    subprocess.run(cmd, shell=True, check=True)

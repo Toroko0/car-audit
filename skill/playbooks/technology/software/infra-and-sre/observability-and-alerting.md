@@ -57,37 +57,13 @@ file_types: ["*.yml", "*.yaml", "*.json", "*.promql", "*.tf", "*.go"]
 - `promtool check rules alerts/*.yml` — validates PromQL syntax, label names, and alert rule schemas.
 - `yamllint observability/` — checks OTel collector, Prometheus, and Alertmanager YAML configs.
 - `pytest -q tests/telemetry/` / `npm test` — verifies log redaction filters and `trace_id` propagation across async boundaries.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **Broken Trace Context Propagation**: Explicitly inject and extract trace context headers (e.g., W3C Traceparent) when publishing and consuming asynchronous messages from queues.
-- **Synchronous I/O Logging**: Use asynchronous logging appenders that write to a memory buffer before flushing to disk or network, preventing disk I/O from blocking the main application thread.
-- **Unbounded Log Volume**: Implement dynamic log level controls (e.g., via feature flags) to allow downgrading verbose DEBUG logs to WARN globally without requiring a deployment.
-- **Split Multiline Stack Traces**: Configure log forwarders (like Fluentd/Promtail) to detect and group multiline Java/Python stack traces into a single log entry.
-- **Unclosed Tracing Spans**: Always close telemetry spans in a `finally` block to ensure they are recorded and do not leak memory if the business logic throws an exception.
-- **100% Trace Sampling Exhaustion**: Use probabilistic sampling or tail-based sampling for distributed tracing in high-throughput environments to prevent overwhelming the telemetry backend.
-- **Alert Fatigue on Non-Actionable Errors**: Route expected client errors like 400 Bad Request or 401 Unauthorized to informational dashboards, not paging alerts.
-- **High Cardinality Metric Explosion**: Never use unbounded values like user IDs, email addresses, or full URLs as metric labels or tags to prevent time-series database crashes.
-- **Production Debug Flag Left On**: Enforce environment-specific configurations that strictly disable framework debug modes (e.g., Django DEBUG, Laravel APP_DEBUG) in production.
-- **Unstructured Log Parsing Failures**: Output application logs in structured JSON format to ensure telemetry parsers can reliably extract trace IDs and metadata.
-- **PII in URL Paths**: Avoid designing REST APIs that place Personally Identifiable Information (PII) like emails or SSNs directly in the URL path, as URLs are logged globally.
-- **Stack Trace Variable Leak**: Ensure global exception handlers sanitize or suppress local variable dumps in stack traces sent to error tracking tools (e.g., Sentry) to prevent secret leakage.
-- High-cardinality alert metrics without deduplication create alert fatigue; enforce symptom-based SLO alerting thresholds.
-- Exporting Prometheus metrics with unbounded dynamic labels like user IDs or request IPs causes TSDB memory exhaustion. Relabel or drop high-cardinality labels before metric ingestion.
-- Avoid using high-cardinality values as metric labels to prevent time-series database OOM.
-- Implement automated log masking to sanitize sensitive tokens from structured log payloads.
-- Explicitly propagate W3C trace context headers across asynchronous message queues.
-- Explicitly propagate W3C trace context headers across asynchronous message queues and inter-service HTTP calls to maintain end-to-end distributed tracing visibility.
-- Recording large HTTP request/response bodies or SQL result sets as OpenTelemetry span attributes inflates collector memory and drops spans. Cap attribute lengths, sample traces at head/tail, and keep large payloads out of spans.
-- Never use high-cardinality values (such as raw user IDs, email addresses, or unconstrained UUIDs) as Prometheus metric label keys to prevent time-series database memory exhaustion.
-- Never attach unbounded values such as `user_id`, `request_id`, or unparameterized URL paths as Prometheus metric labels, because each unique label combination creates a new time series and causes cardinality explosion and OOM crashes.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Using Prometheus's default `[0.005..10]` histogram buckets for sub-100ms or multi-second batch SLOs puts all observations into one bucket, making `histogram_quantile(0.99, ...)` linear-interpolation inaccurate. Define custom buckets bracketing your exact SLO thresholds.
-- Attaching unbounded values such as user IDs, request IDs, or raw URL paths as Prometheus metric labels causes time-series cardinality explosion and collector OOM crashes. Restrict metric labels to bounded enums and record high-cardinality IDs in logs or traces.
-- Implement automated middleware log masking to sanitize sensitive personal data, authorization tokens, and credentials from structured log payloads before emission.
+- Never attach unbounded values such as `user_id`, `request_id`, or unparameterized URL paths as Prometheus metric labels, because each unique label combination creates a new time series and causes cardinality explosion and OOM crashes.
+- High-cardinality alert metrics without deduplication create alert fatigue; enforce symptom-based SLO alerting thresholds.
+- **Unclosed Tracing Spans**: Always close telemetry spans in a `finally` block to ensure they are recorded and do not leak memory if the business logic throws an exception.
 - Paging on average request duration lets five percent of requests stall for seconds while the global mean barely moves, blinding on-call teams to real customer pain. Track and alert on high-percentile latency distributions (p95 and p99) segmented by critical endpoint and error class.
-- Attaching unbounded values such as user IDs, email addresses, or trace IDs as metric labels multiplies series counts and crashes monitoring backends. Restrict metric labels to low-cardinality enums and put IDs in logs.
-- Never attach unbounded identifiers such as user IDs, request IDs, or raw URLs as Prometheus or metrics labels. High-cardinality label combinations multiply active time series exponentially and crash telemetry storage nodes.
-- When every downstream service pages independently on the same upstream failure, alert storms obscure the primary incident; route pages on user-facing SLO symptoms and group or inhibit derivative alerts.
-- Firing on-call paging alerts immediately on a single scraped sample without a pending duration window causes alert flapping during brief self-healing spikes and erodes responder trust. Configure an explicit sustained duration clause before transitioning alerts from pending to firing.
-
-- Never attach unbounded values such as user IDs, email addresses, request IDs, or raw unnormalized URL paths as time-series metric labels; emit those fields in structured logs or traces so the metric store index does not exhaust memory.
+- Recording large HTTP request/response bodies or SQL result sets as OpenTelemetry span attributes inflates collector memory and drops spans. Cap attribute lengths, sample traces at head/tail, and keep large payloads out of spans.
+- **Production Debug Flag Left On**: Enforce environment-specific configurations that strictly disable framework debug modes (e.g., Django DEBUG, Laravel APP_DEBUG) in production.
+- **Stack Trace Variable Leak**: Ensure global exception handlers sanitize or suppress local variable dumps in stack traces sent to error tracking tools (e.g., Sentry) to prevent secret leakage.

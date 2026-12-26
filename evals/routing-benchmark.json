@@ -1,0 +1,713 @@
+{
+  "v": 1,
+  "description": "Held-out 70-case adversarial routing benchmark for car-audit v4.0.0. Strictly quarantined from skill/, cli/lib/, and README.md.",
+  "cases": [
+    {
+      "id": "sw-webhook-stripe",
+      "category": "code-path",
+      "files": ["src/api/webhooks/stripe.ts"],
+      "query": "Stripe webhook signature verification and replay protection",
+      "contentHints": "import Stripe from 'stripe'; verify HMAC signature over rawBody with timingSafeEqual and reject stale timestamps",
+      "expected_leaves": ["technology/software/backend/apis-and-contracts"],
+      "expected_overlays": ["security"],
+      "canary_tokens": ["whsec_holdout_901"]
+    },
+    {
+      "id": "sw-rest-pagination",
+      "category": "code-path",
+      "files": ["src/routes/catalog/list.ts"],
+      "query": "Cursor pagination caching headers ETag Cache-Control",
+      "contentHints": "GET /items?cursor=abc&limit=50 with ETag If-None-Match and Redis response cache",
+      "expected_leaves": ["technology/software/backend/api-caching-and-pagination", "technology/software/backend/apis-and-contracts"],
+      "expected_overlays": []
+    },
+    {
+      "id": "sw-auth-jwt-refresh",
+      "category": "code-path",
+      "files": ["src/auth/jwt-session.ts"],
+      "query": "OAuth2 PKCE login and refresh token rotation",
+      "contentHints": "jwt verify session cookie HttpOnly SameSite CSRF protection RBAC middleware",
+      "expected_leaves": ["technology/software/backend/auth-and-sessions"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "sw-websocket-presence",
+      "category": "code-path",
+      "files": ["src/realtime/socket-hub.ts"],
+      "query": "WebSocket heartbeat backpressure and reconnect storm",
+      "contentHints": "wss connection upgrade ping pong fanout pubsub Redis adapter graceful drain",
+      "expected_leaves": ["technology/software/backend/realtime-and-websockets"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "sw-queue-dlq-worker",
+      "category": "code-path",
+      "files": ["src/workers/job-consumer.ts"],
+      "query": "SQS background worker retry backoff and dead letter queue",
+      "contentHints": "exponential backoff jitter visibility timeout DLQ idempotent consumer",
+      "expected_leaves": ["technology/software/backend/microservices-and-queues"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "sw-cli-flags-exit",
+      "category": "code-path",
+      "files": ["bin/mytool.js"],
+      "query": "CLI argument parser stdout stderr exit codes TTY",
+      "contentHints": "process.argv --json flag non-interactive mode SIGINT exit code 0 1 2",
+      "expected_leaves": ["technology/software/backend/cli-and-developer-tools"],
+      "expected_overlays": []
+    },
+    {
+      "id": "sw-video-transcode",
+      "category": "code-path",
+      "files": ["src/media/transcode.py"],
+      "query": "FFmpeg video upload transcode thumbnail pipeline",
+      "contentHints": "multipart upload mime sniffing chunked HLS segments object storage",
+      "expected_leaves": ["technology/software/backend/media-and-binary-pipelines"],
+      "expected_overlays": []
+    },
+    {
+      "id": "sw-slack-bot-slash",
+      "category": "code-path",
+      "files": ["src/bots/slack-responder.ts"],
+      "query": "Slack slash command bot webhook rate limits",
+      "contentHints": "bolt app event subscription retry header X-Slack-Retry-Num deduplicate",
+      "expected_leaves": ["technology/software/backend/bots-and-automation"],
+      "expected_overlays": []
+    },
+    {
+      "id": "data-prisma-migration",
+      "category": "code-path",
+      "files": ["prisma/migrations/20260401_add_ledger/migration.sql"],
+      "query": "PostgreSQL schema migration CREATE INDEX CONCURRENTLY",
+      "contentHints": "ALTER TABLE invoices ADD COLUMN total_minor BIGINT NOT NULL; backup rollback plan",
+      "expected_leaves": ["technology/software/data/migrations-and-backups", "technology/software/data/databases-and-schemas"],
+      "expected_overlays": ["data-integrity"]
+    },
+    {
+      "id": "data-postgres-schema",
+      "category": "code-path",
+      "files": ["db/schema/subscriptions.sql"],
+      "query": "Relational database foreign keys composite indexes normalization",
+      "contentHints": "CREATE TABLE subscriptions PRIMARY KEY FOREIGN KEY ON DELETE RESTRICT EXPLAIN ANALYZE",
+      "expected_leaves": ["technology/software/data/databases-and-schemas"],
+      "expected_overlays": ["data-integrity"]
+    },
+    {
+      "id": "data-redis-cache-stampede",
+      "category": "code-path",
+      "files": ["src/search/elastic-cache.ts"],
+      "query": "Redis cache invalidation stampede and Elasticsearch mapping",
+      "contentHints": "singleflight TTL jitter eviction LRU full-text index analyzer shard",
+      "expected_leaves": ["technology/software/data/caching-and-search"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "data-airflow-etl",
+      "category": "code-path",
+      "files": ["dags/nightly_warehouse_etl.py"],
+      "query": "Airflow dbt incremental ETL backfill idempotency",
+      "contentHints": "from airflow import DAG; partition date watermark late-arriving data schema drift",
+      "expected_leaves": ["technology/software/data/data-pipelines-and-etl"],
+      "expected_overlays": []
+    },
+    {
+      "id": "data-spreadsheet-formula",
+      "category": "code-path",
+      "files": ["models/fy27_forecast.xlsx"],
+      "query": "Excel financial forecast workbook SUMIFS circular reference",
+      "contentHints": "VLOOKUP scenario tab sensitivity analysis hard-coded assumption cells",
+      "expected_leaves": ["technology/software/data/spreadsheets-and-models"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fe-nextjs-layout",
+      "category": "code-path",
+      "files": ["app/layout.tsx"],
+      "query": "Next.js App Router React state hydration boundary",
+      "contentHints": "use client useEffect server component error boundary loading suspense",
+      "expected_leaves": ["technology/software/frontend/web-ui-and-state"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fe-checkout-form",
+      "category": "code-path",
+      "files": ["src/components/CheckoutForm.tsx"],
+      "query": "Multi-step payment form validation double-submit prevention",
+      "contentHints": "disabled submit button inline error ARIA role formik zod currency total",
+      "expected_leaves": ["technology/software/frontend/forms-and-checkout-flows"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fe-css-grid-anim",
+      "category": "code-path",
+      "files": ["src/styles/drawer-layout.css"],
+      "query": "CSS Grid responsive layout reduced motion keyframe animation",
+      "contentHints": "grid-template-columns prefers-reduced-motion transform opacity z-index stacking",
+      "expected_leaves": ["technology/software/frontend/css-layout-and-animations"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fe-design-tokens-a11y",
+      "category": "code-path",
+      "files": ["packages/ui/tokens/button.tsx"],
+      "query": "WCAG contrast focus ring keyboard trap design system tokens",
+      "contentHints": "aria-label tabindex modal focus management semantic button theme token",
+      "expected_leaves": ["technology/software/frontend/design-systems-and-a11y"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fe-web-perf-lcp",
+      "category": "code-path",
+      "files": ["src/pages/dashboard.tsx"],
+      "query": "Core Web Vitals LCP CLS bundle splitting virtualized list",
+      "contentHints": "lazy import lighthouse main thread blocking re-render memoization",
+      "expected_leaves": ["technology/software/frontend/performance-and-rendering"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fe-browser-indexeddb",
+      "category": "code-path",
+      "files": ["src/storage/local-sync.ts"],
+      "query": "IndexedDB quota eviction ServiceWorker localStorage cross-tab",
+      "contentHints": "navigator.storage.estimate BroadcastChannel cache API offline quota",
+      "expected_leaves": ["technology/software/frontend/browser-apis-and-storage"],
+      "expected_overlays": []
+    },
+    {
+      "id": "infra-dockerfile",
+      "category": "code-path",
+      "files": ["Dockerfile"],
+      "query": "Multi-stage container image non-root user distroless",
+      "contentHints": "FROM node:22-alpine USER appuser HEALTHCHECK SIGTERM dumb-init",
+      "expected_leaves": ["technology/software/infra-and-sre/containers-and-k8s"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "infra-k8s-ingress",
+      "category": "code-path",
+      "files": ["k8s/ingress.yaml"],
+      "query": "Kubernetes Ingress readiness probe pod resource limits",
+      "contentHints": "apiVersion: networking.k8s.io/v1 readinessProbe livenessProbe memory limits HPA",
+      "expected_leaves": ["technology/software/infra-and-sre/containers-and-k8s"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "infra-gha-deploy",
+      "category": "code-path",
+      "files": [".github/workflows/deploy.yml"],
+      "query": "GitHub Actions CI/CD deployment pipeline rollback OIDC",
+      "contentHints": "on: push permissions: id-token: write actions/checkout pinned SHA canary deploy",
+      "expected_leaves": ["technology/software/infra-and-sre/ci-cd-and-deployments"],
+      "expected_overlays": []
+    },
+    {
+      "id": "infra-terraform-iam",
+      "category": "code-path",
+      "files": ["terraform/iam.tf"],
+      "query": "Terraform IAM role least privilege security group drift",
+      "contentHints": "resource aws_iam_policy statement Action Resource kms state bucket finops",
+      "expected_leaves": ["technology/software/infra-and-sre/cloud-iac-and-finops", "technology/software/security/secrets-iam-and-supply-chain"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "infra-otel-alerts",
+      "category": "code-path",
+      "files": ["monitoring/alerts/slo-burn.yaml"],
+      "query": "OpenTelemetry tracing Prometheus SLO burn rate alerting",
+      "contentHints": "histogram_quantile p99 error budget alertmanager runbook fatigue",
+      "expected_leaves": ["technology/software/infra-and-sre/observability-and-alerting"],
+      "expected_overlays": []
+    },
+    {
+      "id": "infra-dns-tls-nginx",
+      "category": "code-path",
+      "files": ["infra/nginx/edge.conf"],
+      "query": "DNS TTL cutover TLS 1.3 certificate renewal HSTS",
+      "contentHints": "ssl_protocols TLSv1.3 acme certbot cname route53 strict-transport-security",
+      "expected_leaves": ["technology/software/infra-and-sre/networking-dns-and-tls"],
+      "expected_overlays": []
+    },
+    {
+      "id": "infra-pytest-playwright",
+      "category": "code-path",
+      "files": ["tests/e2e/checkout.spec.ts"],
+      "query": "Flaky Playwright E2E tests mocks test isolation CI",
+      "contentHints": "test.describe expect waitForResponse network idle fixture cleanup coverage",
+      "expected_leaves": ["technology/software/infra-and-sre/automated-testing-and-qa"],
+      "expected_overlays": []
+    },
+    {
+      "id": "infra-workspace-build",
+      "category": "code-path",
+      "files": ["pnpm-workspace.yaml"],
+      "query": "Monorepo Turborepo build cache lockfile npm package publish",
+      "contentHints": "package.json exports tree shaking ESM CJS dual build source maps",
+      "expected_leaves": ["technology/software/infra-and-sre/build-systems-and-packaging"],
+      "expected_overlays": []
+    },
+    {
+      "id": "infra-dr-game-day",
+      "category": "code-path",
+      "files": ["runbooks/regional-failover.md"],
+      "query": "Disaster recovery RTO RPO multi-region failover drill",
+      "contentHints": "incident commander severity SEV1 postmortem backup restore drill",
+      "expected_leaves": ["technology/software/infra-and-sre/incident-response-and-dr", "knowledge-and-communication/writing-and-comms/runbooks-and-postmortems"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "mob-compose-screen",
+      "category": "code-path",
+      "files": ["android/app/src/main/java/ui/FeedScreen.kt"],
+      "query": "Jetpack Compose LazyColumn remember derivedStateOf recomposition",
+      "contentHints": "@Composable LaunchedEffect StateFlow collectAsStateWithLifecycle Modifier",
+      "expected_leaves": ["technology/software/mobile/compose-ui-and-state"],
+      "expected_overlays": []
+    },
+    {
+      "id": "mob-gradle-kts",
+      "category": "compound-ext",
+      "files": ["android/app/build.gradle.kts"],
+      "query": "Android Gradle version catalog signingConfig minifyEnabled",
+      "contentHints": "compileSdk targetSdk dependencies implementation libs.plugins.kotlin.android",
+      "expected_leaves": ["technology/software/mobile/android-build-and-gradle"],
+      "expected_overlays": []
+    },
+    {
+      "id": "mob-proguard-r8",
+      "category": "code-path",
+      "files": ["android/app/proguard-rules.pro"],
+      "query": "R8 ProGuard keep rules reflection serialization crash",
+      "contentHints": "-keepclassmembers -dontwarn Gson Moshi Retrofit obfuscation mapping.txt",
+      "expected_leaves": ["technology/software/mobile/proguard-r8-rules"],
+      "expected_overlays": []
+    },
+    {
+      "id": "mob-fcm-lifecycle",
+      "category": "code-path",
+      "files": ["android/app/src/main/java/push/MessagingService.kt"],
+      "query": "FCM push notification token rotation Android background lifecycle",
+      "contentHints": "FirebaseMessagingService notification channel POST_NOTIFICATIONS deep link",
+      "expected_leaves": ["technology/software/mobile/push-notifications-and-lifecycle"],
+      "expected_overlays": []
+    },
+    {
+      "id": "mob-offline-sync",
+      "category": "code-path",
+      "files": ["src/sync/conflict-resolver.ts"],
+      "query": "Offline-first SQLite outbox sync conflict resolution CRDT",
+      "contentHints": "vector clock last-write-wins dirty queue background retry merge",
+      "expected_leaves": ["technology/software/mobile/offline-first-and-sync"],
+      "expected_overlays": ["data-integrity"]
+    },
+    {
+      "id": "mob-android-webview-sec",
+      "category": "code-path",
+      "files": ["android/app/src/main/java/sec/WebViewHost.kt"],
+      "query": "Android WebView security exported receiver PendingIntent",
+      "contentHints": "setJavaScriptEnabled addJavascriptInterface FLAG_IMMUTABLE Keystore",
+      "expected_leaves": ["technology/software/mobile/android-security-and-runtime-code"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "sec-appsec-threat-model",
+      "category": "code-path",
+      "files": ["docs/security/threat-model.md"],
+      "query": "STRIDE threat model SSRF IDOR trust boundaries",
+      "contentHints": "attack surface data flow diagram asset classification mitigation controls",
+      "expected_leaves": ["technology/software/security/appsec-and-threat-modeling"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "sec-ai-agent-guard",
+      "category": "code-path",
+      "files": ["src/agent/tool-sandbox.py"],
+      "query": "LLM agent indirect prompt injection tool privilege boundary",
+      "contentHints": "untrusted external content exfiltration allowlist human approval gate",
+      "expected_leaves": ["technology/software/security/ai-and-agent-security"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "sec-supply-chain-sbom",
+      "category": "code-path",
+      "files": ["security/sbom-policy.yaml"],
+      "query": "Software supply chain SBOM dependency pinning secret rotation",
+      "contentHints": "Sigstore cosign SLSA Dependabot KMS key rotation vault",
+      "expected_leaves": ["technology/software/security/secrets-iam-and-supply-chain"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "ai-rag-retriever",
+      "category": "code-path",
+      "files": ["src/rag/retriever.py"],
+      "query": "Hybrid BM25 vector RAG chunking reranker grounding",
+      "contentHints": "from langchain import embeddings; pgvector cosine top-k chunk overlap citation",
+      "expected_leaves": ["technology/ai-and-prompts/rag-and-context-engineering"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ai-mcp-server-schema",
+      "category": "code-path",
+      "files": ["src/mcp/tools.ts"],
+      "query": "MCP server tool JSON schema validation error handling",
+      "contentHints": "tools/list tools/call jsonrpc stdio inputSchema idempotent tool",
+      "expected_leaves": ["technology/ai-and-prompts/mcp-and-tool-use"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ai-evals-judge",
+      "category": "code-path",
+      "files": ["evals/llm_harness.py"],
+      "query": "LLM eval benchmark rubric LLM-as-judge verbosity bias",
+      "contentHints": "golden dataset holdout split regression gate pairwise position swap",
+      "expected_leaves": ["technology/ai-and-prompts/llm-evals-and-safety"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ai-multi-agent-orch",
+      "category": "code-path",
+      "files": ["src/agents/supervisor.py"],
+      "query": "Multi-agent handoff state graph loop budget deadlock",
+      "contentHints": "orchestrator worker handoff max_steps token budget message bus",
+      "expected_leaves": ["technology/ai-and-prompts/multi-agent-orchestration"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ai-structured-output",
+      "category": "code-path",
+      "files": ["src/extract/schema.ts"],
+      "query": "Structured JSON output zod validation retry guardrail",
+      "contentHints": "response_format json_schema temperature 0 fallback parser enum strict",
+      "expected_leaves": ["technology/ai-and-prompts/structured-outputs-and-guardrails"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ai-prd-tech-spec",
+      "category": "code-path",
+      "files": ["docs/specs/smart-search-prd.md"],
+      "query": "PRD technical specification non-goals acceptance criteria",
+      "contentHints": "problem statement success metrics rollout plan open questions dependencies",
+      "expected_leaves": ["technology/ai-and-prompts/prds-and-technical-specs"],
+      "expected_overlays": []
+    },
+    {
+      "id": "data-ml-training",
+      "category": "code-path",
+      "files": ["ml/train_churn.py"],
+      "query": "XGBoost feature leakage time-series split class imbalance",
+      "contentHints": "sklearn StandardScaler train_test_split PR-AUC feature store drift",
+      "expected_leaves": ["technology/data-and-science/ml-training-and-feature-stores"],
+      "expected_overlays": []
+    },
+    {
+      "id": "data-ab-test",
+      "category": "code-path",
+      "files": ["analysis/exp_signup_funnel.ipynb"],
+      "query": "A/B test sample size MDE peeking SRM check",
+      "contentHints": "p-value statistical power guardrail metric cohort exposure randomization",
+      "expected_leaves": ["technology/data-and-science/ab-testing-and-experimentation"],
+      "expected_overlays": []
+    },
+    {
+      "id": "data-inference-serving",
+      "category": "code-path",
+      "files": ["serving/vllm_config.yaml"],
+      "query": "GPU LLM inference batching KV cache cold start autoscaling",
+      "contentHints": "vllm tensor-parallel max-model-len quantization TTFT p95 latency",
+      "expected_leaves": ["technology/data-and-science/model-inference-and-serving"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "hw-embedded-rtos",
+      "category": "code-path",
+      "files": ["firmware/src/watchdog.c"],
+      "query": "FreeRTOS ISR watchdog timer DMA stack overflow",
+      "contentHints": "volatile uint32_t SPI I2C pull-up debounce mutex priority inversion",
+      "expected_leaves": ["technology/hardware-and-robotics/embedded-firmware-and-rtos"],
+      "expected_overlays": []
+    },
+    {
+      "id": "hw-pcb-power",
+      "category": "code-path",
+      "files": ["hardware/rev3/power_rail.kicad_sch"],
+      "query": "PCB decoupling capacitor ground plane thermal via ESD",
+      "contentHints": "buck converter TVS diode creepage clearance LDO ripple current",
+      "expected_leaves": ["technology/hardware-and-robotics/pcb-power-and-thermal"],
+      "expected_overlays": []
+    },
+    {
+      "id": "game-netcode",
+      "category": "code-path",
+      "files": ["game/net/replication.rs"],
+      "query": "Multiplayer client prediction rollback lag compensation tickrate",
+      "contentHints": "UDP snapshot interpolation server authoritative entity state desync",
+      "expected_leaves": ["technology/games-and-interactive/multiplayer-netcode-and-lan"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ambig-index-ts-stripe",
+      "category": "ambiguous-filename",
+      "files": ["index.ts"],
+      "query": "Checkout charge handler",
+      "contentHints": "export async function createCharge(req) { const key = req.headers['idempotency-key']; await db.query('SELECT * FROM wallets WHERE id = $1 FOR UPDATE'); }",
+      "expected_leaves": ["technology/software/backend/apis-and-contracts", "technology/software/data/databases-and-schemas"],
+      "expected_overlays": ["data-integrity"]
+    },
+    {
+      "id": "ambig-utils-py-rag",
+      "category": "ambiguous-filename",
+      "files": ["utils.py"],
+      "query": "Document chunk splitter",
+      "contentHints": "def chunk_markdown(text, max_tokens=512): embed using text-embedding-3-small and upsert into vector index",
+      "expected_leaves": ["technology/ai-and-prompts/rag-and-context-engineering"],
+      "expected_overlays": []
+    },
+    {
+      "id": "ambig-main-go-http",
+      "category": "ambiguous-filename",
+      "files": ["main.go"],
+      "query": "HTTP server graceful shutdown",
+      "contentHints": "signal.NotifyContext(ctx, syscall.SIGTERM); srv.Shutdown(timeoutCtx); mux.HandleFunc('/healthz', health)",
+      "expected_leaves": ["technology/software/backend/apis-and-contracts", "technology/software/infra-and-sre/containers-and-k8s"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "ambig-config-yaml-k8s",
+      "category": "ambiguous-filename",
+      "files": ["config.yaml"],
+      "query": "Cluster deployment manifest",
+      "contentHints": "apiVersion: apps/v1\nkind: Deployment\nspec:\n  replicas: 3\n  template:\n    spec:\n      containers:\n        - name: web",
+      "expected_leaves": ["technology/software/infra-and-sre/containers-and-k8s"],
+      "expected_overlays": ["reliability"]
+    },
+    {
+      "id": "ambig-types-dts",
+      "category": "compound-ext",
+      "files": ["packages/sdk/types.d.ts"],
+      "query": "Public REST API SDK TypeScript response contract types",
+      "contentHints": "export interface PaginatedResponse<T> { items: T[]; nextCursor?: string; }",
+      "expected_leaves": ["technology/software/backend/apis-and-contracts"],
+      "expected_overlays": []
+    },
+    {
+      "id": "trap-border-css",
+      "category": "substring-trap",
+      "files": ["src/styles/border.css"],
+      "query": "Card border radius and subtle shadow styles",
+      "contentHints": ".card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }",
+      "expected_leaves": ["technology/software/frontend/css-layout-and-animations"],
+      "expected_overlays": []
+    },
+    {
+      "id": "trap-authors-md",
+      "category": "substring-trap",
+      "files": ["docs/authors.md"],
+      "query": "List of documentation contributors and maintainers",
+      "contentHints": "# Authors\nThis document lists project writers, editors, and README maintainers.",
+      "expected_leaves": ["knowledge-and-communication/writing-and-comms/api-docs-and-readmes"],
+      "expected_overlays": []
+    },
+    {
+      "id": "trap-recorder-ts",
+      "category": "substring-trap",
+      "files": ["src/audio/recorder.ts"],
+      "query": "Browser microphone audio recorder buffer",
+      "contentHints": "navigator.mediaDevices.getUserMedia MediaRecorder waveform chunk",
+      "expected_leaves": ["technology/software/frontend/browser-apis-and-storage"],
+      "expected_overlays": []
+    },
+    {
+      "id": "trap-oracle-guide",
+      "category": "substring-trap",
+      "files": ["docs/acronyms-glossary.md"],
+      "query": "Plain text glossary of product terms",
+      "contentHints": "Defines acronym expansion, product naming style, and capitalization rules for UI labels.",
+      "expected_leaves": ["knowledge-and-communication/writing-and-comms/api-docs-and-readmes"],
+      "expected_overlays": []
+    },
+    {
+      "id": "diff-negated-sqli-removed",
+      "category": "diff-negation",
+      "files": ["src/ui/badge.ts"],
+      "query": "Update pill badge label text",
+      "contentHints": "",
+      "diff": "diff --git a/src/ui/badge.ts b/src/ui/badge.ts\n--- a/src/ui/badge.ts\n+++ b/src/ui/badge.ts\n@@ -1,4 +1,5 @@\n+// Removed legacy sql injection warning note\n-const warn = 'sql injection risk';\n+export const BADGE_LABEL = 'Active';\n+export const BADGE_COLOR = 'emerald';\n",
+      "expected_leaves": ["technology/software/frontend/design-systems-and-a11y", "technology/software/frontend/web-ui-and-state"],
+      "expected_overlays": []
+    },
+    {
+      "id": "diff-added-hmac-missing",
+      "category": "diff-negation",
+      "files": ["src/api/hooks/partner.ts"],
+      "query": "Handle inbound partner webhook",
+      "contentHints": "",
+      "diff": "diff --git a/src/api/hooks/partner.ts b/src/api/hooks/partner.ts\n--- a/src/api/hooks/partner.ts\n+++ b/src/api/hooks/partner.ts\n@@ -1,2 +1,7 @@\n+export async function onPartnerWebhook(req: Request) {\n+  const payload = await req.json();\n+  await db.orders.update({ status: 'paid', id: payload.orderId });\n+  return new Response('ok');\n+}\n",
+      "expected_leaves": ["technology/software/backend/apis-and-contracts"],
+      "expected_overlays": ["security"]
+    },
+    {
+      "id": "biz-cap-table",
+      "category": "non-software",
+      "files": ["finance/series-a-cap-table.md"],
+      "query": "Startup cap table dilution option pool 409A vesting cliff",
+      "contentHints": "SAFE conversion liquidation preference pro rata founder equity",
+      "expected_leaves": ["business-and-finance/finance-and-economics/cap-table-and-equity-grants"],
+      "expected_overlays": []
+    },
+    {
+      "id": "biz-gdpr-soc2",
+      "category": "non-software",
+      "files": ["compliance/soc2-readiness.md"],
+      "query": "SOC 2 Type II evidence collection GDPR DPIA audit readiness",
+      "contentHints": "trust services criteria access review control matrix sub-processor",
+      "expected_leaves": ["business-and-finance/legal-and-risk/compliance-readiness-soc2-gdpr"],
+      "expected_overlays": ["privacy"]
+    },
+    {
+      "id": "ops-conference-ros",
+      "category": "non-software",
+      "files": ["events/summit-run-of-show.md"],
+      "query": "Tech conference run of show AV cues speaker green room",
+      "contentHints": "keynote transition stage manager mic check badge pickup contingency",
+      "expected_leaves": ["operations-and-logistics/events-and-travel/conferences-and-run-of-show"],
+      "expected_overlays": []
+    },
+    {
+      "id": "know-rfcs-adr",
+      "category": "non-software",
+      "files": ["docs/adr/0012-event-bus.md"],
+      "query": "Architecture decision record ADR tradeoffs alternatives considered",
+      "contentHints": "context decision consequences status accepted rejected alternatives",
+      "expected_leaves": ["knowledge-and-communication/writing-and-comms/rfcs-and-architecture-adrs"],
+      "expected_overlays": []
+    },
+    {
+      "id": "creative-podcast-show",
+      "category": "non-software",
+      "files": ["media/podcast-season2.md"],
+      "query": "Podcast episode outline guest prep audio editing loudness",
+      "contentHints": "LUFS intro hook mid-roll sponsor read show notes release cadence",
+      "expected_leaves": ["creative-and-media/audio-and-video/podcasts-and-interview-shows"],
+      "expected_overlays": []
+    },
+    {
+      "id": "health-strength-prog",
+      "category": "non-software",
+      "files": ["training/hypertrophy-block.md"],
+      "query": "12-week strength hypertrophy progressive overload RPE deload",
+      "contentHints": "barbell squat bench deadlift volume sets reps mesocycle",
+      "expected_leaves": ["health-and-lifestyle/fitness-and-nutrition/strength-and-hypertrophy-programs"],
+      "expected_overlays": []
+    },
+    {
+      "id": "phys-solar-backup",
+      "category": "non-software",
+      "files": ["home/solar-sizing.md"],
+      "query": "Off-grid solar panel LiFePO4 battery bank inverter sizing",
+      "contentHints": "watt-hours MPPT charge controller autonomy days cold temperature derating",
+      "expected_leaves": ["physical-world/home-and-maintenance/off-grid-solar-and-backup-power"],
+      "expected_overlays": []
+    },
+    {
+      "id": "fb-cello-luthiery",
+      "category": "fallback",
+      "files": ["craft/cello-soundpost.txt"],
+      "query": "Carving spruce cello bass bar and setting soundpost tension",
+      "contentHints": "hide glue purfling channel f-hole graduation calipers bridge feet fit varnish ground",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true,
+      "canary_tokens": ["soundpost_luthiery_q7"]
+    },
+    {
+      "id": "fb-scuba-deco",
+      "category": "fallback",
+      "files": ["diving/trimix-profile.txt"],
+      "query": "Closed-circuit rebreather trimix decompression stops Buhlmann GF",
+      "contentHints": "ppO2 setpoint diluent helium narcosis bailout gas MOD oxygen toxicity CNS clock",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-bonsai-wiring",
+      "category": "fallback",
+      "files": ["horticulture/juniper-styling.txt"],
+      "query": "Shimpaku juniper bonsai deadwood jin carving and copper wiring",
+      "contentHints": "ramification nebari apex lime sulfur akadama repotting winter dormancy",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-sourdough-crumb",
+      "category": "fallback",
+      "files": ["bakery/tartine-levain.txt"],
+      "query": "Wild yeast sourdough levain bulk fermentation coil folds hydration",
+      "contentHints": "autolyse banneton cold retard dutch oven steam lame scoring oven spring",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-celestial-nav",
+      "category": "fallback",
+      "files": ["maritime/sextant-sight.txt"],
+      "query": "Marine sextant meridian altitude sight reduction almanac",
+      "contentHints": "declination Greenwich hour angle dip correction refraction Marcq St Hilaire intercept",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-letterpress",
+      "category": "fallback",
+      "files": ["press/heidelberg-lockup.txt"],
+      "query": "Movable metal type letterpress chase lockup tympan makeready",
+      "contentHints": "quoins furniture leading em quad cylinder impression ink tack cotton rag damp",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-avalanche-slab",
+      "category": "fallback",
+      "files": ["alpine/snowpack-pit.txt"],
+      "query": "Backcountry snowpack extended column test persistent weak layer",
+      "contentHints": "surface hoar depth hoar wind slab crown line facet crystals ECTP propagation",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-glassblowing",
+      "category": "fallback",
+      "files": ["studio/lehr-anneal.txt"],
+      "query": "Hot-shop soda-lime glassblowing puntil transfer annealing schedule",
+      "contentHints": "glory hole marver jack line soffietta polariscope stress relief ramp soak",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-falconry-creance",
+      "category": "fallback",
+      "files": ["raptors/harris-hawk-manning.txt"],
+      "query": "Passage hawk manning weight lure stoop creance recall training",
+      "contentHints": "jess swivel bewit hood moult flying weight crop empty casting tidbit",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    },
+    {
+      "id": "fb-watchmaking-escapement",
+      "category": "fallback",
+      "files": ["horology/lever-escapement.txt"],
+      "query": "Swiss lever escapement pallet stone shellac banking pin lock draw",
+      "contentHints": "balance staff hairspring poising beat error amplitude lift angle epilame",
+      "expected_leaves": [],
+      "expected_overlays": [],
+      "expect_fallback": true
+    }
+  ]
+}

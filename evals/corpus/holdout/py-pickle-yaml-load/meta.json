@@ -1,0 +1,15 @@
+{
+  "id": "py-pickle-yaml-load",
+  "language": "python",
+  "category": "security",
+  "files": [
+    "services/config/loader.py"
+  ],
+  "loc_buggy": 7,
+  "loc_clean": 7,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "cfg_blob_holdout_38"
+  ]
+}

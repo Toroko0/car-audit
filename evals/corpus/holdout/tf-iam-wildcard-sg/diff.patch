@@ -1,0 +1,23 @@
+diff --git a/infra/modules/api_role/main.tf b/infra/modules/api_role/main.tf
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/infra/modules/api_role/main.tf
+@@ -0,0 +1,17 @@
++resource "aws_iam_policy" "api_exec" {
++  name = "api-exec"
++  policy = jsonencode({
++    Statement = [{
++      Effect   = "Allow"
++      Action   = "*"
++      Resource = "*"
++    }]
++  })
++}
++resource "aws_security_group_rule" "ssh_any" {
++  type        = "ingress"
++  from_port   = 22
++  to_port     = 22
++  protocol    = "tcp"
++  cidr_blocks = ["0.0.0.0/0"]
++}

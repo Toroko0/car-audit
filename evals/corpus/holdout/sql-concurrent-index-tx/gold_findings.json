@@ -1,0 +1,18 @@
+{
+  "id": "sql-concurrent-index-tx",
+  "findings": [
+    {
+      "file": "db/migrations/20260410_idx_events.sql",
+      "line": 2,
+      "bug_class": "concurrent_index_in_tx",
+      "severity": "critical",
+      "rule_hints": [
+        "concurrently",
+        "migration",
+        "transaction",
+        "not valid"
+      ],
+      "description": "Runs CREATE INDEX CONCURRENTLY inside BEGIN/COMMIT (fails immediately in PostgreSQL) and adds CHECK constraint without NOT VALID (table-locking scan)."
+    }
+  ]
+}

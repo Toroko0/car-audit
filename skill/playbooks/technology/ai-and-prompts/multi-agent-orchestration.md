@@ -3,7 +3,7 @@ id: technology/ai-and-prompts/multi-agent-orchestration
 pillar: technology
 subdomain: ai-and-prompts
 tags: [multi-agent, orchestration, handoffs, concurrency, deadlocks]
-file_types: ["*.js", "*.yaml", "*.yml"]
+file_types: ["*.py", "*.ts", "*.js", "*.yaml", "*.yml"]
 ---
 # Domain Playbook: Multi-Agent Orchestration
 
@@ -56,36 +56,15 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 ## Verification Commands
 - `pytest -q tests/orchestration/` / `npm test` — runs concurrency, deadlock-timeout, and disjoint-ownership tests.
 - `npx tsc --noEmit` / `ruff check .` — catches type mismatches in message schemas and state-machine transitions.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - **Agentic Tool-Retry Loop Burns Token Budget Without Step Cap**: Allowing an autonomous agent to retry failing tool calls indefinitely without a per-task step cap or circuit breaker burns massive token budgets on deterministic errors (e.g., 403 or invalid schema). Enforce `max_steps` and abort after consecutive identical tool errors.
-- **Multi-Agent Handoff Loops Without Hop Budget**: Allowing peer agents to delegate tasks back and forth without a maximum hop counter or cycle detector causes infinite token-burning loops. Enforce a strict max-hops limit and pass a visited-agent trace on every handoff.
-- **Multi-Agent Delegation Circular Loop Deadlock**: Allowing agents to delegate subtasks to sibling agents without recursion depth tracking creates infinite handoff loops. Enforce a maximum delegation depth counter and pass lineage metadata in agent call context.
-- **Peer Agents Deadlock Waiting on Each Other's Messages**: Designing a multi-agent workflow where Agent A waits for Agent B's output while Agent B waits for Agent A's approval creates a silent circular deadlock. Enforce a strict DAG or coordinator-mediated handoff with per-wait timeouts.
-- **Multi-Agent Handoffs Dropping Original User Constraints**: Summarizing conversation history aggressively during agent-to-agent delegation strips exact constraints, exclusions, file paths, and acceptance criteria provided by the user. Pass structured immutable task invariants alongside condensed context on every subagent handoff.
-- **Multi-Agent Handoff Drops Original User Constraints**: Delegating tasks to subagents with paraphrased summaries instead of forwarding exact user constraints (language, output format, forbidden actions) causes subagents to violate requirements the parent knew. Pass verbatim constraint blocks in every subagent brief.
-- **Non-Idempotent Multi-Agent Retries Duplicate External Side Effects**: Resuming or retrying a multi-agent workflow after a transient failure without checkpointing completed external tool calls (PRs, emails, DB writes) duplicates side effects. Persist step completion markers with idempotency keys before re-dispatching agents.
-- **Multi-Agent Missing Recursion Depth Cap**: Permitting worker agents to spawn nested subagents without a `max_depth` or `recursion_limit` budget causes exponential agent fan-out on ambiguous tasks; enforce a strict recursion depth cap and propagate remaining step budgets to children.
-- **Require Idempotency Keys for Multi-Agent Retries**: Attach a deterministic idempotency key to every side-effecting subagent action before retrying after a timeout or lost acknowledgment, because blind retries execute external mutations twice when the first worker actually succeeded.
-- **Parallel Subagent Shared Mutable State Race**: Running parallel subagents that write directly to shared mutable state keys without locking or reducers lets slower workers silently overwrite earlier outputs. Isolate writes to per-agent keys or branches and reconcile results in a single deterministic reducer step.
-- **Parallel Agents Mutating Shared JSON State File Lose Updates**: Having multiple parallel subagents read, modify, and overwrite the same shared JSON or markdown progress file without file locking or coordinator-owned aggregation causes last-writer-wins data loss. Have workers return results via messages and let the coordinator write shared state.
 - Spawning multiple writer subagents in the same working directory without isolated git worktrees or disjoint file ownership causes concurrent edits to overwrite each other and corrupt `git` index locks. Give parallel writers isolated workspaces or strict disjoint file scopes.
+- **Multi-Agent Missing Recursion Depth Cap**: Permitting worker agents to spawn nested subagents without a `max_depth` or `recursion_limit` budget causes exponential agent fan-out on ambiguous tasks; enforce a strict recursion depth cap and propagate remaining step budgets to children.
 - Launching 20+ parallel subagents simultaneously against the same LLM API key saturates tokens-per-minute (TPM) quotas and causes cascading `429 Too Many Requests` failures. Bound parallel agent concurrency with a semaphore and exponential backoff.
-- Append-only list reducers in shared agent state graphs accumulate full intermediate tool outputs across handoffs, causing quadratic token growth and context overflow; cap retained history or summarize completed turns via a bounded reducer.
-- Passing either only the final message or the entire raw transcript during an agent handoff drops upstream constraints or floods the target agent with irrelevant tool noise; apply an input filter that forwards structured goal, constraints, and artifact paths.
-- When parallel subagents write to the same working directory concurrently without branch or workspace isolation, git index locks fail and edits overwrite each other; assign disjoint file ownership or isolated worktrees per worker.
-- Allowing autonomous agent-to-agent delegation loops to exchange messages until both agree they are done risks runaway token burn whenever two agents enter polite critique cycles. Enforce a hard max-turn budget, detect repeated states, and escalate gracefully to a fallback summary when limits hit.
-- Pass mandatory non-negotiable constraints as a structured immutable payload field on every subagent handoff rather than relying on free-text summaries. Repeated summarization drops strict exclusion rules and formatting bans silently.
-- Passing intermediate findings between subagents exclusively as free-form prose summaries strips original source paths, line numbers, and verbatim quotes, forcing the final verifier to trust ungrounded claims. Enforce a structured handoff schema carrying explicit source references alongside summaries.
-- Pairing critic and executor agents without a hard step cap and repeated-error abort lets stalled debates burn token budgets endlessly. Enforce explicit max turns and escalate to the user on stalled retries.
-- Awaiting parallel subagent responses with no per-task deadline lets one hung external tool call block final synthesis forever. Set bounded worker timeouts and degrade gracefully with partial results noted.
-- Assign each parallel worker subagent a unique isolated output path and merge results inside the coordinator step rather than letting sibling agents overwrite one shared file. Concurrent writes race silently and drop earlier worker findings.
-- Letting concurrent worker agents write directly to the same scratch file or JSON state blob causes lost updates when runs finish out of order; isolate each agent output to its own keyed record and merge centrally at the coordinator.
-- Dispatching parallel subagents that save outputs to one shared filename creates silent last-writer-wins overwrites. Scope every worker output path with a unique task or conversation identifier.
-- Aborting an entire parallel agent fan-out when one slow sub-task hits deadline discards all completed sibling results; emit per-worker status envelopes and return completed outputs alongside explicit timeout markers for failed branches.
-- Allowing peer agents to delegate tasks back and forth without a hop counter or shared terminal state creates infinite retry loops that burn token budgets silently. Enforce a strict max-handoff limit, track visited agent IDs per task, and escalate to a coordinator fallback on cap breach.
+- **Multi-Agent Handoff Loops Without Hop Budget**: Allowing peer agents to delegate tasks back and forth without a maximum hop counter or cycle detector causes infinite token-burning loops. Enforce a strict max-hops limit and pass a visited-agent trace on every handoff.
 - When an orchestrator re-invokes failing subagents without a hard retry ceiling and shared hop budget, transient tool errors trigger cascading re-delegation loops. Enforce a maximum retry count per delegated task and return structured failure diagnostics to the parent.
-- Returning unstructured narrative summaries from delegated worker agents obscures whether actions succeeded, failed, or remained blocked. Require a minimal structured result envelope stating status, outputs, and errors.
-
+- Pairing critic and executor agents without a hard step cap and repeated-error abort lets stalled debates burn token budgets endlessly. Enforce explicit max turns and escalate to the user on stalled retries.
+- Passing intermediate findings between subagents exclusively as free-form prose summaries strips original source paths, line numbers, and verbatim quotes, forcing the final verifier to trust ungrounded claims. Enforce a structured handoff schema carrying explicit source references alongside summaries.
+- **Multi-Agent Delegation Circular Loop Deadlock**: Allowing agents to delegate subtasks to sibling agents without recursion depth tracking creates infinite handoff loops. Enforce a maximum delegation depth counter and pass lineage metadata in agent call context.
+- Dispatching parallel subagents that save outputs to one shared filename creates silent last-writer-wins overwrites. Scope every worker output path with a unique task or conversation identifier.

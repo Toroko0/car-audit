@@ -1,0 +1,26 @@
+diff --git a/src/billing/capturePayment.ts b/src/billing/capturePayment.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/billing/capturePayment.ts
+@@ -0,0 +1,20 @@
++export async function capturePayment(db: any, acctId: string, minorUnits: number, idemKey: string) {
++  if (!idemKey) throw new Error("Idempotency-Key required");
++  const existing = await db.reservations.findByKey(idemKey);
++  if (existing) return existing;
++  await db.query("BEGIN");
++  await db.query("INSERT INTO reservations (idempotency_key, account_id, minor_units, state) VALUES ($1, $2, $3, 'pending')", [idemKey, acctId, minorUnits]);
++  await db.query("COMMIT");
++  const controller = new AbortController();
++  const timer = setTimeout(() => controller.abort(), 8000);
++  try {
++    const res = await fetch("https://psp.example.invalid/v1/capture", {
++      method: "POST",
++      signal: controller.signal,
++      headers: { "Idempotency-Key": idemKey },
++      body: JSON.stringify({ acctId, minorUnits }),
++    });
++    if (!res.ok) throw new Error("psp failed");
++    await db.reservations.markSettled(idemKey);
++  } finally { clearTimeout(timer); }
++}

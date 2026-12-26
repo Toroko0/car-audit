@@ -1,0 +1,8 @@
+diff --git a/db/scripts/purge_stale_tokens.sql b/db/scripts/purge_stale_tokens.sql
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/db/scripts/purge_stale_tokens.sql
+@@ -0,0 +1,2 @@
++DELETE FROM api_tokens WHERE tenant_id = :tenant_id AND expires_at < NOW() - INTERVAL '90 days';
++ALTER TABLE workspaces ADD CONSTRAINT fk_ws_owner FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE RESTRICT;

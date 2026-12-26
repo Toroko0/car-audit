@@ -1,0 +1,13 @@
+diff --git a/src/repos/ledgerQuery.ts b/src/repos/ledgerQuery.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/repos/ledgerQuery.ts
+@@ -0,0 +1,7 @@
++export async function listLedgerEntries(db: any, req: { sort?: string; dir?: string; limit?: number }) {
++  const sortCol = req.sort || "created_at";
++  const direction = req.dir || "DESC";
++  const limit = req.limit ?? 50000;
++  const sql = `SELECT id, posted_at, delta_minor FROM ledger_entries ORDER BY ${sortCol} ${direction} LIMIT ${limit}`;
++  return db.query(sql);
++}

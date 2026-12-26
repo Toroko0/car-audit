@@ -14,4 +14,3 @@ Routes writing, education, personal learning, and research audits to the four su
   - Pair `api-docs-and-readmes.md`, `runbooks-and-postmortems.md`, or `rfcs-and-architecture-adrs.md` with `playbooks/technology/software/` leaves when auditing code, APIs, or production systems.
   - Pair `proposals-and-rfp-responses.md` with `playbooks/business-and-finance/org-and-governance/vendor-selection-and-rfps.md` for procurement/vendor scoring; pair `benchmark-and-methodology-design.md` with `playbooks/technology/ai-and-prompts/llm-evals-and-safety.md` for LLM evals; pair `workshops-and-bootcamps.md` with `playbooks/operations-and-logistics/events-and-travel/workshops-and-offsite-retreats.md` for team offsites.
 - If the artifact is generic prose without technical claims, rubrics, or decision criteria, route back to `playbooks/_first-principles-fallback.md`.
-
