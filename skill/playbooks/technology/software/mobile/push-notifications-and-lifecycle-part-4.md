@@ -2,8 +2,8 @@
 id: technology/software/mobile/push-notifications-and-lifecycle-part-4
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-4", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [push-notifications, apns, fcm, app-lifecycle, background-tasks]
+file_types: ["*.kt", "*.java", "*.swift", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Push Notifications And Lifecycle (Part 4)
 

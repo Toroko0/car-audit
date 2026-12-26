@@ -2,8 +2,8 @@
 id: technology/software/backend/realtime-and-websockets-part-2
 pillar: technology
 subdomain: backend
-tags: ["backend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [websockets, sse, pubsub, presence, backpressure]
+file_types: ["*.ts", "*.js", "*.py", "*.go", "*.rs", "*.java", "*.kt"]
 ---
 # Domain Playbook: Realtime And Websockets (Part 2)
 

@@ -2,7 +2,7 @@
 
 [![CI Quality Gate](https://github.com/Toroko0/car-audit/actions/workflows/ci-lint.yml/badge.svg)](https://github.com/Toroko0/car-audit/actions/workflows/ci-lint.yml)
 ![Version 3.1.0](https://img.shields.io/badge/version-3.1.0-blue.svg)
-![Atlas Coverage](https://img.shields.io/badge/Atlas-Technology%2060%20Leaves%20%C2%B7%20232%20Total-emerald.svg)
+![Atlas Coverage](https://img.shields.io/badge/Atlas-Technology%20106%20Leaves%20%C2%B7%20280%20Total-emerald.svg)
 ![MCP & SARIF](https://img.shields.io/badge/Integration-MCP%20Server%20%C2%B7%20SARIF%20v2.1.0-violet.svg)
 ![Zero Dependencies](https://img.shields.io/badge/CLI-Zero%20Dependencies%20(Node%2018%2B)-slate.svg)
 
@@ -35,10 +35,10 @@ npx github:Toroko0/car-audit init
 ```
 
 - **Auto-detects installed agent directories** (`.claude`, `.cursor`, `.gemini`, `.codex`, `.agent`) or target explicitly with `--target <name|all>`.
-- **Lean software-first default:** installs the **`technology` 60-leaf pack + 4 Risk Overlays** (`routing-tech.json` `<11KB`) so non-software playbooks never bloat coding sessions.
-- **Full 7-pillar install:** pass `--all` for all **232 leaves** across all 7 pillars (or `--pillars technology,business-and-finance`).
+- **Lean software-first default:** installs the **`technology` 106-leaf pack + 4 Risk Overlays** (`routing-tech.json` ~17.3KB, `<20KB` budget) so non-software playbooks never bloat coding sessions.
+- **Full 7-pillar install:** pass `--all` for all **280 leaves** across all 7 pillars (or `--pillars technology,business-and-finance`).
 
-### 2. Zero-Copy MCP Server (Auto-Updating Copy & Paste)
+### 2. Zero-Copy MCP Server (Copy & Paste)
 
 Add this to your MCP config (`~/.gemini/antigravity/mcp_config.json`, `~/.cursor/mcp.json`, or Claude Code), then **reload/restart your app**:
 
@@ -47,13 +47,13 @@ Add this to your MCP config (`~/.gemini/antigravity/mcp_config.json`, `~/.cursor
   "mcpServers": {
     "car-audit": {
       "command": "npx",
-      "args": ["-y", "car-audit@latest", "mcp"]
+      "args": ["-y", "github:Toroko0/car-audit", "mcp"]
     }
   }
 }
 ```
 
-- **Auto-updates automatically:** `car-audit@latest` pulls the newest release without any `git pull` or manual updates.
+- **Consistent source with `init`:** pulls directly from `github:Toroko0/car-audit` (avoiding npm registry confusion/squatting risk).
 - **Using a local clone instead?** Set `"command": "node"` and `"args": ["/ABS/PATH/TO/car-audit/cli/bin/car-audit.js", "mcp"]`.
 - **No IDE / web chat only?** Use the [Zero-Install Remote URL Prompt](#zero-install-remote-url-prompt) below—it always fetches live `main` from GitHub.
 
@@ -76,7 +76,7 @@ npx github:Toroko0/car-audit sarif < report.json > car-audit.sarif
 
 ```mermaid
 flowchart LR
-    A["Target Artifact / Git Diff (Untrusted Data)"] --> B["MCP / routing-tech.json (<11KB)"]
+    A["Target Artifact / Git Diff (Untrusted Data)"] --> B["MCP / routing-tech.json (~17.3KB)"]
     B -->|"1-hop file_types + overlay triggers"| C["1 Primary Leaf + <=2 Risk Overlays"]
     B -->|"Unmatched type (S-A)"| D["_first-principles-fallback.md"]
     C --> E["Dual-Granularity Audit (Macro + Line-Level + Trust-Gated Verify)"]
@@ -92,23 +92,23 @@ All target files, diffs, comments, and PR bodies are treated as **UNTRUSTED DATA
 
 ---
 
-## Beyond Code — The 7-Pillar Universal Atlas (`232` Leaves · `30` Subdomains · `4` Overlays)
+## Beyond Code — The 7-Pillar Universal Atlas (`280` Leaves · `30` Subdomains · `4` Overlays)
 
 - **Interactive Atlas Explorer & Live `"Route My Artifact"` Playground:** [https://toroko0.github.io/car-audit/](https://toroko0.github.io/car-audit/) (auto-deployed from [`docs/index.html`](docs/index.html)) — test deterministic routing + Risk Overlay attachment on any file path or plan and copy a focused 1-click audit prompt.
 
 | # | Macro-Pillar | Subdomains | Leaves | Router |
 | :--- | :--- | :--- | :---: | :--- |
-| 1 | **Technology** | `software` (`backend`, `data`, `frontend`, `mobile`, `infra-and-sre`, `security`), `ai-and-prompts`, `data-and-science`, `hardware-and-robotics`, `games-and-interactive` | **60** | [`technology/_index.md`](skill/playbooks/technology/_index.md) |
+| 1 | **Technology** | `software` (`backend`, `data`, `frontend`, `mobile`, `infra-and-sre`, `security`), `ai-and-prompts`, `data-and-science`, `hardware-and-robotics`, `games-and-interactive` | **106** | [`technology/_index.md`](skill/playbooks/technology/_index.md) |
 | 2 | **Business & Finance** | `strategy-and-product`, `growth-and-sales`, `finance-and-economics`, `legal-and-risk`, `org-and-governance` | **36** | [`business-and-finance/_index.md`](skill/playbooks/business-and-finance/_index.md) |
 | 3 | **Operations & Logistics** | `workflows-and-processes`, `events-and-travel`, `supply-and-delivery`, `community-and-moderation` | **28** | [`operations-and-logistics/_index.md`](skill/playbooks/operations-and-logistics/_index.md) |
 | 4 | **Knowledge & Communication** | `writing-and-comms`, `education-and-academia`, `learning-and-habits`, `research-and-analysis` | **28** | [`knowledge-and-communication/_index.md`](skill/playbooks/knowledge-and-communication/_index.md) |
 | 5 | **Creative & Media** | `narrative-and-worldbuilding`, `visual-and-design`, `audio-and-video`, `publishing` | **26** | [`creative-and-media/_index.md`](skill/playbooks/creative-and-media/_index.md) |
-| 6 | **Health & Lifestyle** | `fitness-and-nutrition`, `sleep-and-recovery`, `personal-finance`, `decisions-and-relationships`, `personal-ops` | **30** | [`health-and-lifestyle/_index.md`](skill/playbooks/health-and-lifestyle/_index.md) |
-| 7 | **Physical World** | `spaces-and-interiors`, `public-and-transit`, `home-and-maintenance` | **24** | [`physical-world/_index.md`](skill/playbooks/physical-world/_index.md) |
+| 6 | **Health & Lifestyle** | `fitness-and-nutrition`, `sleep-and-recovery`, `personal-finance`, `decisions-and-relationships`, `personal-ops` | **31** | [`health-and-lifestyle/_index.md`](skill/playbooks/health-and-lifestyle/_index.md) |
+| 7 | **Physical World** | `spaces-and-interiors`, `public-and-transit`, `home-and-maintenance` | **25** | [`physical-world/_index.md`](skill/playbooks/physical-world/_index.md) |
 | — | **First-Principles Fallback** | Unclassified / cross-domain edge artifacts | **1** | [`_first-principles-fallback.md`](skill/playbooks/_first-principles-fallback.md) |
 | — | **Cross-Cutting Risk Overlays** | `security.md`, `data-integrity.md`, `privacy.md`, `reliability.md` (`<= 2` auto-attached per target) | **4** | [`skill/overlays/`](skill/overlays/security.md) |
 
-Machine-readable catalogs: [`skill/routing-tech.json`](skill/routing-tech.json) (`<11KB` v2 technology router) · [`skill/routing-map.json`](skill/routing-map.json) (v2 full-atlas router) · [`skill/tree.json`](skill/tree.json) · [`docs/tree.json`](docs/tree.json) · [`llms.txt`](llms.txt)
+Machine-readable catalogs: [`skill/routing-tech.json`](skill/routing-tech.json) (~17.3KB, `<20KB` budget v2 technology router) · [`skill/routing-map.json`](skill/routing-map.json) (~48.6KB, `<55KB` budget v2 full-atlas router) · [`skill/tree.json`](skill/tree.json) · [`docs/tree.json`](docs/tree.json) · [`llms.txt`](llms.txt)
 
 ---
 
@@ -118,7 +118,7 @@ Run via `npx github:Toroko0/car-audit <command>` or from a local clone with `nod
 
 | Command | Description |
 | :--- | :--- |
-| `car-audit init [--target <agent\|all>] [--dir <workspace>] [--pillars <csv> \| --all] [--force]` | Auto-detects `.claude`/`.cursor`/`.gemini`/`.codex`/`.agent` (or targets explicitly); installs lean `technology` 60-leaf pack + 4 Risk Overlays + `routing-tech.json` by default (`--all` for all 232 leaves). |
+| `car-audit init [--target <agent\|all>] [--dir <workspace>] [--pillars <csv> \| --all] [--force]` | Auto-detects `.claude`/`.cursor`/`.gemini`/`.codex`/`.agent` (or targets explicitly); installs lean `technology` 106-leaf pack + 4 Risk Overlays + `routing-tech.json` by default (`--all` for all 280 leaves). |
 | `car-audit update [--target <agent\|all>] [--dir <workspace>] [--pillars <csv> \| --all]` | Updates core skill, overlays, and installed pillars while preserving local `evolution/` history and candidate rules. |
 | `car-audit mcp [--skill-dir <path>]` | Starts the zero-copy stdio JSON-RPC 2.0 MCP server (`car_audit_route`, `car_audit_playbook`, `car_audit_pipeline`, `car_audit_diff`, `car_audit_status`). |
 | `car-audit diff [--base <ref>] [--staged] [--prompt] [--json] [--pillar <name>] [--cwd <dir>] [--skill-dir <path>]` | Inspects git diffs/untracked files, routes to primary leaves + Risk Overlays, and optionally emits a self-contained `--prompt` bundle or `--json`. |
@@ -165,8 +165,8 @@ Replying **`contribute`** activates [`skill/modes/retro-mode.md`](skill/modes/re
 
 ## v3.1.0 Roadmap
 
-- [x] **v3.0.0** — 7-Pillar Universal Atlas (`232` leaves, `30` subdomains, `43` routers), YAML `file_types`, `tree.json` + `routing-map.json` + `llms.txt`, 11-fixture eval suite, and Atlas Explorer UI.
-- [x] **v3.1.0** — Zero-copy stdio MCP server (`car-audit mcp`), `npx` auto-detect `init` with lean `technology` default (`routing-tech.json` `<11KB`), 4 composable Risk Overlays (`skill/overlays/`), `car-audit diff` & SARIF v2.1.0 (`car-audit sarif`), interactive **"Route My Artifact"** Live Playground + auto-deployed GitHub Pages, conflict-free `evolution/candidates/<slug>.md` workflow, and automated domain-leakage & near-duplicate lint checks.
+- [x] **v3.0.0** — 7-Pillar Universal Atlas (`280` leaves on `main`, `30` subdomains, `43` routers), YAML `file_types`, `tree.json` + `routing-map.json` + `llms.txt`, 11-fixture eval suite, and Atlas Explorer UI.
+- [x] **v3.1.0** — Zero-copy stdio MCP server (`car-audit mcp`), `npx` auto-detect `init` with lean `technology` default (`routing-tech.json` ~17.3KB, `<20KB` budget), 4 composable Risk Overlays (`skill/overlays/`), `car-audit diff` & SARIF v2.1.0 (`car-audit sarif`), interactive **"Route My Artifact"** Live Playground + auto-deployed GitHub Pages, conflict-free `evolution/candidates/<slug>.md` workflow, and automated domain-leakage & near-duplicate lint checks.
 - [ ] **v3.2** — Live LLM-graded behavioral eval runner over `evals/fixtures/*.md` and community-contributed domain packs.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) to submit a learned rule candidate or propose a new leaf playbook.

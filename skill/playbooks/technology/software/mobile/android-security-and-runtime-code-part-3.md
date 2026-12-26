@@ -2,8 +2,8 @@
 id: technology/software/mobile/android-security-and-runtime-code-part-3
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-3", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [android, security, dynamic-code, chaquopy, sandbox]
+file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.whl"]
 ---
 # Domain Playbook: Android Security And Runtime Code (Part 3)
 
@@ -51,7 +51,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[Single-Leaf Certificate Pinning Brick]**: Hardcoding only the current leaf certificate pin in OkHttp `CertificatePinner` locks out all users with `SSLPeerUnverifiedException` on certificate rotation -> Pin the Intermediate/Root CA and always include at least one backup pin.
 - **[SmsRetrieverClient Signature Hash and 140-Byte Limit]**: Sending OTP SMS messages without the exact 11-char app signature hash or exceeding 140 bytes causes `SmsRetrieverClient` to silently drop `SMS_RETRIEVED_ACTION`; compute the keystore hash with `AppSignatureHelper` and enforce 140 bytes.
 - **[SmsRetriever 5-Minute Timeout and Unexported Receiver]**: Starting `SmsRetrieverClient.startSmsRetriever()` with an unexported `BroadcastReceiver` on Android 13+ (API 33+) without `RECEIVER_EXPORTED` and `SEND_PERMISSION` (`com.google.android.gms.auth.api.phone.permission.SEND`) blocks Play Services from delivering `SMS_RETRIEVED_ACTION`, and failing to handle `CommonStatusCodes.TIMEOUT` after 5 minutes leaves OTP flows stuck -> Register the receiver with `RECEIVER_EXPORTED` and `SEND_PERMISSION`, and handle `TIMEOUT` with a manual OTP fallback.
-- **[SQLite 2MB `CursorWindow` `BlobTooBigException`]**: - **SQLite 2MB `CursorWindow` `BlobTooBigException`**: Storing large Base64 images, JSON blobs, or byte arrays in Room/SQLite exceeds the 2MB `CursorWindow` limit and crashes queries; save large payloads as files on disk and store only the file path/URI in the DB.
+- **SQLite 2MB `CursorWindow` `BlobTooBigException`**: Storing large Base64 images, JSON blobs, or byte arrays in Room/SQLite exceeds the 2MB `CursorWindow` limit and crashes queries; save large payloads as files on disk and store only the file path/URI in the DB.
 - Enable `setStrict(true)` (API 19+) as well as `setStrictColumns(true)` and `setStrictGrammar(true)` (API 30+) on `SQLiteQueryBuilder` when building queries from untrusted `ContentProvider` inputs.
 - **[StrictMode allowThreadDiskReads Without Policy Restore]**: Calling `StrictMode.allowThreadDiskReads()` to bypass a known framework disk read without restoring the previous `ThreadPolicy` via `StrictMode.setThreadPolicy(oldPolicy)` in a `finally` block permanently disables disk-read detection on that thread -> Always capture `val oldPolicy = StrictMode.allowThreadDiskReads()` and restore `StrictMode.setThreadPolicy(oldPolicy)` in `finally`.
 - Gate `StrictMode` (especially `penaltyDeath()`) behind `applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0` so it is never active in release builds.
@@ -74,7 +74,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - Call `webView.clearHistory()` inside `WebViewClient.onPageFinished()` rather than immediately after `loadUrl()` when resetting navigation history.
 - **[WebView Client Certificate Interception]**: Auto-proceeding in `WebViewClient.onReceivedClientCertRequest()` without validating `request.getHost()` and `request.getPort()` against an allowlist can leak client TLS certificates to untrusted origins -> Prompt the user or restrict `request.proceed()` to explicitly allowlisted internal hosts and ports.
 - **[WebView `Content-Disposition` Path Traversal]**: Passing raw `Content-Disposition` filenames or unsanitized `URLUtil.guessFileName()` output in `WebView` `DownloadListener` allows `../` path traversal -> Strip path separators, take only the basename, and validate `canonicalPath` stays inside the download directory.
-- **[WebView `CookieManager` ephemeral process loss]**: - **WebView `CookieManager` ephemeral process loss**: Calling `CookieManager.getInstance().setCookie()` without `flush()` batches disk writes asynchronously, losing login cookies if the process is killed soon after; call `CookieManager.getInstance().flush()` immediately after setting session cookies.
+- **WebView `CookieManager` ephemeral process loss**: Calling `CookieManager.getInstance().setCookie()` without `flush()` batches disk writes asynchronously, losing login cookies if the process is killed soon after; call `CookieManager.getInstance().flush()` immediately after setting session cookies.
 - **[WebView `CookieManager.setAcceptCookie(false)` Race Condition]**: Calling `setAcceptCookie(false)` before loading an untrusted URL only blocks new cookies while leaving pre-existing session cookies readable -> Call `removeAllCookies(null)` and `flush()` before `setAcceptCookie(false)`.
 - Gate `WebView.setWebContentsDebuggingEnabled(true)` behind `applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0` so it is never enabled in release builds.
 - **[WebView Destroy]**: Calling destroy() while attached crashes -> Call parent.removeView(webView) before webView.destroy()

@@ -2,8 +2,8 @@
 id: technology/ai-and-prompts/agent-skills-and-routers-part-2
 pillar: technology
 subdomain: ai-and-prompts
-tags: ["ai-and-prompts", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [agents, skills, routing, progressive-disclosure, context-budget]
+file_types: ["SKILL.md", "_index.md", "tree.json"]
 ---
 # Domain Playbook: Agent Skills And Routers (Part 2)
 

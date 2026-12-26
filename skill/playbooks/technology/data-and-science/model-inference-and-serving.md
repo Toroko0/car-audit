@@ -58,7 +58,6 @@ file_types: ["*.py", "*.yaml", "*.yml", "Dockerfile", "*.onnx", "*.safetensors"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Global Max-Length Padding Causing Inference OOM**: Padding every inference batch to the model's global maximum sequence length wastes GPU VRAM and causes out-of-memory crashes when long-tail prompts arrive. Bucket requests by sequence length and enforce a maximum total-tokens-per-batch budget.
 - **Dynamic Batching Queue Delay Spikes Inference Tail Latency**: Configuring large dynamic-batching wait windows to maximize accelerator utilization stalls individual requests during low-traffic periods and breaches tail-latency SLAs. Set a tight maximum queue delay in microseconds and dispatch partial batches when the timer expires.
 - **FP16 Inference Overflows Into NaN Logits on Large Activations**: Casting transformer inference to `float16` (max ~65,504) without `bfloat16` or dynamic loss/activation scaling overflows attention scores into `Inf`/`NaN` on outlier inputs. Prefer `bfloat16` on Ampere+ GPUs or fall back to `float32` for sensitive layers.

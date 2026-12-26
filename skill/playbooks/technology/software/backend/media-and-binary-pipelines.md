@@ -56,7 +56,6 @@ file_types: ["*.py", "*.sh", "*.go", "*.rs", "*.ts", "*.js", "*.c", "*.cpp"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Non-Integer Audio Resampling Triggers High-Frequency Aliasing Artifacts**: Audio transcoding pipelines resampling between non-integer sample rates must configure polyphase anti-aliasing low-pass filters to prevent high-frequency spectral foldover distortion in downsampled audio outputs.
 - **Bound Headless Browser Instances for Concurrent Exports**: Reuse a bounded pool of headless browser processes for concurrent PDF exports instead of spawning one per request; cap pages, set per-page timeouts, and recycle workers.
 - **FFmpeg Process Pipe Buffer Buffer Overflow Deadlock**: Executing child FFmpeg transcoding processes without consuming stdout and stderr streams concurrently blocks the OS pipe buffer and hangs the process. Drain process stdout and stderr asynchronously via worker streams.

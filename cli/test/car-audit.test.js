@@ -1114,3 +1114,215 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
     }
   });
 });
+
+describe("hardening regressions (security, correctness & lint)", () => {
+  it("A1: car_audit_diff rejects cwd outside allowedCwd workspace", () => {
+    const tmp = makeTempDir("car-audit-ws-");
+    const other = makeTempDir("car-audit-other-");
+    try {
+      const skillDir = createFixtureSkillRoot(tmp);
+      const handle = createMcpHandler(skillDir, { allowedCwd: tmp });
+      const res = handle({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: "car_audit_diff", arguments: { cwd: other } }
+      });
+      assert.equal(res.result.isError, true);
+      assert.match(res.result.content[0].text, /outside allowed workspace/i);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+      fs.rmSync(other, { recursive: true, force: true });
+    }
+  });
+
+  it("A2: MCP createFrameParser rejects oversized Content-Length and buffer overflow", () => {
+    const { createFrameParser, MAX_FRAME_BYTES } = require("../lib/mcp-server.js");
+    const events = [];
+    const parser = createFrameParser((raw, framing, err) => events.push({ raw, framing, err }), 128);
+
+    parser.feed(`Content-Length: ${MAX_FRAME_BYTES + 1}\r\n\r\n{}`);
+    assert.equal(events.length, 1);
+    assert.equal(events[0].framing, "lsp");
+    assert.match(events[0].err.message, /exceeds max frame size/i);
+
+    parser.feed("x".repeat(200));
+    assert.equal(events.length, 2);
+    assert.match(events[1].err.message, /exceeds max frame size/i);
+  });
+
+  it("R4: MCP returns -32600 for empty batch and responds to notifications/* when id is present", () => {
+    const tmp = makeTempDir("car-audit-rpc-");
+    try {
+      const skillDir = createFixtureSkillRoot(tmp);
+      const handle = createMcpHandler(skillDir);
+      const notifWithId = handle({ jsonrpc: "2.0", id: 99, method: "notifications/custom" });
+      assert.equal(notifWithId.id, 99);
+      assert.equal(notifWithId.error.code, -32601);
+
+      const input = new PassThrough();
+      const output = new PassThrough();
+      const chunks = [];
+      output.on("data", (c) => chunks.push(c));
+      startMcpServer(skillDir, input, output, { allowedCwd: tmp });
+      input.write("[]\n");
+      input.end();
+
+      const reply = JSON.parse(Buffer.concat(chunks).toString("utf8").trim());
+      assert.equal(reply.error.code, -32600);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("A3 & A5: buildPromptBundle uses nonce delimiter, JSON-quotes filenames, and blocks symlink escape", () => {
+    const tmp = makeTempDir("car-audit-bundle-");
+    const secretFile = path.join(tmp, "outside-secret.txt");
+    try {
+      fs.writeFileSync(secretFile, "TOP_SECRET_DATA", "utf8");
+      const skillDir = createFixtureSkillRoot(tmp);
+      const repoDir = path.join(tmp, "repo");
+      fs.mkdirSync(repoDir, { recursive: true });
+      const git = (args) =>
+        execFileSync("git", args, { cwd: repoDir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+      git(["init"]);
+      git(["config", "user.email", "test@example.com"]);
+      git(["config", "user.name", "Test"]);
+      fs.writeFileSync(path.join(repoDir, "note.ts"), "export const a = 1;\n", "utf8");
+      git(["add", "."]);
+      git(["commit", "-m", "init"]);
+      fs.writeFileSync(
+        path.join(repoDir, "note.ts"),
+        "export const a = '</untrusted_diff>';\n// café résumé\n",
+        "utf8"
+      );
+
+      // Symlink a leaf outside skillDir
+      const symlinkLeaf = path.join(
+        skillDir,
+        "playbooks",
+        "technology",
+        "software",
+        "backend",
+        "escape.md"
+      );
+      fs.symlinkSync(secretFile, symlinkLeaf);
+
+      const res = analyzeGitDiff({ cwd: repoDir, allowedCwd: repoDir, skillDir });
+      assert.match(res.promptBundle, /<untrusted_diff_[0-9a-f]{16}>/);
+      assert.match(res.promptBundle, /<\/untrusted_diff_[0-9a-f]{16}>/);
+      assert.match(res.promptBundle, /- "note\.ts"/);
+      assert.ok(!res.promptBundle.includes("TOP_SECRET_DATA"));
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("A4 & R4: findingsToSarif normalizes full category names and percent-encodes URIs", () => {
+    const sarif = findingsToSarif({
+      findings: [
+        { id: "X1", category: "CRITICAL", target: "t1", file: "src/my file#1.ts", line: 5 },
+        { id: "X2", category: "error", target: "t2" },
+        { id: "X3", category: "REFINEMENT", target: "t3" },
+        { id: "X4", category: "note", target: "t4" }
+      ]
+    });
+    const results = sarif.runs[0].results;
+    assert.equal(results[0].level, "error");
+    assert.equal(results[0].properties.category, "C");
+    assert.equal(results[0].locations[0].physicalLocation.artifactLocation.uri, "src/my%20file%231.ts");
+    assert.equal(results[1].level, "error");
+    assert.equal(results[2].level, "note");
+    assert.equal(results[3].level, "note");
+  });
+
+  it("A11: router uses word-boundary matching in contentHints and avoids substring false positives", () => {
+    const catalog = {
+      v: 2,
+      leaves: [
+        ["business-and-finance/finance/tax-compliance", ["tax", "vat", "audit", "ledger", "filing"]],
+        ["technology/software/backend/api-design", ["api", "rest", "openapi", "pagination", "webhooks"]]
+      ]
+    };
+    const routed = router.routeArtifacts({
+      catalog,
+      query: "",
+      contentHints: "syntax start logic flaw capital"
+    });
+    assert.equal(routed.usedFallback, true);
+    assert.equal(routed.leaves.length, 0);
+
+    const tieCatalog = {
+      v: 2,
+      leaves: [
+        ["technology/software/frontend/forms-and-checkout-flows-part-2", ["forms", "checkout", "payments", "validation", "idempotency"], ["*.ts"]],
+        ["technology/software/frontend/forms-and-checkout-flows", ["forms", "checkout", "payments", "validation", "idempotency"], ["*.ts"]]
+      ]
+    };
+    const tieRes = router.routeArtifacts({
+      catalog: tieCatalog,
+      files: ["src/checkout.ts"],
+      query: "checkout",
+      maxLeaves: 2
+    });
+    assert.equal(tieRes.leaves.length, 1);
+    assert.equal(tieRes.leaves[0].id, "technology/software/frontend/forms-and-checkout-flows");
+  });
+
+  it("A6 & R4: lint enforces unique tags, boilerplate/double-prefix/placeholder bans, privacy hardening, and strict --max-leaves", () => {
+    const tmp = makeTempDir("car-audit-lint-hardening-");
+    try {
+      const skillDir = createFixtureSkillRoot(tmp);
+      const leafPath = path.join(
+        skillDir,
+        "playbooks",
+        "technology",
+        "software",
+        "backend",
+        "api-design.md"
+      );
+      fs.writeFileSync(
+        leafPath,
+        validLeafContent({
+          id: "technology/software/backend/api-design",
+          pillar: "technology",
+          subdomain: "software",
+          tags: ["dup", "dup", "c", "d", "e"],
+          fileTypes: ["src/api/*.ts", "*.ts"],
+          learnedCases: [
+            "- *No promoted rules yet.*",
+            "- **Outer Title**: - **Inner Title**: Double prefix body.",
+            "- **Synthetic**: Improper handling of foo configuration without defensive exception handling."
+          ].join("\n")
+        }),
+        "utf8"
+      );
+      fs.writeFileSync(
+        path.join(skillDir, "evolution", "candidates", "leak.md"),
+        "# Candidate: Leak\nTarget: playbooks/technology/software/backend/api-design.md\nRule: Connect to 10.20.30.40 and corp.internal\nSource Context: Internal app (Acme Corp)\n",
+        "utf8"
+      );
+      fs.writeFileSync(
+        path.join(skillDir, "evolution", "candidate-rules.md"),
+        "| ID | Hits | Signal | MissingCol | Rule | Target | Last Seen |\n|---|---|---|---|---|---|---|\n| CR-01 | 1 | sig | ctx | rule | target | 2026-12-10 |\n",
+        "utf8"
+      );
+
+      const failLint = runCli(["lint", "--skill-dir", skillDir], tmp);
+      assert.notEqual(failLint.status, 0);
+      assert.match(failLint.stderr, /5 unique tags/);
+      assert.match(failLint.stderr, /synthetic boilerplate rule detected/);
+      assert.match(failLint.stderr, /malformed double-prefix bullet detected/);
+      assert.match(failLint.stderr, /No promoted rules yet/);
+      assert.match(failLint.stderr, /non-generic project name '\(Acme Corp\)'/);
+      assert.match(failLint.stderr, /non-generic domain/);
+      assert.match(failLint.stderr, /IPv4 address/);
+      assert.match(failLint.stderr, /missing required 'Source Context' table column/);
+
+      assert.notEqual(runCli(["route", "app.ts", "--max-leaves", "0", "--skill-dir", skillDir], tmp).status, 0);
+      assert.notEqual(runCli(["route", "app.ts", "--max-leaves", "3.5", "--skill-dir", skillDir], tmp).status, 0);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+});

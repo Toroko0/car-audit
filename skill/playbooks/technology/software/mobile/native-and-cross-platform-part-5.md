@@ -2,8 +2,8 @@
 id: technology/software/mobile/native-and-cross-platform-part-5
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-5", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [ios, android, react-native, flutter, permissions]
+file_types: ["*.kt", "*.java", "*.swift", "*.m", "*.mm", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Native And Cross Platform (Part 5)
 
@@ -43,7 +43,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[Looper MainThread]**: Calling Looper.prepare() on main thread crashes -> Check Looper.myLooper() == null before preparing a new looper
 - **[LruCache Bitmap sizeOf Override]**: Creating `LruCache<String, Bitmap>` without overriding `sizeOf()` treats `maxSize` as item count instead of KB and triggers `OutOfMemoryError`; override `sizeOf()` to return `bitmap.allocationByteCount / 1024`.
 - **[LruCache sizeOf Returning Zero or Negative]**: Overriding `LruCache.sizeOf(key, value)` (for example, returning `bitmap.allocationByteCount / 1024` for a small bitmap) such that `sizeOf()` returns `0` or a negative value throws `IllegalStateException` during `trimToSize()` or allows unbounded cache growth -> Ensure `sizeOf()` always returns `>= 1` (e.g., `maxOf(1, byteCount / 1024)`) and remains invariant for a given entry.
-- **[Main Thread Storage I/O Stutter]**: - **Main Thread Storage I/O Stutter**: Querying `File.length()` or `File.exists()` on MediaStore URIs prior to `Dispatchers.IO` context switches blocks the UI thread -> Enforce `Dispatchers.IO` on all file existence and metadata queries.
+- **Main Thread Storage I/O Stutter**: Querying `File.length()` or `File.exists()` on MediaStore URIs prior to `Dispatchers.IO` context switches blocks the UI thread -> Enforce `Dispatchers.IO` on all file existence and metadata queries.
 - **[Google Play Filtering Out Front-Camera-Only Devices via FEATURE_CAMERA vs FEATURE_CAMERA_ANY]**: Declaring `<uses-feature android:name="android.hardware.camera" />` (without `any` or `required="false"`) implies a rear-facing camera and causes Google Play to block installation on Chromebooks or tablets that only have a front/external camera -> Declare `<uses-feature android:name="android.hardware.camera.any" android:required="false" />` and check `packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)` at runtime.
 - **[AudioAttributes Usage Alarm System Ducking Conflict]**: Setting AudioAttributes.USAGE_ALARM without requesting AUDIOFOCUS_GAIN_TRANSIENT during active media playback -> Request transient audio focus explicitly to ensure critical alarm audio streams bypass system ducking policy and play at full volume.
 - Synchronize `MediaDataSource.readAt()` and `close()` against concurrent native media threads, and release backing streams or buffers inside `close()`.
@@ -81,10 +81,10 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[Media Files Invisible in Gallery Without MediaScannerConnection.scanFile or MediaStore Insert]**: Writing media files to shared storage via raw `java.io.File` paths leaves them unindexed by `MediaStore` and invisible to Gallery/media apps -> Insert media directly via `ContentResolver.insert(MediaStore...)` (which indexes automatically), or call `MediaScannerConnection.scanFile()` when writing via raw file paths.
 - **[MediaSession PlaybackState Actions Masking Failure]**: Setting PlaybackStateCompat.Builder.setActions() without masking supported transport control flags -> Explicitly specify supported media action bitmasks (ACTION_PLAY | ACTION_PAUSE | ACTION_SKIP_TO_NEXT) to prevent media button receiver crashes on unsupported actions.
 - **[Media Playback]**: Failing to release internal WakeLocks when MediaSessionCompat stops playing -> Keeps the device CPU awake indefinitely causing severe battery drain; ensure proper teardown in onStop or onDestroy.
-- **[`MediaStore` `DATA` column deprecation crash]**: - **`MediaStore` `DATA` column deprecation crash**: Reading `MediaColumns.DATA` (`_data`) on API 29+ returns null or unreadable paths under Scoped Storage and throws `FileNotFoundException`; build a `content://` URI with `ContentUris.withAppendedId()` and open via `contentResolver.openInputStream(uri)`.
+- **`MediaStore` `DATA` column deprecation crash**: Reading `MediaColumns.DATA` (`_data`) on API 29+ returns null or unreadable paths under Scoped Storage and throws `FileNotFoundException`; build a `content://` URI with `ContentUris.withAppendedId()` and open via `contentResolver.openInputStream(uri)`.
 - **[Modifier.Node]**: Failing to cancel jobs in onDetach -> Leaves ghost coroutines running when the node is removed from the tree; always override onDetach to release resources.
 - **[Activity isInMultiWindowMode Configuration Change Assumptions]**: Assuming `Activity` width equals screen width or locking `screenOrientation` in split-screen/freeform mode (`isInMultiWindowMode == true`) causes clipped layouts and ignored orientation requests on foldables and tablets -> Use `WindowMetricsCalculator.computeCurrentWindowMetrics()` instead of `Display` metrics, and respond to `onMultiWindowModeChanged()` / `onConfigurationChanged()`.
-- **[Native Hardware Codec Resource Leaks]**: - **Native Hardware Codec Resource Leaks**: Sequential `.release()` calls on Android `MediaExtractor`/`MediaMuxer` inside a `finally` block leak file descriptors if the first call throws -> Wrap each native `.release()` call in an independent `runCatching {}` block.
+- **Native Hardware Codec Resource Leaks**: Sequential `.release()` calls on Android `MediaExtractor`/`MediaMuxer` inside a `finally` block leak file descriptors if the first call throws -> Wrap each native `.release()` call in an independent `runCatching {}` block.
 - **[Navigation Deep Link Argument Injection]**: Consuming deep link arguments in Jetpack Navigation without nullability validation or type sanitization leads to ClassCastException or Intent redirection vulnerabilities. -> Validate and sanitize all NavBackStackEntry arguments against expected schema models before UI binding.
 - **[Navigation Intents]**: Constructing notifications using NavDeepLinkBuilder without explicitly setting the component name -> May allow malicious apps to intercept the broadcast on older APIs; always use setComponentName when targeting specific activities.
 

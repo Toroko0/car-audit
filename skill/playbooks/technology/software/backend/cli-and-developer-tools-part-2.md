@@ -2,8 +2,8 @@
 id: technology/software/backend/cli-and-developer-tools-part-2
 pillar: technology
 subdomain: backend
-tags: ["backend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [cli, dx, exit-codes, tty, packaging]
+file_types: ["*.py", "*.ts", "*.js", "*.go", "*.rs", "*.sh", "Makefile"]
 ---
 # Domain Playbook: Cli And Developer Tools (Part 2)
 

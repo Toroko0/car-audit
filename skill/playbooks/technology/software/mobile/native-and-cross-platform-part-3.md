@@ -2,8 +2,8 @@
 id: technology/software/mobile/native-and-cross-platform-part-3
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-3", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [ios, android, react-native, flutter, permissions]
+file_types: ["*.kt", "*.java", "*.swift", "*.m", "*.mm", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Native And Cross Platform (Part 3)
 
@@ -45,7 +45,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[Compose PredictiveBackHandler CancellationException UI State Reset]**: Collecting `Flow<BackEventCompat>` inside `PredictiveBackHandler` without catching `CancellationException` leaves animated UI state (scale, offset, alpha) stuck mid-gesture when the user cancels a predictive back swipe, while catching `CancellationException` without rethrowing it breaks structured coroutine concurrency -> Wrap `progress.collect { ... }` in `try { ... } catch (e: CancellationException) { /* reset UI state */; throw e }`.
 - **[Compose produceState Listener Leak Without awaitDispose]**: Registering a callback-based or non-suspending listener inside `produceState` without calling `awaitDispose { ... }` causes the producer coroutine to exit immediately or leak the registered listener when the composable leaves the composition -> Suspend the `produceState` block with `awaitDispose { /* unregister listener */ }` so the subscription stays active until disposal and cleans up deterministically.
 - **[Compose RadioButton Accessibility Group & Touch Target via selectableGroup + selectable]**: Placing `onClick` directly on `RadioButton` inside a `Row` shrinks the touch target and omits group semantics for TalkBack -> Apply `Modifier.selectableGroup()` on the parent container, `Modifier.selectable(selected, onClick, role = Role.RadioButton)` on the `Row`, and pass `onClick = null` to the inner `RadioButton`.
-- **[Compose `remember { ... }` keyless stale computation]**: - **Compose `remember { ... }` keyless stale computation**: Calling `remember { compute(userId) }` without passing `userId` as a key returns the stale initial value when `userId` changes; pass all dynamic dependencies as keys (`remember(userId) { ... }`).
+- **Compose `remember { ... }` keyless stale computation**: Calling `remember { compute(userId) }` without passing `userId` as a key returns the stale initial value when `userId` changes; pass all dynamic dependencies as keys (`remember(userId) { ... }`).
 - **[remember Keys]**: Missing keys in remember block causes stale data -> Pass changing parameters as keys to remember(key1, key2)
 - **[rememberUpdatedState]**: Long-lived effects capture stale lambda closures -> Wrap lambda in rememberUpdatedState for use in LaunchedEffect
 - **[rememberCoroutineScope Cancellation]**: Coroutine cancelled if composable leaves composition -> Use ViewModel viewModelScope for long-running network mutations
@@ -54,7 +54,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - Hoist `rememberTextMeasurer()` in composition rather than constructing `TextMeasurer` inside `Canvas` or `drawBehind` draw scopes.
 - **[Compose LazyColumn reverseLayout Scroll Trap]**: Appending new messages to the end of `LazyColumn(reverseLayout = true)` pushes them to the top and shifts the viewport; reverse the underlying list (`list.reversed()`) and prepend new items at index 0.
 - Apply `Modifier.consumeWindowInsets(innerPadding)` before `imePadding()` or `navigationBarsPadding()` when passing `Scaffold` `innerPadding` to children that also apply inset modifiers.
-- **[Compose scroll state recomposition thrashing]**: - **Compose scroll state recomposition thrashing**: Reading `LazyListState.firstVisibleItemIndex` or `firstVisibleItemScrollOffset` directly in composition recomposes on every scroll frame; wrap threshold checks in `remember { derivedStateOf { ... } }`.
+- **Compose scroll state recomposition thrashing**: Reading `LazyListState.firstVisibleItemIndex` or `firstVisibleItemScrollOffset` directly in composition recomposes on every scroll frame; wrap threshold checks in `remember { derivedStateOf { ... } }`.
 - Guard `scrollState.maxValue != Int.MAX_VALUE` before comparing `scrollState.value` against `scrollState.maxValue` (or calling `animateScrollTo(maxValue)`) in Compose.
 - Add `collectionInfo` on the container and `collectionItemInfo` on each item for non-Lazy custom list or grid Composables.
 - Add `Modifier.semantics { collectionItemInfo = CollectionItemInfo(rowIndex, rowSpan, columnIndex, columnSpan) }` to items inside custom non-Lazy grid or list Composables.
@@ -77,11 +77,11 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[Compose Modifier.sharedElement Key]**: Using `Modifier.sharedElement()` without a matching `rememberSharedContentState(key = ...)` across `AnimatedContent` branches causes visual snaps; wrap both in `SharedTransitionLayout` with identical stable keys.
 - Never call `sheetState.partialExpand()` on a Compose Material 3 `SheetState` configured with `skipPartiallyExpanded = true`; check `skipPartiallyExpanded` or call `expand()` / `hide()` instead.
 - **[Snapshot Global Write Observer Leak]**: Registering global Snapshot.registerGlobalSnapshotWriteObserver or custom SnapshotStateList observers without unregistering them in DisposableEffect onDispose causes permanent memory retention of Composable and ViewModel references. -> Always store the Observer handle and invoke dispose() inside DisposableEffect onDispose or ViewModel onCleared callbacks.
-- **[Compose `snapshotFlow` recomposition storm]**: - **Compose `snapshotFlow` recomposition storm**: Observing `snapshotFlow { ... }` without `.distinctUntilChanged()` emits duplicate values across layout passes and bottlenecks downstream consumers; always chain `.distinctUntilChanged()` after `snapshotFlow`.
+- **Compose `snapshotFlow` recomposition storm**: Observing `snapshotFlow { ... }` without `.distinctUntilChanged()` emits duplicate values across layout passes and bottlenecks downstream consumers; always chain `.distinctUntilChanged()` after `snapshotFlow`.
 - **[Compose Observing High-Frequency Scroll/Pager State in LaunchedEffect via snapshotFlow]**: Passing frequently changing `LazyListState` or `PagerState` properties as `LaunchedEffect(key)` keys cancels and restarts the coroutine on every frame -> Use `LaunchedEffect(listState) { snapshotFlow { listState.firstVisibleItemIndex }.distinctUntilChanged().collect { ... } }` to convert Compose snapshot reads into a conflated `Flow` without restarting the effect.
 - **[SoftwareKeyboardController Hide]**: Calling hide() after composition is disposed throws -> Cache controller and check attachment or use WindowInsetsControllerCompat
 - Leave `contentDescription` unset on purely decorative `Spacer` or empty layout `Box` Composables.
-- **[Compose state-driven animation recomposition thrashing]**: - **Compose state-driven animation recomposition thrashing**: Passing animated floats/dps directly to `Modifier.alpha(animated)` or `Modifier.offset(x = animatedDp)` forces full recomposition on every animation frame; defer reads to Layout/Draw via `Modifier.graphicsLayer { alpha = ... }` or `Modifier.offset { IntOffset(...) }`.
+- **Compose state-driven animation recomposition thrashing**: Passing animated floats/dps directly to `Modifier.alpha(animated)` or `Modifier.offset(x = animatedDp)` forces full recomposition on every animation frame; defer reads to Layout/Draw via `Modifier.graphicsLayer { alpha = ... }` or `Modifier.offset { IntOffset(...) }`.
 - Apply an explicit opaque `Modifier.background(...)` to `LazyColumn.stickyHeader` content so scrolling list items do not bleed visually through the pinned header.
 - **[Compose SubcomposeLayout Performance Penalty]**: Using `BoxWithConstraints` (which uses `SubcomposeLayout`) for simple conditional rendering blocks the composition phase until the layout phase, causing UI jitter on low-end devices -> Use `Modifier.onSizeChanged` or standard `Layout` for trivial sizing logic to keep composition deferred and parallelized.
 - **[Compose SubcomposeLayout Custom Slot Identity Stale Node Leak]**: Generating dynamic string keys in SubcomposeLayout without passing a custom SubcomposeSlotReusePolicy -> Implement a custom SubcomposeSlotReusePolicy or use stable keys to prevent layout slot leak and composition invalidation overhead.

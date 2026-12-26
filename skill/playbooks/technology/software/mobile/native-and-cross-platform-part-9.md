@@ -2,8 +2,8 @@
 id: technology/software/mobile/native-and-cross-platform-part-9
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-9", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [ios, android, react-native, flutter, permissions]
+file_types: ["*.kt", "*.java", "*.swift", "*.m", "*.mm", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Native And Cross Platform (Part 9)
 
@@ -40,7 +40,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - **[getDefaultDisplay Deprecated]**: Fails on multi-display/foldables -> Migrate to Context.getDisplay()
 - **[Deprecated Display.getMetrics Miscalculation in Multi-Window and Foldables]**: Using deprecated `Display.getMetrics()` or `Display.getRealMetrics()` returns the physical screen dimensions rather than the app's actual window bounds, causing layout clipping and miscalculations in split-screen, freeform, and foldable modes -> Use `WindowMetricsCalculator.getOrCreate().computeCurrentWindowMetrics(activity)` from `androidx.window:window` (or `WindowManager.currentWindowMetrics` on API 30+).
-- **[XmlPullParser streaming for large backup documents]**: - **XmlPullParser streaming for large backup documents**: Parsing XML or backup documents by reading full strings into memory before regex matching triples heap allocation; use streaming XML/JSON pull parsers (`XmlPullParser`) to process document elements iteratively with $O(1)$ memory.
+- **XmlPullParser streaming for large backup documents**: Parsing XML or backup documents by reading full strings into memory before regex matching triples heap allocation; use streaming XML/JSON pull parsers (`XmlPullParser`) to process document elements iteratively with $O(1)$ memory.
 - Collecting a Flow in Compose using collectAsState without lifecycle awareness can cause background resource leaks. Fix: Use collectAsStateWithLifecycle() to safely suspend collection when the UI is not visible.
 - Using Modifier.weight inside a scrollable layout (like LazyColumn or Column(Modifier.verticalScroll())) throws an exception or causes infinite measurement. Fix: Use
 - Accessing or mutating an NSManagedObject across threads without using its associated NSManagedObjectContext block causes data corruption and fatal concurrency crashes. Fix: Execute all CoreData reads and writes strictly inside context.perform or context.performAndWait blocks.

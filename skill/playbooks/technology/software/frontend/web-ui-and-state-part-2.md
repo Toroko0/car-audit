@@ -2,8 +2,8 @@
 id: technology/software/frontend/web-ui-and-state-part-2
 pillar: technology
 subdomain: frontend
-tags: ["frontend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [react, state-management, routing, optimistic-ui, hydration]
+file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 ---
 # Domain Playbook: Web Ui And State (Part 2)
 

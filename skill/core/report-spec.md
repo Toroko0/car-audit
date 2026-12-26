@@ -36,12 +36,12 @@ Standard output contract for `modes/audit-pipeline.md`. Every audit report MUST 
 | Verdict | Criteria |
 | :--- | :--- |
 | **`BLOCK`** | >= 1 Critical Blocker (`C`) causing data loss, safety/security breach, financial/legal failure, impossible math, or broken core contract. Do not execute until fixed. |
-| **`REVISE`** | Zero `C` blockers, or `C` blockers are localized, plus significant `A`/`R` gaps that jeopardize reliability, deadlines, or clarity. |
+| **`REVISE`** | Zero `C` blockers, plus significant `A`/`R` gaps that jeopardize reliability, deadlines, or clarity. |
 | **`PASS WITH NOTES`** | Core logic holds under stress; only low-risk `R` hardening or minor `A` clarifications remain. |
 | **`PASS`** | Zero `C`, zero unmitigated `A`, and no material `R` items after full dual-granularity simulation. |
 
 ### Finding ID & Evidence Rules
-- Number findings sequentially (`C1`, `C2`...; `A1`, `A2`...; `R1`, `R2`...; `S1`, `S2`...). If a category has zero findings, write `None found.` (never omit the heading for `C`, `A`, or `R`).
+- Number findings sequentially (`C1`, `C2`...; `A1`, `A2`...; `R1`, `R2`...; `S1`, `S2`...; use `S-A` exclusively for New-Leaf Topic-Gap Proposals). If a category has zero findings, write `None found.` (never omit the heading for `C`, `A`, or `R`).
 - **Defect vs. Preference Filter:** Exclude pure style, naming, formatting, or tooling preferences unless they violate an explicit target invariant, contract, or safety/correctness requirement.
 - Cover both **macro-level** risks (architecture, UX, security, conservation math) and **micro-level** defects (`## Line-Level & Implementation Checks`). Every `C` and `A` item MUST cite a concrete artifact location (`file:line`, heading, formula, cell, or clause) and trace an explicit mechanism—never generic advice.
 - Never inflate `R` polish items into `C` blockers.
@@ -72,7 +72,7 @@ After printing the report, STOP immediately. Do NOT edit target files or playboo
 - **Standard footer (no `S` items):**
   `Tell me which IDs to apply (e.g., C1, A2, R1) — or reply "apply all" / "apply blockers".`
 - **When ANY reusable edge case, false positive, or Topic Gap (`S` item) was discovered, append:**
-  `Tell me which IDs to apply (e.g., C1, A2, R1) — or reply "contribute" to share the reusable pattern back to Toroko0/car-audit.`
+  `Tell me which IDs to apply (e.g., C1, A2, R1) — or reply "apply all" / "apply blockers", or "contribute" to share the reusable pattern back to Toroko0/car-audit.`
 
 Wait for the user's explicit selection, then hand off to `modes/apply-mode.md` (for `C`/`A`/`R` IDs) or `modes/retro-mode.md` (for `contribute` or `S` IDs).
 
@@ -111,4 +111,4 @@ Sections 1–5 Markdown remains the default human report. When CI/CD or tooling 
 }
 ```
 
-- **SARIF mapping (`car-audit sarif`):** `C` -> `"error"`, `A` -> `"warning"`, `R` -> `"note"`; omit `file`/`line` for non-file targets (`line` is 1-indexed when `file` is set). Pipe JSON into `car-audit sarif < report.json > car-audit.sarif` for upload to GitHub Code Scanning.
+- **SARIF mapping (`car-audit sarif`):** `C` -> `"error"`, `A` -> `"warning"`, `R` -> `"note"`; omit `file`/`line` for non-file targets (`line` is 1-indexed when `file` is set; for multi-line spans use the defect's primary/start line). Skill-evolution (`S1`, `S-A`) items are excluded from SARIF `findings[]` because they describe playbook changes rather than target-code defects. Pipe JSON into `car-audit sarif < report.json > car-audit.sarif` for upload to GitHub Code Scanning.

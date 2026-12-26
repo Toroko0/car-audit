@@ -944,12 +944,12 @@
           { term: "transactions", weight: 2 }, { term: "commit", weight: 2 },
           { term: "mutex", weight: 2 }, { term: "lock", weight: 2 },
           { term: "locks", weight: 2 }, { term: "concurrency", weight: 2 },
-          { term: "concurrent", weight: 2 }, { term: "payment", weight: 2 },
-          { term: "payments", weight: 2 }, { term: "charge", weight: 2 },
-          { term: "charges", weight: 2 }, { term: "payout", weight: 2 },
-          { term: "payouts", weight: 2 }, { term: "refund", weight: 2 },
-          { term: "refunds", weight: 2 }, { term: "invoice", weight: 2 },
-          { term: "invoices", weight: 2 }, { term: "billing", weight: 2 },
+          { term: "concurrent", weight: 2 }, { term: "payment", weight: 1 },
+          { term: "payments", weight: 1 }, { term: "charge", weight: 1 },
+          { term: "charges", weight: 1 }, { term: "payout", weight: 2 },
+          { term: "payouts", weight: 2 }, { term: "refund", weight: 1 },
+          { term: "refunds", weight: 1 }, { term: "invoice", weight: 1 },
+          { term: "invoices", weight: 1 }, { term: "billing", weight: 1 },
           { term: "balance", weight: 2 }, { term: "currency", weight: 2 },
           { term: "decimal", weight: 2 }, { term: "migration", weight: 2 },
           { term: "migrations", weight: 2 }, { term: "schema", weight: 2 },
@@ -1002,7 +1002,7 @@
           { term: "circuit breaker", weight: 5 }, { term: "retry storm", weight: 5 },
           { term: "graceful shutdown", weight: 5 }, { term: "dead letter", weight: 5 },
           { term: "dead-letter", weight: 5 }, { term: "dlq", weight: 5 },
-          { term: "rate limit", weight: 5 }, { term: "rate-limit", weight: 5 },
+          { term: "rate limit", weight: 5 }, { term: "rate limits", weight: 5 }, { term: "rate-limit", weight: 5 },
           { term: "rate limiting", weight: 5 }, { term: "finops", weight: 5 },
           { term: "cost runaway", weight: 5 }, { term: "sigterm", weight: 5 },
           { term: "offset pagination", weight: 3 }, { term: "cursor pagination", weight: 3 },
@@ -2019,8 +2019,10 @@
       try {
         await loadTree();
         const c = state.tree.counts || {};
-        const techLeafCount = (state.tree.pillars.find((p) => p.id === "technology") || {}).leaf_count || 60;
-        el.subtitle.textContent = `v${state.tree.schema_version || "3.1.0"} · Technology ${techLeafCount} Leaves · ${c.leaves || state.tree.leaves.length} Total Leaves (${c.pillars || state.tree.pillars.length} Pillars · ${c.subdomains || 30} Subdomains · 4 Risk Overlays)`;
+        const techLeafCount = (state.tree.pillars.find((p) => p.id === "technology") || {}).leaf_count || state.tree.leaves.filter((l) => l.pillar === "technology").length;
+        const subdomainCount = c.subdomains || state.tree.pillars.reduce((sum, p) => sum + ((p.subdomains || []).length), 0);
+        const overlayCount = Array.isArray(state.tree.overlays) ? state.tree.overlays.length : c.overlays || OVERLAY_SPECS.length;
+        el.subtitle.textContent = `v${state.tree.schema_version || "3.1.0"} · Technology ${techLeafCount} Leaves · ${c.leaves || state.tree.leaves.length} Total Leaves (${c.pillars || state.tree.pillars.length} Pillars · ${subdomainCount} Subdomains · ${overlayCount} Risk Overlays)`;
         buildPills();
         buildSidebar();
         applyHash();

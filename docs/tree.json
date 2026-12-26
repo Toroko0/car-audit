@@ -1703,14 +1703,19 @@
       "title": "Endurance And Race Training (Part 2)",
       "covers": "Additional edge cases overflowed from `endurance-and-race-training.md`.",
       "tags": [
-        "fitness-and-nutrition",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "endurance",
+        "marathon",
+        "pacing",
+        "taper",
+        "fueling"
       ],
       "file_types": [
-        "*.md"
+        "*.fit",
+        "*.gpx",
+        "*.tcx",
+        "*.csv",
+        "*training*",
+        "*plan*"
       ]
     },
     {
@@ -3349,14 +3354,19 @@
       "title": "Home Renovation And Contractor Plans (Part 2)",
       "covers": "Additional edge cases overflowed from `home-renovation-and-contractor-plans.md`.",
       "tags": [
-        "home-and-maintenance",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "renovation",
+        "contractors",
+        "permits",
+        "critical-path",
+        "budgeting"
       ],
       "file_types": [
-        "*.md"
+        "*.csv",
+        "*.xlsx",
+        "*.dwg",
+        "*.dxf",
+        "*renovation*",
+        "*schedule*"
       ]
     },
     {
@@ -3873,17 +3883,16 @@
       "title": "Agent Skills And Routers (Part 2)",
       "covers": "Additional edge cases overflowed from `agent-skills-and-routers.md`.",
       "tags": [
-        "ai-and-prompts",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "agents",
+        "skills",
+        "routing",
+        "progressive-disclosure",
+        "context-budget"
       ],
       "file_types": [
-        "*.ts",
-        "*.tsx",
-        "*.js",
-        "*.css"
+        "SKILL.md",
+        "_index.md",
+        "tree.json"
       ]
     },
     {
@@ -4343,17 +4352,19 @@
       "title": "Bom And Dfm Manufacturing (Part 2)",
       "covers": "Additional edge cases overflowed from `bom-and-dfm-manufacturing.md`.",
       "tags": [
-        "hardware-and-robotics",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "bom",
+        "dfm",
+        "dfa",
+        "manufacturing",
+        "supply-chain"
       ],
       "file_types": [
-        "*.ts",
-        "*.tsx",
-        "*.js",
-        "*.css"
+        "*.xlsx",
+        "*bom*",
+        "*.gerber",
+        "*.gbr",
+        "*.step",
+        "*.stp"
       ]
     },
     {
@@ -4522,17 +4533,24 @@
       "title": "Apis And Contracts (Part 2)",
       "covers": "Additional edge cases overflowed from `apis-and-contracts.md`.",
       "tags": [
-        "backend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "rest-api",
+        "openapi",
+        "idempotency",
+        "versioning",
+        "webhooks"
       ],
       "file_types": [
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.py",
+        "*.go",
+        "*.java",
+        "*.kt",
+        "*.rs",
+        "*.yaml",
+        "*.yml",
+        "*.proto",
+        "*.graphql"
       ]
     },
     {
@@ -4571,17 +4589,21 @@
       "title": "Auth And Sessions (Part 2)",
       "covers": "Additional edge cases overflowed from `auth-and-sessions.md`.",
       "tags": [
-        "backend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "oauth2",
+        "jwt",
+        "rbac",
+        "sessions",
+        "authorization"
       ],
       "file_types": [
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.py",
+        "*.go",
+        "*.java",
+        "*.kt",
+        "*.rb",
+        "*.cs"
       ]
     },
     {
@@ -4640,17 +4662,20 @@
       "title": "Cli And Developer Tools (Part 2)",
       "covers": "Additional edge cases overflowed from `cli-and-developer-tools.md`.",
       "tags": [
-        "backend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "cli",
+        "dx",
+        "exit-codes",
+        "tty",
+        "packaging"
       ],
       "file_types": [
+        "*.py",
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.go",
+        "*.rs",
+        "*.sh",
+        "Makefile"
       ]
     },
     {
@@ -4710,17 +4735,21 @@
       "title": "Microservices And Queues (Part 2)",
       "covers": "Additional edge cases overflowed from `microservices-and-queues.md`.",
       "tags": [
-        "backend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "queues",
+        "kafka",
+        "idempotency",
+        "sagas",
+        "backpressure"
       ],
       "file_types": [
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.py",
+        "*.go",
+        "*.java",
+        "*.kt",
+        "*.rs",
+        "*.proto"
       ]
     },
     {
@@ -4756,17 +4785,20 @@
       "title": "Realtime And Websockets (Part 2)",
       "covers": "Additional edge cases overflowed from `realtime-and-websockets.md`.",
       "tags": [
-        "backend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "websockets",
+        "sse",
+        "pubsub",
+        "presence",
+        "backpressure"
       ],
       "file_types": [
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.py",
+        "*.go",
+        "*.rs",
+        "*.java",
+        "*.kt"
       ]
     },
     {
@@ -4801,17 +4833,21 @@
       "title": "Caching And Search (Part 2)",
       "covers": "Additional edge cases overflowed from `caching-and-search.md`.",
       "tags": [
-        "data",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "redis",
+        "caching",
+        "elasticsearch",
+        "search",
+        "invalidation"
       ],
       "file_types": [
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.py",
+        "*.go",
+        "*.java",
+        "*.kt",
+        "*.json",
+        "*.yaml"
       ]
     },
     {
@@ -4869,17 +4905,20 @@
       "title": "Databases And Schemas (Part 2)",
       "covers": "Additional edge cases overflowed from `databases-and-schemas.md`.",
       "tags": [
-        "data",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "sql",
+        "indexing",
+        "transactions",
+        "locking",
+        "schema-design"
       ],
       "file_types": [
+        "*.sql",
+        "*.prisma",
+        "*.py",
         "*.ts",
-        "*.tsx",
-        "*.js",
-        "*.css"
+        "*.go",
+        "*.java",
+        "*.kt"
       ]
     },
     {
@@ -4960,16 +4999,15 @@
       "covers": "Additional edge cases overflowed from `browser-apis-and-storage.md`.",
       "tags": [
         "frontend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "indexeddb",
+        "pwa",
+        "webrtc",
+        "canvas"
       ],
       "file_types": [
         "*.ts",
         "*.tsx",
-        "*.js",
-        "*.css"
+        "*.js"
       ]
     },
     {
@@ -5000,17 +5038,16 @@
       "title": "Css Layout And Animations (Part 2)",
       "covers": "Additional edge cases overflowed from `css-layout-and-animations.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "css",
+        "layout",
+        "animations",
+        "responsive",
+        "typography"
       ],
       "file_types": [
-        "*.ts",
-        "*.tsx",
-        "*.js",
-        "*.css"
+        "*.css",
+        "*.scss",
+        "*.tsx"
       ]
     },
     {
@@ -5041,17 +5078,20 @@
       "title": "Design Systems And A11Y (Part 2)",
       "covers": "Additional edge cases overflowed from `design-systems-and-a11y.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "accessibility",
+        "wcag",
+        "design-system",
+        "aria",
+        "rtl"
       ],
       "file_types": [
-        "*.ts",
         "*.tsx",
-        "*.js",
-        "*.css"
+        "*.jsx",
+        "*.css",
+        "*.scss",
+        "*.vue",
+        "*.svelte",
+        "*.html"
       ]
     },
     {
@@ -5086,17 +5126,19 @@
       "title": "Forms And Checkout Flows (Part 2)",
       "covers": "Additional edge cases overflowed from `forms-and-checkout-flows.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "forms",
+        "checkout",
+        "payments",
+        "validation",
+        "idempotency"
       ],
       "file_types": [
-        "*.ts",
         "*.tsx",
+        "*.jsx",
+        "*.ts",
         "*.js",
-        "*.css"
+        "*.vue",
+        "*.svelte"
       ]
     },
     {
@@ -5130,17 +5172,21 @@
       "title": "Performance And Rendering (Part 2)",
       "covers": "Additional edge cases overflowed from `performance-and-rendering.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "web-vitals",
+        "ssr",
+        "bundle-size",
+        "rendering",
+        "memory-leaks"
       ],
       "file_types": [
-        "*.ts",
         "*.tsx",
+        "*.jsx",
+        "*.ts",
         "*.js",
-        "*.css"
+        "*.html",
+        "*.css",
+        "*.vue",
+        "*.svelte"
       ]
     },
     {
@@ -5151,17 +5197,21 @@
       "title": "Performance And Rendering (Part 3)",
       "covers": "Additional edge cases overflowed from `performance-and-rendering.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-3",
-        "overflow"
+        "web-vitals",
+        "ssr",
+        "bundle-size",
+        "rendering",
+        "memory-leaks"
       ],
       "file_types": [
-        "*.ts",
         "*.tsx",
+        "*.jsx",
+        "*.ts",
         "*.js",
-        "*.css"
+        "*.html",
+        "*.css",
+        "*.vue",
+        "*.svelte"
       ]
     },
     {
@@ -5197,17 +5247,19 @@
       "title": "Web Ui And State (Part 2)",
       "covers": "Additional edge cases overflowed from `web-ui-and-state.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "react",
+        "state-management",
+        "routing",
+        "optimistic-ui",
+        "hydration"
       ],
       "file_types": [
-        "*.ts",
         "*.tsx",
+        "*.jsx",
+        "*.ts",
         "*.js",
-        "*.css"
+        "*.vue",
+        "*.svelte"
       ]
     },
     {
@@ -5218,17 +5270,19 @@
       "title": "Web Ui And State (Part 3)",
       "covers": "Additional edge cases overflowed from `web-ui-and-state.md`.",
       "tags": [
-        "frontend",
-        "edge-cases",
-        "audit",
-        "part-3",
-        "overflow"
+        "react",
+        "state-management",
+        "routing",
+        "optimistic-ui",
+        "hydration"
       ],
       "file_types": [
-        "*.ts",
         "*.tsx",
+        "*.jsx",
+        "*.ts",
         "*.js",
-        "*.css"
+        "*.vue",
+        "*.svelte"
       ]
     },
     {
@@ -5338,17 +5392,19 @@
       "title": "Cloud Iac And Finops (Part 2)",
       "covers": "Additional edge cases overflowed from `cloud-iac-and-finops.md`.",
       "tags": [
-        "infra-and-sre",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "terraform",
+        "iac",
+        "cloud",
+        "finops",
+        "iam"
       ],
       "file_types": [
-        "*.ts",
-        "*.tsx",
-        "*.js",
-        "*.css"
+        "*.tf",
+        "*.tfvars",
+        "*.hcl",
+        "*terragrunt*",
+        "*pulumi*",
+        "*cdk*"
       ]
     },
     {
@@ -5493,16 +5549,15 @@
       "title": "Android Media And Camera (Part 2)",
       "covers": "Additional edge cases overflowed from `android-media-and-camera.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "android",
+        "media3",
+        "camerax",
+        "audio",
+        "codec"
       ],
       "file_types": [
         "*.kt",
-        "*.java",
-        "*.xml"
+        "*.java"
       ]
     },
     {
@@ -5552,16 +5607,17 @@
       "title": "Android Security And Runtime Code (Part 2)",
       "covers": "Additional edge cases overflowed from `android-security-and-runtime-code.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "android",
+        "security",
+        "dynamic-code",
+        "chaquopy",
+        "sandbox"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "AndroidManifest.xml",
+        "*.whl"
       ]
     },
     {
@@ -5572,16 +5628,17 @@
       "title": "Android Security And Runtime Code (Part 3)",
       "covers": "Additional edge cases overflowed from `android-security-and-runtime-code.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-3",
-        "overflow"
+        "android",
+        "security",
+        "dynamic-code",
+        "chaquopy",
+        "sandbox"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "AndroidManifest.xml",
+        "*.whl"
       ]
     },
     {
@@ -5592,16 +5649,17 @@
       "title": "Android Security And Runtime Code (Part 4)",
       "covers": "Additional edge cases overflowed from `android-security-and-runtime-code.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-4",
-        "overflow"
+        "android",
+        "security",
+        "dynamic-code",
+        "chaquopy",
+        "sandbox"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "AndroidManifest.xml",
+        "*.whl"
       ]
     },
     {
@@ -5633,11 +5691,11 @@
       "title": "Android Views And Drawables (Part 2)",
       "covers": "Additional edge cases overflowed from `android-views-and-drawables.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "android",
+        "views",
+        "recyclerview",
+        "canvas",
+        "drawables"
       ],
       "file_types": [
         "*.kt",
@@ -5673,16 +5731,14 @@
       "title": "Compose Ui And State (Part 2)",
       "covers": "Additional edge cases overflowed from `compose-ui-and-state.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "compose",
+        "android",
+        "kotlin",
+        "ui",
+        "state"
       ],
       "file_types": [
-        "*.kt",
-        "*.java",
-        "*.xml"
+        "*.kt"
       ]
     },
     {
@@ -5711,16 +5767,21 @@
       "title": "Native And Cross Platform (Part 2)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5731,16 +5792,21 @@
       "title": "Native And Cross Platform (Part 3)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-3",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5751,16 +5817,21 @@
       "title": "Native And Cross Platform (Part 4)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-4",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5771,16 +5842,21 @@
       "title": "Native And Cross Platform (Part 5)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-5",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5791,16 +5867,21 @@
       "title": "Native And Cross Platform (Part 6)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-6",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5811,16 +5892,21 @@
       "title": "Native And Cross Platform (Part 7)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-7",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5831,16 +5917,21 @@
       "title": "Native And Cross Platform (Part 8)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-8",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5851,16 +5942,21 @@
       "title": "Native And Cross Platform (Part 9)",
       "covers": "Additional edge cases overflowed from `native-and-cross-platform.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-9",
-        "overflow"
+        "ios",
+        "android",
+        "react-native",
+        "flutter",
+        "permissions"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.m",
+        "*.mm",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5896,16 +5992,18 @@
       "title": "Offline First And Sync (Part 2)",
       "covers": "Additional edge cases overflowed from `offline-first-and-sync.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "offline-first",
+        "mobile-sync",
+        "crdt",
+        "sqlite",
+        "idempotency"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.dart",
+        "*.tsx"
       ]
     },
     {
@@ -5916,16 +6014,18 @@
       "title": "Offline First And Sync (Part 3)",
       "covers": "Additional edge cases overflowed from `offline-first-and-sync.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-3",
-        "overflow"
+        "offline-first",
+        "mobile-sync",
+        "crdt",
+        "sqlite",
+        "idempotency"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.dart",
+        "*.tsx"
       ]
     },
     {
@@ -5977,16 +6077,19 @@
       "title": "Push Notifications And Lifecycle (Part 2)",
       "covers": "Additional edge cases overflowed from `push-notifications-and-lifecycle.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "push-notifications",
+        "apns",
+        "fcm",
+        "app-lifecycle",
+        "background-tasks"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -5997,16 +6100,19 @@
       "title": "Push Notifications And Lifecycle (Part 3)",
       "covers": "Additional edge cases overflowed from `push-notifications-and-lifecycle.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-3",
-        "overflow"
+        "push-notifications",
+        "apns",
+        "fcm",
+        "app-lifecycle",
+        "background-tasks"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -6017,16 +6123,19 @@
       "title": "Push Notifications And Lifecycle (Part 4)",
       "covers": "Additional edge cases overflowed from `push-notifications-and-lifecycle.md`.",
       "tags": [
-        "mobile",
-        "edge-cases",
-        "audit",
-        "part-4",
-        "overflow"
+        "push-notifications",
+        "apns",
+        "fcm",
+        "app-lifecycle",
+        "background-tasks"
       ],
       "file_types": [
         "*.kt",
         "*.java",
-        "*.xml"
+        "*.swift",
+        "*.dart",
+        "AndroidManifest.xml",
+        "Info.plist"
       ]
     },
     {
@@ -6082,17 +6191,22 @@
       "title": "Appsec And Threat Modeling (Part 2)",
       "covers": "Additional edge cases overflowed from `appsec-and-threat-modeling.md`.",
       "tags": [
-        "security",
-        "edge-cases",
-        "audit",
-        "part-2",
-        "overflow"
+        "appsec",
+        "threat-modeling",
+        "owasp",
+        "ssrf",
+        "injection"
       ],
       "file_types": [
         "*.ts",
-        "*.tsx",
         "*.js",
-        "*.css"
+        "*.py",
+        "*.go",
+        "*.java",
+        "*.kt",
+        "*.cs",
+        "*.rb",
+        "*.php"
       ]
     },
     {

@@ -59,7 +59,6 @@ file_types: ["*.js", "*.yaml", "*.yml"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Agentic Tool-Retry Loop Burns Token Budget Without Step Cap**: Allowing an autonomous agent to retry failing tool calls indefinitely without a per-task step cap or circuit breaker burns massive token budgets on deterministic errors (e.g., 403 or invalid schema). Enforce `max_steps` and abort after consecutive identical tool errors.
 - **Multi-Agent Handoff Loops Without Hop Budget**: Allowing peer agents to delegate tasks back and forth without a maximum hop counter or cycle detector causes infinite token-burning loops. Enforce a strict max-hops limit and pass a visited-agent trace on every handoff.
 - **Multi-Agent Delegation Circular Loop Deadlock**: Allowing agents to delegate subtasks to sibling agents without recursion depth tracking creates infinite handoff loops. Enforce a maximum delegation depth counter and pass lineage metadata in agent call context.

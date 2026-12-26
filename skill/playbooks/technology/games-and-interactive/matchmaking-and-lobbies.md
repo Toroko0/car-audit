@@ -57,7 +57,6 @@ file_types: ["*.go", "*.rs", "*.cs", "*.cpp"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Slow Rating Volatility in Placement Matchmaking**: Initializing new competitive accounts with low rating volatility traps experienced alt accounts in low-rank lobbies for dozens of matches. Use elevated rating deviation or K-factor during placement games to converge skill ratings rapidly.
 - **Matchmaking Low Concurrency Skill Rating Inflation**: Widening skill rating matchmaking tolerance pools continuously during low-concurrency off-peak hours pits novice players against elite tiers. Cap max skill rating expansion delta and add dynamic queue wait notifications.
 - **Multiplayer Lobby Queues Ignoring Regional Latency Floors**: Expanding matchmaking search pools globally too quickly to cut queue times drops players onto distant servers with unplayable ping and packet loss, accelerating match abandonment. Enforce hard latency ceilings before relaxing skill bands and display expected server region before match acceptance.

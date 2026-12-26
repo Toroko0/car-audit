@@ -53,7 +53,6 @@ file_types: []
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **TTRPG LiveOps Campaign Progress Invalidation**: Updating seasonal liveops campaign event rewards without backward-compatible save state migration resets ongoing player quest progress. Version campaign progress schemas and write non-destructive state migrators.
 - **Single-Check Bottleneck Stalling TTRPG Investigations**: Gating mystery or campaign progression behind a single hidden skill check or one NPC dialogue stalls the session whenever dice fail. Include at least three independent clues per conclusion and never lock mandatory progression behind a binary roll.
 - Nerfing popular weapons, abilities, or economies in patch notes without briefly explaining the underlying design goal and replacement options triggers unnecessary community anger. Pair every numeric adjustment with concise context summarizing the intended play balance.

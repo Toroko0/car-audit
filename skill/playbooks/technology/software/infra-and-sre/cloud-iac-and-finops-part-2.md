@@ -2,8 +2,8 @@
 id: technology/software/infra-and-sre/cloud-iac-and-finops-part-2
 pillar: technology
 subdomain: infra-and-sre
-tags: ["infra-and-sre", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [terraform, iac, cloud, finops, iam]
+file_types: ["*.tf", "*.tfvars", "*.hcl", "*terragrunt*", "*pulumi*", "*cdk*"]
 ---
 # Domain Playbook: Cloud Iac And Finops (Part 2)
 

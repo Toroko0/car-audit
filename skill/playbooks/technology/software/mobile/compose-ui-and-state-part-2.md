@@ -2,8 +2,8 @@
 id: technology/software/mobile/compose-ui-and-state-part-2
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: ["compose", "android", "kotlin", "ui", "state"]
+file_types: ["*.kt"]
 ---
 # Domain Playbook: Compose Ui And State (Part 2)
 

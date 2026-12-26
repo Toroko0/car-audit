@@ -2,8 +2,8 @@
 id: technology/software/frontend/forms-and-checkout-flows-part-2
 pillar: technology
 subdomain: frontend
-tags: ["frontend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [forms, checkout, payments, validation, idempotency]
+file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 ---
 # Domain Playbook: Forms And Checkout Flows (Part 2)
 

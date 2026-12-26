@@ -2,8 +2,8 @@
 id: technology/software/frontend/browser-apis-and-storage-part-2
 pillar: technology
 subdomain: frontend
-tags: ["frontend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: ["frontend", "indexeddb", "pwa", "webrtc", "canvas"]
+file_types: ["*.ts", "*.tsx", "*.js"]
 ---
 # Domain Playbook: Browser Apis And Storage (Part 2)
 

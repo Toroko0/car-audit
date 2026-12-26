@@ -2,8 +2,8 @@
 id: technology/software/backend/auth-and-sessions-part-2
 pillar: technology
 subdomain: backend
-tags: ["backend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: [oauth2, jwt, rbac, sessions, authorization]
+file_types: ["*.ts", "*.js", "*.py", "*.go", "*.java", "*.kt", "*.rb", "*.cs"]
 ---
 # Domain Playbook: Auth And Sessions (Part 2)
 

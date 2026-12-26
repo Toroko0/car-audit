@@ -7,8 +7,8 @@
 ## Checklist
 
 - [ ] Target is a leaf playbook under `skill/playbooks/<pillar>/<subdomain>/<leaf>.md` (not an `_index.md` router)
-- [ ] Rule added under `## Learned Edge Cases` (`<= 12` bullets total, `<= 2` lines per bullet)
-- [ ] Target leaf playbook remains `<= 180` lines
-- [ ] Updated `skill/evolution/changelog.md` (and `skill/evolution/candidate-rules.md` if applicable)
+- [ ] Rule added under `## Learned Edge Cases` (`<= 50` bullets total, `<= 2` lines per bullet)
+- [ ] Target leaf playbook remains `<= 250` lines
+- [ ] Updated `skill/evolution/changelog.md` (and `skill/evolution/candidates/` if applicable)
 - [ ] `node cli/bin/car-audit.js lint` passes with zero errors
 - [ ] Privacy & secret scrub verified (no user/org/project/repo names, local paths, credentials, or non-allowlisted URLs)

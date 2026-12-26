@@ -16,6 +16,7 @@ const {
 
 const DEFAULT_SKILL_DIR = path.resolve(__dirname, "..", "..", "skill");
 const PROTOCOL_VERSION = "2024-11-05";
+const MAX_FRAME_BYTES = 4 * 1024 * 1024;
 
 const MCP_TOOLS = [
   {
@@ -261,8 +262,9 @@ function buildStatusSummary(skillDir) {
   };
 }
 
-function createMcpHandler(skillDir = DEFAULT_SKILL_DIR) {
+function createMcpHandler(skillDir = DEFAULT_SKILL_DIR, opts = {}) {
   const resolvedSkillDir = path.resolve(skillDir || DEFAULT_SKILL_DIR);
+  const allowedCwd = opts && opts.allowedCwd ? path.resolve(opts.allowedCwd) : process.cwd();
 
   return function handleJsonRpcMessage(req) {
     if (!req || typeof req !== "object" || req.jsonrpc !== "2.0" || typeof req.method !== "string") {
@@ -276,8 +278,8 @@ function createMcpHandler(skillDir = DEFAULT_SKILL_DIR) {
     const hasId = req.id !== undefined && req.id !== null;
     const method = req.method;
 
-    // Notifications produce no response
-    if (!hasId || method.startsWith("notifications/")) {
+    // Notifications produce no response (only when no request id is present)
+    if (!hasId) {
       return null;
     }
 
@@ -394,7 +396,8 @@ function createMcpHandler(skillDir = DEFAULT_SKILL_DIR) {
 
             case "car_audit_diff": {
               const diffRes = analyzeGitDiff({
-                cwd: typeof args.cwd === "string" && args.cwd.trim() ? args.cwd : process.cwd(),
+                cwd: typeof args.cwd === "string" && args.cwd.trim() ? args.cwd : allowedCwd,
+                allowedCwd,
                 base: typeof args.base === "string" && args.base.trim() ? args.base : null,
                 staged: Boolean(args.staged),
                 skillDir: resolvedSkillDir,
@@ -451,7 +454,7 @@ function encodeFrame(payloadObj, framing) {
   return `${body}\n`;
 }
 
-function createFrameParser(onMessage) {
+function createFrameParser(onMessage, maxFrameBytes = MAX_FRAME_BYTES) {
   let buf = Buffer.alloc(0);
 
   function drain(isEof) {
@@ -471,7 +474,13 @@ function createFrameParser(onMessage) {
           sepIdx = buf.indexOf("\n\n");
           sepLen = 2;
         }
-        if (sepIdx === -1) break;
+        if (sepIdx === -1) {
+          if (buf.length > maxFrameBytes) {
+            buf = Buffer.alloc(0);
+            onMessage(null, "lsp", new Error(`Frame header exceeds max size (${maxFrameBytes} bytes)`));
+          }
+          break;
+        }
 
         const headerText = buf.subarray(0, sepIdx).toString("ascii");
         const lenMatch = headerText.match(/Content-Length\s*:\s*(\d+)/i);
@@ -482,6 +491,11 @@ function createFrameParser(onMessage) {
         }
 
         const contentLength = Number(lenMatch[1]);
+        if (!Number.isSafeInteger(contentLength) || contentLength < 0 || contentLength > maxFrameBytes) {
+          buf = Buffer.alloc(0);
+          onMessage(null, "lsp", new Error(`Content-Length exceeds max frame size (${maxFrameBytes} bytes)`));
+          break;
+        }
         const bodyStart = sepIdx + sepLen;
         if (buf.length < bodyStart + contentLength) break;
 
@@ -495,12 +509,21 @@ function createFrameParser(onMessage) {
             const tail = buf.toString("utf8").trim();
             buf = Buffer.alloc(0);
             if (tail) onMessage(tail, "ndjson", null);
+          } else if (buf.length > maxFrameBytes) {
+            buf = Buffer.alloc(0);
+            onMessage(null, "ndjson", new Error(`Frame exceeds max size (${maxFrameBytes} bytes)`));
           }
           break;
         }
         const line = buf.subarray(0, nlIdx).toString("utf8").trim();
         buf = buf.subarray(nlIdx + 1);
-        if (line) onMessage(line, "ndjson", null);
+        if (line) {
+          if (Buffer.byteLength(line, "utf8") > maxFrameBytes) {
+            onMessage(null, "ndjson", new Error(`Frame exceeds max size (${maxFrameBytes} bytes)`));
+          } else {
+            onMessage(line, "ndjson", null);
+          }
+        }
       }
     }
   }
@@ -508,6 +531,13 @@ function createFrameParser(onMessage) {
   return {
     feed(chunk) {
       const piece = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), "utf8");
+      if (buf.length + piece.length > maxFrameBytes) {
+        const probe = (buf.length > 0 ? buf : piece).subarray(0, 64).toString("ascii");
+        const framing = /^Content-Length\s*:/i.test(probe) ? "lsp" : "ndjson";
+        buf = Buffer.alloc(0);
+        onMessage(null, framing, new Error(`Buffer exceeds max frame size (${maxFrameBytes} bytes)`));
+        return;
+      }
       buf = Buffer.concat([buf, piece]);
       drain(false);
     },
@@ -517,8 +547,13 @@ function createFrameParser(onMessage) {
   };
 }
 
-function startMcpServer(skillDir = DEFAULT_SKILL_DIR, input = process.stdin, output = process.stdout) {
-  const handle = createMcpHandler(skillDir);
+function startMcpServer(
+  skillDir = DEFAULT_SKILL_DIR,
+  input = process.stdin,
+  output = process.stdout,
+  opts = {}
+) {
+  const handle = createMcpHandler(skillDir, opts);
 
   const parser = createFrameParser((rawText, framing, frameErr) => {
     if (frameErr) {
@@ -545,6 +580,15 @@ function startMcpServer(skillDir = DEFAULT_SKILL_DIR, input = process.stdin, out
     }
 
     if (Array.isArray(parsed)) {
+      if (parsed.length === 0) {
+        output.write(
+          encodeFrame(
+            { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } },
+            framing
+          )
+        );
+        return;
+      }
       const responses = parsed.map((item) => handle(item)).filter(Boolean);
       if (responses.length > 0) {
         output.write(encodeFrame(responses, framing));
@@ -566,6 +610,7 @@ function startMcpServer(skillDir = DEFAULT_SKILL_DIR, input = process.stdin, out
 
 module.exports = {
   PROTOCOL_VERSION,
+  MAX_FRAME_BYTES,
   MCP_TOOLS,
   createMcpHandler,
   createFrameParser,

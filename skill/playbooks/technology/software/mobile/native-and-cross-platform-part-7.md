@@ -2,8 +2,8 @@
 id: technology/software/mobile/native-and-cross-platform-part-7
 pillar: technology
 subdomain: mobile
-tags: ["mobile", "edge-cases", "audit", "part-7", "overflow"]
-file_types: ["*.kt", "*.java", "*.xml"]
+tags: [ios, android, react-native, flutter, permissions]
+file_types: ["*.kt", "*.java", "*.swift", "*.m", "*.mm", "*.dart", "AndroidManifest.xml", "Info.plist"]
 ---
 # Domain Playbook: Native And Cross Platform (Part 7)
 
@@ -56,7 +56,7 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - Always null-check the `Sensor?` returned by `sensorManager.getDefaultSensor(type)` before calling `registerListener()`.
 - **[Shader Matrix]**: Setting a matrix with 0 scale creates invalid transform -> Ensure scale > 0 to prevent rendering artifacts or black regions
 - **[getPaint Modification]**: Modifying paint without invalidation doesn't render -> Call invalidateSelf() after modifying paint
-- **[`ShortcutManager` dynamic count limit crash]**: - **`ShortcutManager` dynamic count limit crash**: Calling `setDynamicShortcuts()` without capping to `shortcutManager.maxShortcutCountPerActivity` throws `IllegalArgumentException` on stricter OEM launchers; slice the list to `maxCount` before publishing.
+- **`ShortcutManager` dynamic count limit crash**: Calling `setDynamicShortcuts()` without capping to `shortcutManager.maxShortcutCountPerActivity` throws `IllegalArgumentException` on stricter OEM launchers; slice the list to `maxCount` before publishing.
 - Calling ShortcutManager reportShortcutUsed with an unregistered dynamic or pinned shortcut ID on API 25+ fails silently. Verify shortcut ID exists in getDynamicShortcuts before reporting usage.
 - **[Pinned Shortcuts Backward Compatibility via ShortcutManagerCompat]**: Calling platform `ShortcutManager.requestPinShortcut()` directly requires API 26+ and fails to check launcher support, whereas `ShortcutManagerCompat.requestPinShortcut()` handles API <= 25 fallback -> Check `ShortcutManagerCompat.isRequestPinShortcutSupported(context)` first and use `ShortcutManagerCompat.requestPinShortcut()` with `PendingIntent.FLAG_IMMUTABLE` for the result callback.
 - **[make Anchor Hierarchy]**: Snackbar needs a suitable parent (CoordinatorLayout) -> Pass the correct root view to Snackbar.make()
@@ -67,16 +67,16 @@ file_types: ["*.kt", "*.java", "*.xml"]
 - **[SpannableStringBuilder setSpan Bounds Clamp]**: Calling `SpannableStringBuilder.setSpan()` with unvalidated `start`/`end` indices throws `IndexOutOfBoundsException` on shorter localized text; clamp indices to `0..length` and guard `start < end`.
 - **[SparseArray Forward Iteration removeAt Skips Elements]**: Calling `sparseArray.removeAt(i)` inside a forward `for (i in 0 until sparseArray.size())` loop shifts subsequent indices left, causing the next element to be skipped and risking `IndexOutOfBoundsException` if `size()` is cached -> Iterate backward (`for (i in sparseArray.size() - 1 downTo 0)`) when calling `removeAt(i)`.
 - **[SpeechRecognizer Main-Thread and Service Leak]**: Calling `SpeechRecognizer.createSpeechRecognizer()` from a background thread throws `RuntimeException`, and omitting `SpeechRecognizer.destroy()` on teardown leaks the bound `RecognitionService` connection -> Check `SpeechRecognizer.isRecognitionAvailable(context)` first, invoke `createSpeechRecognizer()` and `startListening()` on the main thread, and call `destroy()` in `onDestroy()`.
-- **[Splash Screen infinite freeze trap]**: - **Splash Screen infinite freeze trap**: Holding `SplashScreen.setKeepOnScreenCondition` until an async network/auth call finishes hangs the app forever if an error path never flips the flag; enforce a hard timeout fallback and clear the flag in all `catch` blocks.
+- **Splash Screen infinite freeze trap**: Holding `SplashScreen.setKeepOnScreenCondition` until an async network/auth call finishes hangs the app forever if an error path never flips the flag; enforce a hard timeout fallback and clear the flag in all `catch` blocks.
 - **[SplashScreen setKeepOnScreenCondition Infinite Hang]**: Passing a `KeepOnScreenCondition` to `SplashScreen.setKeepOnScreenCondition()` that depends on an un-timed network call or a state flag that is never reset on error keeps the splash screen frozen indefinitely -> Gate `setKeepOnScreenCondition()` on a fast local initialization state with a bounded timeout, and ensure error/fallback paths flip the condition to `false`.
 - **[Dynamic Feature Module ResourcesMissing / ClassNotFoundException Without SplitCompat.installActivity()]**: Launching an `Activity` inside a newly downloaded Play Feature Delivery dynamic module without calling `SplitCompat.installActivity(this)` in `attachBaseContext()` (and `SplitCompat.install()` in `Application`) fails to load split code and resources -> Override `attachBaseContext(base)` in dynamic-feature activities to call `SplitCompat.installActivity(this)` after `super.attachBaseContext(base)`.
 - **[StaggeredGridLayoutManager Stale Span Assignments]**: Updating or prepending items in a `RecyclerView` using `StaggeredGridLayoutManager` without calling `invalidateSpanAssignments()` leaves gaps at the top of columns or causes items to jump during scroll -> Call `layoutManager.invalidateSpanAssignments()` when item heights or leading items change, and set `gapStrategy = StaggeredGridLayoutManager.GAP_HANDLING_NONE` if unwanted column-swapping occurs.
-- **[`StateFlow` one-time event re-delivery trap]**: - **`StateFlow` one-time event re-delivery trap**: Emitting navigation or snackbar events via `StateFlow` re-delivers the last event on rotation/resubscription; use `Channel<UIEvent>(Channel.BUFFERED)` exposed via `receiveAsFlow()`.
+- **`StateFlow` one-time event re-delivery trap**: Emitting navigation or snackbar events via `StateFlow` re-delivers the last event on rotation/resubscription; use `Channel<UIEvent>(Channel.BUFFERED)` exposed via `receiveAsFlow()`.
 - **[addState Order]**: Default state catches all -> Add specific states (e.g. state_pressed) before default empty state array
 - **[DocumentFile fromTreeUri]**: Using fromSingleUri for a tree URI fails directory operations -> Use fromTreeUri for ACTION_OPEN_DOCUMENT_TREE results
 - **[SurfaceHolder lockCanvas Render Thread Join]**: Calling `SurfaceHolder.lockCanvas()` from a background render thread after `surfaceDestroyed()` throws `IllegalArgumentException` or deadlocks; stop and `join()` the render thread synchronously inside `surfaceDestroyed()`.
 - **[setZOrderOnTop Overlap]**: Z-order on top obscures UI overlays -> Disable ZOrderOnTop if dialogs or menus overlay the surface
-- **[`SurfaceView` Z-order transparency hole]**: - **`SurfaceView` Z-order transparency hole**: Embedding `SurfaceView` (default in Media3 `PlayerView`) punches a transparent hole through Compose/View overlays; use `surface_type="texture_view"` for UI overlays or `setZOrderMediaOverlay(true)` for stacked surfaces.
+- **`SurfaceView` Z-order transparency hole**: Embedding `SurfaceView` (default in Media3 `PlayerView`) punches a transparent hole through Compose/View overlays; use `surface_type="texture_view"` for UI overlays or `setZOrderMediaOverlay(true)` for stacked surfaces.
 - **[setRefreshing Listener]**: Programmatic setRefreshing doesn't trigger listener -> Call onRefresh() manually if starting programmatic refresh
 - **[addTab CustomView]**: setCustomView overrides default text/icon -> Configure custom view fully, standard setText will be ignored
 - **[TabLayoutMediator Missing detach on DestroyView]**: Calling `TabLayoutMediator(tabLayout, viewPager) { ... }.attach()` in a `Fragment` without calling `mediator.detach()` in `onDestroyView()` leaves `ViewPager2` and `TabLayout` observers registered across view recreation -> Store the `TabLayoutMediator` instance and call `detach()` in `onDestroyView()` before nulling view bindings.

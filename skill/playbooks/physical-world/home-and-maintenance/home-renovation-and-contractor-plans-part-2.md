@@ -2,8 +2,8 @@
 id: physical-world/home-and-maintenance/home-renovation-and-contractor-plans-part-2
 pillar: physical-world
 subdomain: home-and-maintenance
-tags: ["home-and-maintenance", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.md"]
+tags: [renovation, contractors, permits, critical-path, budgeting]
+file_types: ["*.csv", "*.xlsx", "*.dwg", "*.dxf", "*renovation*", "*schedule*"]
 ---
 # Domain Playbook: Home Renovation And Contractor Plans (Part 2)
 

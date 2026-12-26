@@ -2,8 +2,8 @@
 id: technology/software/frontend/css-layout-and-animations-part-2
 pillar: technology
 subdomain: frontend
-tags: ["frontend", "edge-cases", "audit", "part-2", "overflow"]
-file_types: ["*.ts", "*.tsx", "*.js", "*.css"]
+tags: ["css", "layout", "animations", "responsive", "typography"]
+file_types: ["*.css", "*.scss", "*.tsx"]
 ---
 # Domain Playbook: Css Layout And Animations (Part 2)
 

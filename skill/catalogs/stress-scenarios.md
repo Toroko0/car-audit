@@ -84,6 +84,7 @@ Load in the Audit Mode batch for **Step 2**. Select **4–6 scenarios (Small sub
 - **Single point of failure:** losing the one person, tool, file, or rule everything depends on.
 - **Third-party change:** external service changes pricing, API, or terms.
 - **Hidden dependency:** relies on an unstated default, habit, or tribal knowledge.
+- **Supply-chain compromise:** pinned or unpinned upstream package, action, or tool injects malicious behavior.
 
 ### 2.10 Rule Interactions
 - **Conflicting rules:** two rules collide with no stated precedence.
@@ -94,6 +95,7 @@ Load in the Audit Mode batch for **Step 2**. Select **4–6 scenarios (Small sub
 ### 2.11 Recovery & Exit
 - **Failure recovery:** path and time required to restore a good state.
 - **Detection latency:** how anyone discovers a failure—and how long it stays invisible.
+- **Silent partial failure:** HTTP `200` with an error body, swallowed exception, or empty success hiding a broken write.
 - **Graceful degradation:** partial failure isolates cleanly vs. collapses the whole system.
 - **Exit & migration:** how to stop, export, hand off, or leave cleanly.
 

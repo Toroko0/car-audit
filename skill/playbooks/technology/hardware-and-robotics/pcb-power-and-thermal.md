@@ -57,7 +57,6 @@ file_types: ["*.kicad_pcb", "*.kicad_sch", "*.sch", "*.brd"]
 
 ## Learned Edge Cases
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- *No promoted rules yet.*
 - **Exposed Connector Pins Missing TVS ESD Protection**: Routing external USB, UART, or tactile switch traces directly to microcontroller pins without TVS ESD diodes leaves hardware vulnerable to static discharge latch-up. Place low-capacitance TVS protection arrays immediately at every external connector.
 - **Switching Regulator Noise Coupling Into Analog Traces**: Routing sensitive analog sensor traces adjacent to or beneath a switching regulator inductor couples high-frequency ripple into ADC readings. Isolate analog ground returns and keep switching loops physically separated from analog front-ends.
 - **PCB Decoupling Capacitors Placed Too Far From IC Power Pins**: Routing high-frequency ceramic bypass capacitors inches away from microcontroller or regulator supply pins introduces parasitic trace inductance that ruins transient suppression and triggers brownout resets or EMI failures. Place decoupling capacitors directly beside each power-ground pin pair with short wide return paths.
