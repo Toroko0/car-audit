@@ -89,3 +89,5 @@ npm run build
 - Incrementing IndexedDB schema versions without closing stale connections in onversionchange leaves new tabs hung forever waiting for upgrade locks. Handle blocked events gracefully and notify older tabs to reload.
 - Calling localStorage setItem without catching QuotaExceededError crashes client apps in private browsing modes or when cached payloads fill browser origin limits; wrap storage writes in try-catch with graceful in-memory fallback.
 
+
+- **[IndexedDB Blob Overwrite & In-Flight Prune Race]**: Never overwrite an existing IndexedDB blob key in place when snapshots or duplicated records can share the ID (mint immutable IDs on new uploads), and exclude in-flight blob IDs written before parent state commits from delayed orphan-blob pruning.

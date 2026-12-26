@@ -122,3 +122,5 @@ file_types: ["*.kt", "*.java", "AndroidManifest.xml", "*.whl"]
 - **[FileProvider `FLAG_GRANT_WRITE_URI_PERMISSION` Overwrite Hijack]**: Granting `FLAG_GRANT_WRITE_URI_PERMISSION` alongside `ACTION_VIEW` or `ACTION_SEND` lets untrusted external apps overwrite or truncate your shared `FileProvider` files -> Grant only `FLAG_GRANT_READ_URI_PERMISSION` unless two-way editing (`ACTION_EDIT`) is explicitly required.
 - Never pass `file://` URIs in an `Intent` to another app on API 24+; use `FileProvider.getUriForFile()` to generate a `content://` URI with `FLAG_GRANT_READ_URI_PERMISSION`.
 
+
+- **[AGP 9 `packageScope` Masks Missing R8 Rules]**: Treat AGP 9 `optimization { packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**") }` as a false-green R8 signal for app-package code; explicitly verify `-keepclassmembers` rules for every `@JavascriptInterface` class and `res/raw/keep.xml` (or direct `R.string.*` references) for `getIdentifier()` string lookups before expanding scope.

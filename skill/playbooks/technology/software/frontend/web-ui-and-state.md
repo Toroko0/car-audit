@@ -111,3 +111,5 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.vue", "*.svelte"]
 - Limit the use of `forwardRef` and `useImperativeHandle` to focus management, animations, or strict DOM measurements; prefer declarative state for component communication.
 - Account for synthetic events from React portals bubbling through the React component tree even when their DOM nodes are elsewhere; stop propagation at the portal boundary or check the event target before triggering parent actions.
 
+
+- **[Nested Modal Scroll-Lock Leak & Zombie Array Merge]**: Capture body `overflow` at module scope only when the modal stack transitions `0 -> 1` and restore at `1 -> 0` (never in per-instance cleanup closures). When clearing an optional ID-list field via `{ ...existing, ...updates }`, explicitly emit `[]` once async hydration completes so deleted references do not silently reappear.
