@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 280
+    "leaves": 282
   },
   "overlays": [
     "overlays/security.md",
@@ -230,7 +230,7 @@
       "id": "physical-world",
       "title": "Physical World",
       "index": "playbooks/physical-world/_index.md",
-      "leaf_count": 25,
+      "leaf_count": 27,
       "subdomains": [
         {
           "id": "home-and-maintenance",
@@ -242,13 +242,13 @@
           "id": "public-and-transit",
           "title": "Public & Transit",
           "index": "playbooks/physical-world/public-and-transit/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "spaces-and-interiors",
           "title": "Spaces & Interiors",
           "index": "playbooks/physical-world/spaces-and-interiors/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         }
       ]
     }
@@ -3556,6 +3556,28 @@
       ]
     },
     {
+      "id": "physical-world/public-and-transit/commercial-roasting-and-thermal-production",
+      "path": "playbooks/physical-world/public-and-transit/commercial-roasting-and-thermal-production.md",
+      "pillar": "physical-world",
+      "subdomain": "public-and-transit",
+      "title": "Commercial Roasting & Thermal Production",
+      "covers": "Drum coffee roasters, commercial batch roasting facilities, exhaust/afterburner ducting, chaff cyclone fire suppression, green-bean moisture adjustments, thermal mass overshoot, and operator workflow safety.",
+      "tags": [
+        "coffee-roasting",
+        "thermal-safety",
+        "exhaust-ducting",
+        "chaff-fire",
+        "batch-production"
+      ],
+      "file_types": [
+        "*.csv",
+        "*.xlsx",
+        "*roast*",
+        "*chaff*",
+        "*thermal*"
+      ]
+    },
+    {
       "id": "physical-world/public-and-transit/commutes-and-multimodal-transit",
       "path": "playbooks/physical-world/public-and-transit/commutes-and-multimodal-transit.md",
       "pillar": "physical-world",
@@ -3686,6 +3708,28 @@
         "*.csv",
         "*venue*",
         "*egress*"
+      ]
+    },
+    {
+      "id": "physical-world/spaces-and-interiors/controlled-environment-agriculture",
+      "path": "playbooks/physical-world/spaces-and-interiors/controlled-environment-agriculture.md",
+      "pillar": "physical-world",
+      "subdomain": "spaces-and-interiors",
+      "title": "Controlled Environment Agriculture & Vertical Farms",
+      "covers": "Indoor grow rooms, vertical farms, greenhouses, HVAC/dehumidification VPD control, hydroponic EC/pH dosing loops, PPFD/thermal load balance, airflow, and irrigation drainage.",
+      "tags": [
+        "vertical-farming",
+        "hydroponics",
+        "dehumidification",
+        "fertigation",
+        "vpd"
+      ],
+      "file_types": [
+        "*.csv",
+        "*.xlsx",
+        "*cea*",
+        "*hydroponic*",
+        "*grow*"
       ]
     },
     {

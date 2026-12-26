@@ -12,3 +12,4 @@ Routes commercial retail, hospitality, crowd venues, offices, classrooms, pop-up
 | **Pop-Up Booths & Exhibitions** | 10×10 / 10×20 layout, load-in/out windows, power drops, drayage, weather anchoring | `playbooks/physical-world/public-and-transit/pop-up-booths-and-exhibitions.md` |
 | **Commutes & Multimodal Transit** | Door-to-door timing, transfer buffers, bike/scooter parking, weather/night fallback | `playbooks/physical-world/public-and-transit/commutes-and-multimodal-transit.md` |
 | **Accessible & Universal Design** | Step-free routes, 150 cm turns, 1:12 ramps, tactile/braille cues, sensory rooms | `playbooks/physical-world/public-and-transit/accessible-and-universal-design.md` |
+| **Commercial Roasting & Thermal Production** | Drum roasters, chaff cyclone ΔP/fire interlocks, thermal mass overshoot, moisture curves | `playbooks/physical-world/public-and-transit/commercial-roasting-and-thermal-production.md` |

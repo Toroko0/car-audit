@@ -12,3 +12,4 @@ Routes private residential rooms, ergonomic desks, kitchens, workshops, recordin
 | **Workshops & Maker Garages** | Outfeed clearance, 20A/240V circuits, dust collection CFM, PPE, flammable storage | `playbooks/physical-world/spaces-and-interiors/workshops-and-maker-garages.md` |
 | **Small Apartments & Micro-Living** | Multi-use transform zones, fold clearances, acoustic zoning, vertical storage, airflow | `playbooks/physical-world/spaces-and-interiors/small-apartments-and-micro-living.md` |
 | **Gardens & Outdoor Zones** | Sun/shade arcs, drainage slope, irrigation zones, hose reach, hardscape/wind load | `playbooks/physical-world/spaces-and-interiors/gardens-and-outdoor-zones.md` |
+| **Controlled Environment Agriculture** | Vertical farms, VPD/dehumidification hysteresis, EC/pH dosing timeouts, PPFD thermal load | `playbooks/physical-world/spaces-and-interiors/controlled-environment-agriculture.md` |

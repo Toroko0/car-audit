@@ -40,4 +40,9 @@ npm test
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Test and label the main water shutoff valve, gas shutoff, and breaker panel circuits clearly before starting any remodeling or DIY work. Unlabeled panels delay emergency shutoffs during unexpected pipe nicks.
 - When mid-project fixture or layout swaps are approved only verbally, final contractor bills diverge sharply from initial estimates; require a written cost and schedule delta signed by email before executing any change.
+- When HVAC supply ducts or recessed lights are rough-installed before confirming final ceiling soffit drops, finished bulkheads collide with trim or restrict airflow; lock coordinated reflected-ceiling plans before framing inspections.
+- When subfloor moisture tests are skipped prior to gluing engineered hardwood over concrete slabs, trapped vapor buckles planks and voids warranties within months; verify slab RH readings meet adhesive specs before installation.
+- When cabinet shop drawings omit appliance door-swing clearance against adjacent casing trim or island overhangs, refrigerator drawers cannot open past 90 degrees; dry-fit full open-door arcs on dimensioned elevations prior to ordering.
+- When tile installers omit uncoupling membranes or movement joints across large-format floor spans over framing changes, seasonal deflection cracks grout lines and loosens tiles; specify perimeter expansion gaps and rated crack-isolation membranes.
+- When demolition proceeds on pre-1980 paint, plaster, or flooring without targeted lead/asbestos testing, dry sanding disperses hazardous dust through occupied rooms and HVAC returns; test suspect materials and isolate work zones under negative pressure first.
 
