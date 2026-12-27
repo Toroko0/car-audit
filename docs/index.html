@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAR Audit v3.1.0 — Adversarial Pre-Execution Atlas &amp; Live Router</title>
+  <title>CAR Audit v4.0.0 — Adversarial Pre-Execution Atlas &amp; Live Router</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -762,8 +762,8 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>CAR Audit v3.1.0 — Pre-Execution Atlas &amp; Live Router</h1>
-        <p id="atlasSubtitle">Loading v3.1.0 Universal Atlas index...</p>
+        <h1>CAR Audit v4.0.0 — Pre-Execution Atlas &amp; Live Router</h1>
+        <p id="atlasSubtitle">Loading v4.0.0 Universal Atlas index...</p>
       </div>
       <div class="header-actions">
         <button class="btn btn-primary" id="copyGlobalPromptBtn" type="button">Copy Zero-Install Agent Prompt</button>
@@ -780,9 +780,9 @@
       <div class="pg-head">
         <div class="pg-title-row">
           <h2 id="pgTitle">Route My Artifact</h2>
-          <span class="pg-badge">1 Primary Leaf + &lt;=2 Risk Overlays</span>
+          <span class="pg-badge">Rule-Sliced Atlas + Ranked Overlays (max 4)</span>
         </div>
-        <p class="pg-sub">Deterministic client-side routing via <code>tree.json</code> + 4 cross-cutting Risk Overlays.</p>
+        <p class="pg-sub">Deterministic client-side routing via <code>tree.json</code> + synced <code>router-sync.js</code> (single source of truth).</p>
       </div>
       <form class="pg-form" id="routeForm">
         <input
@@ -803,7 +803,7 @@
         <button class="chip" type="button" data-sample="SaaS Pricing Plan">SaaS Pricing Plan</button>
       </div>
       <div class="pg-result" id="routeResult" aria-live="polite">
-        <p class="pg-hint">Pick a sample chip or enter any file path, diff keywords, or plan above to inspect the matched Primary Leaf, Auto-Attached Risk Overlays (&lt;=2), and copy a focused zero-install audit prompt.</p>
+        <p class="pg-hint">Pick a sample chip or enter any file path, diff keywords, or plan above to inspect the matched Primary Leaf, Auto-Attached Risk Overlays (max 4), and copy a focused zero-install audit prompt.</p>
       </div>
     </div>
   </section>
@@ -863,6 +863,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./router-sync.js"></script>
   <script>
     const ghPagesRepo = (() => {
       if (typeof location !== "undefined" && location.hostname && location.hostname.endsWith(".github.io")) {
@@ -879,150 +880,8 @@
     const RAW_BASE = `https://raw.githubusercontent.com/${ghPagesRepo}/main`;
     const GH_REPO = `https://github.com/${ghPagesRepo}`;
 
-    const RAW_OVERLAY_DEFS = [
-      {
-        id: "security",
-        path: "overlays/security.md",
-        title: "Overlay: Security",
-        filePatterns: [
-          "*auth*", "*login*", "*oauth*", "*jwt*", "*session*", "*security*",
-          "*webhook*", "*rbac*", "*acl*", "*permission*", "*middleware*",
-          "*prompt*", "SKILL.md", "*skill*", "*payment*", "*checkout*", "*admin*"
-        ],
-        weightedKeywords: [
-          { term: "sql injection", weight: 5 }, { term: "sqli", weight: 5 },
-          { term: "prompt injection", weight: 5 }, { term: "prompt-injection", weight: 5 },
-          { term: "ignore previous instructions", weight: 5 }, { term: "untrusted_input", weight: 5 },
-          { term: "untrusted input", weight: 5 }, { term: "untrusted data", weight: 5 },
-          { term: "xss", weight: 5 }, { term: "ssrf", weight: 5 }, { term: "csrf", weight: 5 },
-          { term: "hmac", weight: 5 }, { term: "timingsafeequal", weight: 5 },
-          { term: "idor", weight: 5 }, { term: "bola", weight: 5 },
-          { term: "webhook", weight: 3 }, { term: "webhooks", weight: 3 },
-          { term: "signature", weight: 3 }, { term: "oauth", weight: 3 },
-          { term: "jwt", weight: 3 }, { term: "rbac", weight: 3 },
-          { term: "authz", weight: 3 }, { term: "authn", weight: 3 },
-          { term: "eval(", weight: 3 }, { term: "exec(", weight: 3 },
-          { term: "arbitrary sql", weight: 3 }, { term: "timestamp replay", weight: 3 },
-          { term: "replay attack", weight: 3 }, { term: "terraform destroy", weight: 3 },
-          { term: "without asking for confirmation", weight: 3 }, { term: "auto-approve", weight: 3 },
-          { term: "system instruction", weight: 3 }, { term: "system prompt", weight: 3 },
-          { term: "trust boundary", weight: 3 }, { term: "card_token", weight: 3 },
-          { term: "privilege escalation", weight: 3 }, { term: "auth bypass", weight: 3 },
-          { term: "auth", weight: 2 }, { term: "login", weight: 2 },
-          { term: "token", weight: 2 }, { term: "tokens", weight: 2 },
-          { term: "secret", weight: 2 }, { term: "secrets", weight: 2 },
-          { term: "credential", weight: 2 }, { term: "credentials", weight: 2 },
-          { term: "password", weight: 2 }, { term: "passwords", weight: 2 },
-          { term: "api key", weight: 2 }, { term: "api_key", weight: 2 },
-          { term: "bearer", weight: 2 }, { term: "cors", weight: 2 },
-          { term: "csp", weight: 2 }, { term: "sanitize", weight: 2 },
-          { term: "admin", weight: 2 }, { term: "permission", weight: 2 },
-          { term: "permissions", weight: 2 }, { term: "override", weight: 2 },
-          { term: "delete from", weight: 2 }, { term: "encrypt", weight: 2 },
-          { term: "decrypt", weight: 2 }
-        ]
-      },
-      {
-        id: "data-integrity",
-        path: "overlays/data-integrity.md",
-        title: "Overlay: Data Integrity",
-        filePatterns: [
-          "*payment*", "*billing*", "*checkout*", "*ledger*", "*invoice*",
-          "*refund*", "*order*", "*migration*", "*schema*", "*.sql",
-          "*wallet*", "*transaction*"
-        ],
-        weightedKeywords: [
-          { term: "idempotency", weight: 5 }, { term: "idempotency-key", weight: 5 },
-          { term: "for update", weight: 5 }, { term: "amount_cents", weight: 5 },
-          { term: "double charge", weight: 5 }, { term: "double-charge", weight: 5 },
-          { term: "rounding drift", weight: 5 }, { term: "float money", weight: 5 },
-          { term: "floating-point", weight: 3 }, { term: "atomicity", weight: 3 },
-          { term: "rollback", weight: 3 }, { term: "partial rollback", weight: 3 },
-          { term: "destructive cascade", weight: 3 }, { term: "on delete cascade", weight: 3 },
-          { term: "race condition", weight: 3 }, { term: "deadlock", weight: 3 },
-          { term: "ledger", weight: 3 }, { term: "transaction", weight: 2 },
-          { term: "transactions", weight: 2 }, { term: "commit", weight: 2 },
-          { term: "mutex", weight: 2 }, { term: "lock", weight: 2 },
-          { term: "locks", weight: 2 }, { term: "concurrency", weight: 2 },
-          { term: "concurrent", weight: 2 }, { term: "payment", weight: 2 },
-          { term: "payments", weight: 2 }, { term: "charge", weight: 2 },
-          { term: "charges", weight: 2 }, { term: "payout", weight: 2 },
-          { term: "payouts", weight: 2 }, { term: "refund", weight: 2 },
-          { term: "refunds", weight: 2 }, { term: "invoice", weight: 2 },
-          { term: "invoices", weight: 2 }, { term: "billing", weight: 2 },
-          { term: "balance", weight: 2 }, { term: "currency", weight: 2 },
-          { term: "decimal", weight: 2 }, { term: "migration", weight: 2 },
-          { term: "migrations", weight: 2 }, { term: "schema", weight: 2 },
-          { term: "foreign key", weight: 2 }, { term: "dedup", weight: 2 },
-          { term: "deduplicate", weight: 2 }, { term: "upsert", weight: 2 },
-          { term: "state machine", weight: 2 }
-        ]
-      },
-      {
-        id: "privacy",
-        path: "overlays/privacy.md",
-        title: "Overlay: Privacy",
-        filePatterns: [
-          "*privacy*", "*gdpr*", "*ccpa*", "*pii*", "*consent*",
-          "*retention*", "*telemetry*", "*analytics*", "*profile*"
-        ],
-        weightedKeywords: [
-          { term: "pii", weight: 5 }, { term: "gdpr", weight: 5 },
-          { term: "ccpa", weight: 5 }, { term: "hipaa", weight: 5 },
-          { term: "export_customer_pii", weight: 5 }, { term: "personal data", weight: 5 },
-          { term: "right to be forgotten", weight: 5 }, { term: "data retention", weight: 3 },
-          { term: "erasure", weight: 3 }, { term: "delete account", weight: 3 },
-          { term: "cross-tenant", weight: 3 }, { term: "multi-tenant", weight: 3 },
-          { term: "sub-processor", weight: 3 }, { term: "informed consent", weight: 3 },
-          { term: "cookie consent", weight: 3 }, { term: "anonymize", weight: 3 },
-          { term: "pseudonymize", weight: 3 }, { term: "privacy", weight: 2 },
-          { term: "retention", weight: 2 }, { term: "consent", weight: 2 },
-          { term: "redact", weight: 2 }, { term: "redaction", weight: 2 },
-          { term: "telemetry", weight: 2 }, { term: "tracking", weight: 2 },
-          { term: "analytics", weight: 2 }, { term: "email", weight: 2 },
-          { term: "phone", weight: 2 }, { term: "ssn", weight: 2 },
-          { term: "passport", weight: 2 }, { term: "geolocation", weight: 2 },
-          { term: "biometric", weight: 2 }, { term: "ip address", weight: 2 },
-          { term: "tenant", weight: 2 }, { term: "tenants", weight: 2 },
-          { term: "opt-out", weight: 2 }, { term: "opt-in", weight: 2 },
-          { term: "audit log", weight: 2 }
-        ]
-      },
-      {
-        id: "reliability",
-        path: "overlays/reliability.md",
-        title: "Overlay: Reliability",
-        filePatterns: [
-          "*worker*", "*queue*", "*cron*", "*retry*", "*cache*", "*pool*",
-          "*gateway*", "*proxy*", "*nginx*", "Dockerfile", "Dockerfile.*",
-          "docker-compose*.yml", "*.tf", "*terraform*", "*helm*", "*k8s*",
-          "*kubernetes*"
-        ],
-        weightedKeywords: [
-          { term: "circuit breaker", weight: 5 }, { term: "retry storm", weight: 5 },
-          { term: "graceful shutdown", weight: 5 }, { term: "dead letter", weight: 5 },
-          { term: "dead-letter", weight: 5 }, { term: "dlq", weight: 5 },
-          { term: "rate limit", weight: 5 }, { term: "rate-limit", weight: 5 },
-          { term: "rate limiting", weight: 5 }, { term: "finops", weight: 5 },
-          { term: "cost runaway", weight: 5 }, { term: "sigterm", weight: 5 },
-          { term: "offset pagination", weight: 3 }, { term: "cursor pagination", weight: 3 },
-          { term: "connection pool", weight: 3 }, { term: "memory leak", weight: 3 },
-          { term: "backpressure", weight: 3 }, { term: "unbounded", weight: 3 },
-          { term: "out of memory", weight: 3 }, { term: "timeout", weight: 2 },
-          { term: "timeouts", weight: 2 }, { term: "retry", weight: 2 },
-          { term: "retries", weight: 2 }, { term: "backoff", weight: 2 },
-          { term: "jitter", weight: 2 }, { term: "throttle", weight: 2 },
-          { term: "throttling", weight: 2 }, { term: "pagination", weight: 2 },
-          { term: "oom", weight: 2 }, { term: "healthcheck", weight: 2 },
-          { term: "health check", weight: 2 }, { term: "liveness", weight: 2 },
-          { term: "readiness", weight: 2 }, { term: "failover", weight: 2 },
-          { term: "replica", weight: 2 }, { term: "eviction", weight: 2 },
-          { term: "ttl", weight: 2 }, { term: "slo", weight: 2 },
-          { term: "sla", weight: 2 }, { term: "queue", weight: 2 },
-          { term: "unlimited", weight: 2 }
-        ]
-      }
-    ];
+    // Single source of truth generated by `car-audit index` from cli/lib/router.js
+    const RAW_OVERLAY_DEFS = Array.isArray(window.CAR_AUDIT_OVERLAYS) ? window.CAR_AUDIT_OVERLAYS : [];
 
     const state = {
       tree: null,
@@ -1102,7 +961,7 @@
     }
 
     const globalPrompt = () =>
-      `Fetch ${RAW_BASE}/skill/SKILL.md and ${RAW_BASE}/skill/routing-tech.json (or ${RAW_BASE}/skill/routing-map.json for non-software targets). Route to 1 primary leaf playbook + up to 2 matching Risk Overlays under ${RAW_BASE}/skill/overlays/, load modes/audit-pipeline.md and core/report-spec.md, and run a strict dual-granularity CAR Audit.`;
+      `Fetch ${RAW_BASE}/skill/SKILL.md and ${RAW_BASE}/skill/routing-tech.json (or ${RAW_BASE}/skill/routing-map.json for non-software targets). Route to primary leaf playbook + matching Risk Overlays (up to 4) under ${RAW_BASE}/skill/overlays/, load modes/audit-pipeline.md and core/report-spec.md, and run a strict evidence-backed CAR Audit (default execute_commands = false).`;
 
     const leafPrompt = (l) =>
       `Fetch ${RAW_BASE}/skill/SKILL.md, ${RAW_BASE}/skill/modes/audit-pipeline.md, ${RAW_BASE}/skill/core/report-spec.md, and ${RAW_BASE}/skill/${l.path}. Audit the attached artifact strictly against "${l.title}" (${l.id}) and report blockers, fixes, and severity.`;
@@ -1273,7 +1132,7 @@
       return Math.min(score, 12);
     }
 
-    function detectOverlaysClient(filesList, text, maxOverlays = 2) {
+    function detectOverlaysClient(filesList, text, maxOverlays = 4) {
       const contentText = String(text || "");
       const matched = [];
       for (const spec of OVERLAY_SPECS) {
@@ -1374,7 +1233,7 @@
           }
         : { ...top.leaf, score: top.score, matchedPatterns: top.matchedPatterns };
 
-      const overlays = detectOverlaysClient(filesList, queryStr, 2);
+      const overlays = detectOverlaysClient(filesList, queryStr, 4);
       return { input: trimmed, primary, useFallback, overlays };
     }
 
@@ -1386,7 +1245,7 @@
       if (!trimmed) {
         state.lastRoute = null;
         el.routeResult.innerHTML =
-          '<p class="pg-hint">Pick a sample chip or enter any file path, diff keywords, or plan above to inspect the matched Primary Leaf, Auto-Attached Risk Overlays (&lt;=2), and copy a focused zero-install audit prompt.</p>';
+          '<p class="pg-hint">Pick a sample chip or enter any file path, diff keywords, or plan above to inspect the matched Primary Leaf, Auto-Attached Risk Overlays (max 4), and copy a focused zero-install audit prompt.</p>';
         return;
       }
       if (!state.tree) return;
@@ -1434,7 +1293,7 @@
           </div>
           <div class="pg-box">
             <div>
-              <div class="pg-label">Auto-Attached Risk Overlays (${res.overlays.length} / 2 max)</div>
+              <div class="pg-label">Auto-Attached Risk Overlays (${res.overlays.length} / 4 max)</div>
               ${overlayHtml}
             </div>
           </div>
@@ -2020,7 +1879,7 @@
         await loadTree();
         const c = state.tree.counts || {};
         const techLeafCount = (state.tree.pillars.find((p) => p.id === "technology") || {}).leaf_count || 60;
-        el.subtitle.textContent = `v${state.tree.schema_version || "3.1.0"} · Technology ${techLeafCount} Leaves · ${c.leaves || state.tree.leaves.length} Total Leaves (${c.pillars || state.tree.pillars.length} Pillars · ${c.subdomains || 30} Subdomains · 4 Risk Overlays)`;
+        el.subtitle.textContent = `v${state.tree.schema_version || "4.0.0"} · Technology ${techLeafCount} Leaves · ${c.leaves || state.tree.leaves.length} Total Leaves (${c.pillars || state.tree.pillars.length} Pillars · ${c.subdomains || 30} Subdomains · 4 Risk Overlays)`;
         buildPills();
         buildSidebar();
         applyHash();

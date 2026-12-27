@@ -1,8 +1,8 @@
 # Conflict-Free Candidate Rule Contributions
 
-To avoid merge conflicts on shared leaf playbooks (`## Learned Edge Cases <= 12`) and `evolution/candidate-rules.md`, submit each learned edge case or false-positive fix as a **standalone drop-in file** under `skill/evolution/candidates/<slug>.md` (or via a GitHub Issue).
+To avoid merge conflicts on shared leaf playbooks (`## Learned Edge Cases <= 12`, `<= 8,192` bytes, zero `-part-N.md` shards) and `evolution/candidate-rules.md`, submit each learned edge case or false-positive fix as a **standalone drop-in file** under `skill/evolution/candidates/<slug>.md` (or via a GitHub Issue).
 
-Maintainers review, deduplicate, and consolidate accepted candidates into target leaf `## Learned Edge Cases` sections during periodic batch releases (graduating or merging older bullets per `evolution/promotion-policy.md`).
+Maintainers review, deduplicate, and consolidate accepted candidates into target leaf `## Learned Edge Cases` sections or `skill/rules-catalog.json` during periodic batch releases (per `evolution/promotion-policy.md` v4.0.0).
 
 ## Drop-In File Format (`skill/evolution/candidates/<slug>.md`)
 

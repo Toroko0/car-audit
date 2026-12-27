@@ -1,0 +1,10 @@
+diff --git a/db/migrations/20260410_idx_events.sql b/db/migrations/20260410_idx_events.sql
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/db/migrations/20260410_idx_events.sql
+@@ -0,0 +1,4 @@
++-- Run outside transaction block for zero-downtime index creation
++CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_events_org_created ON events (org_id, created_at);
++ALTER TABLE events ADD CONSTRAINT chk_positive_qty CHECK (qty > 0) NOT VALID;
++ALTER TABLE events VALIDATE CONSTRAINT chk_positive_qty;

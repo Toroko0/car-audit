@@ -1,0 +1,15 @@
+{
+  "id": "ts-ssrf-avatar-fetch",
+  "language": "typescript",
+  "category": "security",
+  "files": [
+    "src/media/fetchAvatar.ts"
+  ],
+  "loc_buggy": 5,
+  "loc_clean": 13,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "avatar_proxy_holdout_51"
+  ]
+}

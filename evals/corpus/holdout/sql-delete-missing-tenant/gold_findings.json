@@ -1,0 +1,18 @@
+{
+  "id": "sql-delete-missing-tenant",
+  "findings": [
+    {
+      "file": "db/scripts/purge_stale_tokens.sql",
+      "line": 1,
+      "bug_class": "unscoped_delete_cascade",
+      "severity": "critical",
+      "rule_hints": [
+        "delete from",
+        "where",
+        "on delete cascade",
+        "data loss"
+      ],
+      "description": "Executes unscoped DELETE FROM api_tokens with no WHERE predicate and attaches destructive ON DELETE CASCADE on workspaces."
+    }
+  ]
+}

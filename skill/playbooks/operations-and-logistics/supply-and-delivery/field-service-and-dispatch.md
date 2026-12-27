@@ -24,15 +24,15 @@ file_types: ["*.json", "*dispatch*", "*route*", "*schedule*"]
 - **Access & No-Show Recovery:** Simulate customer not home or missing freight-elevator key on arrival: verify 15-minute wait rule, timestamped photo proof, automated reschedule link, and rapid backfill from nearby waitlist.
 
 ## Typical Failures
-| Anti-Pattern | Symptom / Trigger | Failure Mode |
-| :--- | :--- | :--- |
-| Blind truck roll | Tech dispatched with "unit broken" and no model/serial | Arrives without right part or ladder; guaranteed repeat truck roll |
-| Zero drive-time / parking buffer | 1-hour appointments booked back-to-back across metro | Job 1 runs 20 min late + 35 min traffic -> whole afternoon cascades 2 hrs behind |
-| Unverified site access constraints | Requires roof key, security badge, or 24-ft ladder | Tech drives 45 min, turned away at security desk, zero productive work |
-| Online-only mobile dispatch app | App hangs on save in basement or rural zone | Tech loses 45 min of notes/photos or skips logging parts used |
-| Unbounded P1 dispatch chaos | Dispatcher pulls closest tech off mid-repair job | Both original customer and P1 site suffer delays; tools left disassembled |
-| Van stock drift | Techs grab spare parts without scanning out | System shows part in van; tech arrives on site to empty bin |
-| No-show dead air | Tech sits outside locked gate for 45 minutes unguided | Daily route capacity drops 15% with zero backfill or fee documentation |
+|Anti-Pattern|Symptom / Trigger|Failure Mode|
+|:---|:---|:---|
+|Blind truck roll|Tech dispatched with "unit broken" and no model/serial|Arrives without right part or ladder; guaranteed repeat truck roll|
+|Zero drive-time / parking buffer|1-hour appointments booked back-to-back across metro|Job 1 runs 20 min late + 35 min traffic -> whole afternoon cascades 2 hrs behind|
+|Unverified site access constraints|Requires roof key, security badge, or 24-ft ladder|Tech drives 45 min, turned away at security desk, zero productive work|
+|Online-only mobile dispatch app|App hangs on save in basement or rural zone|Tech loses 45 min of notes/photos or skips logging parts used|
+|Unbounded P1 dispatch chaos|Dispatcher pulls closest tech off mid-repair job|Both original customer and P1 site suffer delays; tools left disassembled|
+|Van stock drift|Techs grab spare parts without scanning out|System shows part in van; tech arrives on site to empty bin|
+|No-show dead air|Tech sits outside locked gate for 45 minutes unguided|Daily route capacity drops 15% with zero backfill or fee documentation|
 
 ## Edge Cases
 - **Language / accessibility barrier at door:** Deaf or non-native-speaking customer misses phone call; requires pre-flagged SMS/text arrival alert instead of voice-only call.
@@ -64,35 +64,10 @@ rg -n "TBD|TODO" *dispatch* *route* *schedule* *.md *.csv 2>/dev/null || true
 # Check daily dispatch CSV for overbooked tech shifts (> 5.6h wrench time) or missing site_access
 python3 -c 'import csv,sys; from collections import defaultdict; r=list(csv.DictReader(open(sys.argv[1]))); hrs=defaultdict(float); [hrs.__setitem__(x["tech_id"], hrs[x["tech_id"]]+float(x["est_hours"])) for x in r]; print("Overbooked techs:", {k:v for k,v in hrs.items() if v>5.6})' <target_file>
 ```
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- Require a pre-dispatch intake packet (`model/serial`, `symptom photo`, `site access/parking/clearance check`) before confirming an appointment window to protect First-Time Fix Rate.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Schedule at `<= 70%` gross shift hours for wrench time and trigger automated customer SMS updates whenever ETA slips `> 15 minutes`.
-- **Field Dispatch Routes Ignoring Urban Loading-Zone Windows**: Generating delivery and technician routes purely from standard passenger-car travel times causes missed service windows whenever commercial curb restrictions or loading-dock appointments block access. Model dock hours, parking access, and realistic unload buffers directly inside dispatch schedules.
-- **Field Service Dispatch Ignoring Technician Certification Match**: Assigning field technicians solely by shortest driving distance without matching equipment certifications or required truck-stock parts produces wasted repeat visits and breached SLA windows. Filter dispatch eligibility by skill certification and on-hand parts inventory before optimizing travel routes.
-- **Field Dispatch Sending Technicians Without Pre-Kit Verification**: When field technicians are dispatched to remote sites without verifying replacement parts and specialty tools against the ticket BOM before departure, repeat truck rolls double costs; require a pre-dispatch kit scan.
-- **Field Dispatch Without Pre-Trip Parts Verification**: Dispatching field technicians without verifying fault-matched spare parts on the service vehicle causes repeat truck rolls and SLA breaches. Enforce an automated pre-dispatch parts-kit check tied to the work-order diagnostic code.
-- **Last Mile Geofence Exit False Trigger**: Require consecutive GPS location updates outside geofence boundary before marking delivery attempt as abandoned to prevent location jitter false exits.
-- Confirm exact serial numbers, failure codes, and required replacement parts against van stock before dispatching field technicians. Sending crews without pre-verified parts forces costly repeat truck rolls and prolongs customer downtime.
-- Packing technician site visits back-to-back using straight-line distance estimates ignores rush-hour traffic and parking delays, triggering missed customer appointment windows all afternoon. Compute routed drive times plus explicit service-overrun buffers between jobs.
-- Dispatching repair crews without reviewing likely failure codes to stock matching seals, fuses, or sensors forces costly second truck rolls for minor swaps. Pre-kit common wear parts inside service vans based on symptom triage prior to leaving the depot.
-- Capture exact building gate codes, loading-dock clearances, and on-site contact mobile numbers directly on dispatch work orders before rollout. Missing arrival instructions waste billable window time circling locked sites.
-- Automating outdoor technician dispatches without lightning or wind thresholds pressures crews into unsafe site work. Define clear weather pause triggers and automated customer reschedule alerts.
-- When work orders list only the street address of sprawling industrial parks or campuses, technicians burn appointment windows locating the right bay; require exact GPS pin, gate code, and floor note at booking.
-- Dispatching service technicians to remote sites without confirming replacement part serial compatibility and van stock beforehand wastes truck rolls and delays repairs; enforce a pre-dispatch parts checklist tied to the asset model number.
-- When dispatching technicians with only the single failed part, missing gaskets, fuses, or fasteners force a second site visit; standardize a companion consumables kit tied to each work-order type.
-- Dispatching field technicians strictly by calendar availability without matching job symptoms against truck inventory causes repeat site visits. Verify required spare parts before confirming arrival windows.
-- Assigning on-site repair appointments without verifying van inventory for likely replacement parts forces expensive repeat truck rolls and extended customer downtime. Couple dispatch scheduling with real-time parts reservation checks before confirming arrival windows.
+- Require a pre-dispatch intake packet (`model/serial`, `symptom photo`, `site access/parking/clearance check`) before confirming an appointment window to protect First-Time Fix Rate.
 - Assigning unconfirmed all-day arrival windows increases customer no-shows and forces expensive re-dispatch loops. Send automated SMS narrowing ETAs 30 to 60 minutes ahead of technician arrival.
-- When high-value hardware drops off at front desks without recording a recipient name and timestamp, misplaced boxes trigger costly billing disputes; capture receiver name or signed digital receipt at handoff.
-- When dispatch routing minimizes miles alone without site receiving hours, drivers arrive at locked loading docks and waste route capacity; encode hard access time windows into dispatch ordering rules.
-- Require technicians to attach one clear before-and-after completion photo plus customer sign-off before closing field work orders. Text-only completion notes leave warranty disputes unresolved months later.
-- Booking all-day open repair windows with zero automated en-route notifications leaves customers away when technicians knock, inflating costly missed-visit rates; send an automated SMS update thirty minutes prior to arrival.
-- Sending crews to commercial sites without gate codes, parking clearance, or contact names wastes billed arrival time outside locked doors. Require verified site access details before dispatching jobs.
-- When field technicians close repair orders with a bare checkbox only, later warranty claims or damage disputes lack objective evidence; require one clear post-work photo attached before ticket closure.
-
-- Routing an afternoon emergency ticket without accounting for return drive time and maximum daily driving hours pushes technicians past legal fatigue limits and triggers costly after-hours overtime. Enforce a hard shift-cutoff buffer matching worst-case return travel before auto-assigning same-day field work.
-- Batch inventory updates submitted at end of shift let dispatch assign jobs to trucks already missing parts. Require technicians to confirm consumed spares immediately upon job closeout before taking the next ticket.
+- **Field Dispatch Without Pre-Trip Parts Verification**: Dispatching field technicians without verifying fault-matched spare parts on the service vehicle causes repeat truck rolls and SLA breaches. Enforce an automated pre-dispatch parts-kit check tied to the work-order diagnostic code.
 - Promising an unbuffered two-hour dispatch window by default causes cascading SLA misses whenever the first morning repair runs over. Set arrival windows using historical p90 job duration plus travel buffer and auto-notify customers before the slot slips.
-- Scheduling a final repair ticket near shift end without accounting for depot return travel breaches daily driver hours and forces incomplete jobs or overtime penalties. Reserve return-trip duration plus a buffer inside the maximum allowable shift window before auto-assigning.

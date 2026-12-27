@@ -56,40 +56,17 @@ file_types: ["*.py", "*.sql", "*.scala", "*.yaml", "*.yml"]
 ## Verification Commands
 - `sqlfluff lint models/ pipelines/` — validates SQL syntax, explicit column selection, and dialect hygiene.
 - `dbt test` / `pytest -q tests/etl/` — runs uniqueness, non-null, idempotent-rerun, and schema-drift tests.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **Airflow DAG Retries Duplicate Data**: Ensure all orchestration tasks are strictly idempotent prior to configuring automatic task retries to prevent duplicate data insertion during transient worker timeouts.
-- **Implicit Timezone Truncation**: Use explicit timezone-aware timestamp types in database schemas to prevent implicit and destructive local time conversions.
-- **Columnar SELECT * Anti-Pattern**: Strictly explicitly select only the required columns when querying columnar databases to minimize disk I/O and memory decompression costs.
-- **The Small Files Problem**: Compact streaming data into large contiguous files (e.g., 100MB+ Parquet files) before loading into a data warehouse to prevent I/O and metadata overhead.
-- **Ineffective Sort Keys**: Align the physical sort keys (or cluster keys) of data warehouse tables with the most frequently used WHERE clause filters to enable aggressive data skipping.
-- **Non-Idempotent Airflow Task**: Design all data pipeline tasks to be strictly idempotent (e.g., using UPSERTs or partition overwrites) so they can be safely re-run after a failure.
-- **Late Arriving Data Omission**: Implement watermark windows or explicit reprocessing triggers for streaming data pipelines to correctly handle events that arrive days late.
-- **ETL Memory Exhaustion**: Stream database cursor results chunk-by-chunk in ETL scripts rather than loading entire tables into RAM.
-- **Null Coalescing Analytics Crash**: Apply COALESCE or default values during data extraction to handle unexpected nulls gracefully in downstream consumers.
-- **Upstream Schema Drift**: Implement strict schema validation (e.g., JSON Schema) at the ingress boundary to detect and quarantine malformed payloads.
-- **Breaking Schema Evolution**: Use schema evolution features in modern data lakes (e.g., Delta Lake, Iceberg) or handle column defaults gracefully to prevent upstream additions from breaking downstream ETL.
-- **Silent String Truncation**: Enable strict SQL modes to fail fast on data truncation rather than silently inserting partial strings.
-- Coerce all datetime fields to UTC at the ingestion boundary before writing to the data warehouse.
-- Sanitize 4-byte unicode characters (like emojis) if the target database encoding only supports 3-byte characters (e.g., legacy utf8).
-- Processing long-running batch iterations inside Kafka message listeners without calling poll continuously triggers consumer group rebalances. Tune max.poll.interval.ms or offload batch processing to async thread pools.
-- ETL data pipeline schema drift without validation halts downstream analytics; enforce strict schema contract validation at ingestion.
-- Performing DataFrame joins in Apache Spark on skewed partition keys causes single executor memory overflow. Salting skewed join keys with random integer prefixes balances partition data distribution.
-- Enforce strict schema evolution checks in ingestion pipelines to fail on unexpected schema drift rather than silently dropping newly added columns or corrupting types.
-- Write batch ETL outputs to a temporary staging prefix or table and promote via an atomic rename or partition swap only after validation passes, because writing directly to live partitions exposes downstream consumers to partial or corrupt data on mid-job failure.
-- Retrying a failed batch ETL load with `INSERT INTO` instead of `MERGE` / `UPSERT` or partition-replace (`DELETE` + `INSERT` in one transaction) duplicates rows from partially succeeded chunks. Make every ETL load idempotent by partition or primary key.
-- Configure explicit event-time watermarks and grace periods in streaming data pipelines to correctly process late-arriving events rather than discarding out-of-order records.
-- Ensure all orchestration tasks are strictly idempotent before configuring automatic retries.
-- Enforce strict schema evolution checks in ingestion pipelines to fail on unexpected drift.
-- Configure explicit event-time watermarks and grace periods in streaming data pipelines.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Executing individual `INSERT` statements inside a loop for 100k+ ETL rows incurs per-row network round-trips and WAL fsync overhead, slowing loads by 50-100x. Use `COPY` or multi-row batched inserts inside a single transaction.
 - Python `json.dumps()` defaults to `allow_nan=True`, emitting `NaN` and `Infinity` which are invalid in RFC 8259 JSON and rejected by PostgreSQL `jsonb`. Pass `allow_nan=False` and normalize non-finite floats before serialization.
-- Writing ETL outputs with blind append operations without partition replacement or merge upserts duplicates records whenever a transient failure triggers a retry. Make every batch stage idempotent using partition overwrites or deterministic upsert keys.
-- Write batch ETL outputs to a temporary staging path and perform an atomic rename or partition swap only after row-count and schema checks pass. Partial writes exposed mid-job leave downstream dashboards reading truncated tables.
-- Appending batch pipeline rows straight into warehouse tables duplicates metrics whenever retries or backfills re-run the same window. Use atomic partition overwrite or merge keys for idempotent loads.
-- When daily batch jobs append rows straight into target tables without replacing the target date partition, retries after mid-run failures double-count earlier batches; write atomically per partition or use upsert keys.
-- Appending raw extracted batches directly into analytics tables on every scheduled job run duplicates records whenever a transient network failure triggers an automatic retry. Write loads using deterministic partition overwrites or merge upserts keyed on immutable natural or event IDs.
-- Running a historical ETL backfill using unconditional partition overwrite without checking revision timestamps silently reverts manually patched or late-arriving corrections. Merge backfills using monotonic version comparisons or write to an isolated staging table before promotion.
+- Retrying a failed batch ETL load with `INSERT INTO` instead of `MERGE` / `UPSERT` or partition-replace (`DELETE` + `INSERT` in one transaction) duplicates rows from partially succeeded chunks. Make every ETL load idempotent by partition or primary key.
 - Advancing incremental extract watermarks using the pipeline runner clock instead of committed source timestamps silently skips late-arriving records; query with a small lookback overlap window and deduplicate idempotently on primary key.
-
+- ETL data pipeline schema drift without validation halts downstream analytics; enforce strict schema contract validation at ingestion.
+- Processing long-running batch iterations inside Kafka message listeners without calling poll continuously triggers consumer group rebalances. Tune max.poll.interval.ms or offload batch processing to async thread pools.
+- **Silent String Truncation**: Enable strict SQL modes to fail fast on data truncation rather than silently inserting partial strings.
+- Coerce all datetime fields to UTC at the ingestion boundary before writing to the data warehouse.
+- Write batch ETL outputs to a temporary staging prefix or table and promote via an atomic rename or partition swap only after validation passes, because writing directly to live partitions exposes downstream consumers to partial or corrupt data on mid-job failure.
+- **The Small Files Problem**: Compact streaming data into large contiguous files (e.g., 100MB+ Parquet files) before loading into a data warehouse to prevent I/O and metadata overhead.
+- Enforce strict schema evolution checks in ingestion pipelines to fail on unexpected schema drift rather than silently dropping newly added columns or corrupting types.
+- Sanitize 4-byte unicode characters (like emojis) if the target database encoding only supports 3-byte characters (e.g., legacy utf8).

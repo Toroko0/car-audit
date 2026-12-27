@@ -1,0 +1,18 @@
+{
+  "id": "ts-float-ledger-split",
+  "findings": [
+    {
+      "file": "src/settlement/splitPayout.ts",
+      "line": 2,
+      "bug_class": "float_money",
+      "severity": "high",
+      "rule_hints": [
+        "float",
+        "rounding",
+        "minor units",
+        "currency"
+      ],
+      "description": "Uses IEEE-754 floating-point math and parseFloat/toFixed for payout fee and split allocations without remainder distribution."
+    }
+  ]
+}

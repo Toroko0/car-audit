@@ -57,57 +57,16 @@ file_types: ["*.tsx", "*.jsx", "*.ts", "*.js", "*.html", "*.css", "*.vue", "*.sv
 - `npm run build` — checks production bundle sizes and route-chunk splitting budgets.
 - `npx eslint .` — catches missing effect cleanups and unoptimized `<img>` usage.
 - `npx lhci autorun` (or `npx playwright test tests/perf/`) — measures LCP, INP, CLS, and memory-leak stability.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **CLS on Dynamic Font Loading Without Fallback Size**: Loading custom web fonts without declaring properly sized fallback fonts causes text to visually jump when the font swaps, destroying Cumulative Layout Shift scores.
-- **CLS Unsized Media Layout Shift**: Always specify explicit `width` and `height` attributes or CSS aspect-ratio rules on images, videos, and dynamic embeds to reserve space and prevent Cumulative Layout Shift (CLS) during page loading.
-- **Lazy Route Without Suspense and ErrorBoundary Crashes**: Lazy-loading route components with `React.lazy()` without a `<Suspense>` boundary or error boundary crashes the app when a chunk fails to load on flaky networks; wrap lazy routes in `<Suspense>` and a retryable ErrorBoundary.
-- **CSS Will-Change Layer Memory Bloat**: Overusing the CSS `will-change` property forces the browser to create excessive compositor layers, leading to massive memory bloat and potential crashes on low-end devices. Use `will-change` sparingly and remove it after the animation completes.
-- **DOM Node Leak on Detached Event Listeners**: Failing to remove event listeners on the window or document objects when a component unmounts prevents the garbage collector from freeing the detached DOM nodes, leading to severe memory leaks over time.
-- **Dynamic Import Waterfall Delay**: Chaining sequential dynamic imports creates a deep network waterfall that delays Time to Interactive. Preload critical chunks or use Promise.all for parallel dynamic imports.
-- **Animate Transform Instead of Layout Properties**: Animate compositor-friendly `transform` and `opacity` where possible instead of `top`, `left`, `width`, or `height`, which can trigger layout work on every frame.
-- **Apply Saved Theme Before First Paint**: Apply the saved color theme before first paint rather than waiting for client hydration; otherwise a dark-mode visit can flash the default light theme.
-- **Unhandled Audio Suspend**: Actively call `AudioContext.suspend()` when the browser tab loses visibility to conserve battery life and CPU on mobile devices.
-- **Suspended Audio Context**: Resume the AudioContext within a direct user interaction callback (click/touch), as browsers auto-suspend audio initialized on page load.
-- **Audio GC Interruptions**: Pre-allocate audio buffers and avoid creating new objects in tight audio processing loops to prevent Garbage Collection audio stuttering.
-- **Audio GC Stuttering**: Avoid creating short-lived objects inside tight `onaudioprocess` loops (ScriptProcessorNode) to prevent Garbage Collection pauses from causing audio stuttering.
-- Call disconnect() on Web Audio API nodes (e.g., GainNode, OscillatorNode) when they are no longer in use to prevent memory leaks.
-- Pass `{ alpha: false }` to `getContext()` if the canvas does not require transparency, allowing the browser to optimize compositing.
-- Batch Canvas API draw calls (e.g., using a single beginPath() for multiple lines) to drastically reduce CPU overhead.
-- Listen for the `webglcontextlost` event and gracefully halt rendering, then listen for `webglcontextrestored` to rebuild shaders and textures.
-- Use createImageBitmap() to decode images asynchronously off the main thread before drawing them to a canvas.
-- Multiply the canvas internal `width`/`height` by `window.devicePixelRatio` and scale down via CSS to prevent blurry rendering on high-DPI screens.
-- Cap HTML5 Canvas dimensions to safe limits (e.g., 4096x4096px) and handle `null` context returns, as mobile browsers will silently fail on massive canvases.
-- Utilize OffscreenCanvas in a Web Worker for complex, continuous rendering to keep the main thread free for UI interactions.
-- Use `Math.floor()` or bitwise OR (`| 0`) to round coordinates to integers when drawing images to the canvas to prevent expensive sub-pixel anti-aliasing calculations.
-- Avoid heavily nested `context.save()` and `context.restore()` calls in critical render loops; manually reverse transformations (e.g., `translate(-x)`) for better performance.
-- Group canvas drawing operations by color or style to minimize expensive `fillStyle` or `strokeStyle` context changes.
-- Do not abuse `translateZ(0)` or `will-change` on hundreds of elements simultaneously, as creating too many hardware composite layers exhausts GPU memory.
-- Never animate layout-altering properties like flex-basis, width, or margin; use transform: scale() to avoid forced synchronous layouts.
-- Avoid animating CSS variables (custom properties) that are tied to layout dimensions, as this triggers expensive paint and layout recalculations on every frame.
-- Prefer box-shadow over filter: drop-shadow() for simple rectangular elements, as filters are heavily CPU-bound and cause animation jank.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
+- Serving a single 2000px desktop image without `srcset` and `sizes` forces mobile devices on 3G or 4G to download megabytes of wasted pixels; provide responsive `srcset` widths and accurate `sizes` hints.
+- Executing heavy database queries inside `getStaticPaths` during Next.js builds exceeds default serverless execution timeouts -> Implement incremental static regeneration (ISR) or build-time query caching.
 - Avoid animating CSS grid track sizes (`grid-template-columns`) directly, as this forces heavy layout recalculations; animate `transform` instead.
-- Use event listeners on `window.matchMedia` rather than evaluating it synchronously in tight loops or render cycles to detect viewport changes efficiently.
-- Avoid mutating the dimensions of an element inside its own ResizeObserver callback to prevent "ResizeObserver loop limit exceeded" errors and layout loops.
-- Batch DOM reads (like `offsetHeight`) and writes (like `style.height`) using `requestAnimationFrame` inside scroll event listeners to avoid layout thrashing.
-- Avoid using the universal selector (*) inside deeply nested CSS rules to prevent severe layout recalculation performance hits.
-- Use the will-change CSS property sparingly and remove it after the animation completes; overusing it consumes massive GPU memory.
-- Loading external web fonts without font-display swap causes Flash of Invisible Text and high Cumulative Layout Shift scores. Include font-display swap in font face rules and pre-render fallback font metrics.
-- Never render localized dates, times, or timezone-dependent formatting directly on the server, as the client browser timezone will inevitably cause a hydration mismatch.
-- Ensure strict HTML semantics on the server (e.g., never nest a `<div>` inside a `<p>`), because the browser automatically corrects it, breaking React's hydration map.
-- Avoid conditionally rendering different DOM structures on the first pass based on `typeof window !== "undefined"`; wait for the first `useEffect` to safely render client-only logic.
-- Use `getAll()` for bulk data retrieval in IndexedDB rather than iterating over a cursor manually, to minimize main thread blocking overhead.
 - Use the `<picture>` element with `<source>` tags to serve next-gen formats (WebP, AVIF) while always providing a standard JPEG/PNG fallback.
-- Never apply `loading="lazy"` to LCP (Largest Contentful Paint) hero images above the fold, as it delays the browser's critical fetch scanner.
-- Always provide explicit `width` and `height` attributes (or CSS aspect ratios) on lazy-loaded images to prevent severe layout shifts when they finally render.
-- Never apply `loading="lazy"` or JavaScript-based lazy loading to hero images above the fold, as it delays discovery and ruins the LCP Web Vital.
-- Prefer native `loading="lazy"` over heavy JavaScript IntersectionObserver libraries for basic image lazy loading to reduce main thread execution time.
-- Always utilize the `srcset` attribute on images to serve appropriately scaled assets based on the device's screen width and pixel density (DPR).
-- Creating IntersectionObserver instances for infinite scroll lists without calling disconnect on component unmount leaks DOM nodes. Always invoke disconnect inside cleanup functions.
-- Wrap `React.lazy()` route chunks in a `Suspense` fallback and an error boundary with a recovery path; a failed dynamic import otherwise leaves the route in an uncaught render error on flaky networks or stale deployments.
-- Avoid using CSS `background-image` for LCP elements; use an `<img>` tag with `fetchpriority="high"` so the browser preload scanner can discover it immediately.
-- Ensure the Largest Contentful Paint (LCP) element (like a hero image or text) is present in the initial HTML payload (SSR) rather than requiring JavaScript to render.
-- Preload critical web fonts and use `font-display: swap` to ensure text-based LCP elements paint immediately using fallback fonts.
-- Reuse a single global AudioContext instance instead of creating a new one per sound, as browsers enforce a strict limit of 6 concurrent contexts.
-
+- **CSS Will-Change Layer Memory Bloat**: Overusing the CSS `will-change` property forces the browser to create excessive compositor layers, leading to massive memory bloat and potential crashes on low-end devices. Use `will-change` sparingly and remove it after the animation completes.
+- Executing massive monolithic JavaScript tasks that exceed 50ms on the main thread freezes UI responsiveness, ruining Interaction to Next Paint (INP) scores. Fix: Break long synchronous tasks into smaller micro-tasks using
+- **Lazy Route Without Suspense and ErrorBoundary Crashes**: Lazy-loading route components with `React.lazy()` without a `<Suspense>` boundary or error boundary crashes the app when a chunk fails to load on flaky networks; wrap lazy routes in `<Suspense>` and a retryable ErrorBoundary.
+- Call `observer.disconnect()` in the React `useEffect` cleanup function to prevent memory leaks and zombie callbacks from orphaned IntersectionObservers.
+- **Unhandled Audio Suspend**: Actively call `AudioContext.suspend()` when the browser tab loses visibility to conserve battery life and CPU on mobile devices.
+- Avoid heavily nested `context.save()` and `context.restore()` calls in critical render loops; manually reverse transformations (e.g., `translate(-x)`) for better performance.
+- Optimize and minify Lottie JSON files, and defer their initialization until after the main thread is idle.

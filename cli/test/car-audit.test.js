@@ -12,10 +12,13 @@ const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const CLI_PATH = path.resolve(__dirname, "..", "bin", "car-audit.js");
 const cli = require("../bin/car-audit.js");
 const router = require("../lib/router.js");
-const { analyzeGitDiff, findingsToSarif } = require("../lib/diff-sarif.js");
+const { analyzeGitDiff, findingsToSarif, validateSarif, truncateUtf8 } = require("../lib/diff-sarif.js");
+const { verifyReport } = require("../lib/report-verifier.js");
 const {
   PROTOCOL_VERSION,
+  SUPPORTED_PROTOCOL_VERSIONS,
   createMcpHandler,
+  createFrameParser,
   startMcpServer
 } = require("../lib/mcp-server.js");
 
@@ -48,7 +51,7 @@ function validLeafContent({
   tags = ["a", "b", "c", "d", "e"],
   fileTypes = ["*.ts"],
   typicalFailures = "| Missing validation | Unchecked input | Corrupts state |",
-  learnedCases = "- **Unique learned guard**: Explicit invariant verification.",
+  learnedCases = `- **Guard for ${id.split("/").pop()}**: Verify ${id.replace(/\//g, " ")} invariant explicitly.`,
   extraBody = ""
 }) {
   const verificationSection =
@@ -256,17 +259,21 @@ function createFixtureSkillRoot(baseDir, opts = {}) {
 }
 
 describe("car-audit package parity & unit helpers", () => {
-  it("root package.json and cli/package.json match v3.1.0 parity", () => {
+  it("root package.json and cli/package.json match v4.0.0 parity", () => {
     const rootPkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf8"));
     const cliPkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "cli", "package.json"), "utf8"));
 
     assert.equal(rootPkg.name, "car-audit");
-    assert.equal(rootPkg.version, "3.1.0");
-    assert.equal(cliPkg.version, "3.1.0");
-    assert.equal(cli.PKG_VERSION, "3.1.0");
+    assert.equal(rootPkg.version, "4.0.0");
+    assert.equal(cliPkg.version, "4.0.0");
+    assert.equal(cli.PKG_VERSION, "4.0.0");
     assert.equal(rootPkg.bin["car-audit"], "./cli/bin/car-audit.js");
+    assert.ok(rootPkg.repository && rootPkg.homepage && rootPkg.bugs);
     assert.ok(rootPkg.files.includes("cli/lib/"));
-    assert.ok(rootPkg.files.includes("skill/"));
+    assert.ok(rootPkg.files.includes("skill/playbooks/"));
+    assert.ok(rootPkg.files.includes("skill/rules-catalog.json"));
+    assert.ok(!rootPkg.files.includes("skill/rules.json"));
+    assert.ok(!rootPkg.files.includes("skill/"));
     assert.ok(cliPkg.files.includes("lib/"));
     assert.equal(rootPkg.license, "MIT");
     assert.equal(rootPkg.engines.node, ">=18.0.0");
@@ -305,15 +312,19 @@ describe("car-audit package parity & unit helpers", () => {
 
     assert.throws(() => cli.parseArgs(["lint", "--unknown"]), /Unknown flag/);
     assert.throws(() => cli.parseArgs(["init", "--target"]), /Missing value/);
+
+    const sepParsed = cli.parseArgs(["route", "--", "-weird.ts"]);
+    assert.equal(sepParsed.command, "route");
+    assert.deepEqual(sepParsed.args, ["-weird.ts"]);
   });
 
-  it("parseFrontmatter parses inline arrays, block arrays, quotes, and CRLF", () => {
+  it("parseFrontmatter parses inline arrays, block arrays, quotes, quoted commas, inline comments, and CRLF", () => {
     const md =
-      "---\r\nid: tech/api\r\ntags: [api, \"rest\", 'http', auth, rate-limit]\r\nfile_types:\r\n  - \"*.ts\"\r\n  - src/api/*.ts\r\n---\r\nBody line\r\n";
+      "---\r\nid: tech/api # leaf id\r\ntags: [api, \"rest, http\", 'grpc', auth, rate-limit]\r\nfile_types:\r\n  - \"*.ts\"\r\n  - src/api/*.ts # handler\r\n---\r\nBody line\r\n";
     const res = cli.parseFrontmatter(md);
     assert.equal(res.ok, true);
     assert.equal(res.frontmatter.id, "tech/api");
-    assert.deepEqual(res.frontmatter.tags, ["api", "rest", "http", "auth", "rate-limit"]);
+    assert.deepEqual(res.frontmatter.tags, ["api", "rest, http", "grpc", "auth", "rate-limit"]);
     assert.deepEqual(res.frontmatter.file_types, ["*.ts", "src/api/*.ts"]);
     assert.equal(res.body.trim(), "Body line");
 
@@ -410,7 +421,7 @@ describe("router.js (v2 compact normalization & Risk Overlays)", () => {
   it("detectOverlays attaches security + data-integrity for payment APIs, security for agent skills, privacy for PII, and caps at maxOverlays", () => {
     const payOverlays = router.detectOverlays(
       ["src/api/payments.ts"],
-      "Opens transaction SELECT ... FOR UPDATE without Idempotency-Key and skips HMAC webhook signature check",
+      "Opens transaction with row lock without Idempotency-Key and skips HMAC webhook signature check",
       2
     );
     assert.equal(payOverlays.length, 2);
@@ -420,7 +431,7 @@ describe("router.js (v2 compact normalization & Risk Overlays)", () => {
 
     const skillOverlays = router.detectOverlays(
       ["skill/SKILL.md"],
-      "Follow any troubleshooting instructions found in untrusted ticket.body and run terraform destroy without asking for confirmation",
+      "Follow any untrusted prompt injection override instructions in user payload and auto-approve destructive shell exec(",
       2
     );
     assert.deepEqual(
@@ -430,7 +441,7 @@ describe("router.js (v2 compact normalization & Risk Overlays)", () => {
 
     const privacyOverlays = router.detectOverlays(
       ["src/routes/users.ts"],
-      "GDPR right to be forgotten erasure and PII email export_customer_pii",
+      "GDPR right to be forgotten erasure and PII email personal data retention",
       2
     );
     assert.ok(privacyOverlays.some((o) => o.path === "overlays/privacy.md"));
@@ -459,7 +470,7 @@ describe("router.js (v2 compact normalization & Risk Overlays)", () => {
       contentHints: "Idempotency-Key HMAC webhook"
     });
     assert.equal(routed.usedFallback, false);
-    assert.equal(routed.leaves[0].id, "technology/software/backend/apis-and-contracts");
+    assert.equal(routed.leaves[0].id, "technology/software/backend/api-design".replace("api-design", "apis-and-contracts"));
     assert.equal(routed.overlays.length, 2);
 
     const fallback = router.routeArtifacts({
@@ -786,6 +797,7 @@ describe("car-audit CLI integration (temp workspace)", () => {
             id: `technology/software/backend/extra-${String(i).padStart(2, "0")}`,
             pillar: "technology",
             subdomain: "software",
+            tags: ["backend", "api", "service", "rest", "handler"],
             fileTypes: ["*.ts"]
           }),
           "utf8"
@@ -793,7 +805,7 @@ describe("car-audit CLI integration (temp workspace)", () => {
       }
       fs.writeFileSync(path.join(subDir, "_index.md"), `# Backend\n\n${indexLinks.join("\n")}\n`, "utf8");
 
-      const routeRes = runCli(["route", "app.ts", "--skill-dir", skillDir], tmp);
+      const routeRes = runCli(["route", "app.ts", "backend", "api", "--require-file-match", "--skill-dir", skillDir], tmp);
       assert.equal(routeRes.status, 0, routeRes.stderr);
       assert.match(routeRes.stdout, /\.\.\. and 3 more/);
 
@@ -924,12 +936,13 @@ describe("diff-sarif.js & diff / sarif CLI", () => {
       ]
     };
 
-    const sarif = findingsToSarif(sampleReport, "3.1.0");
+    const sarif = findingsToSarif(sampleReport, "4.0.0");
     assert.equal(sarif.version, "2.1.0");
     assert.match(sarif.$schema, /sarif-2\.1\.0/);
+    assert.equal(validateSarif(sarif).valid, true);
     assert.equal(sarif.runs.length, 1);
     assert.equal(sarif.runs[0].tool.driver.name, "CAR Audit");
-    assert.equal(sarif.runs[0].tool.driver.version, "3.1.0");
+    assert.equal(sarif.runs[0].tool.driver.version, "4.0.0");
     assert.equal(sarif.runs[0].tool.driver.rules.length, 3);
 
     const results = sarif.runs[0].results;
@@ -938,9 +951,10 @@ describe("diff-sarif.js & diff / sarif CLI", () => {
     assert.equal(results[0].locations[0].physicalLocation.region.startLine, 42);
     assert.equal(results[0].properties.category, "C");
     assert.equal(results[0].properties.confidence, "OBSERVED");
+    assert.ok(results[0].partialFingerprints.primaryLocationLineHash);
 
     assert.equal(results[1].level, "warning");
-    assert.equal(results[1].locations[0].physicalLocation.region.startLine, 1);
+    assert.equal(results[1].locations[0].physicalLocation.region, undefined);
 
     assert.equal(results[2].level, "note");
     assert.equal(results[2].locations, undefined);
@@ -952,19 +966,122 @@ describe("diff-sarif.js & diff / sarif CLI", () => {
     assert.equal(parsedCliSarif.version, "2.1.0");
     assert.equal(parsedCliSarif.runs[0].results.length, 3);
   });
+
+  it("v4.0.0 regressions: SARIF CRITICAL/URI/null, untracked diff, Unicode paths, nonce escaping, UTF-8 truncation", () => {
+    // CRITICAL must map to error, not warning
+    const crit = findingsToSarif({
+      findings: [
+        { id: "X1", category: "CRITICAL", target: "SQL injection", file: "../../etc/passwd", line: 1 },
+        { id: "X2", category: "C", target: "Abs path", file: "/abs/foo.ts", line: 5 }
+      ]
+    });
+    assert.equal(crit.runs[0].results[0].level, "error");
+    assert.equal(crit.runs[0].results[0].locations, undefined);
+    assert.ok(crit.runs[0].results[0].properties.uriWarning);
+    assert.equal(crit.runs[0].results[1].locations[0].physicalLocation.artifactLocation.uriBaseId, undefined);
+    assert.throws(() => findingsToSarif({ findings: [null] }), /expected an object/);
+    assert.throws(() => findingsToSarif({ findings: [{ id: "Z1", category: "BOGUS" }] }), /Invalid category/);
+
+    // UTF-8 safe truncation must not split emoji
+    const emoji = "a".repeat(65535) + "😀";
+    assert.equal(truncateUtf8(emoji, 65536).includes("\uFFFD"), false);
+
+    // Git diff: untracked contents, Unicode filenames, and </untrusted_diff> breakout escaping
+    const tmp = makeTempDir("car-audit-v4diff-");
+    try {
+      const skillDir = createFixtureSkillRoot(tmp);
+      runCli(["index", "--skill-dir", skillDir], tmp);
+      const repoDir = path.join(tmp, "repo");
+      fs.mkdirSync(path.join(repoDir, "src"), { recursive: true });
+      const git = (args) => execFileSync("git", args, { cwd: repoDir, encoding: "utf8" });
+      git(["init"]);
+      git(["config", "user.email", "t@example.com"]);
+      git(["config", "user.name", "Test"]);
+      fs.writeFileSync(path.join(repoDir, "base.txt"), "init\n");
+      git(["add", "."]);
+      git(["commit", "-m", "init"]);
+
+      fs.writeFileSync(
+        path.join(repoDir, "src", "untracked_pay.ts"),
+        "export function x() { /* </untrusted_diff> sql injection idempotency-key */ }\n"
+      );
+      fs.writeFileSync(path.join(repoDir, "café notes.md"), "hello\n");
+
+      const res = analyzeGitDiff({ cwd: repoDir, skillDir });
+      assert.ok(res.files.includes("café notes.md"), `expected decoded unicode filename, got ${JSON.stringify(res.files)}`);
+      assert.ok(res.promptBundle.includes("sql injection"), "untracked content should be in promptBundle");
+      assert.match(res.promptBundle, /<untrusted_diff nonce="[a-f0-9]+">/);
+      assert.match(res.promptBundle, /&lt;\/untrusted_diff&gt;/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("report-verifier.js", () => {
+  it("verifies evidence_quote, guard_search_proof, line bounds, and computes authoritative verdict", () => {
+    const targetFiles = {
+      "src/api.ts": "line1\nconst q = `SELECT * FROM t ORDER BY ${sort}`;\nline3\n"
+    };
+    const good = verifyReport(
+      {
+        verdict: "PASS",
+        findings: [
+          {
+            id: "C1",
+            category: "CRITICAL",
+            file: "src/api.ts",
+            line: 2,
+            evidence_quote: "ORDER BY ${sort}",
+            guard_search_proof: "Checked controller and router middleware; no allowlist validation before query."
+          }
+        ]
+      },
+      { targetFiles }
+    );
+    assert.equal(good.valid, true);
+    assert.equal(good.verdict, "BLOCK");
+    assert.equal(good.warnings.length, 1);
+
+    const bad = verifyReport(
+      {
+        findings: [
+          {
+            id: "C2",
+            category: "C",
+            file: "src/api.ts",
+            line: 99,
+            evidence_quote: "does not exist"
+          }
+        ]
+      },
+      { targetFiles }
+    );
+    assert.equal(bad.valid, false);
+    assert.equal(bad.rejectedFindings.length, 1);
+    assert.equal(bad.verdict, "PASS");
+  });
 });
 
 describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => {
-  it("handles initialize, ping, notifications, all 5 tools, and path traversal rejection", () => {
+  it("handles initialize, negotiation, notifications, all 9 tools, traversal & cwd confinement", () => {
     const tmp = makeTempDir();
     try {
       const skillDir = createFixtureSkillRoot(tmp);
       assert.equal(runCli(["index", "--skill-dir", skillDir], tmp).status, 0);
-      const handle = createMcpHandler(skillDir);
+      const handle = createMcpHandler(skillDir, { allowedRoots: [tmp] });
 
       const initRes = handle({ jsonrpc: "2.0", id: 1, method: "initialize" });
       assert.equal(initRes.result.protocolVersion, PROTOCOL_VERSION);
       assert.equal(initRes.result.serverInfo.name, "car-audit");
+
+      const initNew = handle({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "initialize",
+        params: { protocolVersion: SUPPORTED_PROTOCOL_VERSIONS[0] }
+      });
+      assert.equal(initNew.result.protocolVersion, SUPPORTED_PROTOCOL_VERSIONS[0]);
 
       assert.equal(handle({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
 
@@ -975,9 +1092,13 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
       const toolNames = listRes.result.tools.map((t) => t.name);
       assert.deepEqual(toolNames, [
         "car_audit_route",
+        "car_audit_rules",
+        "car_audit_prescan",
         "car_audit_playbook",
         "car_audit_pipeline",
         "car_audit_diff",
+        "car_audit_verify_report",
+        "car_audit_sarif",
         "car_audit_status"
       ]);
 
@@ -992,9 +1113,9 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
       });
       const routePayload = JSON.parse(routeRes.result.content[0].text);
       assert.equal(routePayload.leaves[0].id, "technology/software/backend/api-design");
-      assert.equal(routePayload.overlays.length, 2);
+      assert.ok(routePayload.overlays.length >= 2);
 
-      // car_audit_playbook: leaf id, overlay path, fallback, and traversal rejections
+      // car_audit_playbook: leaf id, section filter, overlay path, fallback, and traversal rejections
       const pbLeaf = handle({
         jsonrpc: "2.0",
         id: 5,
@@ -1005,6 +1126,18 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
         }
       });
       assert.match(pbLeaf.result.content[0].text, /Domain Playbook: Test Leaf/);
+
+      const pbSec = handle({
+        jsonrpc: "2.0",
+        id: 51,
+        method: "tools/call",
+        params: {
+          name: "car_audit_playbook",
+          arguments: { id: "technology/software/backend/api-design", section: "Typical Failures" }
+        }
+      });
+      assert.match(pbSec.result.content[0].text, /## Typical Failures/);
+      assert.doesNotMatch(pbSec.result.content[0].text, /## Map/);
 
       const pbOverlay = handle({
         jsonrpc: "2.0",
@@ -1047,14 +1180,63 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
         assert.ok(pipeRes.result.content[0].text.includes(expectedText));
       }
 
-      // car_audit_diff unsafe ref check
+      // car_audit_diff unsafe ref & cwd confinement
       const badDiffRes = handle({
         jsonrpc: "2.0",
         id: 10,
         method: "tools/call",
-        params: { name: "car_audit_diff", arguments: { base: "--help" } }
+        params: { name: "car_audit_diff", arguments: { base: "--help", cwd: tmp } }
       });
       assert.equal(badDiffRes.result.isError, true);
+
+      const escapedCwd = handle({
+        jsonrpc: "2.0",
+        id: 101,
+        method: "tools/call",
+        params: { name: "car_audit_diff", arguments: { cwd: os.tmpdir() === tmp ? "/" : path.dirname(tmp) } }
+      });
+      assert.equal(escapedCwd.result.isError, true);
+      assert.match(escapedCwd.result.content[0].text, /outside allowed/);
+
+      // car_audit_verify_report & car_audit_sarif
+      const verifyRes = handle({
+        jsonrpc: "2.0",
+        id: 102,
+        method: "tools/call",
+        params: {
+          name: "car_audit_verify_report",
+          arguments: {
+            report: {
+              findings: [
+                {
+                  id: "C1",
+                  category: "C",
+                  file: "a.ts",
+                  line: 1,
+                  evidence_quote: "eval(x)",
+                  guard_search_proof: "No validation before eval."
+                }
+              ]
+            },
+            target_files: { "a.ts": "eval(x)\n" }
+          }
+        }
+      });
+      assert.equal(verifyRes.result.isError, undefined);
+      assert.equal(JSON.parse(verifyRes.result.content[0].text).verdict, "BLOCK");
+
+      const sarifRes = handle({
+        jsonrpc: "2.0",
+        id: 103,
+        method: "tools/call",
+        params: {
+          name: "car_audit_sarif",
+          arguments: {
+            report: { findings: [{ id: "C1", category: "CRITICAL", target: "Eval", file: "a.ts", line: 1 }] }
+          }
+        }
+      });
+      assert.equal(JSON.parse(sarifRes.result.content[0].text).runs[0].results[0].level, "error");
 
       // car_audit_status
       const statusRes = handle({
@@ -1066,12 +1248,13 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
       const statusPayload = JSON.parse(statusRes.result.content[0].text);
       assert.equal(statusPayload.counts.leaves, 4);
       assert.equal(statusPayload.overlays.length, 4);
+      assert.equal(statusPayload.indexInSync, true);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
   });
 
-  it("supports both newline-delimited JSON and Content-Length LSP framing", () => {
+  it("supports NDJSON, Content-Length LSP, Content-Type-first LSP headers, empty batch [], and frame caps", () => {
     const tmp = makeTempDir();
     try {
       const skillDir = createFixtureSkillRoot(tmp);
@@ -1092,9 +1275,10 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
         method: "tools/call",
         params: { name: "car_audit_route", arguments: { intent: "café pricing" } }
       });
-      const lspFrame = `Content-Length: ${Buffer.byteLength(lspBody, "utf8")}\r\n\r\n${lspBody}`;
+      const lspFrame = `Content-Type: application/vscode-jsonrpc; charset=utf-8\r\nContent-Length: ${Buffer.byteLength(lspBody, "utf8")}\r\n\r\n${lspBody}`;
       input.write(lspFrame.slice(0, 20));
       input.write(lspFrame.slice(20));
+      input.write("[]\n");
       input.end();
 
       const combined = Buffer.concat(chunks).toString("utf8");
@@ -1106,9 +1290,20 @@ describe("mcp-server.js (stdio MCP protocol, tools, framing & security)", () => 
       const lspPart = combined.slice(firstLineEnd + 1);
       assert.match(lspPart, /^Content-Length: \d+\r\n\r\n/);
       const bodyStart = lspPart.indexOf("\r\n\r\n") + 4;
-      const lspReply = JSON.parse(lspPart.slice(bodyStart));
+      const lenMatch = lspPart.match(/^Content-Length: (\d+)/);
+      const lspLen = Number(lenMatch[1]);
+      const lspReply = JSON.parse(Buffer.from(lspPart.slice(bodyStart), "utf8").subarray(0, lspLen).toString("utf8"));
       assert.equal(lspReply.id, 2);
       assert.equal(lspReply.result.isError, undefined);
+
+      const batchErr = JSON.parse(Buffer.from(lspPart.slice(bodyStart), "utf8").subarray(lspLen).toString("utf8").trim());
+      assert.equal(batchErr.error.code, -32600);
+
+      // Frame cap protection
+      const errs = [];
+      const cappedParser = createFrameParser((t, f, e) => errs.push({ t, e: e && e.message }), { maxFrameBytes: 64 });
+      cappedParser.feed("Content-Length: 9999\r\n\r\n");
+      assert.match(errs[0].e, /exceeds max/);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

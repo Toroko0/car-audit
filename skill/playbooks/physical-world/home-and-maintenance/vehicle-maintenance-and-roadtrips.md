@@ -45,15 +45,15 @@ python3 -c "import glob, xml.etree.ElementTree as ET; [ET.parse(f) and print('OK
 ```
 
 ## Typical Failures
-| Anti-Pattern | Symptom / Trigger | Failure Mode |
-| :--- | :--- | :--- |
-| **Ignoring donut spare PSI & missing wheel lock** | Flat tire 80 km from town at dusk | Spare is flat at 12 PSI or locking lug key was left in home garage; forced expensive tow |
-| **Driving on 7-year-old "plenty of tread" tires** | Garaged car with old rubber | Hardened rubber loses wet grip and delaminates tread at highway speed in summer heat |
-| **Planning EV legs to 3% at lone rural charger** | Relying on single-stall 50 kW station | Charger offline or blocked; zero range left to reach next station 45 km away |
-| **Exceeding payload with hitch rack + 4 adults** | Heavy e-bikes or cargo tray on rear hitch | Rear springs bottom out, unloading front steer tires and blinding oncoming cars with headlights |
-| **Mixing summer washer fluid into winter trip** | Freezing rain at mountain pass | Washer nozzles freeze solid instantly; salt spray turns windshield opaque at 100 km/h |
-| **Dead 12V starter battery in hybrid/EV** | Assuming big traction pack starts car | 12V auxiliary battery dies at trailhead, locking doors and preventing main contactors from closing |
-| **Unsecured heavy coolers/luggage in SUV cabin** | Hatch stacked above seatback line | Hard braking or collision turns `25 kg` cooler into lethal projectile into rear passengers' heads |
+|Anti-Pattern|Symptom / Trigger|Failure Mode|
+|:---|:---|:---|
+|**Ignoring donut spare PSI & missing wheel lock**|Flat tire 80 km from town at dusk|Spare is flat at 12 PSI or locking lug key was left in home garage; forced expensive tow|
+|**Driving on 7-year-old "plenty of tread" tires**|Garaged car with old rubber|Hardened rubber loses wet grip and delaminates tread at highway speed in summer heat|
+|**Planning EV legs to 3% at lone rural charger**|Relying on single-stall 50 kW station|Charger offline or blocked; zero range left to reach next station 45 km away|
+|**Exceeding payload with hitch rack + 4 adults**|Heavy e-bikes or cargo tray on rear hitch|Rear springs bottom out, unloading front steer tires and blinding oncoming cars with headlights|
+|**Mixing summer washer fluid into winter trip**|Freezing rain at mountain pass|Washer nozzles freeze solid instantly; salt spray turns windshield opaque at 100 km/h|
+|**Dead 12V starter battery in hybrid/EV**|Assuming big traction pack starts car|12V auxiliary battery dies at trailhead, locking doors and preventing main contactors from closing|
+|**Unsecured heavy coolers/luggage in SUV cabin**|Hatch stacked above seatback line|Hard braking or collision turns `25 kg` cooler into lethal projectile into rear passengers' heads|
 
 ## Edge Cases
 - **All-Wheel Drive Mismatched Tire Circumference**: Replacing one blown AWD tire against three half-worn tires (`>2–3 mm` tread delta) shears center viscous differentials within hundreds of km unless shaved or replaced as a pair/set.
@@ -66,33 +66,7 @@ python3 -c "import glob, xml.etree.ElementTree as ET; [ET.parse(f) and print('OK
 - **EV Long-Distance Driver**: Needs `A->B` charger redundancy check (`>= 4+ stalls` preferred over single-plug sites), tire-repair + portable L1/L2 adapter (`J1772`/`NEMA 14-50`), and winter preconditioning plan.
 - **Mountain / Ski Pass Commuter**: Needs `3PMSF` snow-rated tires, pre-fitted chains + waterproof gloves + kneeling mat + shovel, and `-30°C` washer fluid.
 - **Occasional / Low-Mileage Driver**: Must track tire DOT manufacture date (`6-year` replacement rule) and 12V battery float-charging (`>2 weeks` parked drains modern telematics).
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- Always verify the spare tire's pressure (often 60 PSI), lug-wrench fit, and locking-lug key location before every long trip—and place a visual steering-wheel reminder whenever cargo is loaded on the roof.
-- **Vehicle Roadtrip Fully Loaded Tire Pressure Under-Inflation**: Driving fully loaded roadtrip vehicles on highway trips using unladen door-jamb cold tire pressure recommendations causes excessive tire sidewall heat build-up. Adjust tire pressures for maximum gross vehicle weight rating payload.
-- **Road Trips Without Checking Spare Tire Pressure**: Starting a long road trip without checking the spare tire's inflation pressure and lug-wrench fitment leaves drivers stranded with a flat spare on the shoulder. Verify spare tire PSI, jack, and wheel-lock key before departure.
-- **Roadtrip Checklist Skipping Spare Tire Pressure Check**: When pre-trip vehicle checks inspect only the four mounted tires without checking the spare tire PSI and lug-wrench fitment, a highway flat leaves drivers stranded with a flat spare; check spare PSI and jack tools before every long trip.
-- **Warm-Tire Pressure Setting Underinflation**: Always measure and set tire pressure when tires are cold (parked at least 3 hours or driven under 1 mile), because setting pressure immediately after highway driving overstates pressure by 3 to 5 psi and leaves tires underinflated once they cool overnight.
-- Checking engine coolant level visually without testing fluid age or freeze-protection rating risks acidic internal corrosion and overheating on steep summer climbs; inspect hose suppleness and follow scheduled flush intervals.
-- Checking only the four mounted tires before a long trip leaves an underinflated or flat spare unusable when a highway blowout occurs; check spare tire pressure, jack hardware, and lug-wrench fitment before every extended drive.
-- Overlooking cracked rubber wiper blades and empty washer reservoirs turns routine highway storms into sudden visibility emergencies. Inspect wipers and top up fluid prior to seasonal travel.
-- Checking only the four mounted driving tires prior to highway trips often leaves trunk spare tires dangerously flat or dry-rotted after years uninspected. Check spare tire pressure, jack hardware, and lug-wrench fitment during pre-trip inspections.
-- Check air pressure inside the trunk spare tire and confirm the jack and lug wrench are present before long highway drives. Spare tires lose pressure quietly for years and leave drivers stranded when flats happen.
-- Inspect windshield wiper rubber edges and top up washer fluid before seasonal highway road trips rather than waiting for heavy downpours. Streaking hardened blades reduce nighttime rain visibility drastically.
-- Approving low-mileage vehicle tires purely by remaining tread depth ignores rubber hardening and sidewall cracking past six years of age. Inspect the four-digit DOT manufacture week and year before long highway drives.
-- Setting tire pressures immediately after highway driving measures heat-expanded air and leaves tires under-inflated once ambient temperatures drop. Measure and adjust tire pressures cold using the door-jamb placard specification rather than the sidewall maximum.
-- Assuming a trunk spare tire holds safe air pressure for years without ever checking it leads to discovering a flat donut spare right after suffering a highway blowout. Inspect spare tire PSI, jack hardware, and lug wrench fit before every long roadtrip.
-- Checking engine oil exclusively before long road trips misses slow coolant loss that overheats engines on steep summer grades. Check coolant overflow level when the engine is cool before departure.
-- Checking pad thickness alone misses aged hygroscopic brake fluid whose absorbed moisture lowers boiling points on long mountain downgrades. Inspect fluid service age before steep alpine road trips.
-- Checking inflation only on mounted road tires leaves seldom-touched trunk spares severely underinflated by the time a puncture occurs. Check spare PSI and jack completeness before every long trip.
-- Inspect the four-digit DOT manufacture date code on vehicle tire sidewalls alongside tread depth before long highway trips. Rubber compounds harden and crack after six to ten years even when parked indoors with deep remaining tread.
-- Measuring tire PSI immediately after highway driving reads artificially high from heat expansion, disguising dangerously underinflated sidewalls that lower grip and accelerate blowout risk. Check tire pressure strictly when tires are cold before morning departures using the door-jamb placard specification.
-- Arriving at a winter fast charger with a cold-soaked battery cuts peak charge rates severely and doubles stop duration while risking schedule misses. Enable navigation-linked battery preconditioning early enough to warm the pack before plugging in.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - When drivers rely solely on dashboard oil-life percentage reminders before towing or high-altitude mountain trips, slow consumption or short-trip moisture dilution goes undetected until low-pressure warnings trigger. Physically check dipstick level and color before departure.
-- Judging towing safety solely by total trailer weight ignores vertical tongue-weight limits on the hitch receiver, which unload the front steering axle and degrade braking stability at highway speed. Weigh combined hitch tongue load alongside passenger and cargo payload before departure and stay below the lowest rated component limit.
-- Installing a roof cargo box or bike rack pushes total vehicle height past standard garage and ferry clearance limits, risking sudden overhead impact during stops. Measure loaded roof height before departure and clip a visible maximum-height reminder card near the instrument cluster.
-- Descending steep mountain grades in default automatic drive mode relies solely on friction pads, risking brake fade from overheating on long drops. Shift into lower gear or enable regenerative braking hold early before descent speed builds.
-- When cooling system components are replaced and the system is refilled without completing a full thermal bleed cycle, trapped air pockets stay hidden during short city drives and trigger overheating on highway grades. Run the engine through a full thermostat-open cycle with cabin heat on, recheck reservoir level after cooldown, and carry spare coolant.
-- When drivers add rooftop boxes, bikes, or campers and rely on default passenger-car navigation, routing guides vehicles under low bridges and parking-garage beams. Measure total loaded height after mounting cargo, post it visibly on the dashboard, and switch routing to height-aware profiles.
-- Waiting until tires hit the legal minimum tread bar before long highway road trips causes hydroplaning distance to spike sharply during heavy rain. Measure tread depth across inner and outer grooves before departure and replace touring tires before wet-grip thresholds degrade.
+- Checking engine oil exclusively before long road trips misses slow coolant loss that overheats engines on steep summer grades. Check coolant overflow level when the engine is cool before departure.

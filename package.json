@@ -1,7 +1,15 @@
 {
   "name": "car-audit",
-  "version": "3.1.0",
-  "description": "Zero-dependency CLI, MCP server, and 7-pillar adversarial pre-execution audit atlas for code, specs, and operational plans.",
+  "version": "4.0.0",
+  "description": "Zero-dependency hybrid pre-scan, rule-sliced MCP server, report verifier, and 7-pillar adversarial pre-execution audit atlas for code, specs, and operational plans.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Toroko0/car-audit.git"
+  },
+  "homepage": "https://toroko0.github.io/car-audit/",
+  "bugs": {
+    "url": "https://github.com/Toroko0/car-audit/issues"
+  },
   "bin": {
     "car-audit": "./cli/bin/car-audit.js"
   },
@@ -9,7 +17,21 @@
     "cli/bin/",
     "cli/lib/",
     "cli/package.json",
-    "skill/",
+    "skill/SKILL.md",
+    "skill/core/",
+    "skill/modes/",
+    "skill/overlays/",
+    "skill/catalogs/",
+    "skill/examples/",
+    "skill/playbooks/",
+    "skill/tree.json",
+    "skill/routing-map.json",
+    "skill/routing-tech.json",
+    "skill/rules-catalog.json",
+    "skill/evolution/promotion-policy.md",
+    "skill/evolution/candidate-rules.md",
+    "skill/evolution/changelog.md",
+    "skill/evolution/candidates/README.md",
     "README.md",
     "LICENSE"
   ],
@@ -19,7 +41,17 @@
     "validate": "node cli/bin/car-audit.js validate",
     "index": "node cli/bin/car-audit.js index",
     "index:check": "node cli/bin/car-audit.js index --check",
-    "evals": "node evals/validate-fixtures.mjs && node evals/test-routing.mjs"
+    "evals": "node evals/validate-fixtures.mjs && node evals/test-routing.mjs",
+    "route": "node cli/bin/car-audit.js route",
+    "search": "node cli/bin/car-audit.js search",
+    "tree": "node cli/bin/car-audit.js tree",
+    "status": "node cli/bin/car-audit.js status",
+    "diff": "node cli/bin/car-audit.js diff",
+    "sarif": "node cli/bin/car-audit.js sarif",
+    "mcp": "node cli/bin/car-audit.js mcp",
+    "rules": "node cli/bin/car-audit.js rules",
+    "prescan": "node cli/bin/car-audit.js prescan",
+    "verify-report": "node cli/bin/car-audit.js verify-report"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -1,0 +1,18 @@
+{
+  "id": "ts-ssrf-avatar-fetch",
+  "findings": [
+    {
+      "file": "src/media/fetchAvatar.ts",
+      "line": 2,
+      "bug_class": "ssrf",
+      "severity": "critical",
+      "rule_hints": [
+        "ssrf",
+        "metadata",
+        "redirect",
+        "loopback"
+      ],
+      "description": "Fetches arbitrary user-supplied URL without scheme validation, DNS private/metadata IP blocking, redirect disabled, or timeout."
+    }
+  ]
+}

@@ -3,7 +3,7 @@ id: technology/ai-and-prompts/system-prompts-and-personas
 pillar: technology
 subdomain: ai-and-prompts
 tags: [system-prompts, personas, precedence, guardrails, prompt-design]
-file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
+file_types: ["*.py", "*.ts", "*.txt", "*.yaml", "*.yml", "*prompt*"]
 ---
 # Domain Playbook: System Prompts and Personas
 
@@ -54,33 +54,16 @@ file_types: ["*.txt", "*.yaml", "*.yml", "*prompt*"]
 ## Verification Commands
 - `npx markdownlint-cli2 "**/*.md"` / `yamllint prompts/` — validates prompt markdown and YAML config syntax.
 - `pytest -q tests/prompts/` — runs prompt template rendering tests (including `{}` brace escaping) and injection canary checks.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **Unescaped Delimiter Tags Enabling Prompt Breakout**: Wrapping untrusted user text inside XML delimiters without escaping closing tags lets attackers inject the closing tag and break out into instruction space. Escape delimiter tags in user text or isolate untrusted content in a separate user-role message.
-- **LLM System Prompt Persona Loss On Extended Multi-Turn**: Appending long user conversation turns without repeating core system persona directives causes model instruction drift. Re-inject system persona constraints into conversation history at fixed turn intervals.
-- **Prompt Injection Escaping**: Injecting untrusted user input directly into a prompt template without delimiters allows attackers to override system personas. Fix: Enclose all user inputs within strict xml tags and instruct the model to ignore commands inside them.
-- **System Prompt Dynamic Prefix Breaks Caching**: Embedding per-request timestamps, user IDs, or session counters at the top of a system prompt invalidates prefix-based prompt caching on every request; keep the system prompt prefix strictly static and append dynamic context at the end or in user messages.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - **System Prompt Role vs Developer Role Hierarchy**: Sending `system` role messages to model endpoints that enforce the `developer` role for instruction hierarchy causes API rejections or priority downgrades; map application instructions to `developer` where required by the target model contract.
-- **System Prompt Unescaped Delimiter Breakout**: Wrapping untrusted input in XML-style delimiters without escaping or stripping matching closing tags lets adversarial input close the data block early and inject instructions; escape closing delimiter tags or use randomized per-request boundary tokens.
-- **System Prompt Containing Contradictory Tone Directives**: When a system prompt accumulates ad-hoc patches like be extremely concise alongside explain every edge case thoroughly without priority ordering, model behavior oscillates unpredictably; establish an explicit precedence hierarchy and prune conflicting rules.
-- Keep persona instructions concise and prioritize factual accuracy, safety, and task brevity above decorative roleplay framing. Heavy stylistic rules bloat every turn's token cost and interfere with structured output compliance.
-- Pin explicit immutable model snapshot identifiers in production prompt configs and test prompt evaluations before upgrading floating aliases. Provider alias updates silently shift tone, verbosity, and formatting compliance overnight.
-- Appending a new paragraph to the base system prompt after every rare bug report turns concise instructions into a sprawling wall of text where models ignore core formatting and safety priorities. Keep base prompts minimal and route niche rules dynamically into conditional context or specialized tools.
-- Sending a static system prompt shorter than the provider minimum cacheable token threshold silently disables prefix caching and bills full input rates. Verify static prefix length meets the threshold and alert on sustained zero cache-read token metrics.
-- Placing critical tone and safety constraints only at the top of a system prompt weakens adherence as multi-turn conversation history grows longer. Re-anchor essential formatting rules and hard constraints near the active turn boundary and summarize aged turns cleanly.
-- Instructing assistants to sound warmly enthusiastic pushes replies into verbose filler preambles that bury direct technical answers. Keep persona tone neutral and specify crisp target response lengths.
-- Burying non-negotiable policy constraints inside casual persona prose weakens instruction hierarchy when users ask for exceptions. Separate hard guardrails into a distinct, unambiguous rules block.
-- Instructing an assistant to always answer helpfully without granting explicit permission to say when evidence is insufficient encourages confident fabrication on unanswerable queries. Include a clear abstention directive telling the model to state gaps directly when retrieved context lacks support.
-- Blending scraped documents or email bodies seamlessly into instruction prose blurs the boundary between trusted rules and untrusted data. Isolate external text inside explicit structured tags and mark it data-only.
-- Writing long lists of forbidden words using only negative phrasing like never mention X primes attention on the banned token and increases accidental leakage; rewrite rules positively describing the desired response phrasing and verify with automated output checks.
-- Stacking dense lists of negative prohibitions often increases accidental mention of the forbidden pattern during generation. Pair concise boundaries with explicit positive target behaviors and short examples.
-- Concatenating organization policy, persona tone, and task rules without explicit precedence headers lets later style instructions silently override earlier constraints; declare a numbered priority hierarchy and put non-negotiable rules last.
-- Keep privileged policy instructions strictly inside the system role message and wrap untrusted user or retrieved inputs inside explicit delimiter tags. Concatenating external documents straight into the system prompt lets malicious text override persona rules.
-
-- Wrapping untrusted user input in static XML or markdown fences lets crafted input inject the closing delimiter and escape into system instructions. Use separate API message roles and escape or randomize boundary delimiters.
+- **Prompt Injection Escaping**: Injecting untrusted user input directly into a prompt template without delimiters allows attackers to override system personas. Fix: Enclose all user inputs within strict xml tags and instruct the model to ignore commands inside them.
 - Omitting explicit currency, date format, and timezone defaults in system prompts causes assistants to assume North American formats silently for international users. State ISO currency codes, ISO 8601 dates, and explicit timezone rules in the base prompt.
 - Accumulating edge-case prose inside a system prompt leaves less usable context window for long user documents and silently truncates recent turns. Enforce a fixed token cap on system instructions and move rare reference rules into on-demand retrieval.
-- Removing a helper tool without pruning its system-prompt instructions makes the assistant hallucinate calls or stall mid-task. Version prompt templates alongside tool registries and verify alignment before each rollout.
-- Omitting explicit formatting constraints lets assistant models default to markdown bullets, headings, and bold text that break downstream plain-text SMS or voice renderers. Specify plain unformatted prose in the system prompt and strip stray markup before delivery.
+- Keep persona instructions concise and prioritize factual accuracy, safety, and task brevity above decorative roleplay framing. Heavy stylistic rules bloat every turn's token cost and interfere with structured output compliance.
+- Pin explicit immutable model snapshot identifiers in production prompt configs and test prompt evaluations before upgrading floating aliases. Provider alias updates silently shift tone, verbosity, and formatting compliance overnight.
 - Combining oversized system prompts with unbounded retrieved text pushes total tokens past the model context ceiling, silently dropping instructions or conversation history. Set strict token budgets for retrieval chunks and reserve fixed headroom for policy rules.
+- Sending a static system prompt shorter than the provider minimum cacheable token threshold silently disables prefix caching and bills full input rates. Verify static prefix length meets the threshold and alert on sustained zero cache-read token metrics.
+- Concatenating organization policy, persona tone, and task rules without explicit precedence headers lets later style instructions silently override earlier constraints; declare a numbered priority hierarchy and put non-negotiable rules last.
+- Stacking dense lists of negative prohibitions often increases accidental mention of the forbidden pattern during generation. Pair concise boundaries with explicit positive target behaviors and short examples.
+- Instructing assistants to sound warmly enthusiastic pushes replies into verbose filler preambles that bury direct technical answers. Keep persona tone neutral and specify crisp target response lengths.

@@ -51,14 +51,14 @@ python3 -c "import re; t=open('consent.md').read(); s=max(1,len(re.findall(r'[.!
 ```
 
 ## Typical Failures
-| Anti-Pattern | Symptom / Trigger | Failure Mode |
+|Anti-Pattern|Symptom / Trigger|Failure Mode|
 |---|---|---|
-| Legalese Consent Wall | 12-page dense legal jargon; 15th-grade reading level | Participants sign blindly without genuine informed consent |
-| "Brief / Room Temp" Ambiguity | Protocol omits exact durations, tolerances, or volumes | Cross-run variance ruins reproducibility |
-| Unseparated PII Key | Subject names stored in same CSV as survey/lab scores | Single file leak exposes sensitive participant identities |
-| Coercive Student Recruitment | PI recruits own class without alternate assignment | Ethics board flags undue influence and rejects protocol |
-| Missing Deception Debrief | Study uses cover story with no post-session disclosure | Violates ethical standards; participant leaves misled |
-| Orphaned Protocol Amendment | Team tweaks survey/dose mid-study before IRB approval | Protocol deviation; data becomes unpublishable |
+|Legalese Consent Wall|12-page dense legal jargon; 15th-grade reading level|Participants sign blindly without genuine informed consent|
+|"Brief / Room Temp" Ambiguity|Protocol omits exact durations, tolerances, or volumes|Cross-run variance ruins reproducibility|
+|Unseparated PII Key|Subject names stored in same CSV as survey/lab scores|Single file leak exposes sensitive participant identities|
+|Coercive Student Recruitment|PI recruits own class without alternate assignment|Ethics board flags undue influence and rejects protocol|
+|Missing Deception Debrief|Study uses cover story with no post-session disclosure|Violates ethical standards; participant leaves misled|
+|Orphaned Protocol Amendment|Team tweaks survey/dose mid-study before IRB approval|Protocol deviation; data becomes unpublishable|
 
 ## Edge Cases
 - **Secondary Open-Data Sharing Conflict**: Consent form promises "data will never leave our lab", blocking journal mandatory open-data deposit later.
@@ -72,34 +72,8 @@ python3 -c "import re; t=open('consent.md').read(); s=max(1,len(re.findall(r'[.!
 - **Literal New Lab Technician**: Executes every step verbatim; fails on unstated reagent prep, calibration, or safety PPE steps.
 - **Reluctant / Distracted Participant**: Skims consent on mobile; needs plain bulleted risks, time commitment, and easy 1-click withdrawal.
 - **Data Privacy / Security Auditor**: Traces where raw files live (laptops, cloud drives, backups) and verifies encryption + access logs.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- **Collecting Human Subjects Data Before IRB Approval**: Collecting human-subjects survey or experimental data prior to formal IRB approval or exemption determination renders the dataset unpublishable in peer-reviewed venues. Obtain written IRB clearance before recruiting any participants.
-- **Institutional Review Board (IRB) Protocol Data Handling Gap**: Collecting human subject research data prior to obtaining formal Institutional Review Board (IRB) approval invalidates research findings. Secure full IRB protocol approval before recruiting human participants.
-- **IRB Consent Form Exceeding Participant Reading Level**: When an informed consent form uses dense legal or clinical jargon above an eighth-grade reading level, participants sign without understanding risks and ethics boards reject the protocol; rewrite consent in plain language and verify readability.
-- Letting multi-year human-subject studies run silently past annual continuing-review expirations risks halting publication of collected data. Calendar IRB renewal reminders sixty days before expiration.
-- Writing participant consent forms in technical jargon obscures risks and withdrawal rights, prompting ethics board revisions and enrollment delays. Draft consent sheets in plain language and verify readability level.
-- Running pilot surveys or interviews prior to formal ethics-board approval or exemption determination can bar entire datasets from peer-reviewed publication and trigger compliance sanctions. Obtain written IRB clearance and finalized informed-consent language before recruiting a single human participant.
-- Separate direct participant identifiers into an encrypted crosswalk file stored apart from de-identified raw survey responses. Keeping names next to answers violates minimal-exposure IRB standards during accidental leaks.
-- Version-number and date-stamp every approved informed consent form and archive superseded drafts immediately when IRB amendments clear. Distributing outdated unsigned revisions creates compliance holds on collected participant data.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Pulling bench chemicals purely by bottle label without checking open-date and expiry logs introduces noisy failed runs that waste scarce samples. Record lot and expiration dates on every lab run sheet.
-- Modifying survey questions or recruitment incentives mid-study without submitting an IRB ethics amendment invalidates collected data for publication; pause collection and log formal written approval before deploying protocol changes.
-- Collecting experimental batches without recording reference standard readings before and after runs leaves gradual sensor drift undetectable. Log calibration checks alongside every dataset file.
-- Logging wet-lab experiments without recording reagent lot numbers and expiration dates makes sudden assay failures impossible to diagnose across batches; record lot identifiers on every bench notebook entry.
-- Recording experimental procedures without reagent lot numbers, expiration dates, or pipette calibration records prevents diagnosing sudden batch variance during replication. Log equipment calibration IDs and consumable lot metadata inside every run sheet.
-- Log reagent lot numbers, instrument calibration dates, and operator initials inside every experimental run record. Missing batch metadata makes tracking anomalous results or vendor recalls impossible later.
-- Storing chemical or biosafety shutdown steps exclusively inside a thick shelf manual ensures stressed researchers improvise steps during late-night spills or power flickers. Post concise laminated emergency eyewash, spill-kit, and shutoff flowcharts directly at bench eye level.
-- Launching participant recruitment with an arbitrary headcount instead of an a-priori power calculation risks inconclusive findings that fail reproducibility standards. Estimate required sample size before IRB submission.
-
-- Begin human-subjects consent forms with a concise, plain-language key information summary (voluntary participation, purpose, duration, key risks, benefits, alternatives) and exclude any exculpatory language that waives legal rights or releases negligence liability.
-- Transferring biological specimens or human-subject datasets across borders under a single domestic ethics approval violates foreign consent and export rules. Execute material transfer agreements and local-jurisdiction ethics clearance before shipping samples or exporting raw files.
-- Uploading interview recordings to managed storage with auto-transcription left enabled silently routes identifiable voice data to third-party processors outside the approved consent scope. Disable automated transcription and external media indexing by default unless explicitly authorized in the ethics protocol.
-- Collecting compensation email addresses inside the same submission payload as an anonymous research survey links identity to responses and violates de-identification commitments. Redirect completed respondents to a separate unlinked incentive form with no shared session token.
-- When a human-subjects participant withdraws mid-study, removing them from the recruitment roster without triggering downstream deletion leaves identifiable records inside backups and analysis tables. Define a documented withdrawal rollback procedure that purges or de-identifies linked records across every storage tier within a fixed window.
-- Allowing parallel study coordinators to enroll participants without a shared live counter breaches the IRB-approved maximum sample size, forcing reportable protocol deviations and unusable data exclusions. Enforce a centralized enrollment cap with automated slot locking before opening recruitment.
-- Offering disproportionate end-of-study completion bonuses discourages participants from exercising voluntary withdrawal when discomfort arises, skewing both ethics compliance and data validity. Prorate compensation fairly by milestone and reiterate penalty-free withdrawal at each checkpoint.
-- Logging biological specimen storage only as cold or frozen without numeric upper-bound temperature limits allows gradual freezer drift to silently degrade samples. Specify exact target ranges, alert thresholds, and maximum excursion durations in the experimental SOP with calibrated continuous monitoring.
-- Collecting pilot data under updated survey questions while an ethics amendment is still pending review invalidates the affected cohort and triggers reportable compliance deviations. Gate new instrument rollout behind the archived approval date and version number.
-- When mobile recorders automatically sync audio files to consumer cloud drives, raw participant consent recordings become accessible outside approved institutional storage. Disable automatic consumer cloud backup on field devices and transfer encrypted files directly to IRB-approved repository storage after each session.
 - Enrolling the exact minimum participant count required by a power calculation without adding a dropout buffer drops the final completed sample below statistical validity once normal attrition occurs. Oversample recruitment ceilings by fifteen to twenty-five percent inside the initial ethics submission.
+- Separate direct participant identifiers into an encrypted crosswalk file stored apart from de-identified raw survey responses. Keeping names next to answers violates minimal-exposure IRB standards during accidental leaks.

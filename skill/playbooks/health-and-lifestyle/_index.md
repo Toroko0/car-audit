@@ -13,4 +13,3 @@
 ## Cross-Cutting Routing Notes
 - Load **1 primary leaf** matching the personal domain under review, plus **1 secondary leaf** when plans span physical logistics or financial/legal boundaries (e.g., pair `relocation-and-moving-plans.md` with `playbooks/physical-world/home-and-maintenance/moving-day-and-inventory-checklists.md`, or `major-purchase-and-rent-vs-buy.md` with `personal-cashflow-and-budgets.md`).
 - If the artifact is an abstract habit or life plan without concrete schedules, numbers, or safety constraints, route back to `playbooks/_first-principles-fallback.md`.
-

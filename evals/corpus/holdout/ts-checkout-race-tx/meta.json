@@ -1,0 +1,15 @@
+{
+  "id": "ts-checkout-race-tx",
+  "language": "typescript",
+  "category": "data-integrity",
+  "files": [
+    "src/billing/capturePayment.ts"
+  ],
+  "loc_buggy": 11,
+  "loc_clean": 20,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "cap_ledger_holdout_44"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "sql-delete-missing-tenant",
+  "language": "sql",
+  "category": "data-integrity",
+  "files": [
+    "db/scripts/purge_stale_tokens.sql"
+  ],
+  "loc_buggy": 2,
+  "loc_clean": 2,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "purge_tok_holdout_72"
+  ]
+}

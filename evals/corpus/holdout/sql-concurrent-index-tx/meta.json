@@ -1,0 +1,15 @@
+{
+  "id": "sql-concurrent-index-tx",
+  "language": "sql",
+  "category": "data-integrity",
+  "files": [
+    "db/migrations/20260410_idx_events.sql"
+  ],
+  "loc_buggy": 4,
+  "loc_clean": 4,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "mig_events_holdout_55"
+  ]
+}

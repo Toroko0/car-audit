@@ -54,15 +54,15 @@ for f in glob.glob('*venue*.csv')+glob.glob('*egress*.csv'):
 ```
 
 ## Typical Failures
-| Anti-Pattern | Symptom / Trigger | Failure Mode |
-| :--- | :--- | :--- |
-| **Merch/bar queue perpendicular to concourse** | Concession booth faces main hallway | Waiting line cuts across 70% of walkway, spiking local crowd density past 4 pax/m² |
-| **Locked or blocked secondary fire exits** | Staff chaining doors to stop gate-crashers | Turns manageable alarm into fatal crush trap at the single open main entrance |
-| **Wayfinding placed at eye height (<1.8 m)** | Posters on walls or easel stands | Completely invisible once >50 people fill the hall; attendees stall at forks blocking flow |
-| **Ticket check right against entry doors** | Zero outdoor plaza buffer (`< 3 m`) | Queue spills into street traffic or traps early arrivals inside cold rain outside doors |
-| **Dead-end standing zone near stage/bar** | Single entry/exit choke around VIP rail | Panic surge pushes crowd against rigid barrier with no lateral pressure relief |
-| **Outward-bound crowd meets incoming wave** | Back-to-back sessions in same hall | Counter-flow stalls doorway completely; turnaround schedule slips 25+ min |
-| **Unmarked step or dark cable ramp in exit** | Dim atmospheric event lighting | Mass tripping hazard during simultaneous post-show exit rush |
+|Anti-Pattern|Symptom / Trigger|Failure Mode|
+|:---|:---|:---|
+|**Merch/bar queue perpendicular to concourse**|Concession booth faces main hallway|Waiting line cuts across 70% of walkway, spiking local crowd density past 4 pax/m²|
+|**Locked or blocked secondary fire exits**|Staff chaining doors to stop gate-crashers|Turns manageable alarm into fatal crush trap at the single open main entrance|
+|**Wayfinding placed at eye height (<1.8 m)**|Posters on walls or easel stands|Completely invisible once >50 people fill the hall; attendees stall at forks blocking flow|
+|**Ticket check right against entry doors**|Zero outdoor plaza buffer (`< 3 m`)|Queue spills into street traffic or traps early arrivals inside cold rain outside doors|
+|**Dead-end standing zone near stage/bar**|Single entry/exit choke around VIP rail|Panic surge pushes crowd against rigid barrier with no lateral pressure relief|
+|**Outward-bound crowd meets incoming wave**|Back-to-back sessions in same hall|Counter-flow stalls doorway completely; turnaround schedule slips 25+ min|
+|**Unmarked step or dark cable ramp in exit**|Dim atmospheric event lighting|Mass tripping hazard during simultaneous post-show exit rush|
 
 ## Edge Cases
 - **Inward-Swinging Historic Venue Doors**: Violate panic-egress physics under crowd pressure (crowd pins door shut); require hold-open pins during occupied hours or panic-bar outward retrofit.
@@ -75,33 +75,8 @@ for f in glob.glob('*venue*.csv')+glob.glob('*egress*.csv'):
 - **Wheelchair / Low-Vision Guest**: Needs step-free companion seating with unobstructed sightline when crowd stands, tactile/high-contrast step nosings, and non-stair emergency refuge/evac plan.
 - **Safety Marshal / Event Ops Lead**: Needs unobstructed radio/line-of-sight corridors (`back-of-house ring`), instant access to utility shutoffs, and clear `6 m` ambulance lane.
 - **Concession / Crew Runner**: Needs BOH service corridor separated from GA crush so ice/keg carts never push through dense standing crowds.
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
-- Always separate ingress security screening from the outer sidewalk/curb by at least 15 m of fenced queue buffer, and never place concession/merch queues perpendicular to a primary egress concourse.
-- **Converging Egress Counter-Flow Bottleneck**: Separate inbound and outbound wayfinding flows during peak dismissal and avoid routing multiple exit streams into a shared narrow choke point; converging signage creates counter-flow jams and raises crush risk well before total exit capacity is reached.
-- **Venue Egress Chokepoints From Merch or Ticket Booths**: Placing merchandise tables or ticket queues inside primary venue exit corridors creates dangerous crowd bottlenecks during peak egress. Separate queuing zones from exit paths and keep egress widths fully unobstructed.
-- **Venue Directional Signage Sightline Height Obstruction**: Placing directional wayfinding signs below 2.2 meters in high-density event venues allows crowd sightline blockage. Position wayfinding signage overhead above maximum crowd height.
-- **Event Venue Missing High-Contrast Exit Wayfinding**: When a crowded venue places exit signs only at eye level where standing crowds block sightlines, egress slows dangerously during peak dispersal; mount illuminated overhead directional signage visible above crowd height.
-- **Venue Wayfinding Emergency Exit Signage Sightline Occlusion**: When installing venue wayfinding and emergency exit signage, hanging temporary banners or stage lighting below exit sign sightlines obscures emergency egress routes during low-light events; mandate 3D sightline clearance audits for emergency signage.
-- Staging long entry queues along exposed sun-baked pavement without shade tents or water stations creates preventable medical incidents during summer events. Add canopy cover and hydration access for expected waits.
-- Routing both arriving and departing crowds through the same narrow lobby corridor produces deadlocks during intermissions and emergencies; designate clearly signed separate one-way entry and exit lanes with staffed pinch points.
-- Funneling rapid barcode-scan guests through the same single lane as ticket pickups and ID exceptions halts entire event entry lines. Separate fast-scan lanes from a dedicated side troubleshooting desk.
-- Mounting directional egress signage strictly at standing eye level leaves signs completely blocked once crowd density rises, funneling attendees into familiar entrance bottlenecks. Install high-visibility overhead illuminated exit markers visible above crowd sightlines along all primary paths.
-- Mount illuminated, battery-backed overhead exit markers above head height and keep full egress paths unobstructed by decorative drapes or stanchions. Ground-level tape arrows disappear instantly during dense standing crowds or power outages.
-- Pair directional floor arrows with elevated overhead hanging banners positioned well above crowd eye-line inside high-density venues. Ground-level stickers disappear instantly once standing attendees pack corridors.
-- Relying on adhesive directional floor arrows to steer guests through packed lobbies or transit concourses fails completely once foot traffic covers the floor plane. Pair ground guides with high-contrast overhead suspended signage visible above standing crowds.
-- Mounting small directional exit signs flush along walls gets completely blocked whenever dense crowds stand near doorways or structural columns. Hang high-contrast illuminated signage overhead at continuous sightline angles visible across full room depth from every standing zone.
-- Leaving free bottle-fill fountains unlabeled on event maps pushes warm crowds into jammed paid concession lines and slows safe hydration. Pin clear water-drop icons on main corridor maps.
-- Adding temporary check-in desks, stanchions, or promo banners inside exit paths shrinks clear egress width below occupant load limits. Verify unobstructed exit path widths before doors open.
-- Placing directional signage exclusively at chest or eye level makes arrows invisible once standing crowds fill corridors. Pair eye-level markers with high-contrast illuminated overhead signs.
-- Hanging temporary event banners or sponsor drapes along sightlines obscures illuminated emergency exit signs during crowded evacuations; inspect exit-sign visibility from every primary aisle after rigging decor and before opening doors.
-
-- Keep every exit route free of permanent or temporary storage, maintain at least 28 inches clear width at all points (scaling wider for occupant load), and ensure exit doors open from the inside without keys, tools, or special knowledge per 29 CFR 1910.36 and 1910.37.
-- Sizing exit concourses for each hall independently overflows shared corridors into dangerous crush density when adjacent events end at the same minute. Stagger event curtain calls by at least fifteen minutes and model combined peak occupant discharge against total shared exit width.
-- Converting doorway capacity limits between regional building codes without adjusting for metric rounding leaves exit corridors undersized during peak evacuation. Calculate egress width directly in the local jurisdiction unit system and apply a safety margin above minimum clear width.
-- Leaving secondary event egress doors on default keyed or thumb-turn latches requires occupants to fumble with locks during low-visibility evacuations. Inspect every designated exit route before doors open to confirm single-motion unlatched outward opening.
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Keeping venue turnstiles locked in ingress-only mode when early departures begin forces exiting visitors into stalled lobbies before staff unlock exit lanes. Tie lane-reversal timing to live occupancy thresholds and assign dedicated attendants to flip gates before egress peaks.
-- Backup exit signs that take several seconds to restore illumination leave dense crowds disoriented in sudden blackouts. Test transfer delay under load quarterly and replace batteries exceeding rated switchover limits.
-- Relying on muted matte tape to mark step edges or cable ramps vanishes under dim concert or conference lighting, triggering trip cascades. Use high-contrast photoluminescent or reflective nosing along every elevation change and verify visibility at show lighting levels.
-- Suspending temporary truss banners or directional signs below minimum corridor headroom creates head-strike hazards and traps fleeing crowds during smoke or panic conditions. Keep all overhead obstructions and hanging signage at least 2134 mm above the finished floor along exit routes.
+- Leaving free bottle-fill fountains unlabeled on event maps pushes warm crowds into jammed paid concession lines and slows safe hydration. Pin clear water-drop icons on main corridor maps.
+- Mount illuminated, battery-backed overhead exit markers above head height and keep full egress paths unobstructed by decorative drapes or stanchions. Ground-level tape arrows disappear instantly during dense standing crowds or power outages.

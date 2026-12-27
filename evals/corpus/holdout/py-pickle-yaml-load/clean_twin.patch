@@ -1,0 +1,13 @@
+diff --git a/services/config/loader.py b/services/config/loader.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/services/config/loader.py
+@@ -0,0 +1,7 @@
++import json
++import yaml
++
++def load_tenant_bundle(raw_yaml: str, raw_json: bytes):
++    settings = yaml.safe_load(raw_yaml)
++    state = json.loads(raw_json.decode("utf-8"))
++    return settings, state

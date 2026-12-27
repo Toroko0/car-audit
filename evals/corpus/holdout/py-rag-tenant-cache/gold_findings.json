@@ -1,0 +1,18 @@
+{
+  "id": "py-rag-tenant-cache",
+  "findings": [
+    {
+      "file": "src/rag/semantic_cache.py",
+      "line": 4,
+      "bug_class": "cross_tenant_cache_leak",
+      "severity": "critical",
+      "rule_hints": [
+        "tenant",
+        "cache",
+        "cross-tenant",
+        "privacy"
+      ],
+      "description": "Semantic cache key omits tenant_id (and ACL scope), leaking cached RAG responses across tenants."
+    }
+  ]
+}

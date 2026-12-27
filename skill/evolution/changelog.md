@@ -2,6 +2,14 @@
 
 Promotions since last compaction: 0 / 5
 
+## v4.0.0 (2026-12-26) — Two-Tier Atlas Consolidation, Anti-Slop Purge & Platform Split
+
+- **Zero Overflow Shards & Canonical Caps:** Consolidated and deleted all `40` `-part-N.md` overflow shards (`280` → `241` focused leaves across `7` pillars, `30` subdomains, `43` routers). Every leaf now enforces `<= 180` lines, `<= 8,192` bytes (`max = 8,188 B`, `med = 8,115 B`), `<= 12` `## Learned Edge Cases` bullets (`1,814` curated core bullets), and max single line `<= 400` chars (`max = 391`).
+- **Searchable Long-Tail Catalog (`skill/rules-catalog.json`):** Preserved `5,750` unique, non-slop, non-duplicate overflow rules (`7,564` total unique rules retained with core bullets) in compact `skill/rules-catalog.json` (`681 KB` gzip) for token-budgeted rule retrieval compiled into `skill/rules.json`.
+- **Slop Purge, Dedup & Byte-Corruption Repair:** Permanently removed `76` Mad-Libs/placeholder rules (including `57` verbatim `Improper handling of <slug>...` and `2` `Using X without proper initialization...` slop rules), collapsed `967` duplicate/near-duplicate rules (`962` within-leaf `TF-IDF cos >= 0.45`, `5` cross-leaf `cos >= 0.68`), repaired `8` literal ASCII `\x07` (BEL) corrupted lines, fixed `120` double-prefixed bullets, and moved `276` stranded cap comments to the top of `## Learned Edge Cases`.
+- **Platform Split & Domain-Leak Relocation:** Added focused `ios-uikit-swiftui.md` leaf (registered in `software/mobile/_index.md`), narrowed `native-and-cross-platform.md` to cross-platform (`RN`/`Flutter`/`KMP`), relocated `233` leaked rules (Compose, iOS, Media3, Views, Gradle/R8, Security, Room ANR, DNS TTL), and added `*.py`/`*.ts` `file_types` across `technology/ai-and-prompts/*`.
+- **Candidate Hygiene & Policy Reconciliation:** Repaired all `65/65` broken `Target:` paths in `skill/evolution/candidates/*.md` and aligned `promotion-policy.md` and `candidates/README.md` with canonical v4.0.0 caps and anti-slop/regression gates.
+
 ## v3.1.0 (2026-12-13) — Developer-First CLI, MCP Server, Risk Overlays & Diff/SARIF
 
 - **Composable Cross-Cutting Risk Overlays (`overlays/*.md`):** Added 4 risk overlays (`security.md`, `data-integrity.md`, `privacy.md`, `reliability.md`, each `<= 35` lines) auto-attached alongside 1 primary structural leaf (`<= 2` overlays, max 3 total per batch).

@@ -1,0 +1,45 @@
+{
+  "snapshot": "v3.1.0",
+  "commit": "00bd81f67c8f5645158d2877c563a69d39aa214b",
+  "capturedAt": "2026-12-26T23:12:33.310Z",
+  "version": "3.1.0",
+  "contextBytes": {
+    "skillMd": 5623,
+    "auditPipeline": 7612,
+    "reportSpec": 7516,
+    "stressScenarios": 5569,
+    "overlaysTotal": 6623,
+    "routingTechJson": 17264,
+    "routingMapJson": 48569,
+    "treeJson": 203239,
+    "llmsTxt": 88668,
+    "minimalCoreBytes": 20751,
+    "typicalTechBytes": 59631,
+    "typicalTechApproxTokens": 14908,
+    "typicalAllBytes": 91841,
+    "typicalAllApproxTokens": 22960
+  },
+  "atlas": {
+    "totalLeaves": 280,
+    "partShards": 40,
+    "totalLeafBytes": 3660875,
+    "totalLeafApproxTokens": 915219,
+    "medianLeafBytes": 13640,
+    "medianSwLeafBytes": 12735,
+    "maxLeafBytes": 23673,
+    "maxLineLen": 664,
+    "leavesOver180Lines": 0,
+    "leavesOver8KB": 260,
+    "leavesOver12LearnedBullets": 264,
+    "leavesWithControlChars": 10
+  },
+  "fixturesRoutingProdRouter": {
+    "total": 11,
+    "recallAt1": 9,
+    "recallAt3": 9,
+    "recallAt5": 9,
+    "fallbackPassed": 0,
+    "fallbackTotal": 1,
+    "note": "evals/test-routing.mjs v3.1 tested a forked scoreLeaf() at topK=5 (11/11), not prod routeArtifacts() (9/11)."
+  }
+}

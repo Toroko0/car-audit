@@ -1,0 +1,15 @@
+{
+  "id": "gha-pr-target-injection",
+  "language": "yaml",
+  "category": "security",
+  "files": [
+    ".github/workflows/label-pr.yml"
+  ],
+  "loc_buggy": 10,
+  "loc_clean": 14,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "gha_lbl_holdout_66"
+  ]
+}

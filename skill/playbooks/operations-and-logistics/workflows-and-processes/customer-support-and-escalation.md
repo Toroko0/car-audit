@@ -24,15 +24,15 @@ file_types: ["*.yaml", "*.yml", "*.json", "*support*", "*escalation*", "*sla*", 
 - **Outage Surge Simulation:** Inject `5x` normal ticket volume during a 2-hour outage: verify status-page deflection banner, bulk-tagging, and one-to-many incident update macro work without manual per-ticket typing.
 
 ## Typical Failures
-| Anti-Pattern | Symptom / Trigger | Failure Mode |
-| :--- | :--- | :--- |
-| Hot-potato escalation | Tier 1 forwards raw user message with zero repro/logs | Engineering rejects ticket back to Tier 1; customer waits days for basic triage |
-| Orphaned engineering handoff | Ticket marked "On Hold - Eng" and forgotten | Bug ships or closes as "Won't Fix" while customer never receives an update |
-| Severity inflation | VIP or loud users always tagged P1 | Real production outages drown in false-urgent noise; team burns out |
-| Zero verification on PII/refunds | Agent resets email/MFA from an unverified thread | Social engineering leads directly to account takeover or unauthorized payouts |
-| Premature Solved status | Ticket auto-solves on agent reply | Unresolved customers get annoyed by CSAT surveys and open duplicate tickets |
-| Uncapped Tier 1 approvals | Every $15 credit needs manager Slack approval | Simple goodwill saves stall 48h, turning minor friction into churn |
-| Duplicate ticket silos | Same outage triggers 400 unlinked individual tickets | Agents duplicate diagnostics and send conflicting workarounds |
+|Anti-Pattern|Symptom / Trigger|Failure Mode|
+|:---|:---|:---|
+|Hot-potato escalation|Tier 1 forwards raw user message with zero repro/logs|Engineering rejects ticket back to Tier 1; customer waits days for basic triage|
+|Orphaned engineering handoff|Ticket marked "On Hold - Eng" and forgotten|Bug ships or closes as "Won't Fix" while customer never receives an update|
+|Severity inflation|VIP or loud users always tagged P1|Real production outages drown in false-urgent noise; team burns out|
+|Zero verification on PII/refunds|Agent resets email/MFA from an unverified thread|Social engineering leads directly to account takeover or unauthorized payouts|
+|Premature Solved status|Ticket auto-solves on agent reply|Unresolved customers get annoyed by CSAT surveys and open duplicate tickets|
+|Uncapped Tier 1 approvals|Every $15 credit needs manager Slack approval|Simple goodwill saves stall 48h, turning minor friction into churn|
+|Duplicate ticket silos|Same outage triggers 400 unlinked individual tickets|Agents duplicate diagnostics and send conflicting workarounds|
 
 ## Edge Cases
 - **Silent VIP churn risk:** Enterprise customer opens 12 small P3 tickets in 10 days without ever triggering a P1 alert.
@@ -65,34 +65,9 @@ rg -ni "TBD|TODO|FIXME|placeholder|unlimited" *support* *escalation* *sla* *tria
 python3 -c "import glob, json; [json.load(open(f)) for f in glob.glob('*support*.json') + glob.glob('*escalation*.json') + glob.glob('*sla*.json')]"
 python3 -c "import glob, yaml; [yaml.safe_load(open(f)) for f in glob.glob('*support*.y*ml') + glob.glob('*escalation*.y*ml') + glob.glob('*sla*.y*ml')]"
 ```
-
 ## Learned Edge Cases
-*(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
+*(Cap: <= 12 bullets. Curated core invariants; long-tail rules live in `skill/rules-catalog.json` -> `skill/rules.json`.)*
 - Escalations to Engineering must require a minimum 4-field packet (`tenant_id`, `timestamp_utc`, `repro_steps`, `expected_vs_actual`) enforced by form validation, not free text.
-- Never transfer customer-communication ownership when transferring technical investigation; the support owner keeps the update cadence SLA until resolution.
-- **Customer Support SLA Timer Timezone Business Hours Gap**: When tracking customer support ticket response time SLAs, calculating resolution time without accounting for regional business hours and holiday calendars falsely flags compliant off-hour tickets as SLA breaches; calculate SLA timers using customer-specific working-hour calendars.
-- **Ticket Escalation Ping-Pong Without Diagnostic Bundle**: Escalating support tickets from Tier 1 to Tier 2 without a mandatory reproduction checklist causes tickets to bounce back for basic details while SLA timers expire. Require a structured diagnostic bundle before handoff.
-- **Tier-2 Support Escalation Missing Reproduction Context**: When front-line support escalates tickets to engineering without tenant ID, timestamps, and minimal reproduction steps, engineers bounce tickets back and SLA timers breach; enforce a mandatory structured escalation template.
-- **Escalation Matrix Missing Backup Owner During PTO**: Routing high-severity customer escalations to a named individual instead of a staffed rotation queue leaves urgent tickets stalled silently whenever the assignee is out of office or offline. Route escalations to team-owned queues with automatic SLA-based re-escalation to a backup tier.
-- **Support Escalation Lacking Customer-Facing Status Update Cadence**: Keeping escalated tickets silent while engineering investigates deep root causes drives anxious duplicate follow-ups that congest support queues further. Commit to a predictable update cadence such as every four hours even when the only news is current investigation status.
-- Answering the same top five how-to tickets manually with canned macros without feeding root causes back into product UX or help docs perpetuates needless support volume indefinitely. Review top macro tags monthly and ship permanent documentation or UI fixes for recurring confusion.
-- Sending cheerful template macros unchanged during billing double-charges or outage apologies alienates frustrated customers; personalize the opening line acknowledging exact impact before pasting standard resolution steps.
-- Waiting until hundreds of users open duplicate tickets during a live degradation wastes support time on repetitive replies; publish a concise known-issue banner at the top of the help widget as soon as impact is confirmed.
-- Require front-line support escalations to attach a concise template containing customer ID, exact steps tried, expected versus actual behavior, and timestamped logs. Bare forwarded threads force tier-two engineers to re-interview frustrated users from scratch.
-- Forwarding vague customer bug tickets from tier-one support directly to engineering without timestamps, account IDs, or exact error screenshots creates ping-pong delays across teams. Require a concise escalation template before routing tickets upward.
-- Escalating tickets to engineering without structured reproduction steps, account IDs, and timestamps forces back-and-forth pings that double resolution time; require a minimal escalation template before a ticket moves from tier-one to engineering.
-- Forwarding vague customer complaints directly from tier-one support to engineering without exact account IDs, timestamps, or reproduction steps triggers repeated back-and-forth delays. Enforce a lightweight escalation checklist capturing environment, observed behavior, and expected result before ticket handoff.
-- Escalating customer issues to engineering without tenant ID, timestamp, and exact steps stalls root-cause debugging. Enforce a minimal structured intake template prior to tier-two handoff.
-- Tag escalated support tickets explicitly by severity tier (single user, workaround available, or total outage) before routing into engineering queues. Untriaged urgency labels bury critical outages behind noisy minor bugs.
-- Handing escalated tickets to specialists with no crisp internal summary forces frustrated buyers to repeat identical steps across agents. Require a short what-was-tried note on every tier handoff.
-- Updating help-center articles without checking canned support macros referencing old slugs sends users broken links during active outages. Audit linked macros whenever retiring or renaming docs.
-- Require agents to verify the customer's exact error message and prior steps taken before inserting canned support macros. Sending generic pasted instructions that repeat steps the customer already completed escalates frustration immediately.
-- Sending raw unmodified canned replies that ignore the customer's stated context or repeat questions they already answered spikes frustration and re-open rates. Keep macros modular as editable starting snippets requiring one tailored opening sentence addressing the exact user issue.
 - Updating refund windows, billing policies, or SLA terms without auditing linked helpdesk macros causes agents to dispatch outdated written commitments to customers. Tag policy-dependent macros with a review date and include macro updates in every policy launch checklist.
-- When agents paste templated responses with missing merge fields, customers receive raw bracket tokens that signal careless automation; block sending if unreplaced placeholder markers remain in draft text.
-- Allowing self-reported urgency tags to trigger paging alerts directly floods responders with minor issues and causes alert fatigue. Define objective impact criteria before paging on-call engineers.
-- When follow-the-sun support teams transfer active incidents without logging ruled-out hypotheses, the next region wastes an hour repeating identical tests; require a brief three-line handoff summary at shift change.
-- When ticket SLA timers do not pause in waiting-for-customer states, slow customer replies create false breaches and pressure agents to close early; configure explicit pause rules for external wait states.
-- When support tiers reassign tickets without logging diagnostic findings and a clear next question, issues bounce back and forth while SLA clocks expire; require a concise handover summary before every transfer.
-- When ticket systems allow unrestricted free-text tagging, similar issues fragment across synonyms like bug, defect, and error and skew monthly analytics; lock tags to a curated dropdown reviewed quarterly.
-- When a regional outage triggers thousands of inbound tickets simultaneously, dispatching individual automated replies without rate throttling exhausts outbound mail quotas and delays urgent security notices. Route mass incidents to a single consolidated status banner and pause non-critical automated ticket acknowledgments.
+- **Tier-2 Support Escalation Missing Reproduction Context**: When front-line support escalates tickets to engineering without tenant ID, timestamps, and minimal reproduction steps, engineers bounce tickets back and SLA timers breach; enforce a mandatory structured escalation template.
+- Handing escalated tickets to specialists with no crisp internal summary forces frustrated buyers to repeat identical steps across agents. Require a short what-was-tried note on every tier handoff.

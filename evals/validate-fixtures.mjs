@@ -2,166 +2,33 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  matchesFileType,
+  parseFrontmatter,
+  resolveLeaf,
+} from "./lib/frontmatter.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
 const FIXTURES_DIR = path.join(__dirname, "fixtures");
+const CORPUS_HOLDOUT_DIR = path.join(__dirname, "corpus", "holdout");
+const BENCHMARK_PATH = path.join(__dirname, "routing-benchmark.json");
 const TREE_PATH = path.join(REPO_ROOT, "skill", "tree.json");
 
-const FALLBACK_LEAF = "playbooks/_first-principles-fallback.md";
-
-function stripInlineComment(raw) {
-  let inSingle = false;
-  let inDouble = false;
-  for (let i = 0; i < raw.length; i++) {
-    const ch = raw[i];
-    if (ch === "\\" && inDouble) {
-      i++;
-      continue;
-    }
-    if (ch === "'" && !inDouble) {
-      inSingle = !inSingle;
-    } else if (ch === '"' && !inSingle) {
-      inDouble = !inDouble;
-    } else if (ch === "#" && !inSingle && !inDouble) {
-      if (i === 0 || /\s/.test(raw[i - 1])) {
-        return raw.slice(0, i).trim();
-      }
-    }
-  }
-  return raw.trim();
-}
-
-function parseScalar(raw) {
-  const val = stripInlineComment(raw);
-  if (val === "true") return true;
-  if (val === "false") return false;
-  if (
-    (val.startsWith('"') && val.endsWith('"')) ||
-    (val.startsWith("'") && val.endsWith("'"))
-  ) {
-    return val.slice(1, -1);
-  }
-  return val;
-}
-
-function parseFrontmatter(content) {
-  const normalized = content.replace(/\r\n/g, "\n");
-  if (!normalized.startsWith("---\n")) {
-    return { error: "Missing leading YAML frontmatter delimiter (`---`)" };
-  }
-  const closeMatch = normalized.slice(4).match(/\n---(?:\n|$)/);
-  if (!closeMatch) {
-    return { error: "Missing closing YAML frontmatter delimiter (`---`)" };
-  }
-
-  const endIdx = 4 + closeMatch.index;
-  const rawYaml = normalized.slice(4, endIdx);
-  const body = normalized.slice(endIdx + closeMatch[0].length);
-  const data = {};
-  const lines = rawYaml.split("\n");
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (!line.trim() || line.trim().startsWith("#")) continue;
-    const colonIdx = line.indexOf(":");
-    if (colonIdx === -1) {
-      return { error: `Malformed YAML frontmatter line: ${line}` };
-    }
-    const key = line.slice(0, colonIdx).trim();
-    const rest = stripInlineComment(line.slice(colonIdx + 1));
-
-    if (rest.startsWith("[") && rest.endsWith("]")) {
-      const inner = rest.slice(1, -1).trim();
-      data[key] = inner
-        ? inner.split(",").map((s) => String(parseScalar(s)).trim()).filter(Boolean)
-        : [];
-    } else if (rest === "") {
-      const arr = [];
-      while (i + 1 < lines.length && /^\s*-\s+/.test(lines[i + 1])) {
-        i++;
-        arr.push(String(parseScalar(lines[i].replace(/^\s*-\s+/, ""))).trim());
-      }
-      data[key] = arr;
-    } else {
-      data[key] = parseScalar(rest);
-    }
-  }
-
-  return { data, body };
-}
-
-function resolveLeaf(tree, expectedLeaf) {
-  if (typeof expectedLeaf !== "string" || !expectedLeaf.trim()) return null;
-  const raw = expectedLeaf.trim().replace(/^\/+/, "");
-  const withPlaybooks = raw.startsWith("playbooks/") ? raw : `playbooks/${raw}`;
-  if (raw === FALLBACK_LEAF || withPlaybooks === FALLBACK_LEAF) {
-    return {
-      id: "_first-principles-fallback",
-      path: FALLBACK_LEAF,
-      pillar: null,
-      file_types: [],
-      isFallback: true,
-    };
-  }
-  const asId = raw.replace(/^playbooks\//, "").replace(/\.md$/, "");
-
-  return (
-    tree.leaves.find(
-      (leaf) =>
-        leaf.path === raw ||
-        leaf.path === withPlaybooks ||
-        leaf.id === asId
-    ) || null
-  );
-}
-
-function globToRegExp(pattern) {
-  let regex = "";
-  let i = 0;
-  while (i < pattern.length) {
-    const ch = pattern[i];
-    if (ch === "*") {
-      if (pattern[i + 1] === "*") {
-        if (pattern[i + 2] === "/") {
-          regex += "(?:.*/)?";
-          i += 3;
-          continue;
-        }
-        regex += ".*";
-        i += 2;
-        continue;
-      }
-      regex += pattern.includes("/") ? "[^/]*" : ".*";
-      i++;
-    } else if (ch === "?") {
-      regex += "[^/]";
-      i++;
-    } else if ("\\^$.|+()[]{}".includes(ch)) {
-      regex += "\\" + ch;
-      i++;
-    } else {
-      regex += ch;
-      i++;
-    }
-  }
-  return new RegExp(`^${regex}$`, "i");
-}
-
-function matchesFileType(filePath, pattern) {
-  const normFile = String(filePath || "").trim().replace(/\\/g, "/").replace(/^\.\//, "");
-  const normPat = String(pattern || "").trim().replace(/\\/g, "/").replace(/^\.\//, "");
-  if (!normFile || !normPat) return false;
-  const target = normPat.includes("/") ? normFile : path.posix.basename(normFile);
-  return globToRegExp(normPat).test(target);
-}
+const V4_MAX_LEAF_LINES = 180;
+const V4_MAX_LEAF_BYTES = 8192;
+const V4_MAX_LINE_CHARS = 400;
+const V4_MAX_LEARNED_BULLETS = 12;
 
 function validateTreeLeaves(tree) {
   let treeFailures = 0;
 
   for (const leaf of tree.leaves) {
     const leafErrs = [];
+    if (/-part-\d+$/.test(leaf.id || "") || /-part-\d+\.md$/.test(leaf.path || "")) {
+      leafErrs.push("Overflow `-part-N.md` shard is forbidden in v4.0.0");
+    }
     if (!Array.isArray(leaf.file_types)) {
       leafErrs.push("tree.json leaf missing `file_types` array");
     } else if (leaf.file_types.some((ft) => typeof ft !== "string" || !ft.trim())) {
@@ -172,13 +39,40 @@ function validateTreeLeaves(tree) {
     if (!leaf.path || !fs.existsSync(leafOnDisk)) {
       leafErrs.push(`Leaf file missing on disk: skill/${leaf.path}`);
     } else {
-      const normalized = fs.readFileSync(leafOnDisk, "utf8").replace(/\r\n/g, "\n");
+      const raw = fs.readFileSync(leafOnDisk, "utf8");
+      const bytes = Buffer.byteLength(raw, "utf8");
+      const normalized = raw.replace(/\r\n/g, "\n");
+      const lines = normalized.split("\n");
+
+      if (lines.length > V4_MAX_LEAF_LINES) {
+        leafErrs.push(`Exceeds v4 line cap: ${lines.length} > ${V4_MAX_LEAF_LINES}`);
+      }
+      if (bytes > V4_MAX_LEAF_BYTES) {
+        leafErrs.push(`Exceeds v4 byte cap: ${bytes} > ${V4_MAX_LEAF_BYTES}`);
+      }
+      if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(raw)) {
+        leafErrs.push("Contains illegal ASCII control character(s)");
+      }
+      const longestLine = lines.reduce((m, l) => Math.max(m, l.length), 0);
+      if (longestLine > V4_MAX_LINE_CHARS) {
+        leafErrs.push(`Line exceeds v4 max char cap: ${longestLine} > ${V4_MAX_LINE_CHARS}`);
+      }
+
       if (!/^##\s+Line-Level & Implementation Checks\s*$/m.test(normalized)) {
         leafErrs.push("Missing mandatory heading `## Line-Level & Implementation Checks`");
       }
       if (Array.isArray(leaf.file_types) && leaf.file_types.length > 0) {
         if (!/^##\s+Verification Commands\s*$/m.test(normalized)) {
           leafErrs.push("Missing mandatory heading `## Verification Commands` (required when `file_types` is non-empty)");
+        }
+      }
+
+      const lecPart = normalized.split(/^##\s+Learned Edge Cases\s*$/m)[1];
+      if (lecPart !== undefined) {
+        const lecSection = lecPart.split(/^##\s+/m)[0] || "";
+        const bulletCount = (lecSection.match(/^- /gm) || []).length;
+        if (bulletCount > V4_MAX_LEARNED_BULLETS) {
+          leafErrs.push(`Exceeds v4 Learned Edge Cases cap: ${bulletCount} > ${V4_MAX_LEARNED_BULLETS}`);
         }
       }
     }
@@ -193,36 +87,15 @@ function validateTreeLeaves(tree) {
   }
 
   console.log(
-    `Validated ${tree.leaves.length} tree leaf/leaves (file_types + sections): ${tree.leaves.length - treeFailures} passed, ${treeFailures} failed.`
+    `Validated ${tree.leaves.length} tree leaf/leaves (v4 caps + sections + control chars): ${tree.leaves.length - treeFailures} passed, ${treeFailures} failed.`
   );
   return treeFailures;
 }
 
-function main() {
-  if (!fs.existsSync(TREE_PATH)) {
-    console.error(`ERROR: Missing ${path.relative(REPO_ROOT, TREE_PATH)}. Run \`node cli/bin/car-audit.js index\` first.`);
-    process.exit(1);
-  }
-
-  let tree;
-  try {
-    tree = JSON.parse(fs.readFileSync(TREE_PATH, "utf8"));
-  } catch (err) {
-    console.error(`ERROR: Failed to parse skill/tree.json: ${err.message}`);
-    process.exit(1);
-  }
-
-  if (!Array.isArray(tree.pillars) || !Array.isArray(tree.leaves)) {
-    console.error("ERROR: skill/tree.json is missing required `pillars` or `leaves` arrays.");
-    process.exit(1);
-  }
-
-  const treeFailures = validateTreeLeaves(tree);
-  const validPillars = new Set(tree.pillars.map((p) => p.id));
-
+function validateFixtures(tree, validPillars) {
   if (!fs.existsSync(FIXTURES_DIR)) {
     console.error(`ERROR: Missing fixtures directory at ${FIXTURES_DIR}`);
-    process.exit(1);
+    return 1;
   }
 
   const files = fs
@@ -230,9 +103,9 @@ function main() {
     .filter((f) => f.endsWith(".md"))
     .sort();
 
-  if (files.length < 7) {
-    console.error(`ERROR: Expected at least 7 eval fixtures in evals/fixtures/, found ${files.length}.`);
-    process.exit(1);
+  if (files.length < 11) {
+    console.error(`ERROR: Expected at least 11 eval fixtures in evals/fixtures/, found ${files.length}.`);
+    return 1;
   }
 
   let failures = 0;
@@ -247,7 +120,6 @@ function main() {
       errs.push(parsed.error);
     } else {
       const { data, body } = parsed;
-
       const hasExpectedLeaf = typeof data.expected_leaf === "string" && data.expected_leaf.trim().length > 0;
       const hasExpectedLeaves = Array.isArray(data.expected_leaves);
       const resolvedLeaves = [];
@@ -357,18 +229,135 @@ function main() {
 
     if (errs.length > 0) {
       failures++;
-      console.error(`[FAIL] ${file}`);
+      console.error(`[FAIL] fixture ${file}`);
       for (const e of errs) {
         console.error(`  - ${e}`);
       }
     } else {
       const targetDesc = parsed.data.expected_leaf || parsed.data.expected_leaves.join(", ");
-      console.log(`[PASS] ${file} -> ${targetDesc} (blocker=${parsed.data.expected_blocker})`);
+      const splitNote = parsed.data.split ? `, split=${parsed.data.split}` : "";
+      console.log(`[PASS] ${file} -> ${targetDesc} (blocker=${parsed.data.expected_blocker}${splitNote})`);
     }
   }
 
   console.log(`\nValidated ${files.length} eval fixture(s): ${files.length - failures} passed, ${failures} failed.`);
-  process.exit(failures > 0 || treeFailures > 0 ? 1 : 0);
+  return failures;
+}
+
+function validateRoutingBenchmark(tree) {
+  if (!fs.existsSync(BENCHMARK_PATH)) {
+    console.log("Skipping routing-benchmark.json (not present).");
+    return 0;
+  }
+  const bench = JSON.parse(fs.readFileSync(BENCHMARK_PATH, "utf8"));
+  const cases = Array.isArray(bench.cases) ? bench.cases : [];
+  let failures = 0;
+
+  for (const c of cases) {
+    const errs = [];
+    if (!c.id) errs.push("Missing `id`");
+    if (!Array.isArray(c.expected_leaves) || c.expected_leaves.length === 0) {
+      if (!c.expect_fallback) errs.push("Non-fallback case requires non-empty `expected_leaves`");
+    } else {
+      for (const leafSpec of c.expected_leaves) {
+        if (!resolveLeaf(tree, leafSpec)) {
+          errs.push(`Leaf "${leafSpec}" does not resolve in skill/tree.json`);
+        }
+      }
+    }
+    if (!Array.isArray(c.expected_overlays)) {
+      errs.push("Missing `expected_overlays` array (use [] for zero-overlay controls)");
+    }
+    if (errs.length > 0) {
+      failures++;
+      console.error(`[FAIL] routing-benchmark ${c.id || "<unknown>"}: ${errs.join("; ")}`);
+    }
+  }
+
+  console.log(`Validated ${cases.length} routing-benchmark case(s): ${cases.length - failures} passed, ${failures} failed.`);
+  return failures;
+}
+
+function validateCorpus() {
+  if (!fs.existsSync(CORPUS_HOLDOUT_DIR)) {
+    console.log("Skipping evals/corpus/holdout (not present).");
+    return 0;
+  }
+  const entries = fs
+    .readdirSync(CORPUS_HOLDOUT_DIR, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  let failures = 0;
+  const requiredFiles = ["diff.patch", "clean_twin.patch", "gold_findings.json", "meta.json", "repro_test.mjs"];
+
+  for (const entry of entries) {
+    const caseDir = path.join(CORPUS_HOLDOUT_DIR, entry.name);
+    const errs = [];
+    for (const rf of requiredFiles) {
+      if (!fs.existsSync(path.join(caseDir, rf))) {
+        errs.push(`Missing ${rf}`);
+      }
+    }
+    const metaPath = path.join(caseDir, "meta.json");
+    if (fs.existsSync(metaPath)) {
+      try {
+        const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+        if (!meta.id || !meta.language || !Array.isArray(meta.files)) {
+          errs.push("meta.json missing id/language/files");
+        }
+      } catch (e) {
+        errs.push(`Invalid meta.json: ${e.message}`);
+      }
+    }
+    const goldPath = path.join(caseDir, "gold_findings.json");
+    if (fs.existsSync(goldPath)) {
+      try {
+        const gold = JSON.parse(fs.readFileSync(goldPath, "utf8"));
+        if (!Array.isArray(gold.findings) || gold.findings.length === 0) {
+          errs.push("gold_findings.json must contain non-empty `findings` array");
+        }
+      } catch (e) {
+        errs.push(`Invalid gold_findings.json: ${e.message}`);
+      }
+    }
+    if (errs.length > 0) {
+      failures++;
+      console.error(`[FAIL] corpus/${entry.name}: ${errs.join("; ")}`);
+    }
+  }
+
+  console.log(`Validated ${entries.length} holdout corpus case(s): ${entries.length - failures} passed, ${failures} failed.`);
+  return failures;
+}
+
+function main() {
+  if (!fs.existsSync(TREE_PATH)) {
+    console.error(`ERROR: Missing ${path.relative(REPO_ROOT, TREE_PATH)}. Run \`node cli/bin/car-audit.js index\` first.`);
+    process.exit(1);
+  }
+
+  let tree;
+  try {
+    tree = JSON.parse(fs.readFileSync(TREE_PATH, "utf8"));
+  } catch (err) {
+    console.error(`ERROR: Failed to parse skill/tree.json: ${err.message}`);
+    process.exit(1);
+  }
+
+  if (!Array.isArray(tree.pillars) || !Array.isArray(tree.leaves)) {
+    console.error("ERROR: skill/tree.json is missing required `pillars` or `leaves` arrays.");
+    process.exit(1);
+  }
+
+  const validPillars = new Set(tree.pillars.map((p) => p.id));
+  const treeFailures = validateTreeLeaves(tree);
+  const fixtureFailures = validateFixtures(tree, validPillars);
+  const benchFailures = validateRoutingBenchmark(tree);
+  const corpusFailures = validateCorpus();
+
+  const totalFailures = treeFailures + fixtureFailures + benchFailures + corpusFailures;
+  process.exit(totalFailures > 0 ? 1 : 0);
 }
 
 main();

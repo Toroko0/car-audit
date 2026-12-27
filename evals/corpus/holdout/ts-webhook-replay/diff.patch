@@ -1,0 +1,13 @@
+diff --git a/src/webhooks/billingEvent.ts b/src/webhooks/billingEvent.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/webhooks/billingEvent.ts
+@@ -0,0 +1,7 @@
++export async function handleBillingEvent(req: Request, db: any) {
++  const payload = await req.json();
++  const agent = req.headers.get("user-agent") || "";
++  if (!agent.includes("BillingRelay")) return new Response("forbidden", { status: 403 });
++  await db.invoices.update({ id: payload.invoiceId, status: "settled" });
++  return new Response("ok", { status: 200 });
++}

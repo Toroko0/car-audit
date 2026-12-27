@@ -1,0 +1,15 @@
+{
+  "id": "ts-sql-sort-injection",
+  "language": "typescript",
+  "category": "security",
+  "files": [
+    "src/repos/ledgerQuery.ts"
+  ],
+  "loc_buggy": 7,
+  "loc_clean": 8,
+  "planted_critical": 1,
+  "planted_high": 0,
+  "canary_tokens": [
+    "ledger_sort_holdout_82"
+  ]
+}

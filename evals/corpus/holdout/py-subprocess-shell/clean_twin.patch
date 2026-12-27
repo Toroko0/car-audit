@@ -1,0 +1,19 @@
+diff --git a/services/export/pdf_render.py b/services/export/pdf_render.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/services/export/pdf_render.py
+@@ -0,0 +1,13 @@
++import re
++import subprocess
++from pathlib import Path
++
++SAFE_NAME = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
++
++def render_pdf(source_url: str, output_name: str) -> None:
++    if not SAFE_NAME.fullmatch(output_name):
++        raise ValueError("Invalid output name")
++    dest = (Path("/var/exports") / f"{output_name}.pdf").resolve()
++    if dest.parent != Path("/var/exports").resolve():
++        raise ValueError("Path traversal blocked")
++    subprocess.run(["wkhtmltopdf", "--", source_url, str(dest)], shell=False, check=True, timeout=30)

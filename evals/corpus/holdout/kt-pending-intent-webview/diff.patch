@@ -1,0 +1,12 @@
+diff --git a/android/app/src/main/java/ui/PortalWebActivity.kt b/android/app/src/main/java/ui/PortalWebActivity.kt
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/android/app/src/main/java/ui/PortalWebActivity.kt
+@@ -0,0 +1,6 @@
++fun setupPortal(context: Context, webView: WebView, bridge: Any) {
++  val intent = Intent(context, PortalWebActivity::class.java)
++  val pi = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_MUTABLE)
++  webView.settings.javaScriptEnabled = true
++  webView.addJavascriptInterface(bridge, "NativeBridge")
++}

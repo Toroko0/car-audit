@@ -1,0 +1,23 @@
+diff --git a/src/webhooks/billingEvent.ts b/src/webhooks/billingEvent.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/webhooks/billingEvent.ts
+@@ -0,0 +1,17 @@
++import crypto from "node:crypto";
++export async function handleBillingEvent(req: Request, db: any, secret: string) {
++  const rawBody = await req.text();
++  const sig = req.headers.get("x-signature-hmac") || "";
++  const ts = Number(req.headers.get("x-signature-ts") || "0");
++  if (Math.abs(Date.now() / 1000 - ts) > 300) return new Response("stale", { status: 401 });
++  const expected = crypto.createHmac("sha256", secret).update(`${ts}.${rawBody}`).digest("hex");
++  const sigBuf = Buffer.from(sig, "utf8");
++  const expBuf = Buffer.from(expected, "utf8");
++  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
++    return new Response("unauthorized", { status: 401 });
++  }
++  const payload = JSON.parse(rawBody);
++  await db.inbox.insertIfAbsent({ eventId: payload.eventId, kind: "billing" });
++  await db.invoices.update({ id: payload.invoiceId, status: "settled" });
++  return new Response("ok", { status: 200 });
++}
