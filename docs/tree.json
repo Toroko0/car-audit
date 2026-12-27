@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 284
+    "leaves": 286
   },
   "overlays": [
     "overlays/security.md",
@@ -96,7 +96,7 @@
       "id": "operations-and-logistics",
       "title": "Operations and Logistics",
       "index": "playbooks/operations-and-logistics/_index.md",
-      "leaf_count": 28,
+      "leaf_count": 30,
       "subdomains": [
         {
           "id": "community-and-moderation",
@@ -114,13 +114,13 @@
           "id": "supply-and-delivery",
           "title": "Supply and Delivery",
           "index": "playbooks/operations-and-logistics/supply-and-delivery/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "workflows-and-processes",
           "title": "Workflows and Processes",
           "index": "playbooks/operations-and-logistics/workflows-and-processes/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         }
       ]
     },
@@ -3077,6 +3077,30 @@
       ]
     },
     {
+      "id": "operations-and-logistics/supply-and-delivery/cold-chain-and-perishable-logistics",
+      "path": "playbooks/operations-and-logistics/supply-and-delivery/cold-chain-and-perishable-logistics.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "supply-and-delivery",
+      "title": "Cold-Chain & Perishable Logistics",
+      "covers": "Refrigerated and frozen freight handoffs, thermal packaging qualification, continuous temperature-logger integrity, excursion disposition rules, dock pre-cooling, FEFO lot rotation, minimum remaining shelf-life gates, and customs-hold spoilage buffers.",
+      "tags": [
+        "cold-chain",
+        "perishables",
+        "temperature-excursion",
+        "fefo",
+        "shelf-life"
+      ],
+      "file_types": [
+        "*.csv",
+        "*.xlsx",
+        "*.md",
+        "*.json",
+        "*cold-chain*",
+        "*reefer*",
+        "*perishable*"
+      ]
+    },
+    {
       "id": "operations-and-logistics/supply-and-delivery/crisis-comms-and-bcp",
       "path": "playbooks/operations-and-logistics/supply-and-delivery/crisis-comms-and-bcp.md",
       "pillar": "operations-and-logistics",
@@ -3342,6 +3366,31 @@
         "*checklist*",
         "*release*",
         "*qa*"
+      ]
+    },
+    {
+      "id": "operations-and-logistics/workflows-and-processes/shift-handovers-and-on-call-operations",
+      "path": "playbooks/operations-and-logistics/workflows-and-processes/shift-handovers-and-on-call-operations.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "workflows-and-processes",
+      "title": "Shift Handovers & On-Call Operations",
+      "covers": "Rotating and follow-the-sun shift handovers, structured handover logs, explicit incident-ownership transfer, fatigue and minimum-rest caps, alert-routing shadow tests, escalation tree freshness, and post-shift debriefs.",
+      "tags": [
+        "shift-handover",
+        "on-call",
+        "rotation",
+        "fatigue",
+        "incident-transfer"
+      ],
+      "file_types": [
+        "*.md",
+        "*.yaml",
+        "*.yml",
+        "*.csv",
+        "*on-call*",
+        "*shift*",
+        "*handover*",
+        "*rota*"
       ]
     },
     {

@@ -96,3 +96,4 @@ python3 -c 'import csv,sys; r=list(csv.DictReader(open(sys.argv[1]))); bad=[x["s
 - Accepting inbound pallet deliveries purely off printed packing slips hides short-shipped units until order picking fails weeks later. Count received cartons independently against purchase orders before booking stock.
 
 - Compute safety stock using both demand standard deviation and supplier lead-time standard deviation under the square root (`Z * sqrt(LT * sigma_d^2 + d^2 * sigma_LT^2)`) in matching time units; ignoring lead-time variance under-buffers unreliable suppliers and triggers stockouts.
+- When multiple sales channels share one unpartitioned SKU pool via delayed batch inventory syncs, simultaneous promotional bursts oversell physical stock across storefronts and force costly cancellations; enforce atomic reservation holds or dedicated channel safety allocations with low-stock auto-throttles.

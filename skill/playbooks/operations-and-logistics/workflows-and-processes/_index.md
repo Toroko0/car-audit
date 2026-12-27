@@ -11,3 +11,4 @@ Routes operational SOPs, approval chains, no-code automations, support escalatio
 | Procurement & Expense Workflows | Purchase orders, vendor onboarding, spend thresholds, invoice matching, renewals | `playbooks/operations-and-logistics/workflows-and-processes/procurement-and-expense-workflows.md` |
 | Knowledge Base & Handovers | Runbooks, mid-flight replacement handovers, stale doc pruning, ownership | `playbooks/operations-and-logistics/workflows-and-processes/knowledge-base-and-handovers.md` |
 | Meeting Cadences & Async Ops | Standups, RFCs, async decision logs, timezone coverage, meeting hygiene | `playbooks/operations-and-logistics/workflows-and-processes/meeting-cadences-and-async-ops.md` |
+| Shift Handovers & On-Call Ops | Overlap read-backs, fatigue/rest caps, DST-safe rotas, escalation freshness, DND checks | `playbooks/operations-and-logistics/workflows-and-processes/shift-handovers-and-on-call-operations.md` |
