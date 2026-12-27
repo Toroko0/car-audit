@@ -10,3 +10,4 @@ Routes newsletters, developer blogs, book launches, creator sponsorships, portfo
 | Creator Sponsorships & Media Kits | Rate-card math, audience proof, usage rights, FTC disclosure, briefs | `playbooks/creative-and-media/publishing/creator-sponsorships-and-media-kits.md` |
 | Portfolio & Case Studies | Problem-action-result framing, NDA redaction, 60-second recruiter skim | `playbooks/creative-and-media/publishing/portfolio-and-case-studies.md` |
 | Localization & Translation | String expansion, pseudo-loc, ICU plurals, RTL/date formats, LQA | `playbooks/creative-and-media/publishing/localization-and-translation-pipelines.md` |
+| Fact-Checking & Rights Clearance | Primary-source ledgers, asset licensing scope, embargo locks, errata workflows | `playbooks/creative-and-media/publishing/editorial-fact-checking-and-rights-clearance.md` |
