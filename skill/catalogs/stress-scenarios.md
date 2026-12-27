@@ -102,3 +102,5 @@ Load in the Audit Mode batch for **Step 2**. Select **4–6 scenarios (Small sub
 ## 3. Learned Cross-Domain Scenarios
 
 *(Populated via `modes/retro-mode.md` when a recurring cross-domain failure scenario graduates from `evolution/candidate-rules.md`.)*
+- **Unbounded Control Loop on Lagged Sensor Feedback:** A thermostat, dosing pump, API retry worker, or auto-scaler reacts continuously to a delayed, cached, or fouled signal without minimum runtime hysteresis or a hard cycle timeout—amplifying overshoot until hardware freezes, crops burn, or budgets exhaust. Test by injecting a 10-minute stale sensor reading and verifying a safe timeout, lockout, and alarm fire.
+- **Silent Thermal / Resource Derating Under Stacked Load:** Ambient temperature rise, dust accumulation, or background queue buildup causes an asset (LED driver, battery bank, inverter, or server pool) to quietly throttle output or shift behavior without throwing a hard error. Test by running peak simultaneous load at worst-case seasonal conditions and verifying headroom margins and proactive degradation alerts.
