@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 286
+    "leaves": 288
   },
   "overlays": [
     "overlays/security.md",
@@ -20,7 +20,7 @@
       "id": "technology",
       "title": "Technology",
       "index": "playbooks/technology/_index.md",
-      "leaf_count": 106,
+      "leaf_count": 108,
       "subdomains": [
         {
           "id": "ai-and-prompts",
@@ -38,7 +38,7 @@
           "id": "games-and-interactive",
           "title": "Games and Interactive",
           "index": "playbooks/technology/games-and-interactive/_index.md",
-          "leaf_count": 8
+          "leaf_count": 10
         },
         {
           "id": "hardware-and-robotics",
@@ -4350,6 +4350,32 @@
       ]
     },
     {
+      "id": "technology/games-and-interactive/camera-controls-and-game-feel",
+      "path": "playbooks/technology/games-and-interactive/camera-controls-and-game-feel.md",
+      "pillar": "technology",
+      "subdomain": "games-and-interactive",
+      "title": "Camera, Controls & Game Feel",
+      "covers": "Third-person and 2D camera collision, coyote time and jump input buffering, hitbox-to-sprite fairness, remappable action layers, multimodal audio/visual telegraphs, living-room HUD legibility, non-modal onboarding, and instant boss retry flow.",
+      "tags": [
+        "camera",
+        "game-feel",
+        "input-buffering",
+        "hitboxes",
+        "accessibility"
+      ],
+      "file_types": [
+        "*.cs",
+        "*.cpp",
+        "*.gd",
+        "*.ts",
+        "*.json",
+        "*.md",
+        "*input*",
+        "*camera*",
+        "*hud*"
+      ]
+    },
+    {
       "id": "technology/games-and-interactive/core-loops-and-progression",
       "path": "playbooks/technology/games-and-interactive/core-loops-and-progression.md",
       "pillar": "technology",
@@ -4364,6 +4390,32 @@
         "retention"
       ],
       "file_types": []
+    },
+    {
+      "id": "technology/games-and-interactive/game-client-performance-and-saves",
+      "path": "playbooks/technology/games-and-interactive/game-client-performance-and-saves.md",
+      "pillar": "technology",
+      "subdomain": "games-and-interactive",
+      "title": "Game Client Performance & Save Integrity",
+      "covers": "Per-frame GC allocation discipline, object pooling, audio voice-count capping and mixing, atomic save-file swaps with rolling backups, save schema migration, and automatic pause/mute on OS window focus loss.",
+      "tags": [
+        "game-performance",
+        "gc-stutter",
+        "save-integrity",
+        "audio-mixing",
+        "focus-loss"
+      ],
+      "file_types": [
+        "*.cs",
+        "*.cpp",
+        "*.gd",
+        "*.ts",
+        "*.json",
+        "*.save",
+        "*save*",
+        "*audio*",
+        "*pool*"
+      ]
     },
     {
       "id": "technology/games-and-interactive/game-economy-and-balancing",

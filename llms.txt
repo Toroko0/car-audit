@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 286 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 288 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -27,7 +27,7 @@
 
 ## Macro-Pillars
 
-- [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 106 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
+- [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 108 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
 - [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 36 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
 - [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 30 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 28 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
@@ -55,7 +55,9 @@
 - [Scientific Computing and Reproducibility](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/scientific-computing-and-reproducibility.md): Environment lockfiles, immutable dataset checksums, numerical stability, deterministic execution, and end-to-end artifact lineage.
 - [Simulation and Monte Carlo](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/simulation-and-monte-carlo.md): RNG seeding/independence, input distribution fit, convergence bounds, tail quantiles, conservation checks, and sensitivity analysis.
 - [Anti-Cheat and Game Security](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/anti-cheat-and-game-security.md): Server-authoritative validation, movement/cooldown sanity, information hiding (fog of war), replay audits, and anti-griefing controls.
+- [Camera, Controls & Game Feel](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/camera-controls-and-game-feel.md): Third-person and 2D camera collision, coyote time and jump input buffering, hitbox-to-sprite fairness, remappable action layers, multimodal audio/visual telegraphs, living-room HUD legibility, non-modal onboarding, and instant boss retry flow.
 - [Core Loops and Progression](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/core-loops-and-progression.md): Micro/macro loops, unlock pacing, soft-lock prevention, clean reset/retry friction, and endgame stagnation.
+- [Game Client Performance & Save Integrity](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/game-client-performance-and-saves.md): Per-frame GC allocation discipline, object pooling, audio voice-count capping and mixing, atomic save-file swaps with rolling backups, save schema migration, and automatic pause/mute on OS window focus loss.
 - [Game Economy and Balancing](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/game-economy-and-balancing.md): Faucet-vs-sink conservation math, inflation control, dominant-strategy elimination, RNG pity timers, and monetization fairness.
 - [Level Design and Onboarding](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/level-design-and-onboarding.md): First-5-minute onboarding, spatial sightlines, teach-test-twist pacing, checkpoint fairness, and colorblind/motor accessibility.
 - [Matchmaking and Lobbies](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/games-and-interactive/matchmaking-and-lobbies.md): MMR/Glicko/TrueSkill rating, queue time vs skill spread, premade party balancing, backfill, AFK ready-checks, and low-pop fallback.

@@ -39,4 +39,5 @@ npm test
 
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Wrap every localStorage and sessionStorage write in try-catch error handling to catch QuotaExceededError and restricted private-browsing contexts gracefully. Uncaught storage exceptions break client-side state updates for users in strict privacy modes.
+- When multiple open browser tabs read and rewrite the same JSON blob in `localStorage` or `IndexedDB` without revision checks or cross-tab locks, the last tab to flush silently clobbers another tab's edits; coordinate mutations via `navigator.locks`, `BroadcastChannel`, or optimistic version stamps.
 

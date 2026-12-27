@@ -36,5 +36,6 @@ file_types: ["*.kt", "*.java", "*.xml"]
 
 ## Learned Edge Cases
 - Bind CameraX lifecycles cleanly to the owning Fragment or Activity lifecycle owner and release raw camera sessions inside onPause or onDestroy. Leaked camera handles lock hardware out for other apps and drain batteries silently.
+- When video or camera `ImageAnalysis` callbacks omit explicit `imageProxy.close()` calls on early-return or error paths, the frame buffer pool exhausts within seconds and freezes the preview pipeline silently; wrap frame processing in `try { ... } finally { imageProxy.close() }`.
 
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
