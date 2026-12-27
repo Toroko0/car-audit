@@ -40,4 +40,5 @@ npm test
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - Configuring an auto-scaling group without a hard, validated upper limit allows application infinite loops or layer 7 DDoS attacks to endlessly spin up expensive compute instances. Fix: Always set a strict max_size limit on auto-scaling groups and configure decoupled billing anomaly alarms.
 - Attaching wildcard * action permissions to IAM service execution roles allows compromised workloads to access and destroy arbitrary cloud infrastructure. Fix: Scope IAM policies strictly to the exact API actions and specific Resource ARNs required by the application.
+- When Terraform or IaC state files lack remote locking or get applied concurrently from multiple CI jobs, overlapping runs corrupt state metadata and drift live resources silently; enable remote state locking and serialize deployments per environment workspace.
 

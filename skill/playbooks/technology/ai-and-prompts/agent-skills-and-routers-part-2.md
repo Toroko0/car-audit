@@ -36,5 +36,6 @@ npm test
 
 ## Learned Edge Cases
 - Gate operational skills with explicit action-intent conditions so purely factual or conceptual questions answer directly without invoking workspace scans or CLI commands. Over-eager tool routing adds latency and unnecessary side-effect risk.
+- When an agent router injects whole multi-hundred-line skill files on every turn without deduplication or token budgets, context windows fill with stale instructions and drown out the user's actual request; track loaded skill IDs per session and enforce a hard injection budget.
 
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*

@@ -36,5 +36,6 @@ npm test
 
 ## Learned Edge Cases
 - Pushing real-time broadcasts into unbounded per-connection send buffers lets one stalled mobile client exhaust server heap memory across all connected peers. Cap outbound queue depth per socket, coalesce stale state updates, and disconnect slow consumers that exceed high-water marks.
+- When thousands of dropped WebSocket clients reconnect simultaneously after a brief proxy restart without jittered exponential backoff, the resulting connection storm saturates TLS handshakes and keeps the server pinned down; add randomized backoff jitter and server-side admission throttling.
 
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
