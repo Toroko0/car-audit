@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 282
+    "leaves": 284
   },
   "overlays": [
     "overlays/security.md",
@@ -160,13 +160,13 @@
       "id": "creative-and-media",
       "title": "Creative and Media",
       "index": "playbooks/creative-and-media/_index.md",
-      "leaf_count": 26,
+      "leaf_count": 28,
       "subdomains": [
         {
           "id": "audio-and-video",
           "title": "Audio and Video",
           "index": "playbooks/creative-and-media/audio-and-video/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         },
         {
           "id": "narrative-and-worldbuilding",
@@ -178,7 +178,7 @@
           "id": "publishing",
           "title": "Publishing",
           "index": "playbooks/creative-and-media/publishing/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         },
         {
           "id": "visual-and-design",
@@ -1059,6 +1059,30 @@
       ]
     },
     {
+      "id": "creative-and-media/audio-and-video/color-grading-and-finishing-pipelines",
+      "path": "playbooks/creative-and-media/audio-and-video/color-grading-and-finishing-pipelines.md",
+      "pillar": "creative-and-media",
+      "subdomain": "audio-and-video",
+      "title": "Color Grading & Finishing Pipelines",
+      "covers": "ACES/Rec.709/P3 color-management pipelines, camera log-to-display transforms, LUT stacking, HDR-to-SDR trim passes, offline-to-online conform/EDL round-trips, broadcast legal luma/chroma limits, frame-rate/cadence handling, and final delivery QC.",
+      "tags": [
+        "color-grading",
+        "aces",
+        "hdr-sdr",
+        "conform",
+        "delivery-qc"
+      ],
+      "file_types": [
+        "*.cube",
+        "*.cdl",
+        "*.edl",
+        "*.fcpxml",
+        "*.otio",
+        "*grade*",
+        "*color*"
+      ]
+    },
+    {
       "id": "creative-and-media/audio-and-video/live-streams-and-broadcast-setups",
       "path": "playbooks/creative-and-media/audio-and-video/live-streams-and-broadcast-setups.md",
       "pillar": "creative-and-media",
@@ -1348,6 +1372,29 @@
       ],
       "file_types": [
         "*media-kit*"
+      ]
+    },
+    {
+      "id": "creative-and-media/publishing/editorial-fact-checking-and-rights-clearance",
+      "path": "playbooks/creative-and-media/publishing/editorial-fact-checking-and-rights-clearance.md",
+      "pillar": "creative-and-media",
+      "subdomain": "publishing",
+      "title": "Editorial Fact-Checking & Rights Clearance",
+      "covers": "Primary-source verification, claim-to-citation traceability, defamation/right-of-reply review, archival photo/video/music licensing, territory/term/exclusivity tracking, fair-use documentation, embargo compliance, and correction/errata workflows.",
+      "tags": [
+        "fact-checking",
+        "rights-clearance",
+        "licensing",
+        "citations",
+        "editorial-legal"
+      ],
+      "file_types": [
+        "*.md",
+        "*.docx",
+        "*.csv",
+        "*.xlsx",
+        "*rights*",
+        "*clearance*"
       ]
     },
     {
