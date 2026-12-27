@@ -11,3 +11,4 @@ Routes technical, executive, persuasive, and operational writing audits to the r
 | Proposals & RFP Responses | Client pitches, SOW narratives, RFP compliance matrices, pricing rationales | `playbooks/knowledge-and-communication/writing-and-comms/proposals-and-rfp-responses.md` |
 | High-Stakes Emails & Negotiation | Comp offers, vendor escalations, layoffs, partnership asks, boundary emails | `playbooks/knowledge-and-communication/writing-and-comms/high-stakes-emails-and-negotiation.md` |
 | Persuasive Essays & Arguments | Op-eds, blog essays, thesis-driven memos, counterargument steelmanning | `playbooks/knowledge-and-communication/writing-and-comms/persuasive-essays-and-arguments.md` |
+| Incident Comms & Status Pages | Outage updates, UTC cadences, scope/workarounds, monitoring hold, customer RCAs | `playbooks/knowledge-and-communication/writing-and-comms/incident-communications-and-status-pages.md` |

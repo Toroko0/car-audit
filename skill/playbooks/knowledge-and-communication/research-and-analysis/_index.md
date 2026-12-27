@@ -11,3 +11,4 @@ Routes primary user research, literature synthesis, market intelligence, decisio
 | Due Diligence & Fact-Checking | Claim verification, primary-source tracing, red-flag audits, provenance chains | `playbooks/knowledge-and-communication/research-and-analysis/due-diligence-and-fact-checking.md` |
 | Policy Analysis & Whitepapers | Regulatory impact assessments, stakeholder effects, cost-benefit, whitepapers | `playbooks/knowledge-and-communication/research-and-analysis/policy-analysis-and-whitepapers.md` |
 | Benchmark & Methodology Design | Eval suites, baseline parity, leakage controls, metric validity, statistical power | `playbooks/knowledge-and-communication/research-and-analysis/benchmark-and-methodology-design.md` |
+| Data Storytelling & Exec Readouts | Action titles, chart/axis integrity, baseline denominators, causal labels, uncertainty | `playbooks/knowledge-and-communication/research-and-analysis/data-storytelling-and-executive-readouts.md` |
