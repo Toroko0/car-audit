@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 284 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 286 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -29,7 +29,7 @@
 
 - [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 106 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
 - [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 36 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
-- [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 28 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
+- [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 30 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 28 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
 - [Creative and Media](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/_index.md): 28 leaf playbooks across audio-and-video, narrative-and-worldbuilding, publishing, visual-and-design
 - [Health & Lifestyle](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/health-and-lifestyle/_index.md): 31 leaf playbooks across decisions-and-relationships, fitness-and-nutrition, personal-finance, personal-ops, sleep-and-recovery
@@ -202,6 +202,7 @@
 - [Weddings and Private Events](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/events-and-travel/weddings-and-private-events.md): Weddings, milestone celebrations, private dinners, vendor coordination, rain plans, guest logistics, and day-of execution.
 - [Workshops and Offsite Retreats](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/events-and-travel/workshops-and-offsite-retreats.md): Company offsites, working retreats, hands-on workshops, facilitation timelines, travel-to-venue sync, and inclusive activity design.
 - [Change Management and Rollouts](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/supply-and-delivery/change-management-and-rollouts.md): New tool rollouts, policy/process changes, phased pilot waves, enablement training, resistance handling, and adoption tracking.
+- [Cold-Chain & Perishable Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/supply-and-delivery/cold-chain-and-perishable-logistics.md): Refrigerated and frozen freight handoffs, thermal packaging qualification, continuous temperature-logger integrity, excursion disposition rules, dock pre-cooling, FEFO lot rotation, minimum remaining shelf-life gates, and customs-hold spoilage buffers.
 - [Crisis Comms and BCP](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/supply-and-delivery/crisis-comms-and-bcp.md): Business continuity plans (BCP), crisis communication trees, out-of-band failover, RTO/RPO targets, and tabletop exercises.
 - [Field Service and Dispatch](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/supply-and-delivery/field-service-and-dispatch.md): Technician dispatch, territory routing, van-stock parts kits, arrival windows, first-time fix rate (FTFR), and field safety.
 - [Inventory and Fulfillment Ops](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/supply-and-delivery/inventory-and-fulfillment-ops.md): Stock forecasting, reorder points, warehouse/3PL pick-pack-ship workflows, cycle counts, SKU hygiene, and reverse logistics.
@@ -214,6 +215,7 @@
 - [No-Code Automations and Zaps](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/workflows-and-processes/no-code-automations-and-zaps.md): Zapier, Make, n8n, Airtable scripts, webhook bridges, trigger-action workflows, and operational glue automations.
 - [Procurement and Expense Workflows](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/workflows-and-processes/procurement-and-expense-workflows.md): Purchase requests, vendor onboarding, security/legal review gates, PO-to-invoice matching, and SaaS renewal governance.
 - [QA and Release Checklists](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/workflows-and-processes/qa-and-release-checklists.md): Pre-release quality gates, operational go/no-go checklists, smoke test protocols, rollback triggers, and post-release sign-off.
+- [Shift Handovers & On-Call Operations](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/workflows-and-processes/shift-handovers-and-on-call-operations.md): Rotating and follow-the-sun shift handovers, structured handover logs, explicit incident-ownership transfer, fatigue and minimum-rest caps, alert-routing shadow tests, escalation tree freshness, and post-shift debriefs.
 - [SOPs and Approval Chains](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/workflows-and-processes/sops-and-approval-chains.md): Standard operating procedures, multi-step sign-off flows, RACI ownership, exception handling, and operational handoff chains.
 
 ### Knowledge and Communication (`knowledge-and-communication`)
