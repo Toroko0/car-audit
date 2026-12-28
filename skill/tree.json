@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 288
+    "leaves": 290
   },
   "overlays": [
     "overlays/security.md",
@@ -128,7 +128,7 @@
       "id": "knowledge-and-communication",
       "title": "Knowledge and Communication",
       "index": "playbooks/knowledge-and-communication/_index.md",
-      "leaf_count": 28,
+      "leaf_count": 30,
       "subdomains": [
         {
           "id": "education-and-academia",
@@ -146,13 +146,13 @@
           "id": "research-and-analysis",
           "title": "Research and Analysis",
           "index": "playbooks/knowledge-and-communication/research-and-analysis/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "writing-and-comms",
           "title": "Writing and Comms",
           "index": "playbooks/knowledge-and-communication/writing-and-comms/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         }
       ]
     },
@@ -2528,6 +2528,31 @@
       ]
     },
     {
+      "id": "knowledge-and-communication/research-and-analysis/data-storytelling-and-executive-readouts",
+      "path": "playbooks/knowledge-and-communication/research-and-analysis/data-storytelling-and-executive-readouts.md",
+      "pillar": "knowledge-and-communication",
+      "subdomain": "research-and-analysis",
+      "title": "Data Storytelling & Executive Readouts",
+      "covers": "Executive data readouts, KPI narratives, chart and axis integrity, baseline and denominator framing, correlation-vs-causation labeling, uncertainty visualization, and decision-oriented slide sequencing.",
+      "tags": [
+        "data-storytelling",
+        "executive-readouts",
+        "chart-integrity",
+        "metrics-narrative",
+        "decision-briefing"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.pptx",
+        "*.csv",
+        "*.ipynb",
+        "*readout*",
+        "*deck*",
+        "*report*"
+      ]
+    },
+    {
       "id": "knowledge-and-communication/research-and-analysis/decision-matrices-and-tradeoffs",
       "path": "playbooks/knowledge-and-communication/research-and-analysis/decision-matrices-and-tradeoffs.md",
       "pillar": "knowledge-and-communication",
@@ -2674,6 +2699,30 @@
       "file_types": [
         "*.txt",
         "*.eml"
+      ]
+    },
+    {
+      "id": "knowledge-and-communication/writing-and-comms/incident-communications-and-status-pages",
+      "path": "playbooks/knowledge-and-communication/writing-and-comms/incident-communications-and-status-pages.md",
+      "pillar": "knowledge-and-communication",
+      "subdomain": "writing-and-comms",
+      "title": "Incident Communications & Status Pages",
+      "covers": "External customer-facing status page updates, severity-tied update cadences, internal vs external messaging separation, safe speculation controls, support/field briefing syncs, post-incident customer RCA notices, and SLA/credit communication hygiene.",
+      "tags": [
+        "incident-comms",
+        "status-page",
+        "customer-apology",
+        "outage-updates",
+        "stakeholder-cadence"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.html",
+        "*status*",
+        "*incident*",
+        "*outage*",
+        "*comms*"
       ]
     },
     {

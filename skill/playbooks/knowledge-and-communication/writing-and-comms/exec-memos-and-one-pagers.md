@@ -84,4 +84,5 @@ file_types: ["*.txt"]
 - Describing an initiative's scope without listing explicit non-goals lets neighboring teams fear unwanted overlap or runaway budgets. Add a brief three-bullet out-of-scope block inside every proposal memo.
 - Circulating a sharp problem analysis with zero named owner, approval option, or target date generates thoughtful comments yet zero actual execution. Close every one-pager with a concise decision box listing owner, chosen option, and next checkpoint date.
 - Close every executive one-pager with a named decision owner, measurable success threshold, and follow-up review date. Open-ended proposals linger unowned even when leadership agrees conceptually in the meeting.
+- When a memo requests irreversible budget or headcount without defining explicit pre-agreed kill or pivot criteria, failing initiatives drift past quarterly reviews via sunk-cost inertia; state the measurable threshold and checkpoint date that triggers a pause or reversal.
 
