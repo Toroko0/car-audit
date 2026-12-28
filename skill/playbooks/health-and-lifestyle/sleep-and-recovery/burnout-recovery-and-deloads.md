@@ -90,4 +90,5 @@ Run quantitative load-reduction, recovery-latency, and re-entry checks:
 - When sleeping far past weekday wake times on weekends, circadian rhythms drift later and trigger Monday morning grogginess; keep weekend wake times within 60 minutes of normal and use a short early nap if tired.
 - Sleeping three to four hours later every Saturday and Sunday induces social jet lag that leaves Monday mornings feeling like abrupt eastward flights. Keep weekend wake times within roughly one hour of weekday wake times and recover acute sleep debt with a brief early-afternoon nap.
 - Answering work emails and watching tense videos under the covers weakens stimulus control linking beds exclusively to sleep, worsening insomnia when lights go out. Keep laptops and active work strictly at a desk or table outside the sleeping area.
+- When a person uses a single high-intensity social weekend to compensate for months of workplace isolation and exhaustion, obligation fatigue spikes without restoring core energy reserves; alternate light low-stakes social contact with protected solitary quiet blocks during recovery weeks.
 

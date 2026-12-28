@@ -10,3 +10,4 @@
 | Household Chore & Finance Splits | Invisible mental load, proportional vs. 50/50 split, fairness drift, automated settlement | `playbooks/health-and-lifestyle/decisions-and-relationships/household-chore-and-finance-splits.md` |
 | Difficult Conversations & Boundaries | Trigger separation, concrete boundary vs. request, safety escalation, timing/medium fit | `playbooks/health-and-lifestyle/decisions-and-relationships/difficult-conversations-and-boundaries.md` |
 | Caregiving & Family Coordination | Caregiver burnout load, backup roster, legal/medical proxy, sibling split, respite floor | `playbooks/health-and-lifestyle/decisions-and-relationships/caregiving-and-family-coordination.md` |
+| Medical Appointments & Care Advocacy | Pre-visit brief, medication reconciliation, lab follow-up closure, second opinions, red flags | `playbooks/health-and-lifestyle/decisions-and-relationships/medical-appointments-and-care-advocacy.md` |

@@ -99,3 +99,4 @@ for f in *backup*.sh; do [ -f "$f" ] && bash -n "$f"; done
 - Enabling automated cloud backups without ever performing a sample restore leaves corrupt archives, excluded folders, or forgotten encryption keys undetected until data loss hits; restore a random folder quarterly to verify integrity.
 
 - Follow the 3-2-1 backup rule (3 copies, 2 media types, 1 offsite) with at least one offline or immutable copy and test periodic restores; active cloud sync replicates deletions and ransomware encryption instantly rather than acting as a backup.
+- When a smartphone or laptop uses end-to-end encrypted cloud backup without verifying whether the recovery key is stored outside that device, a stolen hardware unit locks the owner out of decades of photos and notes forever; export and verify the recovery key on a separate offline medium before relying on E2EE backup.
