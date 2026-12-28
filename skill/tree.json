@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 290
+    "leaves": 292
   },
   "overlays": [
     "overlays/security.md",
@@ -192,13 +192,13 @@
       "id": "health-and-lifestyle",
       "title": "Health & Lifestyle",
       "index": "playbooks/health-and-lifestyle/_index.md",
-      "leaf_count": 31,
+      "leaf_count": 33,
       "subdomains": [
         {
           "id": "decisions-and-relationships",
           "title": "Decisions & Relationships",
           "index": "playbooks/health-and-lifestyle/decisions-and-relationships/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         },
         {
           "id": "fitness-and-nutrition",
@@ -210,7 +210,7 @@
           "id": "personal-finance",
           "title": "Personal Finance",
           "index": "playbooks/health-and-lifestyle/personal-finance/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         },
         {
           "id": "personal-ops",
@@ -1720,6 +1720,30 @@
       "file_types": []
     },
     {
+      "id": "health-and-lifestyle/decisions-and-relationships/medical-appointments-and-care-advocacy",
+      "path": "playbooks/health-and-lifestyle/decisions-and-relationships/medical-appointments-and-care-advocacy.md",
+      "pillar": "health-and-lifestyle",
+      "subdomain": "decisions-and-relationships",
+      "title": "Medical Appointments & Care Advocacy",
+      "covers": "Preparing for complex medical appointments, medication and allergy reconciliation, symptom timeline documentation, second-opinion triggers, diagnostic result follow-up tracking, informed-consent checklists, and post-visit care plan execution.",
+      "tags": [
+        "medical-appointments",
+        "care-advocacy",
+        "medication-list",
+        "second-opinion",
+        "lab-followup"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.pdf",
+        "*medical*",
+        "*appointment*",
+        "*symptom*",
+        "*care-plan*"
+      ]
+    },
+    {
       "id": "health-and-lifestyle/decisions-and-relationships/relocation-and-moving-plans",
       "path": "playbooks/health-and-lifestyle/decisions-and-relationships/relocation-and-moving-plans.md",
       "pillar": "health-and-lifestyle",
@@ -2016,6 +2040,29 @@
         "*.xlsx",
         "*budget*",
         "*cashflow*"
+      ]
+    },
+    {
+      "id": "health-and-lifestyle/personal-finance/retirement-and-investment-allocations",
+      "path": "playbooks/health-and-lifestyle/personal-finance/retirement-and-investment-allocations.md",
+      "pillar": "health-and-lifestyle",
+      "subdomain": "personal-finance",
+      "title": "Retirement & Investment Allocations",
+      "covers": "Personal retirement contribution ordering, tax-advantaged account coordination (401k/IRA/HSA/ISA), asset allocation and rebalancing drift, fee/expense-ratio drag, sequence-of-returns risk, withdrawal sequencing, and beneficiary alignment.",
+      "tags": [
+        "retirement",
+        "asset-allocation",
+        "tax-advantaged",
+        "rebalancing",
+        "sequence-risk"
+      ],
+      "file_types": [
+        "*.md",
+        "*.csv",
+        "*.xlsx",
+        "*retirement*",
+        "*portfolio*",
+        "*allocation*"
       ]
     },
     {

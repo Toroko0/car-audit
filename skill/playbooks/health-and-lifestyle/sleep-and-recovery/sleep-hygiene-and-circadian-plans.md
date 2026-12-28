@@ -93,3 +93,4 @@ Run quantitative window, half-life, and schedule-drift checks across a 7-day cyc
 - Keep weekend wake times within roughly one hour of weekday wake times and recover acute sleep debt with brief early-afternoon naps instead. Sleeping three hours late on weekends shifts the circadian clock eastward and causes harsh Monday fatigue.
 
 - Budget at least 7 hours of actual sleep opportunity every night for adults aged 18-60 and hold bedtime and wake times consistent across weekdays and weekends; large weekend shifts compound circadian misalignment and chronic sleep debt.
+- When shift workers or travelers wear sunglasses during their intended morning alerting window or step into bright daylight right before a daytime sleep block, light hits the retina at the wrong circadian phase and reverses adaptation; schedule bright light exposure exclusively for the target wake start and block daylight with wraparound dark lenses during wind-down commutes.

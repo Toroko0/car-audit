@@ -10,3 +10,4 @@
 | Major Purchase & Rent vs. Buy | Total ownership cost, transaction friction, opportunity cost, break-even horizon, stress rates | `playbooks/health-and-lifestyle/personal-finance/major-purchase-and-rent-vs-buy.md` |
 | Insurance & Risk Coverage | Catastrophic downside, deductibles vs. liquidity, exclusions, umbrella/disability gaps, broker checks | `playbooks/health-and-lifestyle/personal-finance/insurance-and-risk-coverage-audit.md` |
 | Estate & Emergency Binder | Beneficiary overrides, power-of-attorney, password/2FA inheritance, asset inventory, legal counsel | `playbooks/health-and-lifestyle/personal-finance/estate-and-emergency-binder.md` |
+| Retirement & Investment Allocations | Contribution waterfall, tax-advantaged caps, rebalancing drift, fee drag, sequence risk | `playbooks/health-and-lifestyle/personal-finance/retirement-and-investment-allocations.md` |
