@@ -90,3 +90,4 @@ python3 -c "import subprocess, sys; txt=subprocess.check_output(['pdftotext', sy
 - Signing a vendor SLA that excludes uncapped scheduled maintenance windows from uptime calculations allows frequent planned outages while reporting 99.9 percent availability. Negotiate explicit monthly maintenance-hour caps, advance notice requirements, and termination rights for chronic misses.
 - When adopting a new third-party vendor that touches customer data without updating the subprocessor list ahead of time, enterprise DPA obligations break silently; maintain a subscribed changelog giving 15 to 30 days notice.
 
+- When vendor SLAs allow unlimited or peak-hour scheduled maintenance excluded from uptime math, customers suffer recurring business-hours outages while dashboards report 99.95% compliance; cap monthly excluded maintenance hours and confine windows to agreed off-peak time zones with advance notice.

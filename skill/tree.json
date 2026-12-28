@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 292
+    "leaves": 294
   },
   "overlays": [
     "overlays/security.md",
@@ -58,13 +58,13 @@
       "id": "business-and-finance",
       "title": "Business and Finance",
       "index": "playbooks/business-and-finance/_index.md",
-      "leaf_count": 36,
+      "leaf_count": 38,
       "subdomains": [
         {
           "id": "finance-and-economics",
           "title": "Finance and Economics",
           "index": "playbooks/business-and-finance/finance-and-economics/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "growth-and-sales",
@@ -76,7 +76,7 @@
           "id": "legal-and-risk",
           "title": "Legal and Risk",
           "index": "playbooks/business-and-finance/legal-and-risk/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "org-and-governance",
@@ -453,6 +453,30 @@
       ]
     },
     {
+      "id": "business-and-finance/finance-and-economics/treasury-fx-and-cash-management",
+      "path": "playbooks/business-and-finance/finance-and-economics/treasury-fx-and-cash-management.md",
+      "pillar": "business-and-finance",
+      "subdomain": "finance-and-economics",
+      "title": "Treasury, FX & Cash Management",
+      "covers": "Corporate liquidity and operating-cash policies, bank/counterparty concentration limits, insured sweep vs. uninsured deposits, multi-currency FX exposure and hedging discipline, payment rail settlement lags, debt covenant headroom, and dual-control wire approval workflows.",
+      "tags": [
+        "treasury",
+        "cash-management",
+        "fx-hedging",
+        "counterparty-risk",
+        "wire-controls"
+      ],
+      "file_types": [
+        "*.md",
+        "*.csv",
+        "*.xlsx",
+        "*treasury*",
+        "*cash-policy*",
+        "*fx*",
+        "*liquidity*"
+      ]
+    },
+    {
       "id": "business-and-finance/finance-and-economics/unit-economics-and-saas-metrics",
       "path": "playbooks/business-and-finance/finance-and-economics/unit-economics-and-saas-metrics.md",
       "pillar": "business-and-finance",
@@ -639,6 +663,30 @@
         "*policy*",
         "*soc2*",
         "*gdpr*"
+      ]
+    },
+    {
+      "id": "business-and-finance/legal-and-risk/corporate-insurance-and-risk-transfer",
+      "path": "playbooks/business-and-finance/legal-and-risk/corporate-insurance-and-risk-transfer.md",
+      "pillar": "business-and-finance",
+      "subdomain": "legal-and-risk",
+      "title": "Corporate Insurance & Risk Transfer",
+      "covers": "Commercial insurance program audits (D&O, Tech E&O, Cyber, General Liability, Workers' Comp, Key Person), policy exclusion traps, claims-made retroactive dates and tail coverage, sublimits, additional-insured endorsements, notice-of-circumstance deadlines, and contract indemnity-vs-coverage alignment.",
+      "tags": [
+        "insurance",
+        "risk-transfer",
+        "cyber-insurance",
+        "d-and-o",
+        "indemnity"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.txt",
+        "*insurance*",
+        "*coi*",
+        "*policy*",
+        "*endorsement*"
       ]
     },
     {
