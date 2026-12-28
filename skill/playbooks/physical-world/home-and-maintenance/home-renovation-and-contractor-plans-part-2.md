@@ -45,4 +45,5 @@ npm test
 - When cabinet shop drawings omit appliance door-swing clearance against adjacent casing trim or island overhangs, refrigerator drawers cannot open past 90 degrees; dry-fit full open-door arcs on dimensioned elevations prior to ordering.
 - When tile installers omit uncoupling membranes or movement joints across large-format floor spans over framing changes, seasonal deflection cracks grout lines and loosens tiles; specify perimeter expansion gaps and rated crack-isolation membranes.
 - When demolition proceeds on pre-1980 paint, plaster, or flooring without targeted lead/asbestos testing, dry sanding disperses hazardous dust through occupied rooms and HVAC returns; test suspect materials and isolate work zones under negative pressure first.
+- When contractors close up walls or tile wet rooms before photographing rough-in plumbing, electrical runs, and nail-plate protection with a tape measure in frame, future repairs and anchor drilling risk puncturing hidden lines; capture scaled pre-closeout photo sets for every wall and ceiling bay.
 

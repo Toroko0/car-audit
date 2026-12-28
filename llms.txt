@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 294 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 296 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -33,7 +33,7 @@
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 30 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
 - [Creative and Media](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/_index.md): 28 leaf playbooks across audio-and-video, narrative-and-worldbuilding, publishing, visual-and-design
 - [Health & Lifestyle](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/health-and-lifestyle/_index.md): 33 leaf playbooks across decisions-and-relationships, fitness-and-nutrition, personal-finance, personal-ops, sleep-and-recovery
-- [Physical World](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/_index.md): 27 leaf playbooks across home-and-maintenance, public-and-transit, spaces-and-interiors
+- [Physical World](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/_index.md): 29 leaf playbooks across home-and-maintenance, public-and-transit, spaces-and-interiors
 
 ## Playbook Catalog
 
@@ -327,9 +327,11 @@
 - [Emergency Preparedness & Go-Bags](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/emergency-preparedness-and-go-bags.md): 72-hour to 14-day shelter-in-place and evacuation kits, potable water and calorie math, pack weight ergonomics, medical/document redundancy, off-grid comms, and family rally plans.
 - [Home Renovation And Contractor Plans (Part 2)](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/home-renovation-and-contractor-plans-part-2.md): Additional edge cases overflowed from `home-renovation-and-contractor-plans.md`.
 - [Home Renovation & Contractor Plans](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/home-renovation-and-contractor-plans.md): Permitting and inspection gates, trade dependency sequencing (demo -> structural -> MEP rough-in -> drywall -> finishes), long-lead procurement, contingency budgets, lien waivers, and site containment.
+- [HVAC & Climate Control](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/hvac-and-climate-control.md): Residential and light-commercial HVAC load sizing (Manual J/S/D), ductwork layout and supply/return separation, static pressure and airflow balancing, thermostat placement, condensate drainage and float-switch protection, heat-pump defrost and auxiliary staging, and fresh-air ventilation (ERV/HRV) filtration.
 - [Moving Day & Inventory Checklists](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/moving-day-and-inventory-checklists.md): Volume and truck sizing, elevator/curb/parking reservations, fragile and hazmat exclusions, box labeling taxonomy, utility overlap, and Day-1 first-night survival boxes.
 - [Off-Grid Solar & Backup Power](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/off-grid-solar-and-backup-power.md): Critical-load Wh budgets, inverter surge vs continuous watts, LiFePO4 battery sizing and cold-temp limits, PV winter solar harvest, transfer switches, and generator backup.
 - [Pet Care & Boarding Handovers](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/pet-care-and-boarding-handovers.md): Feeding and medication precision, double-barrier escape prevention, household toxin/hazard sweeps, veterinary emergency authorization, and separation-anxiety/routine continuity.
+- [Plumbing, Water & Drainage](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/plumbing-water-and-drainage.md): Potable water supply piping, quarter-turn shutoff accessibility, pressure-reducing valves (PRVs) and thermal expansion tanks, drain-waste-vent (DWV) slope and trap-seal integrity, backflow prevention, water-heater relief discharge, sump/ejector pump redundancy, exterior grading/French drains, and automatic leak shutoffs.
 - [Preventive Home Maintenance Schedules](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/preventive-home-maintenance-schedules.md): Seasonal and annual home systems cadence (HVAC, water heater, roof/gutters, sump/drainage, dryer vents, smoke/CO detectors), shutoff valve drills, and vendor/parts logs.
 - [Seasonal Winterization & Weatherproofing](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/seasonal-winterization-and-weatherproofing.md): Pipe freeze prevention, exterior hose-bib and sprinkler blowouts, air sealing and attic insulation, ice-dam prevention, gutter/drain clearing, and heating backup readiness.
 - [Vehicle Maintenance & Roadtrips](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/home-and-maintenance/vehicle-maintenance-and-roadtrips.md): Pre-trip mechanical inspection (tires, brakes, fluids, 12V battery), payload/GVWR limits, realistic range/EV charging buffers, mountain/winter traction, and roadside recovery kits.
