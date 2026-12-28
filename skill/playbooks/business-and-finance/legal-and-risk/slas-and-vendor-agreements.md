@@ -89,4 +89,3 @@ python3 -c "import subprocess, sys; txt=subprocess.check_output(['pdftotext', sy
 - Executing vendor contracts with security duties but no specific breach-notification hour limit leaves downstream teams missing statutory seventy-two-hour reporting deadlines; mandate prompt written notice within twenty-four hours of confirmed incidents.
 - Signing a vendor SLA that excludes uncapped scheduled maintenance windows from uptime calculations allows frequent planned outages while reporting 99.9 percent availability. Negotiate explicit monthly maintenance-hour caps, advance notice requirements, and termination rights for chronic misses.
 - When adopting a new third-party vendor that touches customer data without updating the subprocessor list ahead of time, enterprise DPA obligations break silently; maintain a subscribed changelog giving 15 to 30 days notice.
-

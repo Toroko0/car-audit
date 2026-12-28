@@ -12,3 +12,4 @@ Routes SaaS unit economics, startup runway/burn models, fundraising data rooms, 
 | Billing & Dunning Flows | Proration, taxes, failed payment retries, invol churn recovery | `playbooks/business-and-finance/finance-and-economics/billing-and-dunning-flows.md` |
 | Cap Table & Equity Grants | Dilution waterfalls, option pools, SAFE stacking, 409A/vesting | `playbooks/business-and-finance/finance-and-economics/cap-table-and-equity-grants.md` |
 | Accounting, Tax & Fintech Compliance | Double-entry ledgers, reconciliation, ASC 606, tax nexus, KYC/PCI | `playbooks/business-and-finance/finance-and-economics/accounting-tax-and-fintech-compliance.md` |
+| Treasury, FX & Cash Management | Liquidity policy, bank concentration, FX hedging, restricted cash, wire controls | `playbooks/business-and-finance/finance-and-economics/treasury-fx-and-cash-management.md` |
