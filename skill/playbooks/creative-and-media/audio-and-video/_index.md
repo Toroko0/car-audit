@@ -11,3 +11,4 @@ Routes long-form video scripts, short-form hooks, podcasts, live broadcasts, mus
 | Music Arrangement & Lyrics | Section energy curves, 8-bar rules, vocal prosody, frequency pockets | `playbooks/creative-and-media/audio-and-video/music-arrangement-and-lyrics.md` |
 | Sound Design & Mixing | Gain staging, LUFS/true-peak specs, mono phase checks, stem exports | `playbooks/creative-and-media/audio-and-video/sound-design-and-mixing-workflows.md` |
 | Color Grading & Finishing | ACES/Rec.709 pipelines, NCLC tags, HDR/SDR trims, VFR conform, delivery QC | `playbooks/creative-and-media/audio-and-video/color-grading-and-finishing-pipelines.md` |
+| Subtitles, Captions & Access | SRT/VTT/SDH timing, CPS/CPL budgets, frame-rate sync, safe zones, AD tracks | `playbooks/creative-and-media/audio-and-video/subtitles-captions-and-accessibility.md` |
