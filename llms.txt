@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 296 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 298 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -31,7 +31,7 @@
 - [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 38 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
 - [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 30 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 30 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
-- [Creative and Media](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/_index.md): 28 leaf playbooks across audio-and-video, narrative-and-worldbuilding, publishing, visual-and-design
+- [Creative and Media](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/_index.md): 30 leaf playbooks across audio-and-video, narrative-and-worldbuilding, publishing, visual-and-design
 - [Health & Lifestyle](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/health-and-lifestyle/_index.md): 33 leaf playbooks across decisions-and-relationships, fitness-and-nutrition, personal-finance, personal-ops, sleep-and-recovery
 - [Physical World](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/physical-world/_index.md): 29 leaf playbooks across home-and-maintenance, public-and-transit, spaces-and-interiors
 
@@ -263,6 +263,7 @@
 - [Podcasts and Interview Shows](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/audio-and-video/podcasts-and-interview-shows.md): Episode outlines, guest interview prep, recording chains, edit specs, show notes, and RSS distribution.
 - [Short-Form Video and Hooks](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/audio-and-video/short-form-video-and-hooks.md): TikTok, Reels, YouTube Shorts (15-60s), ad creatives, scroll-stop hooks, and visual pacing specs.
 - [Sound Design and Mixing Workflows](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/audio-and-video/sound-design-and-mixing-workflows.md): Music mixing/mastering plans, film/game SFX pipelines, loudness compliance, and multi-stem deliverables.
+- [Subtitles, Captions & Media Accessibility](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/audio-and-video/subtitles-captions-and-accessibility.md): Closed captions (SDH/CC), translated subtitle files (SRT/VTT/TTML), reading-speed and line-length budgets (CPS/CPL), shot-change timing and lip-sync drift, safe-zone placement avoiding UI chrome, speaker identification and non-speech audio cues, forced narratives, audio description scripting, and photosensitivity/flash-rate compliance.
 - [YouTube and Video Scripts](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/audio-and-video/youtube-and-video-scripts.md): Long-form YouTube essays, tutorials, documentaries, product reviews, and two-column A/V scripts.
 - [Character Arcs and Ensembles](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/narrative-and-worldbuilding/character-arcs-and-ensembles.md): Character sheets, transformation arcs, ensemble dynamics, antagonist foils, and dialogue voice separation.
 - [Fiction Plots and Story Arcs](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/narrative-and-worldbuilding/fiction-plots-and-story-arcs.md): Novel and novella plot outlines, beat sheets, multi-plot weaves, act pacing, and revision passes.
@@ -284,6 +285,7 @@
 - [Packaging and Print Production](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/visual-and-design/packaging-and-print-production.md): Retail packaging dielines, books/zines, posters, merch print specs, and vendor preflight checklists.
 - [Photography and Shoot Plans](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/visual-and-design/photography-and-shoot-plans.md): Commercial product shoots, editorial portraits, location lookbooks, shot lists, and on-set call sheets.
 - [Slide Decks and Keynotes](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/visual-and-design/slide-decks-and-keynotes.md): Executive pitch decks, conference keynotes, product launches, board updates, and leave-behind slides.
+- [Typography, Grid & Editorial Layout](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/visual-and-design/typography-and-editorial-layout.md): Type hierarchy and scale discipline, measure/leading readability budgets, variable font subsetting and fallback metrics, commercial font embedding licenses, baseline grids and margins/gutters for print and multi-column digital layouts, tabular vs proportional numerals, widows/orphans/hyphens control, and multilingual/RTL script shaping.
 - [UI Wireframes and User Flows](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/visual-and-design/ui-wireframes-and-user-flows.md): Low/mid-fidelity wireframes, multi-step task flows, edge-state matrices, and developer handoff specs.
 
 ### Health & Lifestyle (`health-and-lifestyle`)
