@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 294
+    "leaves": 296
   },
   "overlays": [
     "overlays/security.md",
@@ -230,13 +230,13 @@
       "id": "physical-world",
       "title": "Physical World",
       "index": "playbooks/physical-world/_index.md",
-      "leaf_count": 27,
+      "leaf_count": 29,
       "subdomains": [
         {
           "id": "home-and-maintenance",
           "title": "Home & Maintenance",
           "index": "playbooks/physical-world/home-and-maintenance/_index.md",
-          "leaf_count": 9
+          "leaf_count": 11
         },
         {
           "id": "public-and-transit",
@@ -3623,6 +3623,30 @@
       ]
     },
     {
+      "id": "physical-world/home-and-maintenance/hvac-and-climate-control",
+      "path": "playbooks/physical-world/home-and-maintenance/hvac-and-climate-control.md",
+      "pillar": "physical-world",
+      "subdomain": "home-and-maintenance",
+      "title": "HVAC & Climate Control",
+      "covers": "Residential and light-commercial HVAC load sizing (Manual J/S/D), ductwork layout and supply/return separation, static pressure and airflow balancing, thermostat placement, condensate drainage and float-switch protection, heat-pump defrost and auxiliary staging, and fresh-air ventilation (ERV/HRV) filtration.",
+      "tags": [
+        "hvac",
+        "ductwork",
+        "airflow",
+        "ventilation",
+        "climate-control"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*hvac*",
+        "*duct*",
+        "*mechanical*",
+        "*climate*"
+      ]
+    },
+    {
       "id": "physical-world/home-and-maintenance/moving-day-and-inventory-checklists",
       "path": "playbooks/physical-world/home-and-maintenance/moving-day-and-inventory-checklists.md",
       "pillar": "physical-world",
@@ -3685,6 +3709,30 @@
         "*pet*",
         "*boarding*",
         "*handover*"
+      ]
+    },
+    {
+      "id": "physical-world/home-and-maintenance/plumbing-water-and-drainage",
+      "path": "playbooks/physical-world/home-and-maintenance/plumbing-water-and-drainage.md",
+      "pillar": "physical-world",
+      "subdomain": "home-and-maintenance",
+      "title": "Plumbing, Water & Drainage",
+      "covers": "Potable water supply piping, quarter-turn shutoff accessibility, pressure-reducing valves (PRVs) and thermal expansion tanks, drain-waste-vent (DWV) slope and trap-seal integrity, backflow prevention, water-heater relief discharge, sump/ejector pump redundancy, exterior grading/French drains, and automatic leak shutoffs.",
+      "tags": [
+        "plumbing",
+        "drainage",
+        "backflow",
+        "water-heater",
+        "shutoff-valves"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*plumbing*",
+        "*drain*",
+        "*water*",
+        "*sewer*"
       ]
     },
     {

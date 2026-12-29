@@ -13,3 +13,5 @@ Routes home renovations, preventive facility schedules, emergency kits, off-grid
 | **Seasonal Winterization & Weatherproofing** | Pipe freeze depth, hose-bib shutoffs, attic R-value/air sealing, ice dams, gutter flow | `playbooks/physical-world/home-and-maintenance/seasonal-winterization-and-weatherproofing.md` |
 | **Moving Day & Inventory Checklists** | Cube/truck volume, elevator holds, fragile/hazmat exclusions, utility overlap, first-night box | `playbooks/physical-world/home-and-maintenance/moving-day-and-inventory-checklists.md` |
 | **Home Renovation And Contractor Plans (Part 2)** | Additional edge cases overflowed from `home-renovation-and-contractor-plans.md`. | `playbooks/physical-world/home-and-maintenance/home-renovation-and-contractor-plans-part-2.md` |
+| **HVAC & Climate Control** | Manual J/S/D sizing, ductwork separation, static pressure, condensate safety, ERV/HRV | `playbooks/physical-world/home-and-maintenance/hvac-and-climate-control.md` |
+| **Plumbing, Water & Drainage** | Shutoff valves, PRV/expansion tanks, DWV slope/vents, backflow, sump redundancy | `playbooks/physical-world/home-and-maintenance/plumbing-water-and-drainage.md` |
