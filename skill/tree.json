@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 302
+    "leaves": 304
   },
   "overlays": [
     "overlays/security.md",
@@ -128,7 +128,7 @@
       "id": "knowledge-and-communication",
       "title": "Knowledge and Communication",
       "index": "playbooks/knowledge-and-communication/_index.md",
-      "leaf_count": 30,
+      "leaf_count": 32,
       "subdomains": [
         {
           "id": "education-and-academia",
@@ -146,13 +146,13 @@
           "id": "research-and-analysis",
           "title": "Research and Analysis",
           "index": "playbooks/knowledge-and-communication/research-and-analysis/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "writing-and-comms",
           "title": "Writing and Comms",
           "index": "playbooks/knowledge-and-communication/writing-and-comms/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         }
       ]
     },
@@ -2733,6 +2733,29 @@
       ]
     },
     {
+      "id": "knowledge-and-communication/research-and-analysis/knowledge-base-and-wiki-governance",
+      "path": "playbooks/knowledge-and-communication/research-and-analysis/knowledge-base-and-wiki-governance.md",
+      "pillar": "knowledge-and-communication",
+      "subdomain": "research-and-analysis",
+      "title": "Knowledge Base & Wiki Governance",
+      "covers": "Internal wikis, team handbooks, canonical source-of-truth hierarchies, sunset/archive lifecycles, page ownership and review cadences, taxonomy and search hygiene, duplicate-page prevention, stale-link audits, and onboarding findability.",
+      "tags": [
+        "knowledge-base",
+        "wiki",
+        "governance",
+        "archiving",
+        "searchability"
+      ],
+      "file_types": [
+        "*.md",
+        "*.mdx",
+        "*wiki*",
+        "*kb*",
+        "*handbook*",
+        "*glossary*"
+      ]
+    },
+    {
       "id": "knowledge-and-communication/research-and-analysis/literature-reviews-and-evidence",
       "path": "playbooks/knowledge-and-communication/research-and-analysis/literature-reviews-and-evidence.md",
       "pillar": "knowledge-and-communication",
@@ -2904,6 +2927,28 @@
       ],
       "file_types": [
         "*.xlsx"
+      ]
+    },
+    {
+      "id": "knowledge-and-communication/writing-and-comms/release-notes-and-changelogs",
+      "path": "playbooks/knowledge-and-communication/writing-and-comms/release-notes-and-changelogs.md",
+      "pillar": "knowledge-and-communication",
+      "subdomain": "writing-and-comms",
+      "title": "Release Notes & Changelogs",
+      "covers": "Customer-facing release notes, semantic changelogs, breaking-change notices, deprecation timelines, step-by-step migration guides, audience segmentation (end-users vs. admins vs. API integrators), and rollback/known-issues disclosures.",
+      "tags": [
+        "release-notes",
+        "changelog",
+        "breaking-changes",
+        "migration-guide",
+        "deprecations"
+      ],
+      "file_types": [
+        "CHANGELOG*",
+        "*release-note*",
+        "*release_note*",
+        "*migration*",
+        "*.md"
       ]
     },
     {

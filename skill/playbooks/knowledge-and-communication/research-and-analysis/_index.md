@@ -12,3 +12,4 @@ Routes primary user research, literature synthesis, market intelligence, decisio
 | Policy Analysis & Whitepapers | Regulatory impact assessments, stakeholder effects, cost-benefit, whitepapers | `playbooks/knowledge-and-communication/research-and-analysis/policy-analysis-and-whitepapers.md` |
 | Benchmark & Methodology Design | Eval suites, baseline parity, leakage controls, metric validity, statistical power | `playbooks/knowledge-and-communication/research-and-analysis/benchmark-and-methodology-design.md` |
 | Data Storytelling & Exec Readouts | Action titles, chart/axis integrity, baseline denominators, causal labels, uncertainty | `playbooks/knowledge-and-communication/research-and-analysis/data-storytelling-and-executive-readouts.md` |
+| Knowledge Base & Wiki Governance | Source-of-truth hierarchy, archive isolation, role ownership, review cadences | `playbooks/knowledge-and-communication/research-and-analysis/knowledge-base-and-wiki-governance.md` |
