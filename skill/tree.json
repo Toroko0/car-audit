@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 300
+    "leaves": 302
   },
   "overlays": [
     "overlays/security.md",
@@ -20,7 +20,7 @@
       "id": "technology",
       "title": "Technology",
       "index": "playbooks/technology/_index.md",
-      "leaf_count": 108,
+      "leaf_count": 110,
       "subdomains": [
         {
           "id": "ai-and-prompts",
@@ -32,7 +32,7 @@
           "id": "data-and-science",
           "title": "Data and Science",
           "index": "playbooks/technology/data-and-science/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         },
         {
           "id": "games-and-interactive",
@@ -44,7 +44,7 @@
           "id": "hardware-and-robotics",
           "title": "Hardware and Robotics",
           "index": "playbooks/technology/hardware-and-robotics/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "software",
@@ -4524,6 +4524,31 @@
       ]
     },
     {
+      "id": "technology/data-and-science/data-cleaning-and-eda",
+      "path": "playbooks/technology/data-and-science/data-cleaning-and-eda.md",
+      "pillar": "technology",
+      "subdomain": "data-and-science",
+      "title": "Data Cleaning & Exploratory Data Analysis (EDA)",
+      "covers": "Pre-modeling and pre-reporting data quality audits, event-ID deduplication, null/missingness semantics vs. sentinel zeros, timezone-naive timestamp normalization, unit/currency reconciliation across joins, outlier and distribution skew profiling, schema drift checks, and row-count/conservation assertions.",
+      "tags": [
+        "eda",
+        "data-cleaning",
+        "deduplication",
+        "missing-values",
+        "unit-normalization"
+      ],
+      "file_types": [
+        "*.py",
+        "*.sql",
+        "*.ipynb",
+        "*.csv",
+        "*.parquet",
+        "*eda*",
+        "*clean*",
+        "*ingest*"
+      ]
+    },
+    {
       "id": "technology/data-and-science/ml-training-and-feature-stores",
       "path": "playbooks/technology/data-and-science/ml-training-and-feature-stores.md",
       "pillar": "technology",
@@ -4973,6 +4998,32 @@
         "*.xacro",
         "*.launch.py",
         "*.yaml"
+      ]
+    },
+    {
+      "id": "technology/hardware-and-robotics/serial-bus-and-board-bring-up",
+      "path": "playbooks/technology/hardware-and-robotics/serial-bus-and-board-bring-up.md",
+      "pillar": "technology",
+      "subdomain": "hardware-and-robotics",
+      "title": "Serial Bus & Board Bring-Up",
+      "covers": "First-power-on board bring-up, I2C pull-up sizing and rise-time limits, SPI CPOL/CPHA mode matching, UART directional header labeling, local decoupling capacitor placement, analog vs. high-current ground return separation, floating CMOS input termination, exposed-connector ESD/TVS diodes, and DC input reverse-polarity protection.",
+      "tags": [
+        "i2c",
+        "spi",
+        "uart",
+        "esd-tvs",
+        "signal-integrity"
+      ],
+      "file_types": [
+        "*.kicad_sch",
+        "*.kicad_pcb",
+        "*.c",
+        "*.h",
+        "*.md",
+        "*bringup*",
+        "*schematic*",
+        "*pinout*",
+        "*bus*"
       ]
     },
     {
