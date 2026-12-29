@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 298
+    "leaves": 300
   },
   "overlays": [
     "overlays/security.md",
@@ -96,19 +96,19 @@
       "id": "operations-and-logistics",
       "title": "Operations and Logistics",
       "index": "playbooks/operations-and-logistics/_index.md",
-      "leaf_count": 30,
+      "leaf_count": 32,
       "subdomains": [
         {
           "id": "community-and-moderation",
           "title": "Community and Moderation",
           "index": "playbooks/operations-and-logistics/community-and-moderation/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "events-and-travel",
           "title": "Events and Travel",
           "index": "playbooks/operations-and-logistics/events-and-travel/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "supply-and-delivery",
@@ -3053,6 +3053,30 @@
       ]
     },
     {
+      "id": "operations-and-logistics/community-and-moderation/localization-and-global-community-ops",
+      "path": "playbooks/operations-and-logistics/community-and-moderation/localization-and-global-community-ops.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "community-and-moderation",
+      "title": "Localization & Global Community Ops",
+      "covers": "Multi-region community operations, timezone-fair event and announcement rotation, translated codes of conduct and moderation templates, regional cultural/legal norm alignment, RTL/CJK formatting in community spaces, local prize/payout eligibility rules, and cross-calendar holiday staffing.",
+      "tags": [
+        "localization",
+        "global-community",
+        "timezones",
+        "regional-moderation",
+        "rtl"
+      ],
+      "file_types": [
+        "*.md",
+        "*.yaml",
+        "*.yml",
+        "*.json",
+        "*i18n*",
+        "*locale*",
+        "*regional*"
+      ]
+    },
+    {
       "id": "operations-and-logistics/community-and-moderation/moderation-policies-and-escalation",
       "path": "playbooks/operations-and-logistics/community-and-moderation/moderation-policies-and-escalation.md",
       "pillar": "operations-and-logistics",
@@ -3181,6 +3205,31 @@
         "*runbook*",
         "*av*",
         "*stream*"
+      ]
+    },
+    {
+      "id": "operations-and-logistics/events-and-travel/venue-contracts-and-crowd-safety",
+      "path": "playbooks/operations-and-logistics/events-and-travel/venue-contracts-and-crowd-safety.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "events-and-travel",
+      "title": "Venue Contracts & Crowd Safety",
+      "covers": "Venue licensing and occupancy caps, hotel room-block attrition and F&B minimum clauses, force majeure and cancellation ladders, certificates of insurance (COI) and indemnity riders, emergency egress and crowd-flow bottlenecks, severe-weather and evacuation plans, ADA/step-free access routes, rigging/power loads, and municipal noise/curfew permits.",
+      "tags": [
+        "venue-contracts",
+        "crowd-safety",
+        "attrition",
+        "egress",
+        "insurance-coi"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*.xlsx",
+        "*venue*",
+        "*floorplan*",
+        "*egress*",
+        "*crowd*"
       ]
     },
     {
