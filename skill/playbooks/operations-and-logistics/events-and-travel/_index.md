@@ -11,3 +11,4 @@ Routes live conferences, offsites, private events, hybrid broadcasts, multi-leg 
 | Complex Travel Itineraries | Multi-leg flights, MCT layover math, jet lag buffers, hotel/transfer sync, disruptions | `playbooks/operations-and-logistics/events-and-travel/complex-travel-itineraries.md` |
 | Group Trips & Expeditions | Shared budgets, pacing splits, group comms, emergency evacuation, gear sharing | `playbooks/operations-and-logistics/events-and-travel/group-trips-and-expeditions.md` |
 | Visa, Customs & Packing Systems | Entry rules, passport validity, ATA carnets, medication legality, modular packing | `playbooks/operations-and-logistics/events-and-travel/visa-customs-and-packing-systems.md` |
+| Venue Contracts & Crowd Safety | Attrition cliffs, force majeure, COI riders, egress flow, weather/ADA plans | `playbooks/operations-and-logistics/events-and-travel/venue-contracts-and-crowd-safety.md` |
