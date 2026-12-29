@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 300 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 302 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -27,7 +27,7 @@
 
 ## Macro-Pillars
 
-- [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 108 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
+- [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 110 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
 - [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 38 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
 - [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 32 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 30 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
@@ -50,6 +50,7 @@
 - [System Prompts and Personas](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/ai-and-prompts/system-prompts-and-personas.md): Instruction hierarchy, persona behavioral constraints, conflict precedence, refusal boundaries, and anti-drift structure.
 - [A/B Testing and Experimentation](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/ab-testing-and-experimentation.md): Hypothesis specs, power/MDE sample sizing, randomization units, SRM checks, peeking guards, and guardrail metrics.
 - [Analytics and BI Dashboards](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/analytics-and-bi-dashboards.md): Metric governance, SQL join cardinality, timezone/grain alignment, late-arriving data, and executive decision clarity.
+- [Data Cleaning & Exploratory Data Analysis (EDA)](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/data-cleaning-and-eda.md): Pre-modeling and pre-reporting data quality audits, event-ID deduplication, null/missingness semantics vs. sentinel zeros, timezone-naive timestamp normalization, unit/currency reconciliation across joins, outlier and distribution skew profiling, schema drift checks, and row-count/conservation assertions.
 - [ML Training and Feature Stores](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/ml-training-and-feature-stores.md): Temporal/target leakage checks, point-in-time feature joins, dataset splits, class imbalance, and train-serve parity.
 - [Model Inference and Serving](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/model-inference-and-serving.md): Tail latency SLOs, dynamic batching, KV-cache/VRAM sizing, quantization parity, autoscaling cold starts, and canary rollouts.
 - [Scientific Computing and Reproducibility](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/data-and-science/scientific-computing-and-reproducibility.md): Environment lockfiles, immutable dataset checksums, numerical stability, deterministic execution, and end-to-end artifact lineage.
@@ -71,6 +72,7 @@
 - [IoT Connectivity and OTA](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/hardware-and-robotics/iot-connectivity-and-ota.md): A/B atomic OTA updates, signature verification, rollback protection, intermittent connectivity, backoff storms, and battery math.
 - [PCB Power and Thermal](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/hardware-and-robotics/pcb-power-and-thermal.md): Power tree budgeting, rail sequencing, voltage drop/trace width, thermal derating, ESD/surge protection, and EMC/signal integrity.
 - [Robotics Control and Safety](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/hardware-and-robotics/robotics-control-and-safety.md): Hardware e-stop paths, actuator/kinematic limits, control loop determinism, sensor dropout fail-safes, and physical hazard envelopes.
+- [Serial Bus & Board Bring-Up](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/hardware-and-robotics/serial-bus-and-board-bring-up.md): First-power-on board bring-up, I2C pull-up sizing and rise-time limits, SPI CPOL/CPHA mode matching, UART directional header labeling, local decoupling capacitor placement, analog vs. high-current ground return separation, floating CMOS input termination, exposed-connector ESD/TVS diodes, and DC input reverse-polarity protection.
 - [API Caching, Pagination & Contracts](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/api-caching-and-pagination.md): HTTP caching (`ETag`/`Vary`/`Cache-Control`), cursor vs offset pagination, rate limiting, and webhooks.
 - [Apis And Contracts (Part 2)](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/apis-and-contracts-part-2.md): Additional edge cases overflowed from `apis-and-contracts.md`.
 - [APIs & Contracts](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/apis-and-contracts.md): HTTP/REST, GraphQL, and gRPC endpoint contracts, payload validation, pagination, rate limiting, idempotency, and webhook delivery.

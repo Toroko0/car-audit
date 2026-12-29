@@ -10,3 +10,4 @@ Routes machine learning pipelines, inference serving, experimentation, analytics
 | Analytics & BI Dashboards | `playbooks/technology/data-and-science/analytics-and-bi-dashboards.md` | Metric definitions, join fan-out, late data, timezone/grain consistency |
 | Simulation & Monte Carlo | `playbooks/technology/data-and-science/simulation-and-monte-carlo.md` | RNG seeding, convergence bounds, tail quantiles, sensitivity, conservation |
 | Scientific Computing & Reproducibility | `playbooks/technology/data-and-science/scientific-computing-and-reproducibility.md` | Env pinning, data checksums, deterministic seeds, artifact lineage |
+| Data Cleaning & EDA | `playbooks/technology/data-and-science/data-cleaning-and-eda.md` | Event deduplication, null semantics, UTC timestamps, unit reconciliation |

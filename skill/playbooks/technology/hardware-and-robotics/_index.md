@@ -11,3 +11,4 @@ Routes embedded firmware, IoT/OTA fleets, PCB power/thermal design, BOM/DFM manu
 | Robotics Control & Safety | `playbooks/technology/hardware-and-robotics/robotics-control-and-safety.md` | Hardware e-stop, kinematics/limits, sensor fusion dropouts, fail-safe |
 | Homelab & Local Networking | `playbooks/technology/hardware-and-robotics/homelab-and-local-networking.md` | VLANs, DNS/DHCP redundancy, UPS runtime, RAID/3-2-1 backups, firewall |
 | **Bom And Dfm Manufacturing (Part 2)** | Additional edge cases overflowed from `bom-and-dfm-manufacturing.md`. | `playbooks/technology/hardware-and-robotics/bom-and-dfm-manufacturing-part-2.md` |
+| Serial Bus & Board Bring-Up | `playbooks/technology/hardware-and-robotics/serial-bus-and-board-bring-up.md` | I2C/SPI/UART bring-up, decoupling, ground returns, ESD/TVS, reverse polarity |
