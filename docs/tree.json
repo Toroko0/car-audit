@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 306
+    "leaves": 308
   },
   "overlays": [
     "overlays/security.md",
@@ -58,13 +58,13 @@
       "id": "business-and-finance",
       "title": "Business and Finance",
       "index": "playbooks/business-and-finance/_index.md",
-      "leaf_count": 38,
+      "leaf_count": 40,
       "subdomains": [
         {
           "id": "finance-and-economics",
           "title": "Finance and Economics",
           "index": "playbooks/business-and-finance/finance-and-economics/_index.md",
-          "leaf_count": 9
+          "leaf_count": 10
         },
         {
           "id": "growth-and-sales",
@@ -76,7 +76,7 @@
           "id": "legal-and-risk",
           "title": "Legal and Risk",
           "index": "playbooks/business-and-finance/legal-and-risk/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "org-and-governance",
@@ -431,6 +431,31 @@
       ]
     },
     {
+      "id": "business-and-finance/finance-and-economics/procurement-and-spend-controls",
+      "path": "playbooks/business-and-finance/finance-and-economics/procurement-and-spend-controls.md",
+      "pillar": "business-and-finance",
+      "subdomain": "finance-and-economics",
+      "title": "Procurement & Spend Controls",
+      "covers": "Purchase-order (PO) workflows, delegation-of-authority (DoA) approval tiers, 3-way AP matching, corporate card limits, vendor bank-change verification, split-PO bypass detection, shadow SaaS spend, and expense reimbursement audits.",
+      "tags": [
+        "procurement",
+        "spend-controls",
+        "purchase-orders",
+        "accounts-payable",
+        "expense-policy"
+      ],
+      "file_types": [
+        "*.md",
+        "*.csv",
+        "*.yaml",
+        "*.yml",
+        "*procurement*",
+        "*purchase-order*",
+        "*expense*",
+        "*spend*"
+      ]
+    },
+    {
       "id": "business-and-finance/finance-and-economics/startup-runway-and-burn-models",
       "path": "playbooks/business-and-finance/finance-and-economics/startup-runway-and-burn-models.md",
       "pillar": "business-and-finance",
@@ -709,6 +734,30 @@
         "*.yaml",
         "*dpa*",
         "*ip*"
+      ]
+    },
+    {
+      "id": "business-and-finance/legal-and-risk/ma-due-diligence-and-exit-readiness",
+      "path": "playbooks/business-and-finance/legal-and-risk/ma-due-diligence-and-exit-readiness.md",
+      "pillar": "business-and-finance",
+      "subdomain": "legal-and-risk",
+      "title": "M&A Due Diligence & Exit Readiness",
+      "covers": "Sell-side/buy-side M&A readiness, LOI binding vs. non-binding traps, change-of-control contract consents, earn-out definitions, working-capital pegs, indemnification escrows, and post-close integration risks (not formal legal advice; engage M&A counsel and tax advisors).",
+      "tags": [
+        "mergers-acquisitions",
+        "due-diligence",
+        "change-of-control",
+        "escrow",
+        "exit-readiness"
+      ],
+      "file_types": [
+        "*.md",
+        "*.docx",
+        "*.xlsx",
+        "*diligence*",
+        "*loi*",
+        "*merger*",
+        "*acquisition*"
       ]
     },
     {

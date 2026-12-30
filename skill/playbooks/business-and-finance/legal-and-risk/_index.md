@@ -12,3 +12,4 @@ Routes structural operational-risk and contract-clarity audits (not formal legal
 | Open Source Licensing & Governance | Copyleft exposure, SBOM/notices, CLA/DCO, commercial boundaries | `playbooks/business-and-finance/legal-and-risk/open-source-licensing-and-governance.md` |
 | IP & AI Data Rights | Model training opt-outs, output ownership, indemnity alignment | `playbooks/business-and-finance/legal-and-risk/ip-and-ai-data-rights.md` |
 | Corporate Insurance & Risk Transfer | D&O/E&O/Cyber coverage, retro dates, sublimits, endorsements, indemnity match | `playbooks/business-and-finance/legal-and-risk/corporate-insurance-and-risk-transfer.md` |
+| M&A Due Diligence & Exit Readiness | LOI traps, change-of-control consents, earn-outs, NWC pegs, escrow, clean-team staging | `playbooks/business-and-finance/legal-and-risk/ma-due-diligence-and-exit-readiness.md` |

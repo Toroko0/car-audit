@@ -13,3 +13,4 @@ Routes SaaS unit economics, startup runway/burn models, fundraising data rooms, 
 | Cap Table & Equity Grants | Dilution waterfalls, option pools, SAFE stacking, 409A/vesting | `playbooks/business-and-finance/finance-and-economics/cap-table-and-equity-grants.md` |
 | Accounting, Tax & Fintech Compliance | Double-entry ledgers, reconciliation, ASC 606, tax nexus, KYC/PCI | `playbooks/business-and-finance/finance-and-economics/accounting-tax-and-fintech-compliance.md` |
 | Treasury, FX & Cash Management | Liquidity policy, bank concentration, FX hedging, restricted cash, wire controls | `playbooks/business-and-finance/finance-and-economics/treasury-fx-and-cash-management.md` |
+| Procurement & Spend Controls | PO workflows, DoA approval tiers, 3-way AP matching, bank-change callbacks, SaaS cards | `playbooks/business-and-finance/finance-and-economics/procurement-and-spend-controls.md` |
