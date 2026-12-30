@@ -10,3 +10,4 @@
 | Personal Security & Passwords | Password-manager hygiene, hardware/app 2FA, SIM-swap defense, recovery codes, phishing | `playbooks/health-and-lifestyle/personal-ops/personal-security-and-password-hygiene.md` |
 | Digital Declutter & Backups | 3-2-1 backup rule, restore drills, cloud sync vs. backup, retention caps, photo/doc triage | `playbooks/health-and-lifestyle/personal-ops/digital-declutter-and-backups.md` |
 | Goal Setting & Quarterly Reviews | Lag vs. lead metrics, WIP limits, 12-week execution cadence, kill criteria, anti-drift review | `playbooks/health-and-lifestyle/personal-ops/goal-setting-and-quarterly-reviews.md` |
+| Medication & Supplement Schedules | Generic-name inventory, separation gaps, duplicate checks, refill buffers, travel carry-on | `playbooks/health-and-lifestyle/personal-ops/medication-and-supplement-schedules.md` |
