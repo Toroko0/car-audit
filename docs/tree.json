@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 310
+    "leaves": 312
   },
   "overlays": [
     "overlays/security.md",
@@ -160,7 +160,7 @@
       "id": "creative-and-media",
       "title": "Creative and Media",
       "index": "playbooks/creative-and-media/_index.md",
-      "leaf_count": 30,
+      "leaf_count": 32,
       "subdomains": [
         {
           "id": "audio-and-video",
@@ -172,13 +172,13 @@
           "id": "narrative-and-worldbuilding",
           "title": "Narrative and Worldbuilding",
           "index": "playbooks/creative-and-media/narrative-and-worldbuilding/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "publishing",
           "title": "Publishing",
           "index": "playbooks/creative-and-media/publishing/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "visual-and-design",
@@ -1443,6 +1443,29 @@
       ]
     },
     {
+      "id": "creative-and-media/narrative-and-worldbuilding/tabletop-rpg-campaigns-and-encounters",
+      "path": "playbooks/creative-and-media/narrative-and-worldbuilding/tabletop-rpg-campaigns-and-encounters.md",
+      "pillar": "creative-and-media",
+      "subdomain": "narrative-and-worldbuilding",
+      "title": "Tabletop RPG Campaigns & Encounters",
+      "covers": "Session-zero safety contracts (lines, veils, X-card), situation-vs-plot campaign prep, Three-Clue Rule investigation redundancy, action-economy and challenge-rating encounter balancing, faction progress clocks, player-agency vs. railroading safeguards, spotlight rotation, and continuity/retcon ledgers.",
+      "tags": [
+        "tabletop-rpg",
+        "campaign-prep",
+        "encounters",
+        "session-zero",
+        "gm-notes"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*campaign*",
+        "*encounter*",
+        "*ttrpg*"
+      ]
+    },
+    {
       "id": "creative-and-media/narrative-and-worldbuilding/worldbuilding-and-magic-systems",
       "path": "playbooks/creative-and-media/narrative-and-worldbuilding/worldbuilding-and-magic-systems.md",
       "pillar": "creative-and-media",
@@ -1493,6 +1516,30 @@
       ],
       "file_types": [
         "*media-kit*"
+      ]
+    },
+    {
+      "id": "creative-and-media/publishing/ebooks-epub-and-digital-publishing",
+      "path": "playbooks/creative-and-media/publishing/ebooks-epub-and-digital-publishing.md",
+      "pillar": "creative-and-media",
+      "subdomain": "publishing",
+      "title": "Ebooks, EPUB & Digital Publishing",
+      "covers": "Reflowable EPUB3 vs. fixed-layout formatting, semantic XHTML structure and navigation/TOC landmarks, embedded font subsetting and licensing, popup footnote/endnote compatibility across Kindle/Apple/Kobo, image DPI/dark-mode transparency handling, tables/code-block horizontal clipping, accessibility metadata, and EPUBCheck/Kindle Previewer QA.",
+      "tags": [
+        "epub",
+        "ebook",
+        "digital-publishing",
+        "kindle",
+        "reflowable"
+      ],
+      "file_types": [
+        "*.epub",
+        "*.opf",
+        "*.ncx",
+        "*.xhtml",
+        "*.md",
+        "*ebook*",
+        "*epub*"
       ]
     },
     {
