@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 304
+    "leaves": 306
   },
   "overlays": [
     "overlays/security.md",
@@ -192,7 +192,7 @@
       "id": "health-and-lifestyle",
       "title": "Health & Lifestyle",
       "index": "playbooks/health-and-lifestyle/_index.md",
-      "leaf_count": 33,
+      "leaf_count": 35,
       "subdomains": [
         {
           "id": "decisions-and-relationships",
@@ -216,13 +216,13 @@
           "id": "personal-ops",
           "title": "Personal Ops",
           "index": "playbooks/health-and-lifestyle/personal-ops/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         },
         {
           "id": "sleep-and-recovery",
           "title": "Sleep & Recovery",
           "index": "playbooks/health-and-lifestyle/sleep-and-recovery/_index.md",
-          "leaf_count": 6
+          "leaf_count": 7
         }
       ]
     },
@@ -2232,6 +2232,30 @@
       "file_types": []
     },
     {
+      "id": "health-and-lifestyle/personal-ops/medication-and-supplement-schedules",
+      "path": "playbooks/health-and-lifestyle/personal-ops/medication-and-supplement-schedules.md",
+      "pillar": "health-and-lifestyle",
+      "subdomain": "personal-ops",
+      "title": "Medication & Supplement Schedules",
+      "covers": "Personal prescription and supplement dosing schedules, duplicate-ingredient and interaction screening, food/sleep/exercise timing separation, refill lead-time buffers, missed-dose guidance, travel and timezone shifts, cold-chain storage, and emergency wallet lists.",
+      "tags": [
+        "medication",
+        "supplements",
+        "adherence",
+        "interactions",
+        "refills"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*medication*",
+        "*supplement*",
+        "*dosage*",
+        "*rx*"
+      ]
+    },
+    {
       "id": "health-and-lifestyle/personal-ops/personal-security-and-password-hygiene",
       "path": "playbooks/health-and-lifestyle/personal-ops/personal-security-and-password-hygiene.md",
       "pillar": "health-and-lifestyle",
@@ -2302,6 +2326,29 @@
         "*.csv",
         "*pacing*",
         "*energy*"
+      ]
+    },
+    {
+      "id": "health-and-lifestyle/sleep-and-recovery/ergonomics-and-workstation-setup",
+      "path": "playbooks/health-and-lifestyle/sleep-and-recovery/ergonomics-and-workstation-setup.md",
+      "pillar": "health-and-lifestyle",
+      "subdomain": "sleep-and-recovery",
+      "title": "Ergonomics & Workstation Setup",
+      "covers": "Desk and chair geometry, monitor height and viewing distance, keyboard/mouse force and wrist neutrality, lighting and glare control, sit-stand rotation ratios, laptop-travel setups, micro-break cadences, and cumulative repetitive-strain injury (RSI) prevention.",
+      "tags": [
+        "ergonomics",
+        "workstation",
+        "posture",
+        "rsi",
+        "lighting"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*ergonomic*",
+        "*workstation*",
+        "*desk*",
+        "*setup*"
       ]
     },
     {
