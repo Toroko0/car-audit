@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 308
+    "leaves": 310
   },
   "overlays": [
     "overlays/security.md",
@@ -230,13 +230,13 @@
       "id": "physical-world",
       "title": "Physical World",
       "index": "playbooks/physical-world/_index.md",
-      "leaf_count": 29,
+      "leaf_count": 31,
       "subdomains": [
         {
           "id": "home-and-maintenance",
           "title": "Home & Maintenance",
           "index": "playbooks/physical-world/home-and-maintenance/_index.md",
-          "leaf_count": 11
+          "leaf_count": 12
         },
         {
           "id": "public-and-transit",
@@ -248,7 +248,7 @@
           "id": "spaces-and-interiors",
           "title": "Spaces & Interiors",
           "index": "playbooks/physical-world/spaces-and-interiors/_index.md",
-          "leaf_count": 9
+          "leaf_count": 10
         }
       ]
     }
@@ -3996,6 +3996,30 @@
       ]
     },
     {
+      "id": "physical-world/home-and-maintenance/roofing-exterior-envelope-and-foundation",
+      "path": "playbooks/physical-world/home-and-maintenance/roofing-exterior-envelope-and-foundation.md",
+      "pillar": "physical-world",
+      "subdomain": "home-and-maintenance",
+      "title": "Roofing, Exterior Envelope & Foundation",
+      "covers": "Roof assemblies and underlayment, ice-and-water shield placement, step/counter/kickout flashing, attic intake-vs-exhaust ventilation balance, window/door sill flashing pans, siding rainscreens, exterior grading slope, foundation waterproofing, perimeter drain tile, and structural settlement crack triage.",
+      "tags": [
+        "roofing",
+        "flashing",
+        "building-envelope",
+        "foundation",
+        "waterproofing"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*roof*",
+        "*envelope*",
+        "*flashing*",
+        "*foundation*"
+      ]
+    },
+    {
       "id": "physical-world/home-and-maintenance/seasonal-winterization-and-weatherproofing",
       "path": "playbooks/physical-world/home-and-maintenance/seasonal-winterization-and-weatherproofing.md",
       "pillar": "physical-world",
@@ -4279,6 +4303,30 @@
         "*.dxf",
         "*desk*",
         "*ergonomic*"
+      ]
+    },
+    {
+      "id": "physical-world/spaces-and-interiors/electrical-panels-lighting-and-circuits",
+      "path": "playbooks/physical-world/spaces-and-interiors/electrical-panels-lighting-and-circuits.md",
+      "pillar": "physical-world",
+      "subdomain": "spaces-and-interiors",
+      "title": "Electrical Panels, Lighting & Circuits",
+      "covers": "Residential/light-commercial service-panel load calculations, AFCI/GFCI protection placement, multi-wire branch circuit (shared-neutral) handle-ties, dedicated 120V/240V appliance/EV circuits, conductor ampacity and voltage drop, box-fill limits, dimmer-to-LED driver compatibility, and recessed IC-rated fixture clearances.",
+      "tags": [
+        "electrical",
+        "breaker-panel",
+        "circuits",
+        "lighting",
+        "afci-gfci"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*electrical*",
+        "*panel*",
+        "*circuit*",
+        "*lighting*"
       ]
     },
     {
