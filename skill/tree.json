@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 318
+    "leaves": 320
   },
   "overlays": [
     "overlays/security.md",
@@ -192,19 +192,19 @@
       "id": "health-and-lifestyle",
       "title": "Health & Lifestyle",
       "index": "playbooks/health-and-lifestyle/_index.md",
-      "leaf_count": 35,
+      "leaf_count": 37,
       "subdomains": [
         {
           "id": "decisions-and-relationships",
           "title": "Decisions & Relationships",
           "index": "playbooks/health-and-lifestyle/decisions-and-relationships/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "fitness-and-nutrition",
           "title": "Fitness & Nutrition",
           "index": "playbooks/health-and-lifestyle/fitness-and-nutrition/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "personal-finance",
@@ -1937,6 +1937,30 @@
       ]
     },
     {
+      "id": "health-and-lifestyle/decisions-and-relationships/pet-care-and-veterinary-plans",
+      "path": "playbooks/health-and-lifestyle/decisions-and-relationships/pet-care-and-veterinary-plans.md",
+      "pillar": "health-and-lifestyle",
+      "subdomain": "decisions-and-relationships",
+      "title": "Pet Care & Veterinary Plans",
+      "covers": "New-pet onboarding and routine care schedules, vaccination and parasite-prevention calendars, household toxin proofing, emergency veterinary triage and clinic routing, pet insurance waiting periods and exclusions, sitter/boarding handoff packets, and end-of-life quality-of-life planning.",
+      "tags": [
+        "pet-care",
+        "veterinary",
+        "pet-insurance",
+        "emergency-triage",
+        "care-handoff"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*pet*",
+        "*vet*",
+        "*dog*",
+        "*cat*"
+      ]
+    },
+    {
       "id": "health-and-lifestyle/decisions-and-relationships/relocation-and-moving-plans",
       "path": "playbooks/health-and-lifestyle/decisions-and-relationships/relocation-and-moving-plans.md",
       "pillar": "health-and-lifestyle",
@@ -2019,6 +2043,30 @@
         "*.md",
         "*workout*",
         "*travel*"
+      ]
+    },
+    {
+      "id": "health-and-lifestyle/fitness-and-nutrition/hydration-electrolytes-and-heat-acclimation",
+      "path": "playbooks/health-and-lifestyle/fitness-and-nutrition/hydration-electrolytes-and-heat-acclimation.md",
+      "pillar": "health-and-lifestyle",
+      "subdomain": "fitness-and-nutrition",
+      "title": "Hydration, Electrolytes & Heat Acclimation",
+      "covers": "Sweat-rate and sodium replacement protocols, exercise-associated hyponatremia (EAH) prevention, WBGT/heat-index pacing and abort thresholds, progressive heat-acclimation ramps, cooling strategies, cold/altitude dehydration blind spots, and pre-event hydration staging.",
+      "tags": [
+        "hydration",
+        "electrolytes",
+        "heat-acclimation",
+        "wbgt",
+        "sodium"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*hydration*",
+        "*electrolyte*",
+        "*heat*",
+        "*sweat*"
       ]
     },
     {

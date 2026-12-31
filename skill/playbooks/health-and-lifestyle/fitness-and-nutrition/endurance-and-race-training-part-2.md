@@ -40,4 +40,5 @@ npm test
 *(Cap: <= 50 bullets. Promoted via `modes/retro-mode.md` from `evolution/candidate-rules.md`.)*
 - When athletes introduce brand-new shoes, socks, or nutrition gels on race morning, friction and stomach upset derail months of training; test every piece of race-day gear and fuel on at least two long practice runs first.
 - Swallowing unfamiliar flavored gels handed out at aid stations risks abrupt stomach cramping during peak race exertion. Carry tested fueling brands practiced during training runs or verify course brands weeks ahead.
+- When athletes jump straight back into full goal mileage or speedwork right after an illness, travel block, or missed taper week to "catch up," accumulated residual fatigue elevates stress-injury risk; cap the return week at 60–75% of prior easy volume and rebuild intensity gradually over two weeks.
 

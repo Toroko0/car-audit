@@ -11,3 +11,4 @@
 | Difficult Conversations & Boundaries | Trigger separation, concrete boundary vs. request, safety escalation, timing/medium fit | `playbooks/health-and-lifestyle/decisions-and-relationships/difficult-conversations-and-boundaries.md` |
 | Caregiving & Family Coordination | Caregiver burnout load, backup roster, legal/medical proxy, sibling split, respite floor | `playbooks/health-and-lifestyle/decisions-and-relationships/caregiving-and-family-coordination.md` |
 | Medical Appointments & Care Advocacy | Pre-visit brief, medication reconciliation, lab follow-up closure, second opinions, red flags | `playbooks/health-and-lifestyle/decisions-and-relationships/medical-appointments-and-care-advocacy.md` |
+| Pet Care & Veterinary Plans | Preventative schedules, toxin proofing, 24/7 ER routing, sitter consent, reserves | `playbooks/health-and-lifestyle/decisions-and-relationships/pet-care-and-veterinary-plans.md` |
