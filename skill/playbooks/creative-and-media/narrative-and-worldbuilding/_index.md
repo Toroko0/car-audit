@@ -11,3 +11,4 @@ Routes story structure, character ensembles, worldbuilding systems, scripts, ser
 | Serialized Fiction & Webnovels | Arc loops, cliffhanger cadence, release buffer math, lore-bible drift | `playbooks/creative-and-media/narrative-and-worldbuilding/serialized-fiction-and-webnovels.md` |
 | Interactive Fiction & Branching | State variables, bottleneck nodes, choice agency, soft-lock prevention | `playbooks/creative-and-media/narrative-and-worldbuilding/interactive-fiction-and-branching.md` |
 | Nonfiction Book Outlines | Core thesis, chapter promise-proof loops, case-study balance, cut tests | `playbooks/creative-and-media/narrative-and-worldbuilding/nonfiction-book-outlines.md` |
+| Tabletop RPG Campaigns & Encounters | Session-zero safety, Three-Clue Rule, action economy, faction clocks, agency | `playbooks/creative-and-media/narrative-and-worldbuilding/tabletop-rpg-campaigns-and-encounters.md` |
