@@ -17,3 +17,4 @@ Routes audits of APIs, distributed messaging, authentication, automation bots, r
 | **Auth And Sessions (Part 2)** | Additional edge cases overflowed from `auth-and-sessions.md`. | `playbooks/technology/software/backend/auth-and-sessions-part-2.md` |
 | **Cli And Developer Tools (Part 2)** | Additional edge cases overflowed from `cli-and-developer-tools.md`. | `playbooks/technology/software/backend/cli-and-developer-tools-part-2.md` |
 | **Realtime And Websockets (Part 2)** | Additional edge cases overflowed from `realtime-and-websockets.md`. | `playbooks/technology/software/backend/realtime-and-websockets-part-2.md` |
+| Web Crawlers & Browser Auto | URL canonicalization, depth caps, SPA waits, tab cleanup, SSRF & block breakers | `playbooks/technology/software/backend/web-crawlers-and-browser-automation.md` |
