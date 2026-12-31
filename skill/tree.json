@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 312
+    "leaves": 314
   },
   "overlays": [
     "overlays/security.md",
@@ -96,7 +96,7 @@
       "id": "operations-and-logistics",
       "title": "Operations and Logistics",
       "index": "playbooks/operations-and-logistics/_index.md",
-      "leaf_count": 32,
+      "leaf_count": 34,
       "subdomains": [
         {
           "id": "community-and-moderation",
@@ -114,13 +114,13 @@
           "id": "supply-and-delivery",
           "title": "Supply and Delivery",
           "index": "playbooks/operations-and-logistics/supply-and-delivery/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "workflows-and-processes",
           "title": "Workflows and Processes",
           "index": "playbooks/operations-and-logistics/workflows-and-processes/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         }
       ]
     },
@@ -3551,6 +3551,31 @@
       ]
     },
     {
+      "id": "operations-and-logistics/supply-and-delivery/cross-border-freight-customs-and-incoterms",
+      "path": "playbooks/operations-and-logistics/supply-and-delivery/cross-border-freight-customs-and-incoterms.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "supply-and-delivery",
+      "title": "Cross-Border Freight, Customs & Incoterms",
+      "covers": "Incoterms 2020 risk/cost transfer boundaries (EXW/FOB/CIF/DDP), HS tariff classification and rules-of-origin certificates, commercial invoice and packing list reconciliation, bonded-warehouse and demurrage/detention fee clocks, customs broker power-of-attorney readiness, restricted/dual-use export screening, and multi-leg port-congestion buffers.",
+      "tags": [
+        "freight",
+        "customs",
+        "incoterms",
+        "tariffs",
+        "demurrage"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*.xlsx",
+        "*freight*",
+        "*customs*",
+        "*incoterm*",
+        "*shipment*"
+      ]
+    },
+    {
       "id": "operations-and-logistics/supply-and-delivery/field-service-and-dispatch",
       "path": "playbooks/operations-and-logistics/supply-and-delivery/field-service-and-dispatch.md",
       "pillar": "operations-and-logistics",
@@ -3796,6 +3821,31 @@
         "*checklist*",
         "*release*",
         "*qa*"
+      ]
+    },
+    {
+      "id": "operations-and-logistics/workflows-and-processes/reverse-logistics-returns-and-rma-operations",
+      "path": "playbooks/operations-and-logistics/workflows-and-processes/reverse-logistics-returns-and-rma-operations.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "workflows-and-processes",
+      "title": "Reverse Logistics, Returns & RMA Operations",
+      "covers": "RMA triage gates and fraud/wardrobing screening, warranty vs. non-warranty entitlement checks, hazardous/lithium-battery return shipping compliance, grading/refurbishment/restock-vs-scrap disposition ladders, restocking fees and refund-hold timing (chargeback prevention), serialized asset reconciliation, and defective-batch recall feedback loops to QA/support.",
+      "tags": [
+        "rma",
+        "returns",
+        "reverse-logistics",
+        "warranty",
+        "refurbishment"
+      ],
+      "file_types": [
+        "*.md",
+        "*.pdf",
+        "*.csv",
+        "*.xlsx",
+        "*rma*",
+        "*return*",
+        "*reverse-logistics*",
+        "*warranty*"
       ]
     },
     {

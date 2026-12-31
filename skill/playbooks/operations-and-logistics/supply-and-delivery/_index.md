@@ -12,3 +12,4 @@ Routes project launches, system cutovers, organizational rollouts, inventory ful
 | Field Service & Dispatch | Technician routing, truck-roll parts kits, SLA windows, first-time fix rate | `playbooks/operations-and-logistics/supply-and-delivery/field-service-and-dispatch.md` |
 | Crisis Comms & BCP | Business continuity plans, disaster tabletop drills, comms trees, fallback sites | `playbooks/operations-and-logistics/supply-and-delivery/crisis-comms-and-bcp.md` |
 | Cold-Chain & Perishable Logistics | Thermal pack validation, logger placement, excursion disposition, FEFO/MRSL, weekend holds | `playbooks/operations-and-logistics/supply-and-delivery/cold-chain-and-perishable-logistics.md` |
+| Cross-Border Freight & Customs | Incoterms 2020 boundaries, HS codes, invoice/packing parity, demurrage clocks, IOR readiness | `playbooks/operations-and-logistics/supply-and-delivery/cross-border-freight-customs-and-incoterms.md` |
