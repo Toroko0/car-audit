@@ -13,3 +13,4 @@ Routes technical, executive, persuasive, and operational writing audits to the r
 | Persuasive Essays & Arguments | Op-eds, blog essays, thesis-driven memos, counterargument steelmanning | `playbooks/knowledge-and-communication/writing-and-comms/persuasive-essays-and-arguments.md` |
 | Incident Comms & Status Pages | Outage updates, UTC cadences, scope/workarounds, monitoring hold, customer RCAs | `playbooks/knowledge-and-communication/writing-and-comms/incident-communications-and-status-pages.md` |
 | Release Notes & Changelogs | Breaking-change banners, deprecation dates, migration guides, rollout scoping | `playbooks/knowledge-and-communication/writing-and-comms/release-notes-and-changelogs.md` |
+| Localization & Translation | ICU pluralization, token parity, termbases, expansion/RTL checks, fallback QA | `playbooks/knowledge-and-communication/writing-and-comms/localization-and-translation-workflows.md` |

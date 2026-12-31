@@ -11,3 +11,4 @@ Routes personal study plans, skill roadmaps, language acquisition, SRS decks, PK
 | PKM & Second Brains | Note-taking systems, evergreen synthesis, folder/tag taxonomy, search retrieval | `playbooks/knowledge-and-communication/learning-and-habits/pkm-and-second-brains.md` |
 | Mentorship & Coaching Plans | 1:1 mentor cadences, skill-gap charters, feedback loops, sponsor accountability | `playbooks/knowledge-and-communication/learning-and-habits/mentorship-and-coaching-plans.md` |
 | Reading & Synthesis Workflows | Deep reading queues, book/paper triage, active margin notes, applied summaries | `playbooks/knowledge-and-communication/learning-and-habits/reading-and-synthesis-workflows.md` |
+| Onboarding & KT Plans | 30-60-90 milestones, reverse-shadow drills, alias transfers, tacit knowledge | `playbooks/knowledge-and-communication/learning-and-habits/onboarding-and-knowledge-transfer-plans.md` |

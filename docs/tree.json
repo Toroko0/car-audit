@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 316
+    "leaves": 318
   },
   "overlays": [
     "overlays/security.md",
@@ -128,7 +128,7 @@
       "id": "knowledge-and-communication",
       "title": "Knowledge and Communication",
       "index": "playbooks/knowledge-and-communication/_index.md",
-      "leaf_count": 32,
+      "leaf_count": 34,
       "subdomains": [
         {
           "id": "education-and-academia",
@@ -140,7 +140,7 @@
           "id": "learning-and-habits",
           "title": "Learning and Habits",
           "index": "playbooks/knowledge-and-communication/learning-and-habits/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "research-and-analysis",
@@ -152,7 +152,7 @@
           "id": "writing-and-comms",
           "title": "Writing and Comms",
           "index": "playbooks/knowledge-and-communication/writing-and-comms/_index.md",
-          "leaf_count": 9
+          "leaf_count": 10
         }
       ]
     },
@@ -2706,6 +2706,29 @@
       "file_types": []
     },
     {
+      "id": "knowledge-and-communication/learning-and-habits/onboarding-and-knowledge-transfer-plans",
+      "path": "playbooks/knowledge-and-communication/learning-and-habits/onboarding-and-knowledge-transfer-plans.md",
+      "pillar": "knowledge-and-communication",
+      "subdomain": "learning-and-habits",
+      "title": "Onboarding & Knowledge Transfer Plans",
+      "covers": "Role onboarding plans (30-60-90 day ramps), departing-owner offboarding and bus-factor mitigation, tacit-knowledge elicitation interviews, shadow/reverse-shadow sign-off gates, access/ownership transfer checklists, stale-doc traps, mentor capacity caps, and verified independent execution.",
+      "tags": [
+        "onboarding",
+        "offboarding",
+        "knowledge-transfer",
+        "bus-factor",
+        "shadowing"
+      ],
+      "file_types": [
+        "*.md",
+        "*onboarding*",
+        "*offboarding*",
+        "*handover*",
+        "*handoff*",
+        "*kt*"
+      ]
+    },
+    {
       "id": "knowledge-and-communication/learning-and-habits/pkm-and-second-brains",
       "path": "playbooks/knowledge-and-communication/learning-and-habits/pkm-and-second-brains.md",
       "pillar": "knowledge-and-communication",
@@ -3033,6 +3056,31 @@
         "*incident*",
         "*outage*",
         "*comms*"
+      ]
+    },
+    {
+      "id": "knowledge-and-communication/writing-and-comms/localization-and-translation-workflows",
+      "path": "playbooks/knowledge-and-communication/writing-and-comms/localization-and-translation-workflows.md",
+      "pillar": "knowledge-and-communication",
+      "subdomain": "writing-and-comms",
+      "title": "Localization & Translation Workflows",
+      "covers": "Translation briefs and style guides, canonical terminology glossaries/termbases, ICU pluralization and string-concatenation hygiene, text expansion and RTL/bidirectional layout risks, placeholder token preservation, locale-aware date/currency/number formatting, legal/tone register parity, and untranslated fallback leaks.",
+      "tags": [
+        "localization",
+        "translation",
+        "i18n-copy",
+        "glossary",
+        "rtl"
+      ],
+      "file_types": [
+        "*.po",
+        "*.pot",
+        "*.xliff",
+        "*.arb",
+        "*.strings",
+        "*i18n*",
+        "*l10n*",
+        "*locale*"
       ]
     },
     {
