@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 314 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 316 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -27,7 +27,7 @@
 
 ## Macro-Pillars
 
-- [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 110 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
+- [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 112 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
 - [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 40 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
 - [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 34 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 32 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
@@ -86,6 +86,7 @@
 - [Microservices & Queues](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/microservices-and-queues.md): Message brokers (Kafka, SQS, RabbitMQ, Redis Streams), async workers, distributed sagas, outbox pattern, retries, and dead-letter queues.
 - [Realtime And Websockets (Part 2)](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/realtime-and-websockets-part-2.md): Additional edge cases overflowed from `realtime-and-websockets.md`.
 - [Realtime & WebSockets](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/realtime-and-websockets.md): WebSockets, Server-Sent Events (SSE), pub/sub fanout, presence state, heartbeats, reconnect storms, and slow-consumer backpressure.
+- [Web Crawlers & Browser Automation](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/backend/web-crawlers-and-browser-automation.md): URL canonicalization and crawl-depth/budget caps (preventing calendar/faceted-search honeypot loops), SPA hydration waits and detached-DOM resilience, `robots.txt` and polite rate-limiting/backoff compliance, handling HTTP 403/429 access blocks responsibly (using authorized APIs rather than hammering targets), headless browser memory/process cleanup, selector drift tripwires, crawl-frontier deduplication/checkpointing, and SSRF egress isolation.
 - [Caching And Search (Part 2)](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/data/caching-and-search-part-2.md): Additional edge cases overflowed from `caching-and-search.md`.
 - [Caching & Search](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/data/caching-and-search.md): Redis/Memcached/CDN caching strategies, stampede protection, cache invalidation, and full-text or vector search index synchronization.
 - [Data Pipelines & ETL](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/data/data-pipelines-and-etl.md): Batch/streaming ingestion, orchestration DAGs, incremental watermarks, late-arriving data, schema drift, and data quality gates.
@@ -113,6 +114,7 @@
 - [Cloud Iac And Finops (Part 2)](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/cloud-iac-and-finops-part-2.md): Additional edge cases overflowed from `cloud-iac-and-finops.md`.
 - [Cloud IaC & FinOps](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/cloud-iac-and-finops.md): Terraform/OpenTofu/Pulumi/CDK infrastructure-as-code, remote state locking, least-privilege IAM, network blast radius, drift detection, and cloud cost/FinOps controls.
 - [Containers & K8s](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/containers-and-k8s.md): Container images, Kubernetes manifests, liveness/readiness/startup probes, resource requests/limits, PDBs, and zero-downtime pod drains.
+- [Feature Flags & Progressive Rollouts](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/feature-flags-and-progressive-rollouts.md): Feature-flag lifecycle and stale-flag pruning, kill-switch latency and cache TTL bounds, deterministic bucketing and stickiness salts, safe-default fallbacks on flag-service outage, dependency cycles across coupled flags, ramp-gate stop criteria, exposure-event logging hygiene, and rollback parity for stateful or schema-coupled changes.
 - [Incident Response & DR](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/incident-response-and-dr.md): Severity classification, incident command, runbooks, regional/AZ failover, split-brain prevention, status comms, and blameless postmortems.
 - [Networking, DNS & TLS](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/networking-dns-and-tls.md): DNS records and TTLs, TLS termination and certificate rotation, reverse proxies/ingress, CORS/HSTS headers, mTLS, and IPv4/IPv6 dual-stack routing.
 - [Observability & Alerting](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/software/infra-and-sre/observability-and-alerting.md): Structured logging, Prometheus/OpenTelemetry metrics, distributed tracing, SLO error-budget burn-rate alerts, and PII scrubbing.

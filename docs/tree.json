@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 314
+    "leaves": 316
   },
   "overlays": [
     "overlays/security.md",
@@ -20,7 +20,7 @@
       "id": "technology",
       "title": "Technology",
       "index": "playbooks/technology/_index.md",
-      "leaf_count": 110,
+      "leaf_count": 112,
       "subdomains": [
         {
           "id": "ai-and-prompts",
@@ -50,7 +50,7 @@
           "id": "software",
           "title": "Software Engineering",
           "index": "playbooks/technology/software/_index.md",
-          "leaf_count": 76
+          "leaf_count": 78
         }
       ]
     },
@@ -5613,6 +5613,30 @@
       ]
     },
     {
+      "id": "technology/software/backend/web-crawlers-and-browser-automation",
+      "path": "playbooks/technology/software/backend/web-crawlers-and-browser-automation.md",
+      "pillar": "technology",
+      "subdomain": "software/backend",
+      "title": "Web Crawlers & Browser Automation",
+      "covers": "URL canonicalization and crawl-depth/budget caps (preventing calendar/faceted-search honeypot loops), SPA hydration waits and detached-DOM resilience, `robots.txt` and polite rate-limiting/backoff compliance, handling HTTP 403/429 access blocks responsibly (using authorized APIs rather than hammering targets), headless browser memory/process cleanup, selector drift tripwires, crawl-frontier deduplication/checkpointing, and SSRF egress isolation.",
+      "tags": [
+        "crawlers",
+        "scraping",
+        "browser-automation",
+        "puppeteer",
+        "playwright"
+      ],
+      "file_types": [
+        "*.py",
+        "*.js",
+        "*crawl*",
+        "*scrape*",
+        "*spider*",
+        "*playwright*",
+        "*puppeteer*"
+      ]
+    },
+    {
       "id": "technology/software/data/caching-and-search-part-2",
       "path": "playbooks/technology/software/data/caching-and-search-part-2.md",
       "pillar": "technology",
@@ -6215,6 +6239,30 @@
         "*.yml",
         "Chart.yaml",
         "helmfile.yaml"
+      ]
+    },
+    {
+      "id": "technology/software/infra-and-sre/feature-flags-and-progressive-rollouts",
+      "path": "playbooks/technology/software/infra-and-sre/feature-flags-and-progressive-rollouts.md",
+      "pillar": "technology",
+      "subdomain": "software/infra-and-sre",
+      "title": "Feature Flags & Progressive Rollouts",
+      "covers": "Feature-flag lifecycle and stale-flag pruning, kill-switch latency and cache TTL bounds, deterministic bucketing and stickiness salts, safe-default fallbacks on flag-service outage, dependency cycles across coupled flags, ramp-gate stop criteria, exposure-event logging hygiene, and rollback parity for stateful or schema-coupled changes.",
+      "tags": [
+        "feature-flags",
+        "rollouts",
+        "kill-switch",
+        "canary",
+        "progressive-delivery"
+      ],
+      "file_types": [
+        "*.yaml",
+        "*.yml",
+        "*.json",
+        "*flag*",
+        "*rollout*",
+        "*canary*",
+        "*feature*"
       ]
     },
     {

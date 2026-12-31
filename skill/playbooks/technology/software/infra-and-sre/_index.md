@@ -13,3 +13,4 @@ Routes audits of CI/CD pipelines, containers and Kubernetes, observability/alert
 | Networking, DNS & TLS | DNS records/TTLs, TLS chains, reverse proxies, CORS/HSTS, mTLS | `playbooks/technology/software/infra-and-sre/networking-dns-and-tls.md` |
 | Automated Testing & QA | Test isolation, determinism, mocking boundaries, flake elimination | `playbooks/technology/software/infra-and-sre/automated-testing-and-qa.md` |
 | **Cloud Iac And Finops (Part 2)** | Additional edge cases overflowed from `cloud-iac-and-finops.md`. | `playbooks/technology/software/infra-and-sre/cloud-iac-and-finops-part-2.md` |
+| Feature Flags & Rollouts | Fail-closed defaults, per-flag salts, kill-switch TTLs, expiry, stateful rollback | `playbooks/technology/software/infra-and-sre/feature-flags-and-progressive-rollouts.md` |
