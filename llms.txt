@@ -7,7 +7,7 @@
 - Fast JSON Index: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/tree.json
 - Entry Skill: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/SKILL.md
 - First-Principles Fallback: https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/_first-principles-fallback.md
-- Counts: 7 pillars, 30 subdomains, 43 routers, 320 leaf playbooks, 4 risk overlays
+- Counts: 7 pillars, 30 subdomains, 43 routers, 322 leaf playbooks, 4 risk overlays
 
 ## Core Skill Docs
 
@@ -28,7 +28,7 @@
 ## Macro-Pillars
 
 - [Technology](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/technology/_index.md): 112 leaf playbooks across ai-and-prompts, data-and-science, games-and-interactive, hardware-and-robotics, software
-- [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 40 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
+- [Business and Finance](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/_index.md): 42 leaf playbooks across finance-and-economics, growth-and-sales, legal-and-risk, org-and-governance, strategy-and-product
 - [Operations and Logistics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/operations-and-logistics/_index.md): 34 leaf playbooks across community-and-moderation, events-and-travel, supply-and-delivery, workflows-and-processes
 - [Knowledge and Communication](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/knowledge-and-communication/_index.md): 34 leaf playbooks across education-and-academia, learning-and-habits, research-and-analysis, writing-and-comms
 - [Creative and Media](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/creative-and-media/_index.md): 32 leaf playbooks across audio-and-video, narrative-and-worldbuilding, publishing, visual-and-design
@@ -164,6 +164,7 @@
 - [Startup Runway & Burn Models](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/finance-and-economics/startup-runway-and-burn-models.md): 18-36 month cash models, hiring-plan burn projections, scenario sheets, and cash-trough stress tests.
 - [Treasury, FX & Cash Management](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/finance-and-economics/treasury-fx-and-cash-management.md): Corporate liquidity and operating-cash policies, bank/counterparty concentration limits, insured sweep vs. uninsured deposits, multi-currency FX exposure and hedging discipline, payment rail settlement lags, debt covenant headroom, and dual-control wire approval workflows.
 - [Unit Economics & SaaS Metrics](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/finance-and-economics/unit-economics-and-saas-metrics.md): SaaS KPI dashboards, board metric decks, investor models, and unit-level profitability audits.
+- [Affiliate, Reseller & Channel Partner Programs](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/growth-and-sales/affiliate-partner-and-channel-programs.md): Affiliate and reseller program economics, attribution windows and last-click overrides, coupon-extension hijacking and brand-bidding fraud, refund/chargeback commission clawbacks, deal registration and channel conflict rules, FTC/disclosure compliance, partner tiering, and payout reconciliation.
 - [Landing Pages & Funnels](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/growth-and-sales/landing-pages-and-funnels.md): Marketing homepages, ad landing pages, signup/demo request flows, and pricing page conversion funnels.
 - [Outbound & Cold Outreach](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/growth-and-sales/outbound-and-cold-outreach.md): Outbound sequences, domain warm-up, list enrichment, cold call scripts, and SDR capacity models.
 - [Paid Acquisition & Attribution](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/growth-and-sales/paid-acquisition-and-attribution.md): Paid search/social budgets, attribution models, media mix plans, and CAC payback monitoring.
@@ -186,6 +187,7 @@
 - [OKRs & Incentive Design](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/org-and-governance/okrs-and-incentive-design.md): Company/team OKR trees, sales/bonus commission plans, KPI scorecards, and cross-functional incentive alignment.
 - [Org Reorgs & Team Topologies](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/org-and-governance/org-reorgs-and-team-topologies.md): Org chart restructurings, product/platform team splits, span-of-control audits, and cross-team ownership boundaries.
 - [Performance Reviews & Leveling](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/org-and-governance/performance-reviews-and-leveling.md): Career ladders, leveling rubrics, review cycles, calibration processes, promotion packets, and PIP frameworks.
+- [Sales Compensation & Commission Plans](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/org-and-governance/sales-compensation-and-commission-plans.md): OTE and base/variable split design, quota-setting and territory fairness, commission accelerators and caps, new-hire ramp guarantees, multi-year/discount/margin crediting rules, split-credit disputes, clawback and early-churn holdbacks, SPIFF distortion guards, ASC 340-40/606 alignment, and plan-change governance.
 - [Vendor Selection & RFPs](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/org-and-governance/vendor-selection-and-rfps.md): Build-vs-buy evaluations, RFP requirements, vendor scoring matrices, POC bake-offs, and TCO comparisons.
 - [Business Models & GTM](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/strategy-and-product/business-models-and-gtm.md): Business plans, GTM launch decks, monetization theses, market sizing, and strategic initiative proposals.
 - [Competitive Moats & Positioning](https://raw.githubusercontent.com/Toroko0/car-audit/main/skill/playbooks/business-and-finance/strategy-and-product/competitive-moats-and-positioning.md): Strategy memos, competitive battlecards, category positioning docs, and defensibility theses.

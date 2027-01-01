@@ -11,3 +11,4 @@ Routes activation, retention, funnel conversion, sales pipelines, outbound, refe
 | Outbound & Cold Outreach | ICP targeting, deliverability, sequence cadence, reply handling | `playbooks/business-and-finance/growth-and-sales/outbound-and-cold-outreach.md` |
 | Referrals & Viral Loops | K-factor math, incentive symmetry, fraud caps, sharing UX | `playbooks/business-and-finance/growth-and-sales/referrals-and-viral-loops.md` |
 | Paid Acquisition & Attribution | Blended vs. marginal CAC, incrementality, payback windows, creative fatigue | `playbooks/business-and-finance/growth-and-sales/paid-acquisition-and-attribution.md` |
+| Affiliate, Reseller & Channel Partner Programs | Commission attribution, coupon-hijacking guards, brand-bid bans, deal registration, clawbacks | `playbooks/business-and-finance/growth-and-sales/affiliate-partner-and-channel-programs.md` |
