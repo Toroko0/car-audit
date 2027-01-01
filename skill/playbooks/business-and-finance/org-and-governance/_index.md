@@ -11,3 +11,4 @@ Routes hiring loops, employee onboarding, OKRs/incentives, performance leveling,
 | Org Reorgs & Team Topologies | Conway's Law, span of control, handoff interfaces, rollout risk | `playbooks/business-and-finance/org-and-governance/org-reorgs-and-team-topologies.md` |
 | Vendor Selection & RFPs | Weighted scorecards, POC tests, TCO math, lock-in checks | `playbooks/business-and-finance/org-and-governance/vendor-selection-and-rfps.md` |
 | Board Updates & Governance | Board packs, red/amber/green candor, consent items, runway flags | `playbooks/business-and-finance/org-and-governance/board-updates-and-governance.md` |
+| Sales Compensation & Commission Plans | OTE/quota curves, accelerators, discount-linked payouts, clawbacks, ASC 340-40 alignment | `playbooks/business-and-finance/org-and-governance/sales-compensation-and-commission-plans.md` |

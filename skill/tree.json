@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 320
+    "leaves": 322
   },
   "overlays": [
     "overlays/security.md",
@@ -58,7 +58,7 @@
       "id": "business-and-finance",
       "title": "Business and Finance",
       "index": "playbooks/business-and-finance/_index.md",
-      "leaf_count": 40,
+      "leaf_count": 42,
       "subdomains": [
         {
           "id": "finance-and-economics",
@@ -70,7 +70,7 @@
           "id": "growth-and-sales",
           "title": "Growth and Sales",
           "index": "playbooks/business-and-finance/growth-and-sales/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "legal-and-risk",
@@ -82,7 +82,7 @@
           "id": "org-and-governance",
           "title": "Org and Governance",
           "index": "playbooks/business-and-finance/org-and-governance/_index.md",
-          "leaf_count": 7
+          "leaf_count": 8
         },
         {
           "id": "strategy-and-product",
@@ -520,6 +520,30 @@
         "*kpi*",
         "*metrics*",
         "*unit-economics*"
+      ]
+    },
+    {
+      "id": "business-and-finance/growth-and-sales/affiliate-partner-and-channel-programs",
+      "path": "playbooks/business-and-finance/growth-and-sales/affiliate-partner-and-channel-programs.md",
+      "pillar": "business-and-finance",
+      "subdomain": "growth-and-sales",
+      "title": "Affiliate, Reseller & Channel Partner Programs",
+      "covers": "Affiliate and reseller program economics, attribution windows and last-click overrides, coupon-extension hijacking and brand-bidding fraud, refund/chargeback commission clawbacks, deal registration and channel conflict rules, FTC/disclosure compliance, partner tiering, and payout reconciliation.",
+      "tags": [
+        "affiliate-program",
+        "channel-partners",
+        "commission-attribution",
+        "reseller",
+        "coupon-hijacking"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*affiliate*",
+        "*partner*",
+        "*reseller*",
+        "*channel*"
       ]
     },
     {
@@ -1002,6 +1026,30 @@
         "*calibration*",
         "*promo*",
         "*pip*"
+      ]
+    },
+    {
+      "id": "business-and-finance/org-and-governance/sales-compensation-and-commission-plans",
+      "path": "playbooks/business-and-finance/org-and-governance/sales-compensation-and-commission-plans.md",
+      "pillar": "business-and-finance",
+      "subdomain": "org-and-governance",
+      "title": "Sales Compensation & Commission Plans",
+      "covers": "OTE and base/variable split design, quota-setting and territory fairness, commission accelerators and caps, new-hire ramp guarantees, multi-year/discount/margin crediting rules, split-credit disputes, clawback and early-churn holdbacks, SPIFF distortion guards, ASC 340-40/606 alignment, and plan-change governance.",
+      "tags": [
+        "sales-comp",
+        "commission-plans",
+        "ote-quota",
+        "accelerators",
+        "clawbacks"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*comp*",
+        "*commission*",
+        "*quota*",
+        "*spiff*"
       ]
     },
     {
