@@ -12,3 +12,4 @@ Routes live conferences, offsites, private events, hybrid broadcasts, multi-leg 
 | Group Trips & Expeditions | Shared budgets, pacing splits, group comms, emergency evacuation, gear sharing | `playbooks/operations-and-logistics/events-and-travel/group-trips-and-expeditions.md` |
 | Visa, Customs & Packing Systems | Entry rules, passport validity, ATA carnets, medication legality, modular packing | `playbooks/operations-and-logistics/events-and-travel/visa-customs-and-packing-systems.md` |
 | Venue Contracts & Crowd Safety | Attrition cliffs, force majeure, COI riders, egress flow, weather/ADA plans | `playbooks/operations-and-logistics/events-and-travel/venue-contracts-and-crowd-safety.md` |
+| Event Registration, Ticketing & Check-In | Atomic quotas, promo caps, waitlist waves, QR revocation, offline check-in | `playbooks/operations-and-logistics/events-and-travel/event-registration-ticketing-and-check-in.md` |

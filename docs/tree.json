@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 326
+    "leaves": 328
   },
   "overlays": [
     "overlays/security.md",
@@ -96,19 +96,19 @@
       "id": "operations-and-logistics",
       "title": "Operations and Logistics",
       "index": "playbooks/operations-and-logistics/_index.md",
-      "leaf_count": 34,
+      "leaf_count": 36,
       "subdomains": [
         {
           "id": "community-and-moderation",
           "title": "Community and Moderation",
           "index": "playbooks/operations-and-logistics/community-and-moderation/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "events-and-travel",
           "title": "Events and Travel",
           "index": "playbooks/operations-and-logistics/events-and-travel/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "supply-and-delivery",
@@ -3348,6 +3348,31 @@
       ]
     },
     {
+      "id": "operations-and-logistics/community-and-moderation/appeals-ban-evasion-and-restorative-ops",
+      "path": "playbooks/operations-and-logistics/community-and-moderation/appeals-ban-evasion-and-restorative-ops.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "community-and-moderation",
+      "title": "Appeals, Ban Evasion & Restorative Ops",
+      "covers": "Account appeal intake and SLA queues, independent reviewer separation (conflict-of-interest recusal), immutable evidence-snapshot retention, ban-evasion forensics (device/network signals vs false-positive household/CGNAT collisions), graduated sanctions and cool-off periods, restorative re-entry conditions, and repeat-offense audit trails.",
+      "tags": [
+        "appeals",
+        "ban-evasion",
+        "sanctions",
+        "restorative-ops",
+        "moderation-review"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*.json",
+        "*appeal*",
+        "*ban-evasion*",
+        "*sanction*",
+        "*restorative*"
+      ]
+    },
+    {
       "id": "operations-and-logistics/community-and-moderation/community-events-and-hackathons",
       "path": "playbooks/operations-and-logistics/community-and-moderation/community-events-and-hackathons.md",
       "pillar": "operations-and-logistics",
@@ -3541,6 +3566,31 @@
         "*ros*",
         "*run-of-show*",
         "*schedule*"
+      ]
+    },
+    {
+      "id": "operations-and-logistics/events-and-travel/event-registration-ticketing-and-check-in",
+      "path": "playbooks/operations-and-logistics/events-and-travel/event-registration-ticketing-and-check-in.md",
+      "pillar": "operations-and-logistics",
+      "subdomain": "events-and-travel",
+      "title": "Event Registration, Ticketing & Check-In",
+      "covers": "Ticket tiers and hard capacity quotas, atomic reservation/oversell locks, promo-code/bot abuse prevention, waitlist expiration waves, attendee accessibility/dietary data capture, on-site QR/badge check-in throughput math, offline network fallback queues, ID/reprint anti-scalping checks, and refund/transfer cutoffs.",
+      "tags": [
+        "event-registration",
+        "ticketing",
+        "check-in",
+        "badges",
+        "waitlists"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*.json",
+        "*ticket*",
+        "*registration*",
+        "*check-in*",
+        "*badge*"
       ]
     },
     {
