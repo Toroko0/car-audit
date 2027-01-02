@@ -12,3 +12,4 @@ Routes brand systems, keynote decks, UI wireframes, data visualization, print pa
 | Photography & Shoot Plans | Shot lists, lighting ratios, call sheets, model/location releases, backups | `playbooks/creative-and-media/visual-and-design/photography-and-shoot-plans.md` |
 | 3D Assets & Motion Pipelines | Topology/LOD budgets, UV/texel specs, render farm math, color pipelines | `playbooks/creative-and-media/visual-and-design/3d-assets-and-motion-pipelines.md` |
 | Typography & Editorial Layout | Hierarchy scales, measure/leading, font licensing, WOFF2 subsetting, grids | `playbooks/creative-and-media/visual-and-design/typography-and-editorial-layout.md` |
+| Iconography & Asset Systems | Optical grids, pixel snapping, SVG sanitization/IDs, `currentColor`, RTL flags | `playbooks/creative-and-media/visual-and-design/iconography-illustration-and-asset-systems.md` |
