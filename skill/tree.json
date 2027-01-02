@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 324
+    "leaves": 326
   },
   "overlays": [
     "overlays/security.md",
@@ -160,13 +160,13 @@
       "id": "creative-and-media",
       "title": "Creative and Media",
       "index": "playbooks/creative-and-media/_index.md",
-      "leaf_count": 32,
+      "leaf_count": 34,
       "subdomains": [
         {
           "id": "audio-and-video",
           "title": "Audio and Video",
           "index": "playbooks/creative-and-media/audio-and-video/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         },
         {
           "id": "narrative-and-worldbuilding",
@@ -184,7 +184,7 @@
           "id": "visual-and-design",
           "title": "Visual and Design",
           "index": "playbooks/creative-and-media/visual-and-design/_index.md",
-          "leaf_count": 8
+          "leaf_count": 9
         }
       ]
     },
@@ -1359,6 +1359,31 @@
       ]
     },
     {
+      "id": "creative-and-media/audio-and-video/voiceover-dubbing-and-adr",
+      "path": "playbooks/creative-and-media/audio-and-video/voiceover-dubbing-and-adr.md",
+      "pillar": "creative-and-media",
+      "subdomain": "audio-and-video",
+      "title": "Voiceover, Dubbing & ADR",
+      "covers": "Studio voiceover (VO) direction and recording specs, ADR (automated dialogue replacement) cue/spotting sheets, multi-language lip-sync dubbing, syllable/timing expansion adaptation, pronunciation lexicons, M&E (Music & Effects) stem continuity, acoustic room matching, breath/de-click editing, and voice-talent / synthetic AI-voice rights and consent.",
+      "tags": [
+        "voiceover",
+        "dubbing",
+        "adr",
+        "lip-sync",
+        "dialogue-replacement"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*.srt",
+        "*dubbing*",
+        "*adr*",
+        "*voiceover*",
+        "*vo-*"
+      ]
+    },
+    {
       "id": "creative-and-media/audio-and-video/youtube-and-video-scripts",
       "path": "playbooks/creative-and-media/audio-and-video/youtube-and-video-scripts.md",
       "pillar": "creative-and-media",
@@ -1757,6 +1782,30 @@
         "*.vega",
         "*.vl.json",
         "*.html"
+      ]
+    },
+    {
+      "id": "creative-and-media/visual-and-design/iconography-illustration-and-asset-systems",
+      "path": "playbooks/creative-and-media/visual-and-design/iconography-illustration-and-asset-systems.md",
+      "pillar": "creative-and-media",
+      "subdomain": "visual-and-design",
+      "title": "Iconography, Illustration & Asset Systems",
+      "covers": "UI icon families and vector grids, stroke-weight/corner-radius optical consistency, pixel-grid snapping at 16/24/32px, dark-mode/high-contrast SVG theming (`currentColor`), RTL directional mirroring, SVG sanitization/optimization (removing scripts, embedded fonts, `clipPath` bloat), accessibility labeling (`aria-hidden` vs `title`), and contributor style-drift governance.",
+      "tags": [
+        "iconography",
+        "svg",
+        "illustration-systems",
+        "visual-assets",
+        "design-systems"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.svg",
+        "*icon*",
+        "*illustr*",
+        "*sprite*",
+        "*asset-system*"
       ]
     },
     {
