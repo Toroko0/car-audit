@@ -52,7 +52,7 @@ rg -ni "(TBD|TODO|single drain|no bond|non.?gfci|skip fence|fixed 1.?3 ppm|drain
 | **Fixed chlorine ignoring CYA** | Dosing trichlor tablets continuously while targeting static 1–3 ppm free chlorine | Stabilizer lock renders sanitizer ineffective despite "in-range" test strips |
 | **Draining shell in high water table** | Emptying a fiberglass or concrete pool completely without opening hydrostatic relief | Groundwater buoyancy lifts, floats, or cracks the entire pool shell |
 | **Unsealed winterized return lines** | Shutting pump off without blowing lines below frost line or plugging skimmers | Freeze expansion fractures buried PVC lines and cracks heat exchangers |
-| **Propped or inward-opening gate** | Fence installed with outward-less latch or manual gate latch near child height | Unsupervised child access bypasses the primary passive drowning barrier |
+| **Propped or inward-opening gate** | Fence installed with inward-opening swing or manual gate latch near child height | Unsupervised child access bypasses the primary passive drowning barrier |
 
 ## Edge Cases
 - **High-Temperature Spa Sanitizer Decay**: Chlorine volatilizes far faster at 38–40°C (100–104°F) than in cool pools, and heavy bather load consumes free sanitizer within hours; size ozone/UV or frequent dosing schedules specifically for spa volume and temperature.
