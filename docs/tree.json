@@ -7,7 +7,7 @@
     "pillars": 7,
     "subdomains": 30,
     "routers": 43,
-    "leaves": 322
+    "leaves": 324
   },
   "overlays": [
     "overlays/security.md",
@@ -230,19 +230,19 @@
       "id": "physical-world",
       "title": "Physical World",
       "index": "playbooks/physical-world/_index.md",
-      "leaf_count": 31,
+      "leaf_count": 33,
       "subdomains": [
         {
           "id": "home-and-maintenance",
           "title": "Home & Maintenance",
           "index": "playbooks/physical-world/home-and-maintenance/_index.md",
-          "leaf_count": 12
+          "leaf_count": 13
         },
         {
           "id": "public-and-transit",
           "title": "Public & Transit",
           "index": "playbooks/physical-world/public-and-transit/_index.md",
-          "leaf_count": 9
+          "leaf_count": 10
         },
         {
           "id": "spaces-and-interiors",
@@ -4216,6 +4216,30 @@
       ]
     },
     {
+      "id": "physical-world/home-and-maintenance/pools-spas-and-water-features",
+      "path": "playbooks/physical-world/home-and-maintenance/pools-spas-and-water-features.md",
+      "pillar": "physical-world",
+      "subdomain": "home-and-maintenance",
+      "title": "Pools, Spas & Water Features",
+      "covers": "Pool, spa, and hot-tub hydraulic turnover and pump sizing, suction-entrapment protection (VGB dual-drain covers), equipotential bonding and GFCI electrical safety, chlorine/CYA/pH/LSI water-chemistry balance, barrier/fence/gate self-latching compliance, drainage/backwash routing, freeze winterization, and leak isolation.",
+      "tags": [
+        "pools",
+        "spas",
+        "water-chemistry",
+        "equipotential-bonding",
+        "anti-entrapment"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*pool*",
+        "*spa*",
+        "*hot-tub*",
+        "*aquatic*"
+      ]
+    },
+    {
       "id": "physical-world/home-and-maintenance/preventive-home-maintenance-schedules",
       "path": "playbooks/physical-world/home-and-maintenance/preventive-home-maintenance-schedules.md",
       "pillar": "physical-world",
@@ -4410,6 +4434,30 @@
         "*.svg",
         "*office*",
         "*floorplan*"
+      ]
+    },
+    {
+      "id": "physical-world/public-and-transit/parking-loading-docks-and-site-access",
+      "path": "playbooks/physical-world/public-and-transit/parking-loading-docks-and-site-access.md",
+      "pillar": "physical-world",
+      "subdomain": "public-and-transit",
+      "title": "Parking, Loading Docks & Site Access",
+      "covers": "Commercial and multifamily parking lot geometry, accessible (ADA) stall and curb-ramp placement, EV charging stall clearances, delivery/loading dock apron depth and truck turning radii, dock levelers and vehicle-restraint interlocks, pedestrian/forklift separation, stormwater drainage/ice control, site lighting uniformity, and emergency fire-lane access.",
+      "tags": [
+        "parking-lots",
+        "loading-docks",
+        "truck-aprons",
+        "fire-lane-access",
+        "site-circulation"
+      ],
+      "file_types": [
+        "*.md",
+        "*.txt",
+        "*.csv",
+        "*parking*",
+        "*dock*",
+        "*loading*",
+        "*apron*"
       ]
     },
     {

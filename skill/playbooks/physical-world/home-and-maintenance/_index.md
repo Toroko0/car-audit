@@ -16,3 +16,4 @@ Routes home renovations, preventive facility schedules, emergency kits, off-grid
 | **HVAC & Climate Control** | Manual J/S/D sizing, ductwork separation, static pressure, condensate safety, ERV/HRV | `playbooks/physical-world/home-and-maintenance/hvac-and-climate-control.md` |
 | **Plumbing, Water & Drainage** | Shutoff valves, PRV/expansion tanks, DWV slope/vents, backflow, sump redundancy | `playbooks/physical-world/home-and-maintenance/plumbing-water-and-drainage.md` |
 | **Roofing, Exterior Envelope & Foundation** | Flashing laps, kickouts, attic vent balance, WRB/sill pans, grading, structural cracks | `playbooks/physical-world/home-and-maintenance/roofing-exterior-envelope-and-foundation.md` |
+| **Pools, Spas & Water Features** | Turnover/VGB dual drains, equipotential bonding, CYA/chlorine math, barriers, freeze | `playbooks/physical-world/home-and-maintenance/pools-spas-and-water-features.md` |
